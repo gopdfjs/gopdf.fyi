@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes)",
+      "Bash(npm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ls C:/ws/prj/pdf/node_modules/.bin/next*)",
+      "Bash(node C:/ws/prj/pdf/node_modules/next/dist/bin/next --version)",
+      "Bash(xargs sed:*)"
+    ]
+  }
+}
