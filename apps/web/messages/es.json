@@ -465,7 +465,35 @@
       "imageStreams": "Flujos de imagen",
       "rawImageSize": "Tamaño de Imagen Original",
       "formXObjects": "XObjects de Formulario",
-      "fontDeclarations": "Declaraciones de Fuentes"
+      "fontDeclarations": "Declaraciones de Fuentes",
+      "tabs": {
+        "overview": "Overview",
+        "metadata": "Metadata",
+        "content": "Content",
+        "security": "Security"
+      },
+      "metrics": {
+        "version": "PDF Version",
+        "linearized": "Linearized (Fast Web View)",
+        "yes": "Yes",
+        "no": "No",
+        "embeddedFiles": "Embedded Files",
+        "xobjects": "XObjects"
+      },
+      "permissions": {
+        "title": "Document Permissions",
+        "printing": "Printing",
+        "modifying": "Modifying",
+        "copying": "Content Copying",
+        "annotating": "Commenting/Annotating",
+        "allowed": "Allowed",
+        "notAllowed": "Not Allowed"
+      },
+      "contentBreakdown": {
+        "pages": "Pages Details",
+        "fonts": "Fonts Inventory",
+        "noFonts": "No embedded fonts found."
+      }
     }
   }
 }

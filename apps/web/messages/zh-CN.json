@@ -454,7 +454,35 @@
       "imageStreams": "图像流",
       "rawImageSize": "原始图像总大小",
       "formXObjects": "表单嵌套 (Form XObjects)",
-      "fontDeclarations": "字体声明"
+      "fontDeclarations": "字体声明",
+      "tabs": {
+        "overview": "Overview",
+        "metadata": "Metadata",
+        "content": "Content",
+        "security": "Security"
+      },
+      "metrics": {
+        "version": "PDF Version",
+        "linearized": "Linearized (Fast Web View)",
+        "yes": "Yes",
+        "no": "No",
+        "embeddedFiles": "Embedded Files",
+        "xobjects": "XObjects"
+      },
+      "permissions": {
+        "title": "Document Permissions",
+        "printing": "Printing",
+        "modifying": "Modifying",
+        "copying": "Content Copying",
+        "annotating": "Commenting/Annotating",
+        "allowed": "Allowed",
+        "notAllowed": "Not Allowed"
+      },
+      "contentBreakdown": {
+        "pages": "Pages Details",
+        "fonts": "Fonts Inventory",
+        "noFonts": "No embedded fonts found."
+      }
     },
     "ocr": {
       "howTitle": "工作原理",
