@@ -7,7 +7,7 @@ export async function pdfToImages(
 ): Promise<{ blob: Blob; page: number }[]> {
   const { pdfjs } = await import("../pdfWorker");
   const bytes = await readFileAsArrayBuffer(file);
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
   const results: { blob: Blob; page: number }[] = [];
 
   for (let i = 1; i <= pdf.numPages; i++) {

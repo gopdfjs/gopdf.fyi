@@ -49,7 +49,7 @@ export default function SignPage() {
     const bytes = new Uint8Array(buf);
     setPdfBytes(bytes);
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
     setNumPages(pdf.numPages);
     const page = await pdf.getPage(1);
     const vp = page.getViewport({ scale: 1 });
@@ -80,7 +80,7 @@ export default function SignPage() {
     if (!pdfBytes || !pdfCanvasRef.current) return;
     if (renderTask.current) { renderTask.current.cancel(); renderTask.current = null; }
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
+    const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise;
     const page = await pdf.getPage(currentPage + 1);
     const viewport = page.getViewport({ scale: SCALE });
     const canvas = pdfCanvasRef.current;

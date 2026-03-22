@@ -6,7 +6,7 @@ export async function pdfToWord(file: File): Promise<Blob> {
   const { pdfjs } = await import("../pdfWorker");
 
   const bytes = await readFileAsArrayBuffer(file);
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
 
   const children: Paragraph[] = [];
 

@@ -5,7 +5,7 @@ export async function extractImages(
 ): Promise<{ blob: Blob; name: string; page: number }[]> {
   const { pdfjs } = await import("../pdfWorker");
   const bytes = await readFileAsArrayBuffer(file);
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
   const results: { blob: Blob; name: string; page: number }[] = [];
 
   const OPS = (pdfjs as unknown as { OPS: Record<string, number> }).OPS;

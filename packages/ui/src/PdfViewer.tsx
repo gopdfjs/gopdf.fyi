@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -9,6 +9,13 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/b
 
 export default function PdfViewer() {
   const [file, setFile] = useState<File | null>(null);
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (fileUrl) URL.revokeObjectURL(fileUrl);
+    };
+  }, [fileUrl]);
   const [numPages, setNumPages] = useState<number>(0);
   const [pageWidth, setPageWidth] = useState<number>(800);
   const [isDragging, setIsDragging] = useState(false);
@@ -18,7 +25,10 @@ export default function PdfViewer() {
   };
 
   const handleFile = (f: File) => {
-    if (f.type === "application/pdf") setFile(f);
+    if (f.type === "application/pdf") {
+      setFile(f);
+      setFileUrl(URL.createObjectURL(f));
+    }
   };
 
   const onDrop = useCallback((e: React.DragEvent) => {
@@ -82,9 +92,9 @@ export default function PdfViewer() {
       )}
 
       {/* PDF pages */}
-      {file && (
+      {file && fileUrl && (
         <Document
-          file={file}
+          file={fileUrl}
           onLoadSuccess={onDocumentLoadSuccess}
           className="flex flex-col items-center gap-4"
           loading={<p className="text-gray-400 text-sm">Loading PDF…</p>}

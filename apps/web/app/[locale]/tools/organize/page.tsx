@@ -34,7 +34,7 @@ export default function OrganizePage() {
     const buf = await f.arrayBuffer();
     const bytes = new Uint8Array(buf);
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
     setOrder(Array.from({ length: pdf.numPages }, (_, i) => i));
     setPdfBytes(bytes);
   };

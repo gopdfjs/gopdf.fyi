@@ -28,7 +28,7 @@ export default function SplitPage() {
         // Default to all pages selected
         (async () => {
           const { pdfjs } = await import("@/lib/pdfWorker");
-          const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+          const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
           setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
         })();
       });

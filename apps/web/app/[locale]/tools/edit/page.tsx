@@ -56,7 +56,7 @@ export default function EditPage() {
         const bytes = new Uint8Array(buf);
         setPdfBytes(bytes);
         const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+        const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
         setNumPages(pdf.numPages);
         const infos: PdfPageInfo[] = [];
         for (let i = 1; i <= pdf.numPages; i++) {
@@ -75,7 +75,7 @@ export default function EditPage() {
             renderTaskRef.current = null;
         }
         const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
+        const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise;
         const page = await pdf.getPage(currentPage + 1);
         const viewport = page.getViewport({ scale: SCALE });
         const canvas = canvasRef.current;
