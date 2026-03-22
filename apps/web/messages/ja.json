@@ -253,7 +253,12 @@
     "quality": "品質",
     "processing": "処理中…",
     "pageDiagram": "ページ",
-    "mm": "mm"
+    "mm": "mm",
+    "DropZone": {
+      "clickToSelect": "クリックして選択",
+      "orDragDrop": "またはドラッグ＆ドロップ",
+      "pdfOnly": "PDFファイルのみ"
+    }
   },
   "ToolPages": {
     "merge": {

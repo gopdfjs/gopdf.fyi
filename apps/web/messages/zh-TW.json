@@ -253,7 +253,12 @@
     "quality": "品質",
     "processing": "處理中…",
     "pageDiagram": "頁面",
-    "mm": "公釐"
+    "mm": "公釐",
+    "DropZone": {
+      "clickToSelect": "點擊選擇",
+      "orDragDrop": "或拖曳檔案至此",
+      "pdfOnly": "僅限 PDF 檔案"
+    }
   },
   "ToolPages": {
     "merge": {

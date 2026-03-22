@@ -252,7 +252,12 @@
     "quality": "质量",
     "processing": "处理中…",
     "pageDiagram": "页面",
-    "mm": "毫米"
+    "mm": "毫米",
+    "DropZone": {
+      "clickToSelect": "点击选择",
+      "orDragDrop": "或拖拽文件到此处",
+      "pdfOnly": "仅限 PDF 文件"
+    }
   },
   "ToolPages": {
     "merge": {

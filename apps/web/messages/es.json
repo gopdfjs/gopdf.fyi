@@ -253,7 +253,12 @@
     "quality": "Calidad",
     "processing": "Procesando…",
     "pageDiagram": "Página",
-    "mm": "mm"
+    "mm": "mm",
+    "DropZone": {
+      "clickToSelect": "Haz clic para seleccionar",
+      "orDragDrop": "o arrastra y suelta aquí",
+      "pdfOnly": "Solo archivos PDF"
+    }
   },
   "ToolPages": {
     "merge": {

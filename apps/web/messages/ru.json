@@ -253,7 +253,12 @@
     "quality": "Качество",
     "processing": "Обработка…",
     "pageDiagram": "Страница",
-    "mm": "мм"
+    "mm": "мм",
+    "DropZone": {
+      "clickToSelect": "Нажмите для выбора",
+      "orDragDrop": "или перетащите файлы",
+      "pdfOnly": "Только PDF файлы"
+    }
   },
   "ToolPages": {
     "merge": {
