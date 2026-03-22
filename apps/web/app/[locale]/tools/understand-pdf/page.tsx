@@ -59,10 +59,10 @@ export default function UnderstandPdfPage() {
         <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold font-heading text-gray-900 flex items-center gap-2">
-              <Activity className="w-6 h-6 text-brand" /> Analysis Report
+              <Activity className="w-6 h-6 text-brand" /> {t("reportTitle")}
             </h2>
             <button onClick={() => { setFile(null); setResult(null); }} className="text-sm font-medium text-brand hover:underline">
-              Analyze Another Document
+              {t("analyzeAnother")}
             </button>
           </div>
 
@@ -70,8 +70,8 @@ export default function UnderstandPdfPage() {
              <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-xl flex gap-3 text-orange-800">
                 <ShieldAlert className="w-6 h-6 flex-shrink-0" />
                 <div>
-                   <p className="font-bold">Document is Encrypted</p>
-                   <p className="text-sm">We detected an encrypted document. Structural analysis is disabled since contents cannot be read.</p>
+                   <p className="font-bold">{t("encryptedTitle")}</p>
+                   <p className="text-sm">{t("encryptedDesc")}</p>
                 </div>
              </div>
           )}
@@ -79,50 +79,50 @@ export default function UnderstandPdfPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col gap-4">
               <div className="flex items-center gap-2 text-brand font-bold border-b pb-2">
-                <FileText className="w-5 h-5" /> Basic Information
+                <FileText className="w-5 h-5" /> {t("basicInfo")}
               </div>
               <ul className="space-y-3 text-sm">
-                <li><span className="font-semibold block text-gray-500">File Name</span> {result.fileName}</li>
-                <li><span className="font-semibold block text-gray-500">File Size</span> {result.fileSizeStr}</li>
-                <li><span className="font-semibold block text-gray-500">Pages</span> {result.pages}</li>
-                <li><span className="font-semibold block text-gray-500">Page 1 Dimensions</span> {result.page1Size}</li>
+                <li><span className="font-semibold block text-gray-500">{t("fileName")}</span> {result.fileName}</li>
+                <li><span className="font-semibold block text-gray-500">{t("fileSize")}</span> {result.fileSizeStr}</li>
+                <li><span className="font-semibold block text-gray-500">{t("pages")}</span> {result.pages}</li>
+                <li><span className="font-semibold block text-gray-500">{t("page1Dimensions")}</span> {result.page1Size}</li>
               </ul>
             </div>
 
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col gap-4">
               <div className="flex items-center gap-2 text-brand font-bold border-b pb-2">
-                <Box className="w-5 h-5" /> Metadata
+                <Box className="w-5 h-5" /> {t("metadata")}
               </div>
               <ul className="space-y-3 text-sm break-words">
-                <li><span className="font-semibold block text-gray-500">Title</span> {result.title}</li>
-                <li><span className="font-semibold block text-gray-500">Author</span> {result.author}</li>
-                <li><span className="font-semibold block text-gray-500">Creator</span> {result.creator}</li>
-                <li><span className="font-semibold block text-gray-500">Producer</span> {result.producer}</li>
-                <li><span className="font-semibold block text-gray-500">Created At</span> {result.creationDate}</li>
+                <li><span className="font-semibold block text-gray-500">{t("metaTitle")}</span> {result.title}</li>
+                <li><span className="font-semibold block text-gray-500">{t("metaAuthor")}</span> {result.author}</li>
+                <li><span className="font-semibold block text-gray-500">{t("metaCreator")}</span> {result.creator}</li>
+                <li><span className="font-semibold block text-gray-500">{t("metaProducer")}</span> {result.producer}</li>
+                <li><span className="font-semibold block text-gray-500">{t("metaCreatedAt")}</span> {result.creationDate}</li>
               </ul>
             </div>
             
             {!result.isEncrypted && (
                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col gap-4 md:col-span-2">
                   <div className="flex items-center gap-2 text-brand font-bold border-b pb-2">
-                    <Component className="w-5 h-5" /> Internal Structure Metrics
+                    <Component className="w-5 h-5" /> {t("internalMetrics")}
                   </div>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                      <div className="bg-gray-50 rounded-xl p-4 text-center">
                         <div className="text-3xl font-black text-gray-900">{result.imageCount}</div>
-                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Image Streams</div>
+                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">{t("imageStreams")}</div>
                      </div>
                      <div className="bg-gray-50 rounded-xl p-4 text-center">
                         <div className="text-3xl font-black text-gray-900">{result.imageRawSizeMb} <span className="text-lg">MB</span></div>
-                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Raw Image Size</div>
+                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">{t("rawImageSize")}</div>
                      </div>
                      <div className="bg-gray-50 rounded-xl p-4 text-center">
                         <div className="text-3xl font-black text-gray-900">{result.formCount}</div>
-                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Form XObjects</div>
+                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">{t("formXObjects")}</div>
                      </div>
                      <div className="bg-gray-50 rounded-xl p-4 text-center">
                         <div className="text-3xl font-black text-gray-900">{result.fontCount}</div>
-                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">Font Declarations</div>
+                        <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider mt-1">{t("fontDeclarations")}</div>
                      </div>
                   </div>
                 </div>

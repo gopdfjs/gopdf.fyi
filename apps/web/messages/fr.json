@@ -440,7 +440,27 @@
       "title": "Analyser le PDF",
       "description": "Scannez et diagnostiquez votre PDF pour extraire les détails structurels invisibles, le poids des images, les hiérarchies de formulaires et les métadonnées.",
       "action": "Analyser le fichier",
-      "analyzing": "Analyse de la structure..."
+      "analyzing": "Analyse de la structure...",
+      "reportTitle": "Rapport d'analyse",
+      "analyzeAnother": "Analyser un autre document",
+      "encryptedTitle": "Mise en garde : document chiffré",
+      "encryptedDesc": "Nous avons détecté un document chiffré. L'analyse structurelle est désactivée car le contenu ne peut pas être lu.",
+      "basicInfo": "Informations de base",
+      "fileName": "Nom du fichier",
+      "fileSize": "Taille du fichier",
+      "pages": "Pages",
+      "page1Dimensions": "Dimensions de la page 1",
+      "metadata": "Métadonnées",
+      "metaTitle": "Titre",
+      "metaAuthor": "Auteur",
+      "metaCreator": "Créateur",
+      "metaProducer": "Producteur",
+      "metaCreatedAt": "Créé le",
+      "internalMetrics": "Métriques de structure interne",
+      "imageStreams": "Flux d'images",
+      "rawImageSize": "Taille de l'image brute",
+      "formXObjects": "Objets de formulaire (Form XObjects)",
+      "fontDeclarations": "Déclarations de police"
     }
   }
 }

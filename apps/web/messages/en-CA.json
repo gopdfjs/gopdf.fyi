@@ -433,6 +433,28 @@
       "downloadAll": "Download All Images ({count})",
       "imageAlt": "Extracted Image {index} from Page {page}",
       "noImages": "No images found in this PDF."
+    },
+    "understand": {
+      "reportTitle": "Analysis Report",
+      "analyzeAnother": "Analyze Another Document",
+      "encryptedTitle": "Document is Encrypted",
+      "encryptedDesc": "We detected an encrypted document. Structural analysis is disabled since contents cannot be read.",
+      "basicInfo": "Basic Information",
+      "fileName": "File Name",
+      "fileSize": "File Size",
+      "pages": "Pages",
+      "page1Dimensions": "Page 1 Dimensions",
+      "metadata": "Metadata",
+      "metaTitle": "Title",
+      "metaAuthor": "Author",
+      "metaCreator": "Creator",
+      "metaProducer": "Producer",
+      "metaCreatedAt": "Created At",
+      "internalMetrics": "Internal Structure Metrics",
+      "imageStreams": "Image Streams",
+      "rawImageSize": "Raw Image Size",
+      "formXObjects": "Form XObjects",
+      "fontDeclarations": "Font Declarations"
     }
   }
 }

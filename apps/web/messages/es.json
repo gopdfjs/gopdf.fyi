@@ -440,7 +440,27 @@
       "title": "Analizar PDF",
       "description": "Escanea y diagnostica tu PDF para extraer detalles estructurales invisibles, tamaños de imágenes, jerarquías de formularios y metadatos.",
       "action": "Analizar Archivo",
-      "analyzing": "Analizando estructura..."
+      "analyzing": "Analizando estructura...",
+      "reportTitle": "Informe de Análisis",
+      "analyzeAnother": "Analizar Otro Documento",
+      "encryptedTitle": "El documento está encriptado",
+      "encryptedDesc": "Detectamos un documento encriptado. El análisis estructural está deshabilitado porque el contenido no se puede leer.",
+      "basicInfo": "Información Básica",
+      "fileName": "Nombre del archivo",
+      "fileSize": "Tamaño del archivo",
+      "pages": "Páginas",
+      "page1Dimensions": "Dimensiones Página 1",
+      "metadata": "Metadatos",
+      "metaTitle": "Título",
+      "metaAuthor": "Autor",
+      "metaCreator": "Creador",
+      "metaProducer": "Productor",
+      "metaCreatedAt": "Creado en",
+      "internalMetrics": "Métricas de Estructura Interna",
+      "imageStreams": "Flujos de imagen",
+      "rawImageSize": "Tamaño de Imagen Original",
+      "formXObjects": "XObjects de Formulario",
+      "fontDeclarations": "Declaraciones de Fuentes"
     }
   }
 }

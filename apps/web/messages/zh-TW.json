@@ -440,7 +440,27 @@
       "title": "分析 PDF",
       "description": "掃描並診斷您的 PDF，提取不可見的結構細節、圖片體積、表單層級和中繼資料。",
       "action": "分析檔案",
-      "analyzing": "正在分析結構..."
+      "analyzing": "正在分析結構...",
+      "reportTitle": "診斷報告",
+      "analyzeAnother": "分析另一份文件",
+      "encryptedTitle": "文件已加密",
+      "encryptedDesc": "檢測到加密文件。由於內容無法讀取，結構分析已被停用。",
+      "basicInfo": "基本資訊",
+      "fileName": "檔案名稱",
+      "fileSize": "檔案大小",
+      "pages": "總頁數",
+      "page1Dimensions": "第 1 頁尺寸",
+      "metadata": "中繼資料",
+      "metaTitle": "標題",
+      "metaAuthor": "作者",
+      "metaCreator": "建立者",
+      "metaProducer": "產生器",
+      "metaCreatedAt": "建立時間",
+      "internalMetrics": "內部結構指標",
+      "imageStreams": "圖片串流",
+      "rawImageSize": "原始圖片總大小",
+      "formXObjects": "表單巢狀 (Form XObjects)",
+      "fontDeclarations": "字型宣告"
     }
   }
 }

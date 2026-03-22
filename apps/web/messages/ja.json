@@ -440,7 +440,27 @@
       "title": "PDFを分析",
       "description": "PDFをスキャンして診断し、目に見えない構造の細部、画像サイズ、フォームの階層、メタデータを抽出します。",
       "action": "ファイルを分析",
-      "analyzing": "構造を分析しています..."
+      "analyzing": "構造を分析しています...",
+      "reportTitle": "分析レポート",
+      "analyzeAnother": "別のドキュメントを分析",
+      "encryptedTitle": "ドキュメントは暗号化されています",
+      "encryptedDesc": "暗号化されたドキュメントが検出されました。内容が読み取れないため、構造分析は無効化されています。",
+      "basicInfo": "基本情報",
+      "fileName": "ファイル名",
+      "fileSize": "ファイルサイズ",
+      "pages": "ページ数",
+      "page1Dimensions": "ページ1の寸法",
+      "metadata": "メタデータ",
+      "metaTitle": "タイトル",
+      "metaAuthor": "作成者",
+      "metaCreator": "クリエイター",
+      "metaProducer": "プロデューサー",
+      "metaCreatedAt": "作成日時",
+      "internalMetrics": "内部構造メトリクス",
+      "imageStreams": "画像ストリーム",
+      "rawImageSize": "生の画像サイズ",
+      "formXObjects": "フォーム XObjects",
+      "fontDeclarations": "フォント宣言"
     }
   }
 }

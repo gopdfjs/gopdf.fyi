@@ -440,7 +440,27 @@
       "title": "PDF 분석",
       "description": "PDF를 스캔하고 진단하여 눈에 보이지 않는 구조 세부 정보, 이미지 크기, 양식 계층 구조 및 메타데이터를 추출합니다.",
       "action": "파일 분석",
-      "analyzing": "구조 분석 중..."
+      "analyzing": "구조 분석 중...",
+      "reportTitle": "분석 보고서",
+      "analyzeAnother": "다른 문서 분석",
+      "encryptedTitle": "문서가 암호화됨",
+      "encryptedDesc": "암호화된 문서를 감지했습니다. 내용을 읽을 수 없으므로 구조 분석이 비활성화됩니다.",
+      "basicInfo": "기본 정보",
+      "fileName": "파일 이름",
+      "fileSize": "파일 크기",
+      "pages": "페이지 수",
+      "page1Dimensions": "페이지 1 크기",
+      "metadata": "메타데이터",
+      "metaTitle": "제목",
+      "메타Author": "작성자",
+      "metaCreator": "제작자",
+      "metaProducer": "프로듀서",
+      "metaCreatedAt": "작성일",
+      "internalMetrics": "내부 구조 메트릭",
+      "imageStreams": "이미지 스트림",
+      "rawImageSize": "원본 이미지 크기",
+      "formXObjects": "양식 XObjects",
+      "fontDeclarations": "글꼴 선언"
     }
   }
 }

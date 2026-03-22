@@ -440,7 +440,27 @@
       "title": "PDF analysieren",
       "description": "Scannen und diagnostizieren Sie Ihr PDF, um unsichtbare Strukturdetails, Bilddaten, Formularhierarchien und Metadaten zu extrahieren.",
       "action": "Datei analysieren",
-      "analyzing": "Struktur wird analysiert..."
+      "analyzing": "Struktur wird analysiert...",
+      "reportTitle": "Analysebericht",
+      "analyzeAnother": "Anderes Dokument analysieren",
+      "encryptedTitle": "Dokument ist verschlüsselt",
+      "encryptedDesc": "Wir haben ein verschlüsseltes Dokument erkannt. Die Strukturanalyse ist deaktiviert, da der Inhalt nicht gelesen werden kann.",
+      "basicInfo": "Basisinformationen",
+      "fileName": "Dateiname",
+      "fileSize": "Dateigröße",
+      "pages": "Seiten",
+      "page1Dimensions": "Abmessungen Seite 1",
+      "metadata": "Metadaten",
+      "metaTitle": "Titel",
+      "metaAuthor": "Autor",
+      "metaCreator": "Ersteller",
+      "metaProducer": "Produzent",
+      "metaCreatedAt": "Erstellt am",
+      "internalMetrics": "Interne Strukturmetriken",
+      "imageStreams": "Bild-Streams",
+      "rawImageSize": "Unkomprimierte Bildgröße",
+      "formXObjects": "Formular-XObjects",
+      "fontDeclarations": "Schriftartdeklarationen"
     }
   }
 }
