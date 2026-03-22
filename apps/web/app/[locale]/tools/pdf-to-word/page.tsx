@@ -30,7 +30,7 @@ export default function PdfToWordPage() {
         tool: shortTitle,
         size: blob.size,
       });
-    } catch (e) {
+    } catch {
       setError(t("errorConvert"));
     } finally {
       setProcessing(false);

@@ -1,21 +1,22 @@
+import type { TextItem } from "pdfjs-dist/types/src/display/api";
+import { Document, Paragraph, TextRun, Packer, PageBreak } from "docx";
 import { readFileAsArrayBuffer } from "../readFile";
 
 export async function pdfToWord(file: File): Promise<Blob> {
   const { pdfjs } = await import("../pdfWorker");
-  const { Document, Paragraph, TextRun, Packer, AlignmentType, PageBreak } = await import("docx");
 
   const bytes = await readFileAsArrayBuffer(file);
   const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
 
-  const children: any[] = [];
+  const children: Paragraph[] = [];
 
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i);
     const content = await page.getTextContent();
     
     // Attempt to group items by line (using transform[5] which is Y coordinate)
-    const items = content.items.filter((item): item is any => "str" in item);
-    const lines: { [y: number]: any[] } = {};
+    const items = content.items.filter((item): item is TextItem => "str" in item);
+    const lines: Record<number, TextItem[]> = {};
     
     items.forEach(item => {
       const y = Math.round(item.transform[5]);

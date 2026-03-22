@@ -1,4 +1,4 @@
-import { PDFDocument, degrees, rgb } from "pdf-lib";
+import { PDFDocument, degrees, rgb, type PDFImage } from "pdf-lib";
 import { readFileAsArrayBuffer } from "../readFile";
 
 function hexToRgb(hex: string) {
@@ -20,7 +20,7 @@ export async function watermarkPdf(
   const pages = doc.getPages();
   const color = hexToRgb(opts.color);
 
-  let embeddedImage: any = null;
+  let embeddedImage: PDFImage | null = null;
   if (content.image) {
     const imgBytes = await readFileAsArrayBuffer(content.image);
     embeddedImage = content.image.type === "image/png" ? await doc.embedPng(imgBytes) : await doc.embedJpg(imgBytes);

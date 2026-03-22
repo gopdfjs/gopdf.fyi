@@ -86,7 +86,7 @@ export default function EditPage() {
         const task = page.render({
             canvasContext: ctx,
             viewport,
-            canvas: canvas as any,
+            canvas: canvas as unknown as HTMLCanvasElement,
         });
         renderTaskRef.current = task;
         try {

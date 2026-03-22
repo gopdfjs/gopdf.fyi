@@ -87,7 +87,11 @@ export default function SignPage() {
     canvas.width = viewport.width;
     canvas.height = viewport.height;
     const ctx = canvas.getContext("2d")!;
-    const task = page.render({ canvasContext: ctx, viewport, canvas: canvas as any });
+    const task = page.render({
+      canvasContext: ctx,
+      viewport,
+      canvas: canvas as unknown as HTMLCanvasElement,
+    });
     renderTask.current = task;
     try { await task.promise; } catch { return; }
     renderTask.current = null;

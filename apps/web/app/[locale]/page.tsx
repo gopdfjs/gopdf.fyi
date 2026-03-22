@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@gopdf/i18n";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useHistoryStore } from "@/lib/store";
 import { TOOL_SLUG_TO_MESSAGE_KEY } from "@/lib/toolSlugToMessageKey";
 import {
@@ -52,11 +52,12 @@ export default function Home() {
   const tCat = useTranslations("ToolsCatalog");
   const tHist = useTranslations("History");
   const { items, removeItem, clearHistory } = useHistoryStore();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  /** Avoid SSR/client mismatch for history block without setState in an effect. */
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
