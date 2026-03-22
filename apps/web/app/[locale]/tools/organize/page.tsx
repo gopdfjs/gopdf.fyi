@@ -21,7 +21,6 @@ export default function OrganizePage() {
   const tc = useTranslations("ToolCommon");
   const { title, pageDesc, shortTitle } = useToolCatalog("organize");
   const [file, setFile] = useState<File | null>(null);
-  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [order, setOrder] = useState<number[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -32,11 +31,9 @@ export default function OrganizePage() {
     setFile(f);
     setResult(null);
     const buf = await f.arrayBuffer();
-    const bytes = new Uint8Array(buf);
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
+    const pdf = await pdfjs.getDocument({ data: buf }).promise;
     setOrder(Array.from({ length: pdf.numPages }, (_, i) => i));
-    setPdfBytes(bytes);
   };
 
   const onDragStart = (e: React.DragEvent, i: number) => {
@@ -92,7 +89,7 @@ export default function OrganizePage() {
 
   return (
     <ToolShell title={title} description={pageDesc}>
-      {!pdfBytes ? (
+      {!file ? (
         <DropZone onFiles={([f]) => loadFile(f)} />
       ) : (
         <div className="space-y-8 animate-in fade-in duration-500">
@@ -110,7 +107,7 @@ export default function OrganizePage() {
                </div>
             </div>
             <div className="flex gap-2">
-               <button onClick={() => { setFile(null); setPdfBytes(null); setOrder([]); setResult(null); }}
+               <button onClick={() => { setFile(null); setOrder([]); setResult(null); }}
                   className="px-4 py-2 text-[10px] font-bold text-gray-400 hover:text-red-500 uppercase tracking-widest transition-colors">
                   {tc("clear")}
                </button>
@@ -138,7 +135,7 @@ export default function OrganizePage() {
                   cursor-grab active:cursor-grabbing overflow-hidden`}
               >
                 <div className="w-full h-full pointer-events-none">
-                  <PageThumbnail pdfBytes={pdfBytes} pageIndex={pageIdx} width={300} />
+                  <PageThumbnail file={file} pageIndex={pageIdx} width={300} />
                 </div>
                 
                 {/* Overlay Info */}

@@ -25,7 +25,6 @@ export default function EditPage() {
     const t = useTranslations("ToolPages.edit");
     const { title, pageDesc, shortTitle } = useToolCatalog("edit");
     const [file, setFile] = useState<File | null>(null);
-    const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
     const [numPages, setNumPages] = useState(0);
     const [pageInfos, setPageInfos] = useState<PdfPageInfo[]>([]);
     const [currentPage, setCurrentPage] = useState(0);
@@ -53,10 +52,8 @@ export default function EditPage() {
         setResult(null);
         setPendingPos(null);
         const buf = await f.arrayBuffer();
-        const bytes = new Uint8Array(buf);
-        setPdfBytes(bytes);
         const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
+        const pdf = await pdfjs.getDocument({ data: buf }).promise;
         setNumPages(pdf.numPages);
         const infos: PdfPageInfo[] = [];
         for (let i = 1; i <= pdf.numPages; i++) {
@@ -69,13 +66,13 @@ export default function EditPage() {
     };
 
     const renderPage = useCallback(async () => {
-        if (!pdfBytes || !canvasRef.current) return;
+        if (!file || !canvasRef.current) return;
         if (renderTaskRef.current) {
             renderTaskRef.current.cancel();
             renderTaskRef.current = null;
         }
         const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise;
+        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
         const page = await pdf.getPage(currentPage + 1);
         const viewport = page.getViewport({ scale: SCALE });
         const canvas = canvasRef.current;
@@ -113,7 +110,7 @@ export default function EditPage() {
                 // Image preview on canvas is more complex but could be added here
             });
         ctx.restore();
-    }, [pdfBytes, currentPage, pageInfos, annotations]);
+    }, [file, currentPage, pageInfos, annotations]);
 
     useEffect(() => {
         renderPage();
@@ -288,7 +285,6 @@ export default function EditPage() {
                         <button
                             onClick={() => {
                                 setFile(null);
-                                setPdfBytes(null);
                                 setAnnotations([]);
                                 setResult(null);
                             }}

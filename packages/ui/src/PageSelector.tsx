@@ -3,21 +3,21 @@ import { useEffect, useState } from "react";
 import PageThumbnail from "./PageThumbnail";
 
 interface Props {
-  pdfBytes: Uint8Array;
+  file: File;
   selectedPages: number[];
   onTogglePage: (index: number) => void;
 }
 
-export default function PageSelector({ pdfBytes, selectedPages, onTogglePage }: Props) {
+export default function PageSelector({ file, selectedPages, onTogglePage }: Props) {
   const [numPages, setNumPages] = useState(0);
 
   useEffect(() => {
     (async () => {
       const { pdfjs } = await import("@/lib/pdfWorker");
-      const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
+      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       setNumPages(pdf.numPages);
     })();
-  }, [pdfBytes]);
+  }, [file]);
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-6">
@@ -31,7 +31,7 @@ export default function PageSelector({ pdfBytes, selectedPages, onTogglePage }: 
               ${isSelected ? "ring-2 ring-brand border-brand" : "hover:border-gray-400"}`}
           >
             <div className="flex-1 bg-gray-50 flex items-center justify-center overflow-hidden">
-              <PageThumbnail pdfBytes={pdfBytes} pageIndex={i} width={120} />
+              <PageThumbnail file={file} pageIndex={i} width={120} />
             </div>
             <div className={`p-1.5 text-center text-[10px] font-bold ${isSelected ? "bg-brand text-white" : "bg-white text-gray-500"}`}>
               Page {i + 1}

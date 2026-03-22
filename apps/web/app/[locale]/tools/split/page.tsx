@@ -14,7 +14,6 @@ export default function SplitPage() {
   const tc = useTranslations("ToolCommon");
   const { title, pageDesc, shortTitle } = useToolCatalog("split");
   const [file, setFile] = useState<File | null>(null);
-  const [fileBytes, setFileBytes] = useState<Uint8Array | null>(null);
   const [mode, setMode] = useState<"all" | "ranges">("all");
   const [selectedPages, setSelectedPages] = useState<number[]>([]);
   const [processing, setProcessing] = useState(false);
@@ -22,18 +21,13 @@ export default function SplitPage() {
 
   useEffect(() => {
     if (file) {
-      readFileAsArrayBuffer(file).then(buf => {
-        const bytes = new Uint8Array(buf);
-        setFileBytes(bytes);
-        // Default to all pages selected
-        (async () => {
-          const { pdfjs } = await import("@/lib/pdfWorker");
-          const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
-          setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
-        })();
-      });
+      (async () => {
+        const buf = await file.arrayBuffer();
+        const { pdfjs } = await import("@/lib/pdfWorker");
+        const pdf = await pdfjs.getDocument({ data: buf }).promise;
+        setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
+      })();
     } else {
-      setFileBytes(null);
       setSelectedPages([]);
     }
   }, [file]);
@@ -97,7 +91,7 @@ export default function SplitPage() {
           </div>
         )}
 
-      {file && fileBytes && (
+      {file && (
         <div className="mt-8 space-y-6">
           <div className="flex bg-gray-100 p-1 rounded-xl">
             {(["all", "ranges"] as const).map((m) => (
@@ -109,7 +103,7 @@ export default function SplitPage() {
             ))}
           </div>
 
-          <PageSelector pdfBytes={fileBytes} selectedPages={selectedPages} onTogglePage={togglePage} />
+          <PageSelector file={file} selectedPages={selectedPages} onTogglePage={togglePage} />
 
           <div className="sticky bottom-4 left-0 right-0 pt-4 bg-linear-to-t from-gray-50 via-gray-50 to-transparent">
             <button onClick={run} disabled={processing || selectedPages.length === 0}

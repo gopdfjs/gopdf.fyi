@@ -8,15 +8,13 @@ export async function ocrPdf(
   lang: string = "eng",
   onProgress: (p: number) => void
 ): Promise<string> {
-  const [{ createWorker }, pdfjs] = await Promise.all([
-    import("tesseract.js"),
-    import("pdfjs-dist"),
-  ]);
+  const tesseractP = import("tesseract.js");
+  const pdfWorkerP = import("../pdfWorker");
 
-  pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+  const { createWorker } = await tesseractP;
+  const { pdfjs } = await pdfWorkerP;
 
-  const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjs.getDocument({ data: arrayBuffer.slice(0) }).promise;
+  const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
   const numPages = pdf.numPages;
   let fullText = "";
 

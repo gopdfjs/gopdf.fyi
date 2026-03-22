@@ -1,17 +1,23 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
+import { useState, useCallback, useEffect, lazy, Suspense } from "react";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
+const Document = lazy(() => import("react-pdf").then((mod) => ({ default: mod.Document })));
+const Page = lazy(() => import("react-pdf").then((mod) => ({ default: mod.Page })));
 
 export default function PdfViewer() {
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
 
+  const [mounted, setMounted] = useState(false);
+
   useEffect(() => {
+    import("react-pdf").then((mod) => {
+      mod.pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${mod.pdfjs.version}/build/pdf.worker.min.mjs`;
+    });
+    setMounted(true);
     return () => {
       if (fileUrl) URL.revokeObjectURL(fileUrl);
     };
@@ -19,6 +25,8 @@ export default function PdfViewer() {
   const [numPages, setNumPages] = useState<number>(0);
   const [pageWidth, setPageWidth] = useState<number>(800);
   const [isDragging, setIsDragging] = useState(false);
+
+  if (!mounted) return <div className="w-full max-w-5xl mx-auto px-4 py-8 h-[600px] animate-pulse bg-gray-50 rounded-xl" />;
 
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
@@ -93,24 +101,26 @@ export default function PdfViewer() {
 
       {/* PDF pages */}
       {file && fileUrl && (
-        <Document
-          file={fileUrl}
-          onLoadSuccess={onDocumentLoadSuccess}
-          className="flex flex-col items-center gap-4"
-          loading={<p className="text-gray-400 text-sm">Loading PDF…</p>}
-          error={<p className="text-red-500 text-sm">Failed to load PDF.</p>}
-        >
-          {Array.from({ length: numPages }, (_, i) => (
-            <div key={i} className="shadow-lg rounded overflow-hidden">
-              <Page
-                pageNumber={i + 1}
-                width={pageWidth}
-                renderTextLayer
-                renderAnnotationLayer
-              />
-            </div>
-          ))}
-        </Document>
+        <Suspense fallback={<p className="text-gray-400 text-sm">Loading PDF Engine...</p>}>
+          <Document
+            file={fileUrl}
+            onLoadSuccess={onDocumentLoadSuccess}
+            className="flex flex-col items-center gap-4"
+            loading={<p className="text-gray-400 text-sm">Loading PDF…</p>}
+            error={<p className="text-red-500 text-sm">Failed to load PDF.</p>}
+          >
+            {Array.from({ length: numPages }, (_, i) => (
+              <div key={i} className="shadow-lg rounded overflow-hidden">
+                <Page
+                  pageNumber={i + 1}
+                  width={pageWidth}
+                  renderTextLayer
+                  renderAnnotationLayer
+                />
+              </div>
+            ))}
+          </Document>
+        </Suspense>
       )}
     </div>
   );

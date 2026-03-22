@@ -24,7 +24,6 @@ export default function SignPage() {
   const t = useTranslations("ToolPages.sign");
   const { title, pageDesc, shortTitle } = useToolCatalog("sign");
   const [file, setFile] = useState<File | null>(null);
-  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [pageSize, setPageSize] = useState({ width: 0, height: 0 });
@@ -46,10 +45,9 @@ export default function SignPage() {
   const loadFile = async (f: File) => {
     setFile(f); setResult(null); setPlacement(null); setSigDataUrl(null);
     const buf = await f.arrayBuffer();
-    const bytes = new Uint8Array(buf);
-    setPdfBytes(bytes);
+
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
+    const pdf = await pdfjs.getDocument({ data: buf }).promise;
     setNumPages(pdf.numPages);
     const page = await pdf.getPage(1);
     const vp = page.getViewport({ scale: 1 });
@@ -77,10 +75,10 @@ export default function SignPage() {
   };
 
   const renderPdfWithSig = useCallback(async (url: string, pos: { x: number; y: number }) => {
-    if (!pdfBytes || !pdfCanvasRef.current) return;
+    if (!file || !pdfCanvasRef.current) return;
     if (renderTask.current) { renderTask.current.cancel(); renderTask.current = null; }
     const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise;
+    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
     const page = await pdf.getPage(currentPage + 1);
     const viewport = page.getViewport({ scale: SCALE });
     const canvas = pdfCanvasRef.current;
@@ -108,7 +106,7 @@ export default function SignPage() {
       img.src = url;
       setPlacement({ x: pos.x, y: pos.y, w: sigW, h: sigH });
     }
-  }, [pdfBytes, currentPage, pageSize]);
+  }, [file, currentPage, pageSize]);
 
   useEffect(() => {
     if (step === "place" && sigDataUrl) {
