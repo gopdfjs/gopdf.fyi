@@ -1,0 +1,20 @@
+{
+  "name": "@gopdf/pdf-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./worker": "./worker.ts"
+  },
+  "scripts": {
+    "build": "wasm-pack build --target web --out-dir pkg --release",
+    "build:dev": "wasm-pack build --target web --out-dir pkg --dev",
+    "clean": "rm -rf pkg"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

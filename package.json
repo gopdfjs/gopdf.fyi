@@ -8,6 +8,8 @@
     "dev:turbo": "turbo dev",
     "build": "turbo build",
     "lint": "turbo lint",
+    "build:wasm": "pnpm --filter=@gopdf/pdf-wasm build",
+    "build:wasm:dev": "pnpm --filter=@gopdf/pdf-wasm build:dev",
     "validate": "pnpm test && pnpm lint && pnpm build",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",

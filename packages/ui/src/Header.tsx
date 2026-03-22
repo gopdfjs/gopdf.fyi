@@ -79,10 +79,6 @@ export default function Header() {
               </div>
             )}
           </div>
-
-          <Link href="/pricing" className="px-4 py-2 text-sm font-bold text-gray-600 hover:text-brand hover:bg-brand-light rounded-xl transition-all">
-            {t("pricing")}
-          </Link>
         </nav>
 
         {/* Right side */}

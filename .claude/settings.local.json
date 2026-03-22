@@ -9,7 +9,9 @@
       "Bash(node C:/ws/prj/pdf/node_modules/next/dist/bin/next --version)",
       "Bash(xargs sed:*)",
       "Bash(ls /Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/app/[locale]/)",
-      "Bash(ls /Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/app/[locale]/tools/)"
+      "Bash(ls /Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/app/[locale]/tools/)",
+      "Bash(cargo --version)",
+      "Bash(rustup target:*)"
     ]
   }
 }
