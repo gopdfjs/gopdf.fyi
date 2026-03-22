@@ -10,7 +10,7 @@
     "./worker": "./worker.ts"
   },
   "scripts": {
-    "build": "wasm-pack build --target web --out-dir pkg --release",
+    "build:wasm": "wasm-pack build --target web --out-dir pkg --release",
     "build:dev": "wasm-pack build --target web --out-dir pkg --dev",
     "clean": "rm -rf pkg"
   },
