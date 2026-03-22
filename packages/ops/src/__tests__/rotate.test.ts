@@ -1,34 +1,28 @@
 import { describe, it, expect } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { rotatePdf } from "../rotate";
-
-async function createMockPdf(): Promise<File> {
-  const doc = await PDFDocument.create();
-  doc.addPage([200, 200]); // 0 rot initially
-  doc.addPage([200, 200]); // 0 rot initially
-  const bytes = await doc.save();
-  return new File([bytes.buffer], "rot-mock.pdf", { type: "application/pdf" });
-}
+import { getRealPdf, createMockPdf } from "./testUtils";
 
 describe("rotatePdf", () => {
-  it("should rotate all pages by 90 degrees", async () => {
-    const pdf = await createMockPdf();
-    const rotatedBytes = await rotatePdf(pdf, 90, "all");
-    const rotatedDoc = await PDFDocument.load(rotatedBytes);
+  it("should rotate a real 1-page PDF by 90 degrees", async () => {
+    const pdf = await getRealPdf();
     
-    const pages = rotatedDoc.getPages();
-    expect(pages[0].getRotation().angle).toBe(90);
-    expect(pages[1].getRotation().angle).toBe(90);
+    // Signature: (file, rotation, pageIndices)
+    const rotatedBytes = await rotatePdf(pdf, 90, "all");
+    const doc = await PDFDocument.load(rotatedBytes);
+    const page = doc.getPage(0);
+    expect(page.getRotation().angle).toBe(90);
   });
 
-  it("should rotate only specific pages", async () => {
-    const pdf = await createMockPdf();
-    // Rotate only the first page (index 0) by 180 degrees
-    const rotatedBytes = await rotatePdf(pdf, 180, [0]);
-    const rotatedDoc = await PDFDocument.load(rotatedBytes);
+  it("should rotate specific pages in a mock multi-page PDF", async () => {
+    const pdf = await createMockPdf(3);
     
-    const pages = rotatedDoc.getPages();
-    expect(pages[0].getRotation().angle).toBe(180);
-    expect(pages[1].getRotation().angle).toBe(0); // Should be untouched
+    // Rotate only the first page by 180
+    const rotatedBytes = await rotatePdf(pdf, 180, [0]);
+    const doc = await PDFDocument.load(rotatedBytes);
+    
+    expect(doc.getPage(0).getRotation().angle).toBe(180);
+    expect(doc.getPage(1).getRotation().angle).toBe(0);
+    expect(doc.getPage(2).getRotation().angle).toBe(0);
   });
 });
