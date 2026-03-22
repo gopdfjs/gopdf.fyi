@@ -4,62 +4,150 @@ import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import { mergePdfs } from "@/lib/tools/merge";
+import FileThumbnail from "@/app/components/FileThumbnail";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  rectSortingStrategy,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { GripVertical } from "lucide-react";
+
+interface SortableItemProps {
+  file: File;
+  id: string;
+  onRemove: () => void;
+}
+
+function SortableFileCard({ file, id, onRemove }: SortableItemProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    zIndex: isDragging ? 50 : "auto",
+    opacity: isDragging ? 0.5 : 1,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style} className="relative group">
+      <FileThumbnail file={file} onRemove={onRemove} />
+      <div
+        {...attributes}
+        {...listeners}
+        className="absolute bottom-1 right-1 p-1 bg-white/80 rounded border cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <GripVertical className="w-3.5 h-3.5 text-gray-400" />
+      </div>
+    </div>
+  );
+}
 
 export default function MergePage() {
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<{ file: File; id: string }[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
   const addFiles = (newFiles: File[]) => {
-    setFiles((prev) => [...prev, ...newFiles.filter(f => f.type === "application/pdf")]);
+    const validFiles = newFiles
+      .filter((f) => f.type === "application/pdf")
+      .map((f) => ({ file: f, id: Math.random().toString(36).substr(2, 9) }));
+    setFiles((prev) => [...prev, ...validFiles]);
     setResult(null);
   };
 
-  const remove = (i: number) => setFiles((prev) => prev.filter((_, idx) => idx !== i));
-  const moveUp = (i: number) => {
-    if (i === 0) return;
-    setFiles((prev) => { const a = [...prev]; [a[i-1], a[i]] = [a[i], a[i-1]]; return a; });
-  };
-  const moveDown = (i: number) => {
-    setFiles((prev) => { if (i >= prev.length - 1) return prev; const a = [...prev]; [a[i], a[i+1]] = [a[i+1], a[i]]; return a; });
+  const remove = (id: string) => setFiles((prev) => prev.filter((f) => f.id !== id));
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (over && active.id !== over.id) {
+      setFiles((items) => {
+        const oldIndex = items.findIndex((i) => i.id === active.id);
+        const newIndex = items.findIndex((i) => i.id === over.id);
+        return arrayMove(items, oldIndex, newIndex);
+      });
+    }
   };
 
   const run = async () => {
     if (files.length < 2) return;
     setProcessing(true);
     try {
-      setResult(await mergePdfs(files));
+      const bytes = await mergePdfs(files.map((f) => f.file));
+      setResult(bytes);
+      const { useHistoryStore } = await import("@/lib/store");
+      useHistoryStore.getState().addItem({
+        name: "merged.pdf",
+        tool: "Merge PDF",
+        size: bytes.byteLength,
+      });
     } finally {
       setProcessing(false);
     }
   };
 
   return (
-    <ToolShell title="Merge PDF" description="Combine multiple PDF files into one document">
+    <ToolShell title="Merge PDF" description="Combine multiple PDF files into one document in the order you want">
       <DropZone onFiles={addFiles} multiple label="Drop multiple PDF files" />
+
       {files.length > 0 && (
-        <ul className="mt-4 space-y-2">
-          {files.map((f, i) => (
-            <li key={i} className="flex items-center justify-between bg-white border rounded-lg px-4 py-2 text-sm">
-              <span className="text-gray-700 truncate flex-1">{f.name}</span>
-              <span className="text-gray-400 ml-2 mr-4">{(f.size / 1024).toFixed(0)} KB</span>
-              <div className="flex gap-1">
-                <button onClick={() => moveUp(i)} className="text-gray-400 hover:text-gray-700 px-1">↑</button>
-                <button onClick={() => moveDown(i)} className="text-gray-400 hover:text-gray-700 px-1">↓</button>
-                <button onClick={() => remove(i)} className="text-red-400 hover:text-red-600 px-1">✕</button>
+        <div className="mt-8">
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <SortableContext items={files.map((f) => f.id)} strategy={rectSortingStrategy}>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                {files.map((f) => (
+                  <SortableFileCard key={f.id} id={f.id} file={f.file} onRemove={() => remove(f.id)} />
+                ))}
               </div>
-            </li>
-          ))}
-        </ul>
+            </SortableContext>
+          </DndContext>
+        </div>
       )}
+
       {files.length >= 2 && (
-        <button onClick={run} disabled={processing}
-          className="mt-4 w-full bg-gray-800 hover:bg-gray-900 disabled:bg-gray-300 text-white font-semibold py-3 rounded-xl transition-colors">
-          {processing ? "Merging…" : `Merge ${files.length} PDFs`}
+        <button
+          onClick={run}
+          disabled={processing}
+          className="mt-8 w-full bg-brand hover:bg-brand-dark disabled:bg-gray-300 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all disabled:shadow-none flex items-center justify-center gap-2"
+        >
+          {processing ? (
+            <>
+              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              Merging {files.length} PDFs…
+            </>
+          ) : (
+            `Merge ${files.length} PDFs`
+          )}
         </button>
       )}
+
       {result && (
-        <div className="mt-4">
+        <div className="mt-6">
           <DownloadButton data={result} filename="merged.pdf" label="Download merged PDF" />
         </div>
       )}

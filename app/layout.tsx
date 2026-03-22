@@ -8,8 +8,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "PDF Tools",
-  description: "All PDF tools you need — free & runs entirely in your browser",
+  title: "GoPDF | Free & Private Online PDF Tools",
+  description: "Professional PDF tools (Merge, Split, Compress, OCR, Sign) that run entirely in your browser. 100% private at gopdf.fyi.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

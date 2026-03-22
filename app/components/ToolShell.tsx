@@ -1,3 +1,5 @@
+"use client";
+import React from "react";
 import Link from "next/link";
 
 interface Props {
@@ -8,20 +10,28 @@ interface Props {
 
 export default function ToolShell({ title, description, children }: Props) {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-[#f97316] text-white py-10 px-4 text-center">
-        <Link href="/" className="text-white/70 text-sm hover:text-white mb-3 inline-block">
-          ← All tools
-        </Link>
-        <h1 className="text-3xl font-bold">{title}</h1>
-        <p className="text-white/80 mt-2 text-sm">{description}</p>
+    <div className="min-h-[calc(100vh-3.5rem)] bg-gray-50 flex flex-col items-center">
+      <div className="w-full bg-white border-b py-12 px-4 shadow-sm">
+        <div className="max-w-3xl mx-auto text-center relative">
+          <Link href="/" className="absolute -top-6 left-0 text-gray-400 hover:text-brand transition-colors flex items-center gap-1 text-sm font-medium">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Tools
+          </Link>
+          <h1 className="text-3xl font-black text-gray-900 tracking-tight">{title}</h1>
+          <p className="mt-2 text-gray-500 font-medium">{description}</p>
+        </div>
       </div>
-      <div className="max-w-3xl mx-auto px-4 py-10">
-        {children}
+      
+      <div className="w-full max-w-3xl mx-auto px-4 py-12 flex-1">
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden min-h-[400px] flex flex-col p-8 md:p-12">
+          {children}
+        </div>
+        <p className="text-center text-gray-400 text-[10px] font-bold uppercase tracking-widest mt-8">
+          100% Client-Side Processing · Your privacy is our priority
+        </p>
       </div>
-      <p className="text-center text-gray-400 text-xs pb-8">
-        All processing happens locally in your browser. Files are never uploaded.
-      </p>
     </div>
   );
 }

@@ -5,7 +5,8 @@ export type Annotation = {
   pageIndex: number;
   x: number; // PDF points from left
   y: number; // PDF points from bottom
-  text: string;
+  text?: string;
+  image?: File;
   fontSize: number;
   color: string; // hex
 };
@@ -26,13 +27,26 @@ export async function applyEdits(file: File, annotations: Annotation[]): Promise
   for (const ann of annotations) {
     const page = pages[ann.pageIndex];
     if (!page) continue;
-    page.drawText(ann.text, {
-      x: ann.x,
-      y: ann.y,
-      size: ann.fontSize,
-      font,
-      color: hexToRgb(ann.color),
-    });
+
+    if (ann.image) {
+      const imgBytes = await readFileAsArrayBuffer(ann.image);
+      const embedded = ann.image.type === "image/png" ? await doc.embedPng(imgBytes) : await doc.embedJpg(imgBytes);
+      const dims = embedded.scale(ann.fontSize / 100);
+      page.drawImage(embedded, {
+        x: ann.x,
+        y: ann.y,
+        width: dims.width,
+        height: dims.height,
+      });
+    } else if (ann.text) {
+      page.drawText(ann.text, {
+        x: ann.x,
+        y: ann.y,
+        size: ann.fontSize,
+        font,
+        color: hexToRgb(ann.color),
+      });
+    }
   }
 
   return doc.save();

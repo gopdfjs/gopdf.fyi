@@ -1,9 +1,20 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import { signPdf } from "@/lib/tools/sign";
+import SignatureCanvas from "react-signature-canvas";
+import { 
+  PenTool, 
+  Type, 
+  ChevronLeft, 
+  ChevronRight, 
+  MousePointer2, 
+  Check, 
+  Eraser,
+  Save
+} from "lucide-react";
 
 const SCALE = 1.5;
 
@@ -13,7 +24,7 @@ export default function SignPage() {
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [pageSize, setPageSize] = useState({ width: 0, height: 0 });
-  const [tab, setTab] = useState<"draw" | "type">("draw");
+  const [mode, setMode] = useState<"draw" | "type">("draw");
   const [typedSig, setTypedSig] = useState("");
   const [sigDataUrl, setSigDataUrl] = useState<string | null>(null);
   const [placement, setPlacement] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
@@ -21,12 +32,11 @@ export default function SignPage() {
   const [processing, setProcessing] = useState(false);
   const [step, setStep] = useState<"upload" | "sign" | "place">("upload");
 
-  const sigCanvas = useRef<HTMLCanvasElement>(null);
-  const pdfCanvas = useRef<HTMLCanvasElement>(null);
-  const drawing = useRef(false);
+  const sigCanvasRef = useRef<SignatureCanvas>(null);
+  const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
   const dragging = useRef(false);
   const dragStart = useRef({ x: 0, y: 0 });
-  const sigPos = useRef({ x: 60, y: 300 });
+  const sigPos = useRef({ x: 60, y: 100 });
   const renderTask = useRef<{ cancel: () => void } | null>(null);
 
   const loadFile = async (f: File) => {
@@ -43,185 +53,205 @@ export default function SignPage() {
     setStep("sign");
   };
 
-  // Draw signature canvas
-  useEffect(() => {
-    const canvas = sigCanvas.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }, [tab]);
-
-  const startDraw = (e: React.MouseEvent) => {
-    drawing.current = true;
-    const canvas = sigCanvas.current!;
-    const rect = canvas.getBoundingClientRect();
-    const ctx = canvas.getContext("2d")!;
-    ctx.beginPath();
-    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-  };
-  const draw = (e: React.MouseEvent) => {
-    if (!drawing.current) return;
-    const canvas = sigCanvas.current!;
-    const rect = canvas.getBoundingClientRect();
-    const ctx = canvas.getContext("2d")!;
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#1a1a1a";
-    ctx.lineCap = "round";
-    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
-    ctx.stroke();
-  };
-  const endDraw = () => { drawing.current = false; };
-  const clearSig = () => {
-    const canvas = sigCanvas.current!;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    setSigDataUrl(null);
-  };
-
-  const renderTypedSig = () => {
-    const canvas = sigCanvas.current!;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = `italic 36px "Brush Script MT", cursive`;
-    ctx.fillStyle = "#1a1a1a";
-    ctx.textBaseline = "middle";
-    ctx.fillText(typedSig, 16, canvas.height / 2);
-  };
-
   const confirmSig = () => {
-    if (tab === "type") renderTypedSig();
-    const url = sigCanvas.current!.toDataURL("image/png");
-    setSigDataUrl(url);
-    sigPos.current = { x: 60, y: pageSize.height - 100 };
+    if (mode === "draw") {
+      if (sigCanvasRef.current?.isEmpty()) return;
+      setSigDataUrl(sigCanvasRef.current?.getTrimmedCanvas().toDataURL("image/png") || null);
+    } else {
+      if (!typedSig.trim()) return;
+      // For typed signature, we'd ideally render it to a canvas first
+      const canvas = document.createElement("canvas");
+      canvas.width = 400;
+      canvas.height = 100;
+      const ctx = canvas.getContext("2d")!;
+      ctx.font = 'italic 48px "Brush Script MT", cursive';
+      ctx.fillStyle = "#000";
+      ctx.fillText(typedSig, 20, 60);
+      setSigDataUrl(canvas.toDataURL("image/png"));
+    }
     setStep("place");
-    setTimeout(() => renderPdfWithSig(url, sigPos.current), 100);
   };
 
-  const renderPdfWithSig = async (url: string, pos: { x: number; y: number }) => {
-    if (!pdfBytes || !pdfCanvas.current) return;
+  const renderPdfWithSig = useCallback(async (url: string, pos: { x: number; y: number }) => {
+    if (!pdfBytes || !pdfCanvasRef.current) return;
     if (renderTask.current) { renderTask.current.cancel(); renderTask.current = null; }
     const { pdfjs } = await import("@/lib/pdfWorker");
     const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
     const page = await pdf.getPage(currentPage + 1);
     const viewport = page.getViewport({ scale: SCALE });
-    const canvas = pdfCanvas.current;
+    const canvas = pdfCanvasRef.current;
     canvas.width = viewport.width;
     canvas.height = viewport.height;
     const ctx = canvas.getContext("2d")!;
-    const task = page.render({ canvasContext: ctx, viewport });
+    const task = page.render({ canvasContext: ctx, viewport, canvas: canvas as any });
     renderTask.current = task;
     try { await task.promise; } catch { return; }
     renderTask.current = null;
 
-    // Draw sig overlay
-    const sigW = 160, sigH = 60;
-    const scaleX = canvas.width / pageSize.width;
-    const scaleY = canvas.height / pageSize.height;
-    const cx = pos.x * scaleX;
-    const cy = (pageSize.height - pos.y - sigH) * scaleY;
-    const img = new Image();
-    img.onload = () => ctx.drawImage(img, cx, cy, sigW * scaleX, sigH * scaleY);
-    img.src = url;
-    setPlacement({ x: pos.x, y: pos.y, w: sigW, h: sigH });
-  };
+    if (url) {
+      const sigW = 150, sigH = 50;
+      const scaleX = canvas.width / pageSize.width;
+      const scaleY = canvas.height / pageSize.height;
+      const cx = pos.x * scaleX;
+      // pdf-lib uses Y from bottom, canvas uses Y from top
+      const cy = (pageSize.height - pos.y - sigH) * scaleY;
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, cx, cy, sigW * scaleX, sigH * scaleY);
+      img.src = url;
+      setPlacement({ x: pos.x, y: pos.y, w: sigW, h: sigH });
+    }
+  }, [pdfBytes, currentPage, pageSize]);
 
-  // Drag signature on PDF canvas
+  useEffect(() => {
+    if (step === "place" && sigDataUrl) {
+      renderPdfWithSig(sigDataUrl, sigPos.current);
+    }
+  }, [step, sigDataUrl, renderPdfWithSig]);
+
   const onPdfMouseDown = (e: React.MouseEvent) => {
     dragging.current = true;
-    const rect = pdfCanvas.current!.getBoundingClientRect();
+    const rect = pdfCanvasRef.current!.getBoundingClientRect();
     dragStart.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
   };
+
   const onPdfMouseMove = (e: React.MouseEvent) => {
     if (!dragging.current || !sigDataUrl) return;
-    const rect = pdfCanvas.current!.getBoundingClientRect();
-    const dx = (e.clientX - rect.left - dragStart.current.x) / SCALE;
-    const dy = (e.clientY - rect.top - dragStart.current.y) / SCALE;
-    dragStart.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    const rect = pdfCanvasRef.current!.getBoundingClientRect();
+    const currentX = e.clientX - rect.left;
+    const currentY = e.clientY - rect.top;
+    const dx = (currentX - dragStart.current.x) / SCALE;
+    const dy = (currentY - dragStart.current.y) / SCALE;
+    dragStart.current = { x: currentX, y: currentY };
     sigPos.current = { x: sigPos.current.x + dx, y: sigPos.current.y - dy };
     renderPdfWithSig(sigDataUrl, sigPos.current);
   };
-  const onPdfMouseUp = () => { dragging.current = false; };
 
   const run = async () => {
     if (!file || !sigDataUrl || !placement) return;
     setProcessing(true);
     try {
-      setResult(await signPdf(file, sigDataUrl, {
+      const bytes = await signPdf(file, sigDataUrl, {
         pageIndex: currentPage,
         x: placement.x, y: placement.y,
         width: placement.w, height: placement.h,
-      }));
+      });
+      setResult(bytes);
+      const { useHistoryStore } = await import("@/lib/store");
+      useHistoryStore.getState().addItem({
+        name: "signed.pdf",
+        tool: "Sign PDF",
+        size: bytes.byteLength,
+      });
     } finally { setProcessing(false); }
   };
 
   return (
-    <ToolShell title="Sign PDF" description="Draw or type your signature and place it on the document">
+    <ToolShell title="Sign PDF" description="Create a digital signature and place it anywhere on your document">
       {step === "upload" && <DropZone onFiles={([f]) => loadFile(f)} />}
 
       {step === "sign" && (
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            {(["draw", "type"] as const).map((t) => (
-              <button key={t} onClick={() => setTab(t)}
-                className={`flex-1 py-2 rounded-lg border text-sm font-medium transition-colors
-                  ${tab === t ? "border-[#f97316] bg-[#fff7ed] text-[#f97316]" : "border-gray-200"}`}>
-                {t === "draw" ? "Draw signature" : "Type signature"}
-              </button>
-            ))}
-          </div>
-          {tab === "type" && (
-            <input value={typedSig} onChange={(e) => setTypedSig(e.target.value)}
-              placeholder="Type your name…"
-              style={{ fontFamily: '"Brush Script MT", cursive', fontSize: 24, color: "#1a1a1a" }}
-              className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#f97316]" />
-          )}
-          <canvas ref={sigCanvas} width={500} height={140}
-            onMouseDown={startDraw} onMouseMove={draw} onMouseUp={endDraw} onMouseLeave={endDraw}
-            className={`w-full border-2 rounded-xl bg-white ${tab === "draw" ? "cursor-crosshair" : "pointer-events-none opacity-50"}`} />
-          <div className="flex gap-3">
-            <button onClick={clearSig}
-              className="flex-1 border border-gray-200 rounded-xl py-2 text-sm text-gray-600 hover:border-gray-300">
-              Clear
+        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="flex bg-gray-100 p-1 rounded-2xl w-full">
+            <button onClick={() => setMode("draw")} className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${mode === "draw" ? "bg-white text-brand shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+              <PenTool className="w-4 h-4" /> Draw Signature
             </button>
-            <button onClick={confirmSig} disabled={tab === "type" && !typedSig}
-              className="flex-1 bg-[#f97316] hover:bg-[#ea580c] disabled:bg-gray-300 text-white font-semibold py-2 rounded-xl transition-colors">
-              Use this signature →
+            <button onClick={() => setMode("type")} className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${mode === "type" ? "bg-white text-brand shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+              <Type className="w-4 h-4" /> Type Signature
+            </button>
+          </div>
+
+          <div className="relative group">
+            {mode === "draw" ? (
+              <div className="border-2 border-gray-100 rounded-3xl bg-white overflow-hidden focus-within:border-brand transition-colors">
+                <SignatureCanvas
+                  ref={sigCanvasRef}
+                  penColor="black"
+                  canvasProps={{ className: "w-full h-48 cursor-crosshair" }}
+                />
+                <div className="absolute top-4 right-4 flex gap-2">
+                   <button onClick={() => sigCanvasRef.current?.clear()} className="p-2 bg-gray-50 hover:bg-red-50 text-gray-400 hover:text-red-500 rounded-xl transition-all shadow-sm">
+                     <Eraser className="w-4 h-4" />
+                   </button>
+                </div>
+              </div>
+            ) : (
+              <div className="border-2 border-gray-100 rounded-3xl bg-white p-8 focus-within:border-brand transition-colors">
+                <input 
+                  value={typedSig} 
+                  onChange={(e) => setTypedSig(e.target.value)}
+                  placeholder="Type your name here…"
+                  style={{ fontFamily: '"Brush Script MT", cursive', fontSize: 48 }}
+                  className="w-full text-center outline-none bg-transparent placeholder:opacity-20"
+                />
+              </div>
+            )}
+            <p className="text-center text-[10px] font-bold text-gray-300 uppercase tracking-widest mt-4">
+              {mode === "draw" ? "Draw your signature above" : "Digital script font will be applied automatically"}
+            </p>
+          </div>
+
+          <div className="flex gap-4">
+            <button onClick={() => { setFile(null); setStep("upload"); }} className="flex-1 py-4 border-2 border-gray-100 rounded-2xl text-xs font-bold text-gray-400 hover:bg-gray-50 transition-all uppercase tracking-widest">
+              Back
+            </button>
+            <button onClick={confirmSig} disabled={(mode === "type" && !typedSig.trim())}
+              className="flex-2 bg-brand hover:bg-brand-dark disabled:bg-gray-200 text-white font-black py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-sm">
+              Confirm Signature <Check className="w-5 h-5" />
             </button>
           </div>
         </div>
       )}
 
       {step === "place" && sigDataUrl && (
-        <div className="space-y-4">
-          <p className="text-sm text-gray-500 text-center">Drag the signature to position it</p>
-          {numPages > 1 && (
-            <div className="flex items-center justify-center gap-3">
-              <button onClick={() => { setCurrentPage((p) => Math.max(0, p - 1)); renderPdfWithSig(sigDataUrl!, sigPos.current); }}
-                disabled={currentPage === 0} className="px-3 py-1 border rounded text-sm disabled:opacity-40">←</button>
-              <span className="text-sm text-gray-600">Page {currentPage + 1} / {numPages}</span>
-              <button onClick={() => { setCurrentPage((p) => Math.min(numPages - 1, p + 1)); renderPdfWithSig(sigDataUrl!, sigPos.current); }}
-                disabled={currentPage === numPages - 1} className="px-3 py-1 border rounded text-sm disabled:opacity-40">→</button>
+        <div className="space-y-6 flex flex-col h-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="flex items-center justify-between bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+            <div className="flex items-center gap-4">
+               <button onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
+                  disabled={currentPage === 0}
+                  className="p-2 border rounded-xl hover:bg-gray-50 disabled:opacity-20 transition-colors">
+                  <ChevronLeft className="w-4 h-4" />
+               </button>
+               <span className="text-xs font-black text-gray-600 tracking-widest">PAGE {currentPage + 1} OF {numPages}</span>
+               <button onClick={() => setCurrentPage((p) => Math.min(numPages - 1, p + 1))}
+                  disabled={currentPage === numPages - 1}
+                  className="p-2 border rounded-xl hover:bg-gray-50 disabled:opacity-20 transition-colors">
+                  <ChevronRight className="w-4 h-4" />
+               </button>
             </div>
-          )}
-          <div className="border rounded-xl overflow-auto bg-gray-100 flex justify-center">
-            <canvas ref={pdfCanvas}
-              onMouseDown={onPdfMouseDown} onMouseMove={onPdfMouseMove} onMouseUp={onPdfMouseUp} onMouseLeave={onPdfMouseUp}
-              className="cursor-move block" />
-          </div>
-          <div className="flex gap-3">
-            <button onClick={() => setStep("sign")}
-              className="flex-1 border border-gray-200 rounded-xl py-2 text-sm text-gray-600 hover:border-gray-300">
-              ← Change signature
+            <button onClick={() => setStep("sign")} className="text-[10px] font-bold text-brand uppercase tracking-widest hover:underline">
+              Redraw signature
             </button>
+          </div>
+
+          <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] text-center flex items-center justify-center gap-2">
+            <MousePointer2 className="w-3 h-3" />
+            Drag the signature to position it correctly
+          </p>
+
+          <div className="relative flex-1 overflow-auto border-2 border-gray-100 rounded-3xl shadow-inner bg-gray-50 p-8 flex justify-center items-start">
+            <div className="relative inline-block shadow-2xl rounded-sm overflow-hidden bg-white ring-1 ring-gray-200">
+               <canvas ref={pdfCanvasRef}
+                 onMouseDown={onPdfMouseDown} onMouseMove={onPdfMouseMove} onMouseUp={() => dragging.current = false} onMouseLeave={() => dragging.current = false}
+                 className="cursor-move block" />
+            </div>
+          </div>
+
+          <div className="flex gap-4">
             <button onClick={run} disabled={processing}
-              className="flex-1 bg-[#f97316] hover:bg-[#ea580c] disabled:bg-gray-300 text-white font-semibold py-2 rounded-xl transition-colors">
-              {processing ? "Saving…" : "Apply & Save"}
+              className="flex-1 bg-brand hover:bg-brand-dark disabled:bg-gray-200 text-white font-black py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-sm">
+              {processing ? (
+                <>
+                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  Applying Signature…
+                </>
+              ) : (
+                <>
+                  Finalize & Save <Save className="w-5 h-5" />
+                </>
+              )}
             </button>
+            {result && <DownloadButton data={result} filename="signed.pdf" label="Download Now" className="flex-1" />}
           </div>
-          {result && <DownloadButton data={result} filename="signed.pdf" label="Download signed PDF" />}
         </div>
       )}
     </ToolShell>

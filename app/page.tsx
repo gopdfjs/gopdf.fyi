@@ -1,55 +1,288 @@
+"use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useHistoryStore } from "@/lib/store";
+import {
+    FileEdit,
+    Combine,
+    Scissors,
+    Minimize2,
+    RotateCw,
+    Image as ImageIcon,
+    FileImage,
+    Type,
+    Lock,
+    Unlock,
+    FileCheck,
+    PenTool,
+    Hash,
+    FileText,
+    Crop,
+    Layout,
+    Trash2,
+    Clock,
+    Search,
+} from "lucide-react";
 
 const tools = [
-  { slug: "edit", title: "Edit PDF", desc: "Add text to any page", icon: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" },
-  { slug: "merge", title: "Merge PDF", desc: "Combine PDFs into one", icon: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" },
-  { slug: "split", title: "Split PDF", desc: "Separate pages into files", icon: "M9 2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V9l-7-7zm-2 0v6h6M12 12v6m-3-3h6" },
-  { slug: "compress", title: "Compress PDF", desc: "Reduce file size", icon: "M19 9l-7 7-7-7" },
-  { slug: "rotate", title: "Rotate PDF", desc: "Rotate pages any angle", icon: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" },
-  { slug: "pdf-to-jpg", title: "PDF to JPG", desc: "Convert pages to images", icon: "M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" },
-  { slug: "jpg-to-pdf", title: "JPG to PDF", desc: "Turn images into a PDF", icon: "M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" },
-  { slug: "watermark", title: "Watermark PDF", desc: "Stamp text on every page", icon: "M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" },
-  { slug: "protect", title: "Protect PDF", desc: "Add password security", icon: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" },
-  { slug: "unlock", title: "Unlock PDF", desc: "Remove password protection", icon: "M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" },
-  { slug: "organize", title: "Organize Pages", desc: "Reorder or delete pages", icon: "M4 6h16M4 10h16M4 14h16M4 18h16" },
-  { slug: "sign", title: "Sign PDF", desc: "Draw or type your signature", icon: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" },
-  { slug: "page-numbers", title: "Page Numbers", desc: "Add page numbers to PDF", icon: "M7 20l4-16m2 16l4-16M6 9h14M4 15h14" },
-  { slug: "pdf-to-word", title: "PDF to Word", desc: "Extract text as .docx", icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" },
-  { slug: "crop", title: "Crop PDF", desc: "Trim page margins", icon: "M6 2v4m0 0H2m4 0l-4 4M18 2v4m0 0h4m-4 0l4 4M6 22v-4m0 0H2m4 0l-4-4M18 22v-4m0 0h4m-4 0l4-4" },
-  { slug: "header-footer", title: "Header & Footer", desc: "Add text to every page", icon: "M4 5h16M4 19h16M4 12h16" },
+    {
+        slug: "ocr",
+        title: "OCR PDF",
+        desc: "Make scanned PDFs searchable",
+        icon: <Search className="w-6 h-6" />,
+    },
+    {
+        slug: "edit",
+        title: "Edit PDF",
+        desc: "Add text to any page",
+        icon: <FileEdit className="w-6 h-6" />,
+    },
+    {
+        slug: "merge",
+        title: "Merge PDF",
+        desc: "Combine PDFs into one",
+        icon: <Combine className="w-6 h-6" />,
+    },
+    {
+        slug: "split",
+        title: "Split PDF",
+        desc: "Separate pages into files",
+        icon: <Scissors className="w-6 h-6" />,
+    },
+    {
+        slug: "compress",
+        title: "Compress PDF",
+        desc: "Reduce file size",
+        icon: <Minimize2 className="w-6 h-6" />,
+    },
+    {
+        slug: "rotate",
+        title: "Rotate PDF",
+        desc: "Rotate pages any angle",
+        icon: <RotateCw className="w-6 h-6" />,
+    },
+    {
+        slug: "pdf-to-jpg",
+        title: "PDF to JPG",
+        desc: "Convert pages to images",
+        icon: <ImageIcon className="w-6 h-6" />,
+    },
+    {
+        slug: "jpg-to-pdf",
+        title: "JPG to PDF",
+        desc: "Turn images into a PDF",
+        icon: <FileImage className="w-6 h-6" />,
+    },
+    {
+        slug: "watermark",
+        title: "Watermark PDF",
+        desc: "Stamp text on every page",
+        icon: <Type className="w-6 h-6" />,
+    },
+    {
+        slug: "protect",
+        title: "Protect PDF",
+        desc: "Add password security",
+        icon: <Lock className="w-6 h-6" />,
+    },
+    {
+        slug: "unlock",
+        title: "Unlock PDF",
+        desc: "Remove password protection",
+        icon: <Unlock className="w-6 h-6" />,
+    },
+    {
+        slug: "organize",
+        title: "Organize Pages",
+        desc: "Reorder or delete pages",
+        icon: <FileCheck className="w-6 h-6" />,
+    },
+    {
+        slug: "sign",
+        title: "Sign PDF",
+        desc: "Draw or type your signature",
+        icon: <PenTool className="w-6 h-6" />,
+    },
+    {
+        slug: "page-numbers",
+        title: "Page Numbers",
+        desc: "Add page numbers to PDF",
+        icon: <Hash className="w-6 h-6" />,
+    },
+    {
+        slug: "pdf-to-word",
+        title: "PDF to Word",
+        desc: "Extract text as .docx",
+        icon: <FileText className="w-6 h-6" />,
+    },
+    {
+        slug: "crop",
+        title: "Crop PDF",
+        desc: "Trim page margins",
+        icon: <Crop className="w-6 h-6" />,
+    },
+    {
+        slug: "header-footer",
+        title: "Header & Footer",
+        desc: "Add text to every page",
+        icon: <Layout className="w-6 h-6" />,
+    },
 ];
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero */}
-      <div className="bg-[#f97316] text-white py-16 px-4 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">PDF Tools</h1>
-        <p className="mt-3 text-white/80 text-lg">All PDF tools you need — free &amp; runs entirely in your browser</p>
-        <p className="mt-1 text-white/60 text-sm">No uploads. No servers. 100% private.</p>
-      </div>
+    const { items, removeItem, clearHistory } = useHistoryStore();
+    const [mounted, setMounted] = useState(false);
 
-      {/* Tools grid */}
-      <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-          {tools.map((t) => (
-            <Link key={t.slug} href={`/tools/${t.slug}`}
-              className="group flex flex-col items-center text-center bg-white rounded-xl border border-gray-200 p-5 hover:border-[#f97316] hover:shadow-md transition-all">
-              <div className="w-12 h-12 bg-[#fff7ed] rounded-xl flex items-center justify-center mb-3 group-hover:bg-[#f97316] transition-colors">
-                <svg className="w-6 h-6 text-[#f97316] group-hover:text-white transition-colors" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d={t.icon} />
-                </svg>
-              </div>
-              <span className="font-semibold text-gray-800 text-sm leading-tight">{t.title}</span>
-              <span className="text-gray-400 text-xs mt-1 leading-tight">{t.desc}</span>
-            </Link>
-          ))}
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    return (
+        <div className="min-h-screen bg-gray-50 flex flex-col">
+            {/* Hero Section */}
+            <section className="relative bg-white pt-20 pb-16 px-4 overflow-hidden border-b">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl blur-[120px] opacity-20 pointer-events-none">
+                    <div className="absolute top-10 left-10 w-72 h-72 bg-brand rounded-full" />
+                    <div className="absolute bottom-10 right-10 w-96 h-96 bg-brand-dark rounded-full" />
+                </div>
+
+                <div className="max-w-4xl mx-auto text-center relative">
+                    <h1 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tight leading-tight">
+                        Born for Convenience. <br />{" "}
+                        <span className="text-brand">
+                            Perfected for You.
+                        </span>
+                    </h1>
+                    <p className="mt-6 text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                        Fast, free, and runs entirely in your browser. No
+                        uploads, no servers,
+                        <span className="font-semibold text-gray-900 ml-1">
+                            100% private.
+                        </span>
+                    </p>
+                    <div className="mt-10 flex flex-wrap justify-center gap-3">
+                        <div className="px-4 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-full uppercase tracking-wider">
+                            No Signup Required
+                        </div>
+                        <div className="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-full uppercase tracking-wider">
+                            Browser Native
+                        </div>
+                        <div className="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-full uppercase tracking-wider">
+                            Open Source
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main className="flex-1 max-w-7xl mx-auto px-4 py-12 w-full space-y-16">
+                {/* Recent Activity */}
+                {mounted && items.length > 0 && (
+                    <section className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+                        <div className="flex items-center justify-between mb-6">
+                            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                                <Clock className="w-5 h-5 text-brand" />
+                                Recent Activity
+                            </h2>
+                            <button
+                                onClick={clearHistory}
+                                className="text-xs font-bold text-gray-400 hover:text-red-500 transition-colors uppercase tracking-widest flex items-center gap-1.5"
+                            >
+                                <Trash2 className="w-3.5 h-3.5" />
+                                Clear All
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {items.slice(0, 4).map((item) => (
+                                <div
+                                    key={item.id}
+                                    className="bg-white border rounded-2xl p-4 flex items-center justify-between group hover:shadow-lg hover:border-brand/30 transition-all duration-300"
+                                >
+                                    <div className="flex flex-col min-w-0">
+                                        <span className="text-[10px] font-bold text-brand uppercase tracking-wider mb-0.5">
+                                            {item.tool}
+                                        </span>
+                                        <span className="text-sm font-bold text-gray-900 truncate">
+                                            {item.name}
+                                        </span>
+                                        <span className="text-[10px] text-gray-400 font-semibold mt-1">
+                                            {new Date(
+                                                item.timestamp,
+                                            ).toLocaleDateString()}{" "}
+                                            · {(item.size / 1024).toFixed(0)} KB
+                                        </span>
+                                    </div>
+                                    <button
+                                        onClick={() => removeItem(item.id)}
+                                        className="text-gray-300 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity p-2 ml-2"
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+
+                {/* Tools Grid Area */}
+                <section>
+                    <div className="flex items-center gap-2 mb-8">
+                        <span className="w-2 h-6 bg-brand rounded-full" />
+                        <h2 className="text-xl font-bold text-gray-900">
+                            All PDF Tools
+                        </h2>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                        {tools.map((t) => (
+                            <Link
+                                key={t.slug}
+                                href={`/tools/${t.slug}`}
+                                className="group flex flex-col bg-white rounded-2xl border border-gray-200 p-6 hover:border-brand hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                            >
+                                <div className="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-gray-600 group-hover:bg-brand group-hover:text-white transition-all duration-300 mb-4 shadow-sm border border-gray-100">
+                                    {t.icon}
+                                </div>
+                                <h3 className="font-bold text-gray-900 text-base leading-tight group-hover:text-brand transition-colors">
+                                    {t.title}
+                                </h3>
+                                <p className="text-gray-400 text-[11px] mt-2 leading-relaxed font-medium">
+                                    {t.desc}
+                                </p>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            </main>
+
+            {/* Footer */}
+            <footer className="border-t bg-white py-12 px-4 mt-20">
+                <div className="max-w-7xl mx-auto flex flex-col items-center gap-4">
+                    <p className="text-gray-500 text-sm font-medium tracking-tight">
+                        Built for{" "}
+                        <span className="text-brand font-bold">gopdf.fyi</span>{" "}
+                        — Professional, Private, &amp; Free.
+                    </p>
+                    <div className="flex gap-6 text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+                        <Link
+                            href="#"
+                            className="hover:text-brand transition-colors"
+                        >
+                            Privacy
+                        </Link>
+                        <Link
+                            href="#"
+                            className="hover:text-brand transition-colors"
+                        >
+                            Terms
+                        </Link>
+                        <Link
+                            href="#"
+                            className="hover:text-brand transition-colors"
+                        >
+                            Open Source
+                        </Link>
+                    </div>
+                </div>
+            </footer>
         </div>
-      </div>
-
-      <footer className="text-center text-gray-400 text-xs pb-10">
-        Built with Next.js · All processing in-browser via pdf-lib &amp; PDF.js
-      </footer>
-    </div>
-  );
+    );
 }

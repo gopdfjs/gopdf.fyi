@@ -1,5 +1,5 @@
 export function downloadBlob(data: Uint8Array, filename: string, mime = "application/pdf") {
-  const blob = new Blob([data], { type: mime });
+  const blob = new Blob([data as any], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

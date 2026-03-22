@@ -1,10 +1,18 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import PageThumbnail from "@/app/components/PageThumbnail";
 import { organizePdf } from "@/lib/tools/organize";
+import { 
+  ArrowRight, 
+  GripVertical, 
+  LayoutGrid, 
+  Loader2,
+  X,
+  Save
+} from "lucide-react";
 
 export default function OrganizePage() {
   const [file, setFile] = useState<File | null>(null);
@@ -12,7 +20,8 @@ export default function OrganizePage() {
   const [order, setOrder] = useState<number[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
-  const dragIdx = useRef<number | null>(null);
+  const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
+  const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
 
   const loadFile = async (f: File) => {
     setFile(f);
@@ -25,62 +34,159 @@ export default function OrganizePage() {
     setPdfBytes(bytes);
   };
 
-  const onDragStart = (i: number) => { dragIdx.current = i; };
-  const onDragOver = (e: React.DragEvent, i: number) => {
-    e.preventDefault();
-    if (dragIdx.current === null || dragIdx.current === i) return;
-    setOrder((prev) => {
-      const next = [...prev];
-      const [moved] = next.splice(dragIdx.current!, 1);
-      next.splice(i, 0, moved);
-      dragIdx.current = i;
-      return next;
-    });
+  const onDragStart = (i: number) => { 
+    setDraggedIdx(i); 
   };
 
-  const remove = (i: number) => setOrder((prev) => prev.filter((_, idx) => idx !== i));
+  const onDragOver = (e: React.DragEvent, i: number) => {
+    e.preventDefault();
+    setDragOverIdx(i);
+  };
+
+  const onDrop = (e: React.DragEvent, i: number) => {
+    e.preventDefault();
+    if (draggedIdx === null || draggedIdx === i) {
+      setDraggedIdx(null);
+      setDragOverIdx(null);
+      return;
+    }
+    
+    setOrder((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(draggedIdx, 1);
+      next.splice(i, 0, moved);
+      return next;
+    });
+    setDraggedIdx(null);
+    setDragOverIdx(null);
+  };
+
+  const removePage = (i: number) => {
+    setOrder((prev) => prev.filter((_, idx) => idx !== i));
+    setResult(null);
+  };
+
 
   const run = async () => {
     if (!file || !order.length) return;
     setProcessing(true);
-    try { setResult(await organizePdf(file, order)); }
-    finally { setProcessing(false); }
+    try {
+      const bytes = await organizePdf(file, order);
+      setResult(bytes);
+      const { useHistoryStore } = await import("@/lib/store");
+      useHistoryStore.getState().addItem({
+        name: "organized.pdf",
+        tool: "Organize Pages",
+        size: bytes.byteLength,
+      });
+    } finally { setProcessing(false); }
   };
 
   return (
-    <ToolShell title="Organize Pages" description="Reorder or delete pages in your PDF by dragging">
-      {!pdfBytes
-        ? <DropZone onFiles={([f]) => loadFile(f)} />
-        : (
-          <>
-            <p className="text-sm text-gray-500 mb-4">Drag to reorder · click ✕ to remove</p>
-            <div className="grid grid-cols-4 gap-3">
-              {order.map((pageIdx, i) => (
-                <div key={`${pageIdx}-${i}`}
-                  draggable
-                  onDragStart={() => onDragStart(i)}
-                  onDragOver={(e) => onDragOver(e, i)}
-                  className="relative group cursor-grab active:cursor-grabbing rounded-lg overflow-hidden border-2 border-transparent hover:border-[#f97316] bg-white shadow-sm transition-all">
-                  <PageThumbnail pdfBytes={pdfBytes} pageIndex={pageIdx} width={150} />
-                  <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs text-center py-1">
-                    Page {pageIdx + 1}
-                  </div>
-                  <button onClick={() => remove(i)}
-                    className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs items-center justify-center hidden group-hover:flex">
-                    ✕
-                  </button>
+    <ToolShell title="Organize Pages" description="Effortlessly reorder, rotate, or delete pages with a visual grid">
+      {!pdfBytes ? (
+        <DropZone onFiles={([f]) => loadFile(f)} />
+      ) : (
+        <div className="space-y-8 animate-in fade-in duration-500">
+          {/* Controls Header */}
+          <div className="flex items-center justify-between bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+            <div className="flex items-center gap-3">
+               <div className="w-10 h-10 bg-brand-light rounded-lg flex items-center justify-center text-brand">
+                 <LayoutGrid className="w-6 h-6" />
+               </div>
+               <div>
+                  <p className="text-gray-900 font-bold text-sm truncate max-w-xs">{file?.name}</p>
+                  <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest">{order.length} Pages remaining</p>
+               </div>
+            </div>
+            <div className="flex gap-2">
+               <button onClick={() => { setFile(null); setPdfBytes(null); setOrder([]); setResult(null); }}
+                  className="px-4 py-2 text-[10px] font-bold text-gray-400 hover:text-red-500 uppercase tracking-widest transition-colors">
+                  Clear
+               </button>
+            </div>
+          </div>
+
+          <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] text-center flex items-center justify-center gap-2">
+            <GripVertical className="w-3 h-3" />
+            Drag tiles to reorder pages
+          </p>
+
+          {/* Grid View */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 p-4">
+            {order.map((pageIdx, i) => (
+              <div 
+                key={`${pageIdx}-${i}`}
+                draggable
+                onDragStart={() => onDragStart(i)}
+                onDragOver={(e) => onDragOver(e, i)}
+                onDrop={(e) => onDrop(e, i)}
+                onDragEnd={() => { setDraggedIdx(null); setDragOverIdx(null); }}
+                className={`relative group aspect-[1/1.414] bg-white rounded-2xl border-2 transition-all duration-300 shadow-sm
+                  ${draggedIdx === i ? "opacity-30 scale-95 grayscale" : "opacity-100 scale-100"}
+                  ${dragOverIdx === i ? "border-brand border-dashed scale-105 shadow-xl" : "border-gray-100 hover:border-brand/40"}
+                  cursor-grab active:cursor-grabbing overflow-hidden`}
+              >
+                <div className="w-full h-full pointer-events-none">
+                  <PageThumbnail pdfBytes={pdfBytes} pageIndex={pageIdx} width={300} />
                 </div>
-              ))}
+                
+                {/* Overlay Info */}
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent p-3 translate-y-2 group-hover:translate-y-0 transition-transform">
+                   <p className="text-[10px] font-bold text-white uppercase tracking-widest">Page {pageIdx + 1}</p>
+                </div>
+
+                {/* Remove Button */}
+                <button 
+                  onClick={(e) => { e.stopPropagation(); removePage(i); }}
+                  className="absolute top-2 right-2 w-8 h-8 bg-white/90 backdrop-blur shadow-sm rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                {/* Index Badge */}
+                <div className="absolute top-2 left-2 w-6 h-6 bg-brand text-white rounded-lg flex items-center justify-center text-[10px] font-black shadow-lg">
+                  {i + 1}
+                </div>
+              </div>
+            ))}
+
+            {/* Empty State / Add More (Placeholder) */}
+            <div className="aspect-[1/1.414] rounded-2xl border-2 border-dashed border-gray-100 flex flex-col items-center justify-center gap-2 group hover:border-gray-200 transition-colors bg-white/50">
+               <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-300 group-hover:text-gray-400 transition-colors">
+                  <ArrowRight className="w-5 h-5" />
+               </div>
+               <p className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">End of file</p>
             </div>
-            <div className="mt-6 space-y-3">
-              <button onClick={run} disabled={processing || !order.length}
-                className="w-full bg-[#f97316] hover:bg-[#ea580c] disabled:bg-gray-300 text-white font-semibold py-3 rounded-xl transition-colors">
-                {processing ? "Applying…" : "Apply changes"}
-              </button>
-              {result && <DownloadButton data={result} filename="organized.pdf" label="Download organized PDF" />}
-            </div>
-          </>
-        )}
+          </div>
+
+          {/* Action Bar */}
+          <div className="pt-8 border-t flex flex-col gap-4">
+            <button 
+              onClick={run} 
+              disabled={processing || !order.length}
+              className="w-full bg-brand hover:bg-brand-dark disabled:bg-gray-200 text-white font-black py-4 rounded-3xl shadow-2xl transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-sm"
+            >
+              {processing ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Applying Changes…
+                </>
+              ) : (
+                <>
+                  Save Organized PDF <Save className="w-5 h-5" />
+                </>
+              )}
+            </button>
+            
+            {result && (
+              <div className="animate-in zoom-in-95 duration-500">
+                <DownloadButton data={result} filename="organized.pdf" label="Download Final PDF" className="w-full py-4 text-sm" />
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </ToolShell>
   );
 }

@@ -22,7 +22,7 @@ export default function PageThumbnail({ pdfBytes, pageIndex, width = 150 }: Prop
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       const ctx = canvas.getContext("2d")!;
-      await page.render({ canvasContext: ctx, viewport }).promise;
+      await page.render({ canvasContext: ctx, viewport, canvas: canvas as any }).promise;
     })();
     return () => { cancelled = true; };
   }, [pdfBytes, pageIndex, width]);
