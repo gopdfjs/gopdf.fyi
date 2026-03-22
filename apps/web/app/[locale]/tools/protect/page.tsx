@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { protectPdf } from "@gopdf/pdf-lib";
+import { protectPdf } from "@gopdf/ops";
 
 export default function ProtectPage() {
   const t = useTranslations("ToolPages.protect");

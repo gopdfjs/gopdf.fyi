@@ -1,5 +1,5 @@
 {
-  "name": "@gopdf/pdf-lib",
+  "name": "@gopdf/ops",
   "version": "0.1.0",
   "private": true,
   "type": "module",

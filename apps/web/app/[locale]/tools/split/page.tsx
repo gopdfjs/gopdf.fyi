@@ -4,9 +4,9 @@ import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
-import { splitPdf } from "@gopdf/pdf-lib";
+import { splitPdf } from "@gopdf/ops";
 import { downloadBlob } from "@/lib/downloadBlob";
-import { readFileAsArrayBuffer } from "@gopdf/pdf-lib";
+import { readFileAsArrayBuffer } from "@gopdf/ops";
 import PageSelector from "@/app/components/PageSelector";
 
 export default function SplitPage() {

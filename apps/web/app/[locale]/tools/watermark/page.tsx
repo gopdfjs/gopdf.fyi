@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { watermarkPdf, WatermarkPosition } from "@gopdf/pdf-lib";
+import { watermarkPdf, WatermarkPosition } from "@gopdf/ops";
 import { Type, ImageIcon, Grid3X3, ArrowRight } from "lucide-react";
 
 const positions: WatermarkPosition[] = [

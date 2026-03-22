@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { unlockPdf } from "@gopdf/pdf-lib";
+import { unlockPdf } from "@gopdf/ops";
 
 export default function UnlockPage() {
   const t = useTranslations("ToolPages.unlock");
