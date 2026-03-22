@@ -460,7 +460,8 @@
       "imageStreams": "이미지 스트림",
       "rawImageSize": "원본 이미지 크기",
       "formXObjects": "양식 XObjects",
-      "fontDeclarations": "글꼴 선언"
+      "fontDeclarations": "글꼴 선언",
+      "metaAuthor": "작성자"
     }
   }
 }
