@@ -1,4 +1,4 @@
-import { PDFDocument, PDFName, PDFRef, PDFDict } from "pdf-lib";
+import { PDFDocument, PDFName, PDFRef, PDFDict, PDFContext } from "pdf-lib";
 import { readFileAsArrayBuffer } from "../readFile";
 
 export type CompressLevel = "low" | "med" | "high";
@@ -43,19 +43,33 @@ export async function compressPdf(
     const resources = libPage.node.Resources();
     if (!resources) continue;
     
-    const xobjects = resources.get(PDFName.of("XObject"));
-    if (!xobjects || !(xobjects instanceof PDFDict)) continue;
+    // Recursively gather all image references on this page (including those inside Form XObjects)
+    const imageMap = getAllImageRefs(resources, pdfLibDoc.context);
 
     for (let j = 0; j < operatorList.fnArray.length; j++) {
       const fn = operatorList.fnArray[j];
       const args = operatorList.argsArray[j];
 
       if (fn === OPS.paintImageXObject) {
-        const objId = args[0] as string; // resource name, e.g., 'Im1'
+        const objId = args[0] as string; // resource name, could be prefixed by pdfjs e.g., 'g_d0_f1_Im1'
         
-        // Find the PDFRef in pdf-lib
-        const imageRef = xobjects.get(PDFName.of(objId));
-        if (!imageRef || !(imageRef instanceof PDFRef)) continue;
+        // Find the PDFRef in our recursively built map using suffix matching
+        let imageRef: PDFRef | null = null;
+        let hasSMask = false;
+
+        for (const [key, info] of Object.entries(imageMap)) {
+           // pdfjs either uses the exact key or appends it to a form hierarchy string
+           if (objId === key || objId.endsWith(`_${key}`)) {
+               imageRef = info.ref;
+               hasSMask = info.hasSMask;
+               break;
+           }
+        }
+        
+        if (!imageRef) continue;
+        
+        // Skip images with Soft Masks (transparency) because converting them to JPEG will turn transparent areas black!
+        if (hasSMask) continue;
         
         const refKey = `${imageRef.objectNumber}_${imageRef.generationNumber}`;
         if (replacedRefs.has(refKey)) continue; // Already processed
@@ -93,6 +107,29 @@ export async function compressPdf(
   onProgress(100, "Compression complete.");
   
   return savedBytes;
+}
+
+function getAllImageRefs(resources: PDFDict, context: PDFContext, map: Record<string, {ref: PDFRef, hasSMask: boolean}> = {}): Record<string, {ref: PDFRef, hasSMask: boolean}> {
+  const xobjects = resources.get(PDFName.of("XObject"));
+  if (xobjects && xobjects instanceof PDFDict) {
+    for (const [key, val] of xobjects.entries()) {
+      if (!(val instanceof PDFRef)) continue;
+      const obj = context.lookup(val);
+      if (!obj || !(obj as unknown as { dict: PDFDict }).dict) continue;
+
+      const subtype = (obj as unknown as { dict: PDFDict }).dict.get(PDFName.of("Subtype"));
+      if (subtype === PDFName.of("Image")) {
+        const smask = (obj as unknown as { dict: PDFDict }).dict.get(PDFName.of("SMask"));
+        map[key.decodeText()] = { ref: val, hasSMask: !!smask };
+      } else if (subtype === PDFName.of("Form")) {
+        const formResources = (obj as unknown as { dict: PDFDict }).dict.get(PDFName.of("Resources"));
+        if (formResources && formResources instanceof PDFDict) {
+          getAllImageRefs(formResources, context, map);
+        }
+      }
+    }
+  }
+  return map;
 }
 
 async function downsampleImage(img: { data: Uint8ClampedArray; width: number; height: number }, scaleFactor: number, quality: number): Promise<Uint8Array> {

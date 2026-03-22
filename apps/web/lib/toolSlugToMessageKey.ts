@@ -18,6 +18,7 @@ export const TOOL_SLUG_TO_MESSAGE_KEY: Record<string, string> = {
   crop: "crop",
   "header-footer": "headerFooter",
   "extract-images": "extractImages",
+  "understand-pdf": "understandPdf",
 };
 
 export function getToolCatalogKey(slug: string): string {

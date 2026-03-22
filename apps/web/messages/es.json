@@ -41,7 +41,9 @@
     "protect": "Proteger PDF",
     "unlock": "Desbloquear PDF",
     "crop": "Recortar PDF",
-    "headerFooter": "Encabezado y pie"
+    "headerFooter": "Encabezado y pie",
+    "extractImages": "Extraer Imágenes",
+    "understandPdf": "Analizar PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -135,6 +137,17 @@
       "title": "Encabezado y pie",
       "homeDesc": "Añade texto en cada página",
       "pageDesc": "Añade texto personalizado arriba y abajo en cada página"
+    },
+    "extractImages": {
+      "title": "Extraer Imágenes",
+      "homeDesc": "Extraer imágenes incrustadas del PDF",
+      "pageDesc": "Extrae todas las imágenes rasterizadas incrustadas de las páginas del PDF con un solo clic"
+    },
+    "understandPdf": {
+      "title": "Analizar PDF",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "Analizar estructura del PDF",
+      "pageDesc": "Revela métricas estructurales profundas y metadatos ocultos de tu PDF"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "Copiar",
       "copied": "Copiado",
       "downloadTxt": "Descargar .txt"
+    },
+    "extractImages": {
+      "extracting": "Extrayendo Imágenes...",
+      "extractAction": "Extraer Imágenes",
+      "downloadAll": "Descargar Todas Las Imágenes ({count})",
+      "imageAlt": "Imagen extraída {index} de la Página {page}",
+      "noImages": "No se encontraron imágenes en este PDF."
+    },
+    "understand": {
+      "title": "Analizar PDF",
+      "description": "Escanea y diagnostica tu PDF para extraer detalles estructurales invisibles, tamaños de imágenes, jerarquías de formularios y metadatos.",
+      "action": "Analizar Archivo",
+      "analyzing": "Analizando estructura..."
     }
   }
 }

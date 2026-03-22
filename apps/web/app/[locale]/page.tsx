@@ -25,6 +25,8 @@ import {
   Trash2,
   Clock,
   Search,
+  Activity,
+  ImagePlus,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -45,6 +47,8 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
   { slug: "header-footer", icon: <Layout className="w-6 h-6" /> },
+  { slug: "extract-images", icon: <ImagePlus className="w-6 h-6" /> },
+  { slug: "understand-pdf", icon: <Activity className="w-6 h-6" /> },
 ];
 
 export default function Home() {

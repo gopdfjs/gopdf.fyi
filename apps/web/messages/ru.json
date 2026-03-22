@@ -41,7 +41,9 @@
     "protect": "Защитить PDF",
     "unlock": "Снять защиту PDF",
     "crop": "Обрезать PDF",
-    "headerFooter": "Колонтитулы"
+    "headerFooter": "Колонтитулы",
+    "extractImages": "Извлечь изображения",
+    "understandPdf": "Анализ PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -135,6 +137,17 @@
       "title": "Колонтитулы",
       "homeDesc": "Текст на каждой странице",
       "pageDesc": "Добавьте свой текст вверху и внизу каждой страницы"
+    },
+    "extractImages": {
+      "title": "Извлечь изображения",
+      "homeDesc": "Извлечение встроенных изображений",
+      "pageDesc": "Извлекайте все встроенные растровые изображения со страниц PDF в один клик"
+    },
+    "understandPdf": {
+      "title": "Анализ PDF",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "Анализ структуры PDF",
+      "pageDesc": "Раскрывает глубокие структурные метрики и скрытые метаданные вашего PDF"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "Копировать",
       "copied": "Скопировано",
       "downloadTxt": "Скачать .txt"
+    },
+    "extractImages": {
+      "extracting": "Извлечение изображений...",
+      "extractAction": "Извлечь изображения",
+      "downloadAll": "Скачать все изображения ({count})",
+      "imageAlt": "Извлеченное изображение {index} со страницы {page}",
+      "noImages": "Изображения в этом PDF не найдены."
+    },
+    "understand": {
+      "title": "Анализ PDF",
+      "description": "Сканирует и диагностирует ваш PDF для извлечения невидимых структурных деталей, размеров изображений, иерархии форм и метаданных.",
+      "action": "Анализировать файл",
+      "analyzing": "Анализ структуры..."
     }
   }
 }

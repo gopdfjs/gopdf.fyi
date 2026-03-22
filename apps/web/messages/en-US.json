@@ -42,7 +42,8 @@
     "unlock": "Unlock PDF",
     "crop": "Crop PDF",
     "headerFooter": "Header & Footer",
-    "extractImages": "Extract Images"
+    "extractImages": "Extract Images",
+    "understandPdf": "Understand PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -106,6 +107,10 @@
       "title": "Unlock PDF",
       "homeDesc": "Remove password protection",
       "pageDesc": "Remove password protection from a PDF file"
+    },
+    "understandPdf": {
+      "title": "Understand PDF",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF."
     },
     "organize": {
       "title": "Organize Pages",

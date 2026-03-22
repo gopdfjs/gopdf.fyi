@@ -41,7 +41,9 @@
     "protect": "PDF schützen",
     "unlock": "PDF entsperren",
     "crop": "PDF zuschneiden",
-    "headerFooter": "Kopf- & Fußzeile"
+    "headerFooter": "Kopf- & Fußzeile",
+    "extractImages": "Bilder extrahieren",
+    "understandPdf": "PDF analysieren"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -135,6 +137,17 @@
       "title": "Kopf- & Fußzeile",
       "homeDesc": "Text auf jeder Seite",
       "pageDesc": "Benutzerdefinierten Text oben und unten auf jeder Seite hinzufügen"
+    },
+    "extractImages": {
+      "title": "Bilder extrahieren",
+      "homeDesc": "Eingebettete Bilder aus PDF extrahieren",
+      "pageDesc": "Alle eingebetteten Rasterbilder mit einem Klick aus PDF-Seiten extrahieren"
+    },
+    "understandPdf": {
+      "title": "PDF analysieren",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "PDF-Struktur analysieren",
+      "pageDesc": "Detaillierte Strukturmetriken und versteckte Metadaten Ihres PDFs enthüllen"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "Kopieren",
       "copied": "Kopiert",
       "downloadTxt": ".txt herunterladen"
+    },
+    "extractImages": {
+      "extracting": "Bilder werden extrahiert...",
+      "extractAction": "Bilder extrahieren",
+      "downloadAll": "Alle Bilder herunterladen ({count})",
+      "imageAlt": "Extrahiertes Bild {index} von Seite {page}",
+      "noImages": "Keine Bilder in diesem PDF gefunden."
+    },
+    "understand": {
+      "title": "PDF analysieren",
+      "description": "Scannen und diagnostizieren Sie Ihr PDF, um unsichtbare Strukturdetails, Bilddaten, Formularhierarchien und Metadaten zu extrahieren.",
+      "action": "Datei analysieren",
+      "analyzing": "Struktur wird analysiert..."
     }
   }
 }

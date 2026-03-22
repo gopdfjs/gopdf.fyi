@@ -41,7 +41,9 @@
     "protect": "保护 PDF",
     "unlock": "解除 PDF 密码",
     "crop": "裁剪 PDF",
-    "headerFooter": "页眉与页脚"
+    "headerFooter": "页眉与页脚",
+    "extractImages": "提取图片",
+    "understandPdf": "分析 PDF"
   },
   "NavGroups": {
     "convert": "转换",
@@ -106,6 +108,11 @@
       "homeDesc": "移除密码保护",
       "pageDesc": "移除 PDF 文件的密码保护"
     },
+    "understandPdf": {
+      "title": "分析 PDF",
+      "homeDesc": "分析 PDF 结构",
+      "pageDesc": "深入解析 PDF 的内部结构与隐藏元数据"
+    },
     "organize": {
       "title": "整理页面",
       "homeDesc": "重排或删除页面",
@@ -135,6 +142,11 @@
       "title": "页眉与页脚",
       "homeDesc": "在每页添加文字",
       "pageDesc": "在每页顶部和底部添加自定义文字"
+    },
+    "extractImages": {
+      "title": "提取图片",
+      "homeDesc": "提取 PDF 内嵌图片",
+      "pageDesc": "一键提取 PDF 页面中所有内嵌的栅格图片"
     }
   },
   "History": {
@@ -404,6 +416,19 @@
       "savingChanges": "正在保存…",
       "saveEdited": "保存编辑后的 PDF",
       "downloadNow": "立即下载"
+    },
+    "extractImages": {
+      "extracting": "正在提取图片...",
+      "extractAction": "提取图片",
+      "downloadAll": "下载全部图片 ({count})",
+      "imageAlt": "从第 {page} 页提取的图片 {index}",
+      "noImages": "此 PDF 中未找到任何图片。"
+    },
+    "understand": {
+      "title": "分析 PDF",
+      "description": "扫描并诊断您的 PDF，提取不可见的结构细节、图片体积、表单层级和元数据。",
+      "action": "分析文件",
+      "analyzing": "正在分析结构..."
     },
     "ocr": {
       "howTitle": "工作原理",

@@ -41,7 +41,9 @@
     "protect": "保護 PDF",
     "unlock": "解除 PDF 密碼",
     "crop": "裁剪 PDF",
-    "headerFooter": "頁首與頁尾"
+    "headerFooter": "頁首與頁尾",
+    "extractImages": "提取圖片",
+    "understandPdf": "分析 PDF"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -135,6 +137,17 @@
       "title": "頁首與頁尾",
       "homeDesc": "在每一頁新增文字",
       "pageDesc": "在每一頁頂部與底部新增自訂文字"
+    },
+    "extractImages": {
+      "title": "提取圖片",
+      "homeDesc": "提取 PDF 內嵌圖片",
+      "pageDesc": "一鍵提取 PDF 頁面中所有內嵌的點陣圖片"
+    },
+    "understandPdf": {
+      "title": "分析 PDF",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "分析 PDF 結構",
+      "pageDesc": "深入解析 PDF 的內部結構與隱藏中繼資料"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "複製",
       "copied": "已複製",
       "downloadTxt": "下載 .txt"
+    },
+    "extractImages": {
+      "extracting": "正在提取圖片...",
+      "extractAction": "提取圖片",
+      "downloadAll": "下載全部圖片 ({count})",
+      "imageAlt": "從第 {page} 頁提取的圖片 {index}",
+      "noImages": "此 PDF 中未找到任何圖片。"
+    },
+    "understand": {
+      "title": "分析 PDF",
+      "description": "掃描並診斷您的 PDF，提取不可見的結構細節、圖片體積、表單層級和中繼資料。",
+      "action": "分析檔案",
+      "analyzing": "正在分析結構..."
     }
   }
 }

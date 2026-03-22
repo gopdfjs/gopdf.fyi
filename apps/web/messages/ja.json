@@ -41,7 +41,9 @@
     "protect": "PDF 保護",
     "unlock": "PDF ロック解除",
     "crop": "PDF トリミング",
-    "headerFooter": "ヘッダーとフッター"
+    "headerFooter": "ヘッダーとフッター",
+    "extractImages": "画像を抽出",
+    "understandPdf": "PDFを分析"
   },
   "NavGroups": {
     "convert": "変換",
@@ -135,6 +137,17 @@
       "title": "ヘッダーとフッター",
       "homeDesc": "全ページにテキスト",
       "pageDesc": "各ページの上下にカスタムテキストを追加"
+    },
+    "extractImages": {
+      "title": "画像を抽出",
+      "homeDesc": "PDFから埋め込み画像を抽出",
+      "pageDesc": "PDFページからすべての埋め込みラスター画像をワンクリックで抽出します"
+    },
+    "understandPdf": {
+      "title": "PDFを分析",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "PDFの構造を分析",
+      "pageDesc": "PDFの深い構造指標と隠されたメタデータを明らかにします"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "コピー",
       "copied": "コピーしました",
       "downloadTxt": ".txt をダウンロード"
+    },
+    "extractImages": {
+      "extracting": "画像を抽出しています...",
+      "extractAction": "画像を抽出",
+      "downloadAll": "すべての画像をダウンロード ({count})",
+      "imageAlt": "ページ {page} から抽出された画像 {index}",
+      "noImages": "このPDFには画像が見つかりませんでした。"
+    },
+    "understand": {
+      "title": "PDFを分析",
+      "description": "PDFをスキャンして診断し、目に見えない構造の細部、画像サイズ、フォームの階層、メタデータを抽出します。",
+      "action": "ファイルを分析",
+      "analyzing": "構造を分析しています..."
     }
   }
 }

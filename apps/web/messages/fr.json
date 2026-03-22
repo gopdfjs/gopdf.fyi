@@ -41,7 +41,9 @@
     "protect": "Protéger PDF",
     "unlock": "Déverrouiller PDF",
     "crop": "Rogner PDF",
-    "headerFooter": "En-tête et pied de page"
+    "headerFooter": "En-tête et pied de page",
+    "extractImages": "Extraire des images",
+    "understandPdf": "Analyser le PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -135,6 +137,17 @@
       "title": "En-tête et pied de page",
       "homeDesc": "Ajoutez du texte sur chaque page",
       "pageDesc": "Ajoutez du texte personnalisé en haut et en bas de chaque page"
+    },
+    "extractImages": {
+      "title": "Extraire des images",
+      "homeDesc": "Extraire les images intégrées du PDF",
+      "pageDesc": "Extrayez toutes les images matricielles intégrées des pages PDF en un clic"
+    },
+    "understandPdf": {
+      "title": "Analyser le PDF",
+      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
+      "homeDesc": "Analyser la structure du PDF",
+      "pageDesc": "Révélez les métriques structurelles détaillées et les métadonnées cachées de votre PDF"
     }
   },
   "History": {
@@ -415,6 +428,19 @@
       "copy": "Copier",
       "copied": "Copié",
       "downloadTxt": "Télécharger le .txt"
+    },
+    "extractImages": {
+      "extracting": "Extraction des images...",
+      "extractAction": "Extraire des images",
+      "downloadAll": "Télécharger toutes les images ({count})",
+      "imageAlt": "Image extraite {index} de la page {page}",
+      "noImages": "Aucune image trouvée dans ce PDF."
+    },
+    "understand": {
+      "title": "Analyser le PDF",
+      "description": "Scannez et diagnostiquez votre PDF pour extraire les détails structurels invisibles, le poids des images, les hiérarchies de formulaires et les métadonnées.",
+      "action": "Analyser le fichier",
+      "analyzing": "Analyse de la structure..."
     }
   }
 }
