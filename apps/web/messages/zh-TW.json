@@ -145,7 +145,6 @@
     },
     "understandPdf": {
       "title": "分析 PDF",
-      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
       "homeDesc": "分析 PDF 結構",
       "pageDesc": "深入解析 PDF 的內部結構與隱藏中繼資料"
     }

@@ -16,6 +16,7 @@
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
         "@gopdf/i18n": "workspace:*",
+        "@gopdf/pdf-lib": "workspace:*",
         "@gopdf/ui": "workspace:*",
         "@types/react-signature-canvas": "^1.0.7",
         "docx": "^9.6.1",

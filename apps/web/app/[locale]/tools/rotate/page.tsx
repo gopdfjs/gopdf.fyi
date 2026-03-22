@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { rotatePdf } from "@/lib/tools/rotate";
+import { rotatePdf } from "@gopdf/pdf-lib";
 
 const ROTATIONS = [90, 180, 270] as const;
 

@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { mergePdfs } from "@/lib/tools/merge";
+import { mergePdfs } from "@gopdf/pdf-lib";
 import FileThumbnail from "@/app/components/FileThumbnail";
 import {
   DndContext,

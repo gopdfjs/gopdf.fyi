@@ -1,5 +1,5 @@
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "@gopdf/pdf-lib";
 
 export type Annotation = {
   pageIndex: number;

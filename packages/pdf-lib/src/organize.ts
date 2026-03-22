@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export async function organizePdf(file: File, order: number[]): Promise<Uint8Array> {
   const bytes = await readFileAsArrayBuffer(file);

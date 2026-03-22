@@ -110,7 +110,8 @@
     },
     "understandPdf": {
       "title": "Understand PDF",
-      "description": "Reveal deep structural metrics and hidden metadata about your PDF."
+      "homeDesc": "Analyze PDF structure",
+      "pageDesc": "Deeply analyze the internal structure and hidden metadata of PDF"
     },
     "organize": {
       "title": "Organize Pages",
@@ -441,6 +442,10 @@
       "noImages": "No images found in this PDF."
     },
     "understand": {
+      "title": "Understand PDF",
+      "description": "Scan and diagnose your PDF, extracting invisible structural details, image sizes, form hierarchy, and metadata.",
+      "action": "Analyze File",
+      "analyzing": "Analyzing structure...",
       "reportTitle": "Analysis Report",
       "analyzeAnother": "Analyze Another Document",
       "encryptedTitle": "Document is Encrypted",

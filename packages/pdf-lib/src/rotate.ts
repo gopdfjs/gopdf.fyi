@@ -1,5 +1,5 @@
 import { PDFDocument, degrees } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export async function rotatePdf(
   file: File,

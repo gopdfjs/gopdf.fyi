@@ -1,5 +1,5 @@
 import { PDFDocument, degrees, rgb, type PDFImage } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 function hexToRgb(hex: string) {
   const r = parseInt(hex.slice(1, 3), 16) / 255;

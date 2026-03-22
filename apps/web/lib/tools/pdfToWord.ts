@@ -6,7 +6,6 @@ import {
   Packer,
   PageBreak,
   HeadingLevel,
-  ImageRun,
   AlignmentType,
 } from "docx";
 
@@ -71,11 +70,10 @@ export async function pdfToWord(
     const sizeCounts: Record<number, number> = {};
     for (const item of items) {
       const s = scaleToFontSize(item.transform);
-      sizeCounts[s] = (sizeCounts[s] ?? 0) + 1;
+      if (s > 0) sizeCounts[s] = (sizeCounts[s] ?? 0) + 1;
     }
-    const bodySize = Number(
-      Object.entries(sizeCounts).sort((a, b) => b[1] - a[1])[0][0]
-    );
+    const sortedSizes = Object.entries(sizeCounts).sort((a, b) => b[1] - a[1]);
+    const bodySize = sortedSizes.length > 0 ? Number(sortedSizes[0][0]) : 11;
 
     // ── 3. Group items into lines by Y coordinate (±2pt tolerance) ───────
     const lines: RichLine[] = [];
@@ -103,34 +101,6 @@ export async function pdfToWord(
     // Sort lines top-to-bottom (highest Y = top in PDF space)
     lines.sort((a, b) => b.y - a.y);
 
-    // ── 4. Extract images from page ───────────────────────────────────────
-    const pageImages: Array<{ data: Uint8Array; width: number; height: number }> = [];
-    try {
-      const OPS = (pdfjs as unknown as { OPS: Record<string, number> }).OPS;
-      const operatorList = await page.getOperatorList();
-      for (let j = 0; j < operatorList.fnArray.length; j++) {
-        if (operatorList.fnArray[j] === OPS.paintImageXObject) {
-          const objId = operatorList.argsArray[j][0] as string;
-          const img = await new Promise<{ data: Uint8ClampedArray; width: number; height: number } | null>(
-            (resolve) => {
-              (page.objs as unknown as { get: (id: string, cb: (d: { data: Uint8ClampedArray; width: number; height: number } | null) => void) => void }).get(objId, resolve);
-            }
-          );
-          if (img && img.data && img.width > 20 && img.height > 20) {
-            // Convert RGBA pixel data → PNG bytes via OffscreenCanvas
-            const canvas = new OffscreenCanvas(img.width, img.height);
-            const ctx = canvas.getContext("2d")!;
-            const imageData = ctx.createImageData(img.width, img.height);
-            imageData.data.set(img.data);
-            ctx.putImageData(imageData, 0, 0);
-            const blob = await canvas.convertToBlob({ type: "image/png" });
-            pageImages.push({ data: new Uint8Array(await blob.arrayBuffer()), width: img.width, height: img.height });
-          }
-        }
-      }
-    } catch {
-      // image extraction is best-effort
-    }
 
     // ── 5. Build docx Paragraphs ──────────────────────────────────────────
     for (const line of lines) {
@@ -155,26 +125,6 @@ export async function pdfToWord(
           children: textRuns,
           spacing: { after: heading ? 200 : 80 },
           alignment: AlignmentType.LEFT,
-        })
-      );
-    }
-
-    // ── 6. Append page images at end of page ─────────────────────────────
-    for (const img of pageImages) {
-      const MAX_WIDTH = 500 * 9525; // ~500pt in EMU
-      const aspectRatio = img.height / img.width;
-      const widthEmu = Math.min(img.width * 9525, MAX_WIDTH);
-      const heightEmu = Math.round(widthEmu * aspectRatio);
-      allChildren.push(
-        new Paragraph({
-          children: [
-            new ImageRun({
-              data: img.data,
-              transformation: { width: widthEmu / 9525, height: heightEmu / 9525 },
-              type: "png",
-            }),
-          ],
-          spacing: { after: 200 },
         })
       );
     }

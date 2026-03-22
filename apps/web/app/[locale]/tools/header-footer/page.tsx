@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { addHeaderFooter } from "@/lib/tools/headerFooter";
+import { addHeaderFooter } from "@gopdf/pdf-lib";
 
 /** Literal tokens consumed by `addHeaderFooter` / PDF text replacement (not ICU). */
 const PDF_PAGE_TOKEN = "{page}" as const;

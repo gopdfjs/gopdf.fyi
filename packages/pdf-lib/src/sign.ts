@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export type SignPlacement = {
   pageIndex: number;

@@ -1,5 +1,5 @@
 import { PDFDocument, PDFName, PDFRef, PDFDict, PDFContext } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "@gopdf/pdf-lib";
 
 export type CompressLevel = "low" | "med" | "high";
 

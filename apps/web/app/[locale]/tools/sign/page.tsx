@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { signPdf } from "@/lib/tools/sign";
+import { signPdf } from "@gopdf/pdf-lib";
 import SignatureCanvas from "react-signature-canvas";
 import { 
   PenTool, 

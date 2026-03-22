@@ -6,7 +6,7 @@ import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import PageThumbnail from "@/app/components/PageThumbnail";
-import { organizePdf } from "@/lib/tools/organize";
+import { organizePdf } from "@gopdf/pdf-lib";
 import { 
   ArrowRight, 
   GripVertical, 

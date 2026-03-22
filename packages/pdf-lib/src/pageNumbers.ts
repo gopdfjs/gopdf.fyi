@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export type PageNumberPosition = 
   | "top-left" | "top-center" | "top-right" 

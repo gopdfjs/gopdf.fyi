@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { jpgToPdf } from "@/lib/tools/jpgToPdf";
+import { jpgToPdf } from "@gopdf/pdf-lib";
 
 export default function JpgToPdfPage() {
   const t = useTranslations("ToolPages.jpgToPdf");

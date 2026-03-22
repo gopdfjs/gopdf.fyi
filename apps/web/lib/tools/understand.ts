@@ -1,5 +1,5 @@
 import { PDFDocument, PDFName, PDFDict, PDFStream, PDFRawStream } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "@gopdf/pdf-lib";
 
 export interface PdfAnalysisResult {
   fileName: string;

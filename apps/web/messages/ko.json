@@ -145,7 +145,6 @@
     },
     "understandPdf": {
       "title": "PDF 분석",
-      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
       "homeDesc": "PDF 구조 분석",
       "pageDesc": "PDF의 심층적인 구조 지표와 숨겨진 메타데이터를 확인합니다."
     }
@@ -458,7 +457,6 @@
       "page1Dimensions": "페이지 1 크기",
       "metadata": "메타데이터",
       "metaTitle": "제목",
-      "메타Author": "작성자",
       "metaCreator": "제작자",
       "metaProducer": "프로듀서",
       "metaCreatedAt": "작성일",

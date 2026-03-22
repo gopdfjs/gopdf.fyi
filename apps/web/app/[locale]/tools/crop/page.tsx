@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { cropPdf, mmToPt } from "@/lib/tools/crop";
+import { cropPdf, mmToPt } from "@gopdf/pdf-lib";
 
 export default function CropPage() {
   const t = useTranslations("ToolPages.crop");

@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 // margins in points (1mm ≈ 2.835 pts)
 export async function cropPdf(

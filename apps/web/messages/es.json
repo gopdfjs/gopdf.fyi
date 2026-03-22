@@ -145,7 +145,6 @@
     },
     "understandPdf": {
       "title": "Analizar PDF",
-      "description": "Reveal deep structural metrics and hidden metadata about your PDF.",
       "homeDesc": "Analizar estructura del PDF",
       "pageDesc": "Revela métricas estructurales profundas y metadatos ocultos de tu PDF"
     }

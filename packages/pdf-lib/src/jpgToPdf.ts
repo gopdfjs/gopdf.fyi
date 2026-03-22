@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export async function jpgToPdf(files: File[]): Promise<Uint8Array> {
   const doc = await PDFDocument.create();

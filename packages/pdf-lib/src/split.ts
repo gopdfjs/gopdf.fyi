@@ -1,5 +1,5 @@
 import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "./readFile";
 
 export function parseRanges(input: string, total: number): number[][] {
   if (!input.trim()) return Array.from({ length: total }, (_, i) => [i]);

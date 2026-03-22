@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { addPageNumbers, PageNumberPosition } from "@/lib/tools/pageNumbers";
+import { addPageNumbers, PageNumberPosition } from "@gopdf/pdf-lib";
 import { Hash, Grid3X3, ArrowRight, Settings2 } from "lucide-react";
 
 const positions: PageNumberPosition[] = [

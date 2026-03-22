@@ -1,4 +1,4 @@
-import { readFileAsArrayBuffer } from "../readFile";
+import { readFileAsArrayBuffer } from "@gopdf/pdf-lib";
 
 export async function pdfToImages(
   file: File,
