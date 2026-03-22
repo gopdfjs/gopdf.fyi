@@ -13,13 +13,11 @@
     "heroPrivacy": "100% 비공개.",
     "noSignup": "가입 불필요",
     "browserNative": "브라우저 네이티브",
-    "openSource": "오픈 소스",
     "allPdfTools": "모든 PDF 도구",
     "footerTagline": "{brand}를 위해 — 전문적이고 비공개이며 무료입니다.",
     "footerBrand": "gopdf.fyi",
     "footerPrivacy": "개인정보",
     "footerTerms": "약관",
-    "footerOpenSource": "오픈 소스",
     "features": {
       "privacy": "믿을 수 있는 개인정보 보호",
       "speed": "번개처럼 빠름",

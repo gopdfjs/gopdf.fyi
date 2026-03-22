@@ -13,13 +13,11 @@
     "heroPrivacy": "100% приватно.",
     "noSignup": "Регистрация не требуется",
     "browserNative": "Нативно в браузере",
-    "openSource": "Открытый исходный код",
     "allPdfTools": "Все инструменты PDF",
     "footerTagline": "Сделано для {brand} — профессионально, приватно и бесплатно.",
     "footerBrand": "gopdf.fyi",
     "footerPrivacy": "Конфиденциальность",
     "footerTerms": "Условия",
-    "footerOpenSource": "Открытый исходный код",
     "features": {
       "privacy": "Конфиденциальность, которой можно доверять",
       "speed": "Молниеносно",

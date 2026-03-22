@@ -3,6 +3,7 @@ import { Link, useRouter } from "@gopdf/i18n";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "./AuthProvider";
 import { useTranslations } from "next-intl";
+import BuyMeCoffeeButton from "./BuyMeCoffeeButton";
 import LanguagePicker from "./LanguagePicker";
 import { ChevronDown, LogOut } from "lucide-react";
 
@@ -111,15 +112,7 @@ export default function Header() {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
-              <Link href="/login" className="hidden sm:block px-4 py-2 text-sm font-bold text-gray-600 hover:text-brand transition-colors">
-                {t("login")}
-              </Link>
-              <Link href="/register"
-                className="bg-brand hover:bg-brand-dark text-white text-sm font-black px-6 py-2.5 rounded-xl shadow-lg shadow-brand/20 transition-all hover:scale-105 active:scale-95">
-                {t("signup")}
-              </Link>
-            </div>
+            <BuyMeCoffeeButton />
           )}
         </div>
       </div>

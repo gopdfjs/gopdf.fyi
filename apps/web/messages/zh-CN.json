@@ -13,13 +13,11 @@
     "heroPrivacy": "100% 私密。",
     "noSignup": "无需注册",
     "browserNative": "浏览器原生",
-    "openSource": "开源",
     "allPdfTools": "全部 PDF 工具",
     "footerTagline": "为 {brand} 打造 — 专业、私密且免费。",
     "footerBrand": "gopdf.fyi",
     "footerPrivacy": "隐私",
     "footerTerms": "条款",
-    "footerOpenSource": "开源",
     "features": {
       "privacy": "值得信赖的隐私",
       "speed": "极速处理",

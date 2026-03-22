@@ -82,9 +82,6 @@ export default function Home() {
             <div className="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-full uppercase tracking-wider">
               {t("browserNative")}
             </div>
-            <div className="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-full uppercase tracking-wider">
-              {t("openSource")}
-            </div>
           </div>
         </div>
       </section>
@@ -175,9 +172,6 @@ export default function Home() {
             </Link>
             <Link href="#" className="hover:text-brand transition-colors">
               {t("footerTerms")}
-            </Link>
-            <Link href="#" className="hover:text-brand transition-colors">
-              {t("footerOpenSource")}
             </Link>
           </div>
         </div>

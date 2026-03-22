@@ -2,6 +2,7 @@ export { AuthProvider, useAuth } from "./AuthProvider";
 export { default as DownloadButton } from "./DownloadButton";
 export { default as DropZone } from "./DropZone";
 export { default as FileThumbnail } from "./FileThumbnail";
+export { default as BuyMeCoffeeButton } from "./BuyMeCoffeeButton";
 export { default as Header } from "./Header";
 export { default as PageSelector } from "./PageSelector";
 export { default as PageThumbnail } from "./PageThumbnail";

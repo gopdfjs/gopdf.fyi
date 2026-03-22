@@ -1,4 +1,5 @@
 "use client";
+import BuyMeCoffeeButton from "@gopdf/ui/BuyMeCoffeeButton";
 import { Link } from "@gopdf/i18n";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -55,10 +56,9 @@ export default function PricingPage() {
               <span className="text-4xl font-bold text-gray-900">$0</span>
               <span className="text-gray-400 text-sm">{t("perForever")}</span>
             </div>
-            <Link href="/register"
-              className="block text-center border border-[#f97316] text-[#f97316] hover:bg-[#fff7ed] font-semibold py-2.5 rounded-xl transition-colors">
-              {t("ctaFree")}
-            </Link>
+            <div className="flex justify-center py-1">
+              <BuyMeCoffeeButton size="sm" />
+            </div>
             <ul className="mt-6 space-y-3 text-sm text-gray-600">
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("freeList1")}</li>
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("freeList2")}</li>
@@ -81,10 +81,9 @@ export default function PricingPage() {
                 </p>
               )}
             </div>
-            <Link href="/register"
-              className="block text-center bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold py-2.5 rounded-xl transition-colors">
-              {t("ctaTrial")}
-            </Link>
+            <div className="flex justify-center py-1">
+              <BuyMeCoffeeButton size="sm" />
+            </div>
             <ul className="mt-6 space-y-3 text-sm text-gray-600">
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("premiumList1")}</li>
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("premiumList2")}</li>
@@ -103,10 +102,9 @@ export default function PricingPage() {
               <span className="text-gray-400 text-sm">{t("perUserMo")}</span>
               {annual && <p className="text-xs text-green-600 mt-1">{t("minUsers")}</p>}
             </div>
-            <Link href="/register"
-              className="block text-center border border-[#f97316] text-[#f97316] hover:bg-[#fff7ed] font-semibold py-2.5 rounded-xl transition-colors">
-              {t("ctaTrial")}
-            </Link>
+            <div className="flex justify-center py-1">
+              <BuyMeCoffeeButton size="sm" />
+            </div>
             <ul className="mt-6 space-y-3 text-sm text-gray-600">
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("teamsList1")}</li>
               <li className="flex gap-2"><span className="text-green-500">✓</span> {t("teamsList2")}</li>
