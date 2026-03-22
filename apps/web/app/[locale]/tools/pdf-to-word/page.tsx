@@ -13,6 +13,7 @@ export default function PdfToWordPage() {
   const { title, pageDesc, shortTitle } = useToolCatalog("pdf-to-word");
   const [file, setFile] = useState<File | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [result, setResult] = useState<Blob | null>(null);
   const [error, setError] = useState("");
 
@@ -21,8 +22,9 @@ export default function PdfToWordPage() {
     setProcessing(true);
     setResult(null);
     setError("");
+    setProgress(null);
     try {
-      const blob = await pdfToWord(file);
+      const blob = await pdfToWord(file, (current, total) => setProgress({ current, total }));
       setResult(blob);
       const { useHistoryStore } = await import("@/lib/store");
       useHistoryStore.getState().addItem({
@@ -76,7 +78,9 @@ export default function PdfToWordPage() {
             {processing ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
-                {t("converting")}
+                {progress
+                  ? t("convertingPage", { current: progress.current, total: progress.total })
+                  : t("converting")}
               </>
             ) : (
               <>

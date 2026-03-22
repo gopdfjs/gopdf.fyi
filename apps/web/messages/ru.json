@@ -355,7 +355,8 @@
       "errorConvert": "Не удалось конвертировать. PDF может быть зашифрован или состоять только из изображений.",
       "completeTitle": "Конвертация завершена!",
       "completeSubtitle": "Файл .docx готов к скачиванию",
-      "downloadWord": "Скачать файл Word"
+      "downloadWord": "Скачать файл Word",
+      "convertingPage": "Обработка страницы {current} из {total}..."
     },
     "protect": {
       "passPlaceholder": "Введите пароль",

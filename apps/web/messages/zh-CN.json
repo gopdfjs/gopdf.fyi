@@ -354,7 +354,8 @@
       "errorConvert": "转换失败。PDF 可能已加密或仅为扫描图。",
       "completeTitle": "转换完成！",
       "completeSubtitle": "您的 .docx 已可下载",
-      "downloadWord": "下载 Word 文件"
+      "downloadWord": "下载 Word 文件",
+      "convertingPage": "正在处理第 {current} 页，共 {total} 页..."
     },
     "protect": {
       "passPlaceholder": "输入密码",

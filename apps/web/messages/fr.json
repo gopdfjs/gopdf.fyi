@@ -355,7 +355,8 @@
       "errorConvert": "Échec de la conversion. Le PDF est peut-être chiffré ou constitué uniquement d’images.",
       "completeTitle": "Conversion terminée !",
       "completeSubtitle": "Votre fichier .docx est prêt au téléchargement",
-      "downloadWord": "Télécharger le fichier Word"
+      "downloadWord": "Télécharger le fichier Word",
+      "convertingPage": "Traitement de la page {current} sur {total}..."
     },
     "protect": {
       "passPlaceholder": "Saisir le mot de passe",

@@ -1,12 +1,13 @@
-import { PDFDocument } from "pdf-lib";
-import { readFileAsArrayBuffer } from "../readFile";
+import { PDFDocument } from "@cantoo/pdf-lib";
 
 /**
- * Loads encrypted PDFs with encryption ignored and re-saves (typically viewable without password).
- * pdf-lib `LoadOptions` has no `password` field; it cannot verify the user-supplied password.
+ * Loads an encrypted PDF using the correct password, then re-saves it without encryption.
+ * Throws an error if the password is incorrect.
  */
-export async function unlockPdf(file: File, _password: string): Promise<Uint8Array> {
-  const bytes = await readFileAsArrayBuffer(file);
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+export async function unlockPdf(file: File, password: string): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(await file.arrayBuffer(), {
+    password,
+  });
+  // Re-save without calling .encrypt() — the output is unprotected
   return doc.save();
 }

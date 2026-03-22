@@ -1,0 +1,29 @@
+{
+  "*": {
+    "ToolPages.pdfToWord.convertingPage": "Processing page {current} of {total}..."
+  },
+  "de": {
+    "ToolPages.pdfToWord.convertingPage": "Seite {current} von {total} wird verarbeitet..."
+  },
+  "es": {
+    "ToolPages.pdfToWord.convertingPage": "Procesando página {current} de {total}..."
+  },
+  "fr": {
+    "ToolPages.pdfToWord.convertingPage": "Traitement de la page {current} sur {total}..."
+  },
+  "ja": {
+    "ToolPages.pdfToWord.convertingPage": "ページ {current}/{total} を処理中..."
+  },
+  "ko": {
+    "ToolPages.pdfToWord.convertingPage": "{total}페이지 중 {current}페이지 처리 중..."
+  },
+  "ru": {
+    "ToolPages.pdfToWord.convertingPage": "Обработка страницы {current} из {total}..."
+  },
+  "zh-CN": {
+    "ToolPages.pdfToWord.convertingPage": "正在处理第 {current} 页，共 {total} 页..."
+  },
+  "zh-TW": {
+    "ToolPages.pdfToWord.convertingPage": "正在處理第 {current} 頁，共 {total} 頁..."
+  }
+}

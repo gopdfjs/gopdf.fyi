@@ -355,7 +355,8 @@
       "errorConvert": "Konvertierung fehlgeschlagen. PDF ist möglicherweise verschlüsselt oder nur Bild.",
       "completeTitle": "Konvertierung abgeschlossen!",
       "completeSubtitle": "Ihre .docx-Datei kann heruntergeladen werden",
-      "downloadWord": "Word-Datei herunterladen"
+      "downloadWord": "Word-Datei herunterladen",
+      "convertingPage": "Seite {current} von {total} wird verarbeitet..."
     },
     "protect": {
       "passPlaceholder": "Passwort eingeben",

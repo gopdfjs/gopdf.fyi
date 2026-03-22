@@ -4,30 +4,79 @@ description: Strict workflow for ensuring every new UI string is universally tra
 ---
 
 # Critical Requirement
-When you (the AI Agent) are tasked with adding a new tool, an interface element, a button, or any frontend copy that uses `next-intl` (e.g. `useTranslations`), you are STRICTLY FORBIDDEN from only updating `en-US.json` and/or `zh-CN.json`. 
 
-The web application is tightly localized in a Next.js / Turbopack monorepo. If a single locale dictionary is missing a strictly typed rendering key, Next-Intl will throw a fatal `MISSING_MESSAGE` SSR crash when a foreign user attempts to render the component.
+When adding any frontend copy that uses `next-intl` (e.g. `useTranslations`), you are **STRICTLY FORBIDDEN** from only updating one or two locale files. A single missing key throws a fatal `MISSING_MESSAGE` SSR crash for any foreign user.
 
-# Instructions for Adding Keys
-Whenever you introduce a new translation key, you MUST natively translate and inject it into exactly ALL 11 locale dictionaries located inside `/Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/messages/`:
+The app is localized into exactly **11 locales** in `/Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/messages/`:
 
-1. `de.json` (German)
-2. `en-CA.json` (English - Canada)
-3. `en-GB.json` (English - UK)
-4. `en-US.json` (English - US)
-5. `es.json` (Spanish)
-6. `fr.json` (French)
-7. `ja.json` (Japanese)
-8. `ko.json` (Korean)
-9. `ru.json` (Russian)
-10. `zh-CN.json` (Simplified Chinese)
-11. `zh-TW.json` (Traditional Chinese)
+| File | Language |
+|---|---|
+| `de.json` | German |
+| `en-CA.json` | English – Canada |
+| `en-GB.json` | English – UK |
+| `en-US.json` | English – US |
+| `es.json` | Spanish |
+| `fr.json` | French |
+| `ja.json` | Japanese |
+| `ko.json` | Korean |
+| `ru.json` | Russian |
+| `zh-CN.json` | Simplified Chinese |
+| `zh-TW.json` | Traditional Chinese |
 
-# Best Practice
-Do not try to perform manual string edits on all 11 files using standard replacement chunks, as JSON brackets and trailing commas are extremely brittle. 
+---
 
-**Recommended Workflow:**
-1. Modify the existing translation mappings inside `.agents/skills/i18n-sync/scripts/translate_locales.js`.
-2. Execute the script natively using Node: `node .agents/skills/i18n-sync/scripts/translate_locales.js` to forcefully inject them into `apps/web/messages`.
-3. Alternatively, if you only need English fallbacks structural parity to pass a build, use `node .agents/skills/i18n-sync/scripts/sync_locales.js`.
-4. Execute `pnpm run build` in `apps/web` to guarantee the parity test passes and the keys resolve without SSR exceptions.
+# Workflow: Adding New Keys
+
+## Step 1 — Write a spec file
+
+Create a JSON spec file under `.agents/skills/i18n-sync/specs/<feature-name>.json`.
+
+**Format:** Each top-level key is a locale code (or `"*"` for all locales). Values are objects with **dot-separated key paths** as keys and translated strings as values.
+
+- `"*"` entries are applied to ALL locales as the default/fallback.
+- Locale-specific entries override the `"*"` default for that locale.
+- Key paths may use any depth, e.g. `"ToolPages.pdfToWord.convertingPage"`.
+
+**Example:**
+```json
+{
+  "*": {
+    "ToolPages.myTool.actionLabel": "Process File"
+  },
+  "de": {
+    "ToolPages.myTool.actionLabel": "Datei verarbeiten"
+  },
+  "zh-CN": {
+    "ToolPages.myTool.actionLabel": "处理文件"
+  }
+}
+```
+
+## Step 2 — Run the injection script
+
+```bash
+# // turbo
+node .agents/skills/i18n-sync/scripts/translate_locales.js \
+  .agents/skills/i18n-sync/specs/<feature-name>.json
+```
+
+The script will deeply merge the spec into all 11 locale files and print a summary.
+
+## Step 3 — Verify
+
+```bash
+pnpm tsc --noEmit
+```
+
+Confirm zero type errors. Optionally test by navigating to a non-English locale in the browser.
+
+---
+
+# Script Reference
+
+**`scripts/translate_locales.js`** — General-purpose injection CLI.
+- Args: path to a spec JSON file (see format above)
+- Reads all 11 locale files, deeply merges key paths, writes back atomically
+
+**`scripts/sync_locales.js`** — English-only structural parity tool.
+- Use this when you only need English fallbacks to pass a build check

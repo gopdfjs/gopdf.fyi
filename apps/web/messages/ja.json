@@ -355,7 +355,8 @@
       "errorConvert": "変換に失敗しました。PDF が暗号化されているか、画像のみの可能性があります。",
       "completeTitle": "変換完了！",
       "completeSubtitle": ".docx のダウンロード準備ができました",
-      "downloadWord": "Word ファイルをダウンロード"
+      "downloadWord": "Word ファイルをダウンロード",
+      "convertingPage": "ページ {current}/{total} を処理中..."
     },
     "protect": {
       "passPlaceholder": "パスワードを入力",

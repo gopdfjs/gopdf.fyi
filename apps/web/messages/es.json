@@ -355,7 +355,8 @@
       "errorConvert": "Error al convertir. El PDF puede estar cifrado o ser solo imagen.",
       "completeTitle": "¡Conversión completada!",
       "completeSubtitle": "Tu .docx está listo para descargar",
-      "downloadWord": "Descargar archivo Word"
+      "downloadWord": "Descargar archivo Word",
+      "convertingPage": "Procesando página {current} de {total}..."
     },
     "protect": {
       "passPlaceholder": "Introduce la contraseña",

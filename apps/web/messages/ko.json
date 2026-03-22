@@ -355,7 +355,8 @@
       "errorConvert": "변환에 실패했습니다. PDF가 암호화되었거나 이미지만 있을 수 있습니다.",
       "completeTitle": "변환 완료!",
       "completeSubtitle": ".docx 다운로드 준비됨",
-      "downloadWord": "Word 파일 다운로드"
+      "downloadWord": "Word 파일 다운로드",
+      "convertingPage": "{total}페이지 중 {current}페이지 처리 중..."
     },
     "protect": {
       "passPlaceholder": "암호 입력",

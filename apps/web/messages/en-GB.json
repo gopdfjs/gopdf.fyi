@@ -353,7 +353,8 @@
       "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
       "completeTitle": "Conversion Complete!",
       "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "downloadWord": "Download Word File",
+      "convertingPage": "Processing page {current} of {total}..."
     },
     "protect": {
       "passPlaceholder": "Enter password",
