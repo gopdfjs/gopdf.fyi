@@ -39,7 +39,9 @@ export default function OrganizePage() {
     setPdfBytes(bytes);
   };
 
-  const onDragStart = (i: number) => { 
+  const onDragStart = (e: React.DragEvent, i: number) => {
+    e.dataTransfer.setData("text/plain", i.toString());
+    e.dataTransfer.effectAllowed = "move";
     setDraggedIdx(i); 
   };
 
@@ -50,7 +52,8 @@ export default function OrganizePage() {
 
   const onDrop = (e: React.DragEvent, i: number) => {
     e.preventDefault();
-    if (draggedIdx === null || draggedIdx === i) {
+    const draggedSourceIdx = draggedIdx !== null ? draggedIdx : parseInt(e.dataTransfer.getData("text/plain"), 10);
+    if (draggedSourceIdx === null || isNaN(draggedSourceIdx) || draggedSourceIdx === i) {
       setDraggedIdx(null);
       setDragOverIdx(null);
       return;
@@ -58,7 +61,7 @@ export default function OrganizePage() {
     
     setOrder((prev) => {
       const next = [...prev];
-      const [moved] = next.splice(draggedIdx, 1);
+      const [moved] = next.splice(draggedSourceIdx, 1);
       next.splice(i, 0, moved);
       return next;
     });
@@ -125,7 +128,7 @@ export default function OrganizePage() {
               <div 
                 key={`${pageIdx}-${i}`}
                 draggable
-                onDragStart={() => onDragStart(i)}
+                onDragStart={(e) => onDragStart(e, i)}
                 onDragOver={(e) => onDragOver(e, i)}
                 onDrop={(e) => onDrop(e, i)}
                 onDragEnd={() => { setDraggedIdx(null); setDragOverIdx(null); }}
