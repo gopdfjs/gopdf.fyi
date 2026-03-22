@@ -41,7 +41,8 @@
     "protect": "Protect PDF",
     "unlock": "Unlock PDF",
     "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
+    "headerFooter": "Header & Footer",
+    "extractImages": "Extract Images"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -135,6 +136,11 @@
       "title": "Header & Footer",
       "homeDesc": "Add text to every page",
       "pageDesc": "Add custom text to the top and bottom of every page"
+    },
+    "extractImages": {
+      "title": "Extract Images",
+      "homeDesc": "Extract embedded images from PDF",
+      "pageDesc": "Extract all embedded raster images from your PDF pages with one click"
     }
   },
   "History": {
@@ -415,6 +421,13 @@
       "copy": "Copy",
       "copied": "Copied",
       "downloadTxt": "Download .txt"
+    },
+    "extractImages": {
+      "extracting": "Extracting Images...",
+      "extractAction": "Extract Images",
+      "downloadAll": "Download All Images ({count})",
+      "imageAlt": "Extracted Image {index} from Page {page}",
+      "noImages": "No images found in this PDF."
     }
   }
 }

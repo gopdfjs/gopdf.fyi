@@ -8,7 +8,7 @@ import LanguagePicker from "./LanguagePicker";
 import { ChevronDown, LogOut } from "lucide-react";
 
 const toolGroups = [
-  { groupKey: "convert", tools: [{ slug: "pdf-to-jpg", nameKey: "pdfToJpg" }, { slug: "jpg-to-pdf", nameKey: "jpgToPdf" }, { slug: "pdf-to-word", nameKey: "pdfToWord" }] },
+  { groupKey: "convert", tools: [{ slug: "pdf-to-jpg", nameKey: "pdfToJpg" }, { slug: "jpg-to-pdf", nameKey: "jpgToPdf" }, { slug: "extract-images", nameKey: "extractImages" }, { slug: "pdf-to-word", nameKey: "pdfToWord" }] },
   { groupKey: "optimize", tools: [{ slug: "compress", nameKey: "compress" }, { slug: "merge", nameKey: "merge" }, { slug: "split", nameKey: "split" }, { slug: "organize", nameKey: "organize" }] },
   { groupKey: "edit", tools: [{ slug: "edit", nameKey: "edit" }, { slug: "rotate", nameKey: "rotate" }, { slug: "crop", nameKey: "crop" }, { slug: "watermark", nameKey: "watermark" }, { slug: "header-footer", nameKey: "headerFooter" }, { slug: "page-numbers", nameKey: "pageNumbers" }] },
   { groupKey: "security", tools: [{ slug: "protect", nameKey: "protect" }, { slug: "unlock", nameKey: "unlock" }] },

@@ -5,7 +5,7 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { compressPdf } from "@/lib/tools/compress";
+import { compressPdf, CompressLevel } from "@/lib/tools/compress";
 import { Zap, ShieldCheck, Gauge } from "lucide-react";
 
 export default function CompressPage() {
@@ -24,12 +24,19 @@ export default function CompressPage() {
   const [selectedLevel, setSelectedLevel] = useState("med");
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [progressStep, setProgressStep] = useState("");
 
   const run = async () => {
     if (!file) return;
     setProcessing(true);
+    setProgress(0);
+    setProgressStep("Initializing...");
     try {
-      const bytes = await compressPdf(file);
+      const bytes = await compressPdf(file, selectedLevel as CompressLevel, (p, s) => {
+        setProgress(Math.round(p));
+        setProgressStep(s);
+      });
       setResult(bytes);
       const { useHistoryStore } = await import("@/lib/store");
       useHistoryStore.getState().addItem({
@@ -87,15 +94,23 @@ export default function CompressPage() {
           </div>
 
           <button onClick={run} disabled={processing}
-            className="w-full bg-brand hover:bg-brand-dark disabled:bg-gray-300 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
-            {processing ? (
-              <>
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                {t("compressing")}
-              </>
-            ) : (
-              t("compressAction")
+            className="w-full bg-brand hover:bg-brand-dark disabled:bg-gray-300 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 overflow-hidden relative">
+            {processing && (
+              <div 
+                className="absolute left-0 top-0 bottom-0 bg-white/20 transition-all duration-300 pointer-events-none" 
+                style={{ width: `${progress}%` }} 
+              />
             )}
+            <div className="relative z-10 flex items-center gap-2">
+               {processing ? (
+                 <>
+                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                   {progressStep} ({progress}%)
+                 </>
+               ) : (
+                 t("compressAction")
+               )}
+            </div>
           </button>
         </div>
       )}
