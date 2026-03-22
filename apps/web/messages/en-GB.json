@@ -7,24 +7,24 @@
     "title": "Every PDF Tool Simplified.",
     "subtitle": "Fast, free, and runs entirely in your browser. No uploads, no servers, 100% private.",
     "slogan": "Born for Convenience. Perfected for You.",
-    "noSignup": "No Signup Required",
-    "browserNative": "Browser Native",
-    "openSource": "Open Source",
-    "features": {
-      "privacy": "Privacy You Trust",
-      "speed": "Lightning Fast",
-      "free": "Always Free"
-    },
     "heroTitlePrimary": "Born for Convenience.",
     "heroTitleAccent": "Perfected for You.",
     "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
     "heroPrivacy": "100% private.",
+    "noSignup": "No Signup Required",
+    "browserNative": "Browser Native",
+    "openSource": "Open Source",
     "allPdfTools": "All PDF Tools",
     "footerTagline": "Built for {brand} — Professional, Private, & Free.",
     "footerBrand": "gopdf.fyi",
     "footerPrivacy": "Privacy",
     "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+    "footerOpenSource": "Open Source",
+    "features": {
+      "privacy": "Privacy You Trust",
+      "speed": "Lightning Fast",
+      "free": "Always Free"
+    }
   },
   "Tools": {
     "merge": "Merge PDF",
@@ -35,31 +35,19 @@
     "pageNumbers": "Page Numbers",
     "edit": "Edit PDF",
     "pdfToWord": "PDF to Word",
+    "pdfToJpg": "PDF to JPG",
+    "jpgToPdf": "JPG to PDF",
     "sign": "Sign PDF",
-    "organize": "Organize Pages",
+    "organize": "Organise Pages",
     "rotate": "Rotate PDF",
     "protect": "Protect PDF",
     "unlock": "Unlock PDF",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
     "crop": "Crop PDF",
     "headerFooter": "Header & Footer"
   },
-  "History": {
-    "title": "Recent Activity",
-    "empty": "No recent activity found. Start by using one of the tools above!",
-    "clearAll": "Clear All"
-  },
-  "Navigation": {
-    "allTools": "All Tools",
-    "pricing": "Pricing",
-    "login": "Login",
-    "signup": "Sign Up",
-    "signout": "Sign Out"
-  },
   "NavGroups": {
     "convert": "Convert",
-    "optimize": "Optimize",
+    "optimize": "Optimise",
     "edit": "Edit",
     "security": "Security",
     "sign": "Sign"
@@ -121,9 +109,9 @@
       "pageDesc": "Remove password protection from a PDF file"
     },
     "organize": {
-      "title": "Organize Pages",
+      "title": "Organise Pages",
       "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
+      "pageDesc": "Effortlessly reorder, rotate or delete pages with a visual grid"
     },
     "sign": {
       "title": "Sign PDF",
@@ -151,9 +139,21 @@
       "pageDesc": "Add custom text to the top and bottom of every page"
     }
   },
+  "History": {
+    "title": "Recent Activity",
+    "empty": "No recent activity found. Start by using one of the tools above!",
+    "clearAll": "Clear All"
+  },
   "ToolShell": {
     "backToTools": "Back to Tools",
     "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+  },
+  "Navigation": {
+    "allTools": "All Tools",
+    "pricing": "Pricing",
+    "login": "Login",
+    "signup": "Sign Up",
+    "signout": "Sign Out"
   },
   "AuthLogin": {
     "welcomeBack": "Welcome back",
@@ -195,11 +195,11 @@
     "planPremium": "Premium",
     "planPremiumDesc": "For power users",
     "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
+    "planTeamsDesc": "For organisations",
     "perForever": "/forever",
     "perMo": "/mo",
     "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
+    "billedYear": "Billed {amount}/year",
     "minUsers": "Min. 5 users",
     "mostPopular": "Most Popular",
     "ctaFree": "Get started free",
@@ -261,7 +261,7 @@
       "compressing": "Compressing…",
       "compressAction": "Compress PDF",
       "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
+      "optimized": "Optimised!",
       "downloadCompressed": "Download compressed PDF"
     },
     "split": {
@@ -284,19 +284,16 @@
     },
     "headerFooter": {
       "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
       "headerLabel": "Header text",
       "footerLabel": "Footer text",
       "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
+      "footerPlaceholder": "e.g. Page {pageToken} of {totalToken}",
       "fontSize": "Font size",
-      "color": "Color",
+      "color": "Colour",
       "marginPt": "Margin (pt)",
       "adding": "Adding…",
       "applyAction": "Apply header & footer",
       "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
       "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
     },
     "jpgToPdf": {
@@ -311,7 +308,7 @@
       "pageTile": "Page {n}",
       "endOfFile": "End of file",
       "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
+      "saveOrganized": "Save organised PDF",
       "downloadFinal": "Download Final PDF"
     },
     "pageNumbers": {
@@ -320,13 +317,13 @@
       "startNumber": "Start #",
       "suffix": "Suffix",
       "prefixPlaceholder": "Page ",
+      "color": "Colour",
       "livePreview": "Live Preview",
       "placement": "Placement",
       "addingNumbers": "Adding numbers…",
       "addNumbers": "Add Page Numbers",
       "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "fontSizeValue": "Font Size: {size}"
     },
     "pdfToJpg": {
       "converting": "Converting…",
@@ -373,7 +370,7 @@
       "fontSizeValue": "Font Size: {size}",
       "opacityValue": "Opacity: {percent}%",
       "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
+      "color": "Colour",
       "position": "Position",
       "tileAcross": "Tile watermark across page",
       "adding": "Adding watermark…",

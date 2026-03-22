@@ -1,425 +1,422 @@
 {
   "Metadata": {
-    "title": "GoPDF | 無料でプライベートなオンライン PDF ツール",
-    "description": "プロフェッショナルな PDF ツール（結合、分割、圧縮、OCR、署名）がブラウザで完全に動作します。gopdf.fyi は 100% プライベートです。"
+    "title": "GoPDF | 無料・プライベートなオンライン PDF ツール",
+    "description": "結合、分割、圧縮、OCR、署名などの PDF ツールをすべてブラウザ内で実行。100% プライベート。gopdf.fyi。"
   },
   "HomePage": {
-    "title": "すべての PDF ツールをシンプルに。",
-    "subtitle": "高速で無料、ブラウザで完全に動作します。アップロード不要、サーバー不要、100% プライベート。",
-    "slogan": "利便性のために生まれ、あなたのための完璧。",
+    "title": "PDF 作業を、もっとシンプルに。",
+    "subtitle": "高速・無料、すべてブラウザで完結。アップロード不要、サーバー不要、100% プライベート。",
+    "slogan": "便利のために生まれ、あなたのために磨かれた。",
+    "heroTitlePrimary": "便利のために生まれ、",
+    "heroTitleAccent": "あなたのために磨かれた。",
+    "heroSubtitleBefore": "高速・無料、すべてブラウザで完結。アップロード不要、サーバー不要、",
+    "heroPrivacy": "100% プライベート。",
     "noSignup": "登録不要",
     "browserNative": "ブラウザネイティブ",
     "openSource": "オープンソース",
+    "allPdfTools": "すべての PDF ツール",
+    "footerTagline": "{brand} のために — プロ品質・プライベート・無料。",
+    "footerBrand": "gopdf.fyi",
+    "footerPrivacy": "プライバシー",
+    "footerTerms": "利用規約",
+    "footerOpenSource": "オープンソース",
     "features": {
       "privacy": "信頼できるプライバシー",
-      "speed": "超高速処理",
-      "free": "永久無料"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
-    "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+      "speed": "超高速",
+      "free": "ずっと無料"
+    }
   },
   "Tools": {
-    "merge": "PDF 合併",
+    "merge": "PDF 結合",
     "split": "PDF 分割",
     "compress": "PDF 圧縮",
-    "watermark": "透かし追加",
-    "ocr": "OCR 認識",
-    "pageNumbers": "ページ数設定",
+    "watermark": "PDF 透かし",
+    "ocr": "PDF OCR",
+    "pageNumbers": "ページ番号",
     "edit": "PDF 編集",
-    "pdfToWord": "PDF を Word に変換",
+    "pdfToWord": "PDF を Word に",
+    "pdfToJpg": "PDF を JPG に",
+    "jpgToPdf": "JPG を PDF に",
     "sign": "PDF 署名",
-    "organize": "ページの整理",
+    "organize": "ページ整理",
     "rotate": "PDF 回転",
     "protect": "PDF 保護",
     "unlock": "PDF ロック解除",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
+    "crop": "PDF トリミング",
+    "headerFooter": "ヘッダーとフッター"
+  },
+  "NavGroups": {
+    "convert": "変換",
+    "optimize": "最適化",
+    "edit": "編集",
+    "security": "セキュリティ",
+    "sign": "署名"
+  },
+  "ToolsCatalog": {
+    "ocr": {
+      "title": "PDF OCR",
+      "homeDesc": "スキャン PDF を検索可能に",
+      "pageDesc": "スキャン PDF を検索・選択可能なテキストに変換"
+    },
+    "edit": {
+      "title": "PDF 編集",
+      "homeDesc": "任意のページにテキストを追加",
+      "pageDesc": "ミニマルで強力な PDF エディター"
+    },
+    "merge": {
+      "title": "PDF 結合",
+      "homeDesc": "複数の PDF を 1 つに",
+      "pageDesc": "希望の順序で複数 PDF を 1 つの文書に結合"
+    },
+    "split": {
+      "title": "PDF 分割",
+      "homeDesc": "ページを別ファイルに",
+      "pageDesc": "抽出するページを選ぶか、文書全体を分割"
+    },
+    "compress": {
+      "title": "PDF 圧縮",
+      "homeDesc": "ファイルサイズを削減",
+      "pageDesc": "品質を保ちながら PDF のサイズを削減"
+    },
+    "rotate": {
+      "title": "PDF 回転",
+      "homeDesc": "ページを任意の角度に",
+      "pageDesc": "PDF の全ページを 90°・180°・270° 回転"
+    },
+    "pdfToJpg": {
+      "title": "PDF を JPG に",
+      "homeDesc": "ページを画像に",
+      "pageDesc": "各ページを高品質 JPEG に変換"
+    },
+    "jpgToPdf": {
+      "title": "JPG を PDF に",
+      "homeDesc": "画像を PDF に",
+      "pageDesc": "画像（JPG、PNG）を 1 つの PDF に変換"
+    },
+    "watermark": {
+      "title": "PDF 透かし",
+      "homeDesc": "全ページにテキスト",
+      "pageDesc": "プロ品質のテキストまたは画像の透かしを追加"
+    },
+    "protect": {
+      "title": "PDF 保護",
+      "homeDesc": "パスワードで保護",
+      "pageDesc": "PDF にパスワード保護を追加"
+    },
+    "unlock": {
+      "title": "PDF ロック解除",
+      "homeDesc": "パスワード保護を解除",
+      "pageDesc": "PDF のパスワード保護を解除"
+    },
+    "organize": {
+      "title": "ページ整理",
+      "homeDesc": "並べ替えや削除",
+      "pageDesc": "グリッドビューでページの並べ替え・回転・削除"
+    },
+    "sign": {
+      "title": "PDF 署名",
+      "homeDesc": "手書きまたは入力で署名",
+      "pageDesc": "電子署名を作成し、文書の好きな場所に配置"
+    },
+    "pageNumbers": {
+      "title": "ページ番号",
+      "homeDesc": "PDF にページ番号",
+      "pageDesc": "カスタマイズ可能なページ番号を追加"
+    },
+    "pdfToWord": {
+      "title": "PDF を Word に",
+      "homeDesc": "テキストを .docx で抽出",
+      "pageDesc": "高精度のテキスト抽出で編集可能な Word に変換"
+    },
+    "crop": {
+      "title": "PDF トリミング",
+      "homeDesc": "余白をトリミング",
+      "pageDesc": "PDF ページの余白をトリミング（視覚的クロップ）"
+    },
+    "headerFooter": {
+      "title": "ヘッダーとフッター",
+      "homeDesc": "全ページにテキスト",
+      "pageDesc": "各ページの上下にカスタムテキストを追加"
+    }
   },
   "History": {
     "title": "最近のアクティビティ",
-    "empty": "最近のアクティビティはありません。上のツールから始めてください！",
-    "clearAll": "Clear All"
+    "empty": "最近のアクティビティはありません。上のツールから始めましょう。",
+    "clearAll": "すべてクリア"
+  },
+  "ToolShell": {
+    "backToTools": "ツール一覧へ",
+    "privacyFooter": "100% クライアント側処理 · プライバシーを最優先に"
   },
   "Navigation": {
     "allTools": "すべてのツール",
-    "pricing": "料金プラン",
+    "pricing": "料金",
     "login": "ログイン",
     "signup": "新規登録",
     "signout": "ログアウト"
   },
-  "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
-  },
-  "ToolsCatalog": {
-    "ocr": {
-      "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
-    },
-    "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
-    },
-    "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
-    },
-    "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
-    },
-    "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
-    },
-    "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
-    },
-    "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
-    },
-    "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
-    },
-    "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
-    },
-    "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
-    },
-    "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
-    },
-    "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
-    },
-    "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
-    },
-    "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
-    },
-    "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
-    },
-    "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
-    },
-    "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
-    }
-  },
-  "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
-  },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "おかえりなさい",
+    "subtitle": "アカウントにサインイン",
+    "continueGoogle": "Google で続行",
+    "or": "または",
+    "email": "メール",
+    "password": "パスワード",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "サインイン",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "signUpFree": "無料で登録",
+    "errorRequired": "すべての項目を入力してください。"
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "アカウント作成",
+    "subtitle": "ずっと無料 — クレジットカード不要",
+    "google": "Google で登録",
+    "or": "または",
+    "namePlaceholder": "氏名",
+    "emailPlaceholder": "メール",
+    "passwordPlaceholder": "パスワード",
+    "confirmPlaceholder": "パスワード（確認）",
+    "submit": "アカウント作成",
+    "hasAccount": "すでにアカウントをお持ちですか？",
+    "signIn": "サインイン",
+    "errorRequired": "すべての項目を入力してください。",
+    "errorPasswordMatch": "パスワードが一致しません。"
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
+    "heroTitle": "シンプルで透明な料金",
+    "heroSubtitle": "無料で始め、必要なときにアップグレード。",
+    "monthly": "月額",
+    "annual": "年額",
     "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
-    "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
-    "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
+    "planFree": "無料",
+    "planFreeDesc": "たまに使う方向け",
+    "planPremium": "プレミアム",
+    "planPremiumDesc": "ヘビーユーザー向け",
+    "planTeams": "チーム",
+    "planTeamsDesc": "組織向け",
+    "perForever": "/永久",
+    "perMo": "/月",
+    "perUserMo": "/ユーザー/月",
+    "billedYear": "年額 {amount} 米ドル請求",
+    "minUsers": "最低 5 ユーザー",
+    "mostPopular": "一番人気",
+    "ctaFree": "無料で始める",
+    "ctaTrial": "無料トライアルを開始",
+    "compareTitle": "プラン比較",
+    "tableFeature": "機能",
+    "featAllTools": "すべての PDF ツール",
+    "featFileLimit": "ファイルサイズ上限",
+    "featAds": "広告",
+    "featBatch": "一括処理",
+    "featApi": "API アクセス",
+    "featPriority": "優先サポート",
+    "featTeamMgmt": "チーム管理",
+    "featAdmin": "管理ダッシュボード",
+    "unlimited": "無制限",
     "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "premiumList1": "無料版のすべて",
+    "premiumList2": "ファイルサイズ無制限",
+    "premiumList3": "広告なし",
+    "premiumList4": "一括処理",
+    "premiumList5": "API アクセス",
+    "premiumList6": "優先サポート",
+    "freeList1": "すべての PDF ツール",
+    "freeList2": "ファイルあたり最大 25 MB",
+    "freeList3": "広告表示あり",
+    "teamsList1": "プレミアムのすべて",
+    "teamsList2": "チーム管理",
+    "teamsList3": "管理ダッシュボード",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "専用サポート"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "ページが見つかりません",
+    "homeCta": "ホームへ"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
+    "remove": "削除",
+    "clear": "クリア",
+    "download": "ダウンロード",
+    "quality": "品質",
+    "processing": "処理中…",
+    "pageDiagram": "ページ",
     "mm": "mm"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "複数の PDF をドロップ",
+      "mergingCount": "{count} 件の PDF を結合中…",
+      "mergeCount": "{count} 件の PDF を結合",
+      "downloadMerged": "結合した PDF をダウンロード"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "最大圧縮",
+      "levelHighDesc": "画質は下がるが高圧縮",
+      "levelMedTitle": "おすすめ",
+      "levelMedDesc": "画質と圧縮のバランス",
+      "levelLowTitle": "軽い圧縮",
+      "levelLowDesc": "高画質、圧縮は控えめ",
+      "compressing": "圧縮中…",
+      "compressAction": "PDF を圧縮",
+      "reducedBy": "{percent}% 削減",
+      "optimized": "最適化しました！",
+      "downloadCompressed": "圧縮 PDF をダウンロード"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "各ページを個別に抽出",
+      "modeRanges": "選択したページを抽出",
+      "downloadSeparatePdfs": "{count} 個の別 PDF をダウンロード",
+      "extractPagesOnePdf": "{count} ページを 1 つの PDF に",
+      "successReady": "完了！ファイルの準備ができました。"
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "各辺から削る余白を mm で入力",
+      "top": "上",
+      "left": "左",
+      "right": "右",
+      "bottom": "下",
+      "cropBoxNote": "視覚的なクロップ（CropBox）です。非表示の内容はクロップ解除で復元できます。",
+      "cropping": "トリミング中…",
+      "cropAction": "PDF をトリミング",
+      "downloadCropped": "トリミング後の PDF をダウンロード"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "{pageToken} と {totalToken} をトークンとして使用",
+      "headerLabel": "ヘッダーテキスト",
+      "footerLabel": "フッターテキスト",
+      "headerPlaceholder": "例：私の文書",
+      "footerPlaceholder": "例：{pageToken} / {totalToken} ページ",
+      "fontSize": "フォントサイズ",
+      "color": "色",
+      "marginPt": "余白（pt）",
+      "adding": "追加中…",
+      "applyAction": "ヘッダーとフッターを適用",
+      "downloadPdf": "PDF をダウンロード",
+      "defaultFooterForPdf": "{pageToken} / {totalToken} ページ"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "JPG または PNG 画像",
+      "converting": "変換中…",
+      "createPdfImages": "{count, plural, other {# 枚の画像から PDF を作成}}",
+      "downloadPdf": "PDF をダウンロード"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "残り {count} ページ",
+      "dragReorder": "タイルをドラッグして並べ替え",
+      "pageTile": "{n} ページ目",
+      "endOfFile": "ファイルの終わり",
+      "applyingChanges": "変更を適用中…",
+      "saveOrganized": "整理した PDF を保存",
+      "downloadFinal": "最終 PDF をダウンロード"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
-      "startNumber": "Start #",
-      "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "appearance": "外観",
+      "prefix": "接頭辞",
+      "startNumber": "開始番号",
+      "suffix": "接尾辞",
+      "prefixPlaceholder": "ページ ",
+      "color": "色",
+      "livePreview": "ライブプレビュー",
+      "placement": "配置",
+      "addingNumbers": "ページ番号を追加中…",
+      "addNumbers": "ページ番号を追加",
+      "downloadNumbered": "番号付き PDF をダウンロード",
+      "fontSizeValue": "フォントサイズ：{size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "変換中…",
+      "convertJpg": "JPG に変換",
+      "downloadAllImages": "すべての画像（{count} 枚）をダウンロード",
+      "pageAlt": "{page} ページ目"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "テキストベースの抽出",
+      "infoBody": "このツールはテキストの抽出と基本的な配置・改ページの維持に重点を置きます。複雑な書式、画像、選択できないテキストは Word に保持されない場合があります。",
+      "converting": "Word に変換中…",
+      "convertAction": "Word に変換",
+      "errorConvert": "変換に失敗しました。PDF が暗号化されているか、画像のみの可能性があります。",
+      "completeTitle": "変換完了！",
+      "completeSubtitle": ".docx のダウンロード準備ができました",
+      "downloadWord": "Word ファイルをダウンロード"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "パスワードを入力",
+      "confirmPassPlaceholder": "パスワードを確認",
+      "mismatch": "パスワードが一致しません",
+      "protecting": "保護中…",
+      "protectAction": "PDF を保護",
+      "downloadProtected": "保護された PDF をダウンロード"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "回転中…",
+      "rotateDegrees": "{degrees}° 回転",
+      "downloadRotated": "回転後の PDF をダウンロード"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "PDF のパスワードを入力",
+      "errorWrong": "パスワードが違うか、ファイルが暗号化されていません。",
+      "unlocking": "ロック解除中…",
+      "removePasswordAction": "パスワードを削除",
+      "downloadUnlocked": "ロック解除後の PDF をダウンロード"
     },
     "watermark": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
-      "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tabText": "テキスト",
+      "tabImage": "画像",
+      "labelWatermarkText": "透かしテキスト",
+      "labelWatermarkImage": "透かし画像",
+      "uploadPngJpg": "PNG または JPG をアップロード",
+      "fontSizeValue": "フォントサイズ：{size}",
+      "opacityValue": "不透明度：{percent}%",
+      "rotationValue": "回転：{degrees}°",
+      "color": "色",
+      "position": "位置",
+      "tileAcross": "ページ全体にタイル状の透かし",
+      "adding": "透かしを追加中…",
+      "addWatermark": "透かしを追加",
+      "downloadWatermarked": "透かし付き PDF をダウンロード"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "手書き署名",
+      "typeSig": "入力署名",
+      "namePlaceholder": "お名前を入力…",
+      "hintDraw": "上に署名を描いてください",
+      "hintType": "筆記体風フォントが自動で適用されます",
+      "back": "戻る",
+      "confirmSig": "署名を確定",
+      "pageOf": "{total} ページ中 {current} ページ目",
+      "redraw": "署名を描き直す",
+      "dragPosition": "署名をドラッグして位置を調整",
+      "applyingSig": "署名を適用中…",
+      "finalizeSave": "確定して保存",
+      "downloadNow": "今すぐダウンロード"
     },
     "edit": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabText": "テキスト",
+      "tabImage": "画像",
+      "sizeLabel": "サイズ",
+      "pageOf": "{total} ページ中 {current} ページ目",
+      "discard": "破棄",
+      "clickInsertText": "クリックしてテキストを挿入",
+      "clickAttachImage": "クリックして画像を貼り付け",
+      "typeTextPlaceholder": "テキストを入力…",
+      "elementsOnPage": "このページの要素",
+      "imageEntry": "画像：{name}",
+      "savingChanges": "保存中…",
+      "saveEdited": "編集した PDF を保存",
+      "downloadNow": "今すぐダウンロード"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "仕組み",
+      "howBody": "スキャン文書から OCR でテキストを検出します。処理はブラウザ内の Tesseract.js で行われ、サーバーにアップロードされません。",
+      "ocrFailed": "OCR に失敗しました。有効な PDF か確認してください。",
+      "processingPercent": "処理中 {progress}%",
+      "startOcr": "OCR を開始",
+      "extractedText": "抽出したテキスト",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "downloadTxt": ".txt をダウンロード"
     }
   }
 }

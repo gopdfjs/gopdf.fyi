@@ -1,425 +1,422 @@
 {
   "Metadata": {
-    "title": "GoPDF | 免费私密的在线 PDF 工具",
-    "description": "专业的 PDF 工具（合并、拆分、压缩、OCR、签名），完全在您的浏览器中运行。gopdf.fyi 100% 私密。"
+    "title": "GoPDF | 免费私人在线 PDF 工具",
+    "description": "专业 PDF 工具（合并、拆分、压缩、OCR、签名）完全在浏览器中运行。100% 私密，访问 gopdf.fyi。"
   },
   "HomePage": {
-    "title": "每一个 PDF 工具都变得简单。",
-    "subtitle": "快速、免费，完全在浏览器中运行。无需上传，无需服务器，100% 私密。",
-    "slogan": "为便捷而生，为你而精。",
+    "title": "让每一种 PDF 操作更简单。",
+    "subtitle": "快速、免费，完全在浏览器中运行。无需上传、无服务器，100% 私密。",
+    "slogan": "为便捷而生，为你而完善。",
+    "heroTitlePrimary": "为便捷而生。",
+    "heroTitleAccent": "为你而完善。",
+    "heroSubtitleBefore": "快速、免费，完全在浏览器中运行。无需上传、无服务器，",
+    "heroPrivacy": "100% 私密。",
     "noSignup": "无需注册",
     "browserNative": "浏览器原生",
     "openSource": "开源",
+    "allPdfTools": "全部 PDF 工具",
+    "footerTagline": "为 {brand} 打造 — 专业、私密且免费。",
+    "footerBrand": "gopdf.fyi",
+    "footerPrivacy": "隐私",
+    "footerTerms": "条款",
+    "footerOpenSource": "开源",
     "features": {
       "privacy": "值得信赖的隐私",
       "speed": "极速处理",
-      "free": "永久免费"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
-    "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+      "free": "始终免费"
+    }
   },
   "Tools": {
     "merge": "合并 PDF",
     "split": "拆分 PDF",
     "compress": "压缩 PDF",
-    "watermark": "水印 PDF",
-    "ocr": "OCR 识别",
-    "pageNumbers": "页码设置",
+    "watermark": "PDF 水印",
+    "ocr": "PDF 文字识别",
+    "pageNumbers": "页码",
     "edit": "编辑 PDF",
     "pdfToWord": "PDF 转 Word",
-    "sign": "签名 PDF",
-    "organize": "管理页面",
+    "pdfToJpg": "PDF 转 JPG",
+    "jpgToPdf": "JPG 转 PDF",
+    "sign": "签署 PDF",
+    "organize": "整理页面",
     "rotate": "旋转 PDF",
-    "protect": "加密 PDF",
-    "unlock": "解密 PDF",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
+    "protect": "保护 PDF",
+    "unlock": "解除 PDF 密码",
+    "crop": "裁剪 PDF",
+    "headerFooter": "页眉与页脚"
+  },
+  "NavGroups": {
+    "convert": "转换",
+    "optimize": "优化",
+    "edit": "编辑",
+    "security": "安全",
+    "sign": "签署"
+  },
+  "ToolsCatalog": {
+    "ocr": {
+      "title": "PDF 文字识别",
+      "homeDesc": "让扫描版 PDF 可搜索",
+      "pageDesc": "将扫描版 PDF 转为可搜索、可选中的文字"
+    },
+    "edit": {
+      "title": "编辑 PDF",
+      "homeDesc": "在任意页面添加文字",
+      "pageDesc": "简洁而强大的 PDF 文档编辑器"
+    },
+    "merge": {
+      "title": "合并 PDF",
+      "homeDesc": "将多个 PDF 合并为一个",
+      "pageDesc": "按您需要的顺序将多个 PDF 合并为一个文档"
+    },
+    "split": {
+      "title": "拆分 PDF",
+      "homeDesc": "将页面拆成多个文件",
+      "pageDesc": "选择要提取的页面，或拆分整个文档"
+    },
+    "compress": {
+      "title": "压缩 PDF",
+      "homeDesc": "减小文件体积",
+      "pageDesc": "在尽量保持质量的前提下减小 PDF 体积"
+    },
+    "rotate": {
+      "title": "旋转 PDF",
+      "homeDesc": "按任意角度旋转页面",
+      "pageDesc": "将 PDF 全部页面旋转 90°、180° 或 270°"
+    },
+    "pdfToJpg": {
+      "title": "PDF 转 JPG",
+      "homeDesc": "将页面转为图片",
+      "pageDesc": "将每一页转为高质量 JPEG 图片"
+    },
+    "jpgToPdf": {
+      "title": "JPG 转 PDF",
+      "homeDesc": "将图片转为 PDF",
+      "pageDesc": "将图片（JPG、PNG）合并为单个 PDF 文件"
+    },
+    "watermark": {
+      "title": "PDF 水印",
+      "homeDesc": "在每页加盖文字",
+      "pageDesc": "为 PDF 添加专业的文字或图片水印"
+    },
+    "protect": {
+      "title": "保护 PDF",
+      "homeDesc": "添加密码保护",
+      "pageDesc": "为 PDF 文件设置密码保护"
+    },
+    "unlock": {
+      "title": "解除 PDF 密码",
+      "homeDesc": "移除密码保护",
+      "pageDesc": "移除 PDF 文件的密码保护"
+    },
+    "organize": {
+      "title": "整理页面",
+      "homeDesc": "重排或删除页面",
+      "pageDesc": "在可视化网格中轻松重排、旋转或删除页面"
+    },
+    "sign": {
+      "title": "签署 PDF",
+      "homeDesc": "手写或键入签名",
+      "pageDesc": "创建电子签名并放置在文档任意位置"
+    },
+    "pageNumbers": {
+      "title": "添加页码",
+      "homeDesc": "为 PDF 添加页码",
+      "pageDesc": "为 PDF 添加可自定义的页码"
+    },
+    "pdfToWord": {
+      "title": "PDF 转 Word",
+      "homeDesc": "提取文字为 .docx",
+      "pageDesc": "高精度提取文字，将 PDF 转为可编辑的 Word 文档"
+    },
+    "crop": {
+      "title": "裁剪 PDF",
+      "homeDesc": "裁切页边距",
+      "pageDesc": "裁切 PDF 页面边距（可视化裁剪）"
+    },
+    "headerFooter": {
+      "title": "页眉与页脚",
+      "homeDesc": "在每页添加文字",
+      "pageDesc": "在每页顶部和底部添加自定义文字"
+    }
   },
   "History": {
     "title": "最近活动",
-    "empty": "暂无最近活动。从上方尝试使用一个工具吧！",
-    "clearAll": "Clear All"
+    "empty": "暂无最近活动。先从上方选择一个工具开始使用吧！",
+    "clearAll": "全部清除"
+  },
+  "ToolShell": {
+    "backToTools": "返回工具",
+    "privacyFooter": "100% 本地处理 · 您的隐私是我们的首要考量"
   },
   "Navigation": {
-    "allTools": "所有工具",
+    "allTools": "全部工具",
     "pricing": "价格",
     "login": "登录",
     "signup": "注册",
     "signout": "退出登录"
   },
-  "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
-  },
-  "ToolsCatalog": {
-    "ocr": {
-      "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
-    },
-    "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
-    },
-    "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
-    },
-    "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
-    },
-    "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
-    },
-    "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
-    },
-    "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
-    },
-    "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
-    },
-    "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
-    },
-    "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
-    },
-    "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
-    },
-    "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
-    },
-    "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
-    },
-    "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
-    },
-    "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
-    },
-    "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
-    },
-    "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
-    }
-  },
-  "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
-  },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "欢迎回来",
+    "subtitle": "登录您的账户",
+    "continueGoogle": "使用 Google 继续",
+    "or": "或",
+    "email": "邮箱",
+    "password": "密码",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "登录",
+    "noAccount": "还没有账户？",
+    "signUpFree": "免费注册",
+    "errorRequired": "请填写所有字段。"
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "创建账户",
+    "subtitle": "永久免费 — 无需信用卡",
+    "google": "使用 Google 注册",
+    "or": "或",
+    "namePlaceholder": "姓名",
+    "emailPlaceholder": "邮箱",
+    "passwordPlaceholder": "密码",
+    "confirmPlaceholder": "确认密码",
+    "submit": "创建账户",
+    "hasAccount": "已有账户？",
+    "signIn": "登录",
+    "errorRequired": "请填写所有字段。",
+    "errorPasswordMatch": "两次输入的密码不一致。"
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
+    "heroTitle": "简单透明的定价",
+    "heroSubtitle": "免费开始，需要时再升级。",
+    "monthly": "按月",
+    "annual": "按年",
     "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
-    "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
-    "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
+    "planFree": "免费",
+    "planFreeDesc": "偶尔使用",
+    "planPremium": "高级版",
+    "planPremiumDesc": "重度用户",
+    "planTeams": "团队版",
+    "planTeamsDesc": "适合组织",
+    "perForever": "/永久",
+    "perMo": "/月",
+    "perUserMo": "/人/月",
+    "billedYear": "按年计费 {amount} 美元",
+    "minUsers": "至少 5 位用户",
+    "mostPopular": "最受欢迎",
+    "ctaFree": "免费开始",
+    "ctaTrial": "开始免费试用",
+    "compareTitle": "方案对比",
+    "tableFeature": "功能",
+    "featAllTools": "全部 PDF 工具",
+    "featFileLimit": "单文件大小限制",
+    "featAds": "广告",
+    "featBatch": "批量处理",
+    "featApi": "API 访问",
+    "featPriority": "优先支持",
+    "featTeamMgmt": "团队管理",
+    "featAdmin": "管理后台",
+    "unlimited": "无限制",
     "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "premiumList1": "包含免费版全部功能",
+    "premiumList2": "无单文件大小限制",
+    "premiumList3": "无广告",
+    "premiumList4": "批量处理",
+    "premiumList5": "API 访问",
+    "premiumList6": "优先支持",
+    "freeList1": "全部 PDF 工具",
+    "freeList2": "单文件最高 25 MB",
+    "freeList3": "显示广告",
+    "teamsList1": "包含高级版全部功能",
+    "teamsList2": "团队管理",
+    "teamsList3": "管理后台",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "专属支持"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "页面未找到",
+    "homeCta": "返回首页"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
-    "mm": "mm"
+    "remove": "移除",
+    "clear": "清空",
+    "download": "下载",
+    "quality": "质量",
+    "processing": "处理中…",
+    "pageDiagram": "页面",
+    "mm": "毫米"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "拖入多个 PDF 文件",
+      "mergingCount": "正在合并 {count} 个 PDF…",
+      "mergeCount": "合并 {count} 个 PDF",
+      "downloadMerged": "下载合并后的 PDF"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "极限压缩",
+      "levelHighDesc": "画质较低，压缩率高",
+      "levelMedTitle": "推荐",
+      "levelMedDesc": "画质与压缩平衡较好",
+      "levelLowTitle": "轻度压缩",
+      "levelLowDesc": "画质高，压缩较少",
+      "compressing": "正在压缩…",
+      "compressAction": "压缩 PDF",
+      "reducedBy": "已减小 {percent}%",
+      "optimized": "已优化！",
+      "downloadCompressed": "下载压缩后的 PDF"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "每页单独导出",
+      "modeRanges": "导出所选页面",
+      "downloadSeparatePdfs": "下载 {count} 个独立 PDF",
+      "extractPagesOnePdf": "将 {count} 页合并为一个 PDF",
+      "successReady": "完成！文件已就绪。"
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "输入要从各边裁掉的边距（单位：毫米）",
+      "top": "上",
+      "left": "左",
+      "right": "右",
+      "bottom": "下",
+      "cropBoxNote": "这是可视化裁剪（CropBox）。被隐藏的内容在移除裁剪后仍可恢复。",
+      "cropping": "正在裁剪…",
+      "cropAction": "裁剪 PDF",
+      "downloadCropped": "下载裁剪后的 PDF"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "使用 {pageToken} 与 {totalToken} 作为占位符",
+      "headerLabel": "页眉文字",
+      "footerLabel": "页脚文字",
+      "headerPlaceholder": "例如：我的文档",
+      "footerPlaceholder": "例如：第 {pageToken} 页，共 {totalToken} 页",
+      "fontSize": "字号",
+      "color": "颜色",
+      "marginPt": "边距（pt）",
+      "adding": "正在添加…",
+      "applyAction": "应用页眉与页脚",
+      "downloadPdf": "下载 PDF",
+      "defaultFooterForPdf": "第 {pageToken} 页，共 {totalToken} 页"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "JPG 或 PNG 图片",
+      "converting": "正在转换…",
+      "createPdfImages": "{count, plural, other {从 # 张图片创建 PDF}}",
+      "downloadPdf": "下载 PDF"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "剩余 {count} 页",
+      "dragReorder": "拖动缩略图以调整页面顺序",
+      "pageTile": "第 {n} 页",
+      "endOfFile": "文件末尾",
+      "applyingChanges": "正在应用更改…",
+      "saveOrganized": "保存整理后的 PDF",
+      "downloadFinal": "下载最终 PDF"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
-      "startNumber": "Start #",
-      "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "appearance": "外观",
+      "prefix": "前缀",
+      "startNumber": "起始编号",
+      "suffix": "后缀",
+      "prefixPlaceholder": "第 ",
+      "color": "颜色",
+      "livePreview": "实时预览",
+      "placement": "位置",
+      "addingNumbers": "正在添加页码…",
+      "addNumbers": "添加页码",
+      "downloadNumbered": "下载已加页码的 PDF",
+      "fontSizeValue": "字号：{size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "正在转换…",
+      "convertJpg": "转换为 JPG",
+      "downloadAllImages": "下载全部 {count} 张图片",
+      "pageAlt": "第 {page} 页"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "基于文字的提取",
+      "infoBody": "本工具侧重提取文字内容并尽量保持基本对齐与分页。复杂排版、图片以及不可选中的文字可能无法完整保留到 Word 中。",
+      "converting": "正在转换为 Word…",
+      "convertAction": "转换为 Word",
+      "errorConvert": "转换失败。PDF 可能已加密或仅为扫描图。",
+      "completeTitle": "转换完成！",
+      "completeSubtitle": "您的 .docx 已可下载",
+      "downloadWord": "下载 Word 文件"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "输入密码",
+      "confirmPassPlaceholder": "确认密码",
+      "mismatch": "两次密码不一致",
+      "protecting": "正在保护…",
+      "protectAction": "保护 PDF",
+      "downloadProtected": "下载受保护的 PDF"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "正在旋转…",
+      "rotateDegrees": "旋转 {degrees}°",
+      "downloadRotated": "下载旋转后的 PDF"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "输入 PDF 密码",
+      "errorWrong": "密码错误或文件未加密。",
+      "unlocking": "正在解锁…",
+      "removePasswordAction": "移除密码",
+      "downloadUnlocked": "下载解锁后的 PDF"
     },
     "watermark": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
-      "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tabText": "文字",
+      "tabImage": "图片",
+      "labelWatermarkText": "水印文字",
+      "labelWatermarkImage": "水印图片",
+      "uploadPngJpg": "上传 PNG 或 JPG",
+      "fontSizeValue": "字号：{size}",
+      "opacityValue": "不透明度：{percent}%",
+      "rotationValue": "旋转：{degrees}°",
+      "color": "颜色",
+      "position": "位置",
+      "tileAcross": "平铺水印铺满页面",
+      "adding": "正在添加水印…",
+      "addWatermark": "添加水印",
+      "downloadWatermarked": "下载带水印的 PDF"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "手写签名",
+      "typeSig": "键入签名",
+      "namePlaceholder": "在此输入您的姓名…",
+      "hintDraw": "在上方区域手写签名",
+      "hintType": "将自动应用手写风格字体",
+      "back": "返回",
+      "confirmSig": "确认签名",
+      "pageOf": "第 {current} 页，共 {total} 页",
+      "redraw": "重新签名",
+      "dragPosition": "拖动签名到合适位置",
+      "applyingSig": "正在应用签名…",
+      "finalizeSave": "完成并保存",
+      "downloadNow": "立即下载"
     },
     "edit": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabText": "文字",
+      "tabImage": "图片",
+      "sizeLabel": "大小",
+      "pageOf": "第 {current} 页，共 {total} 页",
+      "discard": "放弃",
+      "clickInsertText": "点击任意位置插入文字",
+      "clickAttachImage": "点击任意位置插入图片",
+      "typeTextPlaceholder": "输入文字…",
+      "elementsOnPage": "本页元素",
+      "imageEntry": "图片：{name}",
+      "savingChanges": "正在保存…",
+      "saveEdited": "保存编辑后的 PDF",
+      "downloadNow": "立即下载"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "工作原理",
+      "howBody": "我们使用光学字符识别（OCR）从扫描文档中识别文字。全过程在您的浏览器中通过 Tesseract.js 完成，不会上传到任何服务器。",
+      "ocrFailed": "OCR 失败。请确认文件为有效 PDF。",
+      "processingPercent": "处理中 {progress}%",
+      "startOcr": "开始识别",
+      "extractedText": "识别出的文字",
+      "copy": "复制",
+      "copied": "已复制",
+      "downloadTxt": "下载 .txt"
     }
   }
 }

@@ -7,24 +7,24 @@
     "title": "Every PDF Tool Simplified.",
     "subtitle": "Fast, free, and runs entirely in your browser. No uploads, no servers, 100% private.",
     "slogan": "Born for Convenience. Perfected for You.",
-    "noSignup": "No Signup Required",
-    "browserNative": "Browser Native",
-    "openSource": "Open Source",
-    "features": {
-      "privacy": "Privacy You Trust",
-      "speed": "Lightning Fast",
-      "free": "Always Free"
-    },
     "heroTitlePrimary": "Born for Convenience.",
     "heroTitleAccent": "Perfected for You.",
     "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
     "heroPrivacy": "100% private.",
+    "noSignup": "No Signup Required",
+    "browserNative": "Browser Native",
+    "openSource": "Open Source",
     "allPdfTools": "All PDF Tools",
     "footerTagline": "Built for {brand} — Professional, Private, & Free.",
     "footerBrand": "gopdf.fyi",
     "footerPrivacy": "Privacy",
     "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+    "footerOpenSource": "Open Source",
+    "features": {
+      "privacy": "Privacy You Trust",
+      "speed": "Lightning Fast",
+      "free": "Always Free"
+    }
   },
   "Tools": {
     "merge": "Merge PDF",
@@ -35,27 +35,15 @@
     "pageNumbers": "Page Numbers",
     "edit": "Edit PDF",
     "pdfToWord": "PDF to Word",
+    "pdfToJpg": "PDF to JPG",
+    "jpgToPdf": "JPG to PDF",
     "sign": "Sign PDF",
     "organize": "Organize Pages",
     "rotate": "Rotate PDF",
     "protect": "Protect PDF",
     "unlock": "Unlock PDF",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
     "crop": "Crop PDF",
     "headerFooter": "Header & Footer"
-  },
-  "History": {
-    "title": "Recent Activity",
-    "empty": "No recent activity found. Start by using one of the tools above!",
-    "clearAll": "Clear All"
-  },
-  "Navigation": {
-    "allTools": "All Tools",
-    "pricing": "Pricing",
-    "login": "Login",
-    "signup": "Sign Up",
-    "signout": "Sign Out"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -151,9 +139,21 @@
       "pageDesc": "Add custom text to the top and bottom of every page"
     }
   },
+  "History": {
+    "title": "Recent Activity",
+    "empty": "No recent activity found. Start by using one of the tools above!",
+    "clearAll": "Clear All"
+  },
   "ToolShell": {
     "backToTools": "Back to Tools",
     "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+  },
+  "Navigation": {
+    "allTools": "All Tools",
+    "pricing": "Pricing",
+    "login": "Login",
+    "signup": "Sign Up",
+    "signout": "Sign Out"
   },
   "AuthLogin": {
     "welcomeBack": "Welcome back",
@@ -199,7 +199,7 @@
     "perForever": "/forever",
     "perMo": "/mo",
     "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
+    "billedYear": "Billed {amount}/year",
     "minUsers": "Min. 5 users",
     "mostPopular": "Most Popular",
     "ctaFree": "Get started free",
@@ -284,19 +284,16 @@
     },
     "headerFooter": {
       "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
       "headerLabel": "Header text",
       "footerLabel": "Footer text",
       "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
+      "footerPlaceholder": "e.g. Page {pageToken} of {totalToken}",
       "fontSize": "Font size",
       "color": "Color",
       "marginPt": "Margin (pt)",
       "adding": "Adding…",
       "applyAction": "Apply header & footer",
       "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
       "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
     },
     "jpgToPdf": {
@@ -320,13 +317,13 @@
       "startNumber": "Start #",
       "suffix": "Suffix",
       "prefixPlaceholder": "Page ",
+      "color": "Color",
       "livePreview": "Live Preview",
       "placement": "Placement",
       "addingNumbers": "Adding numbers…",
       "addNumbers": "Add Page Numbers",
       "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "fontSizeValue": "Font Size: {size}"
     },
     "pdfToJpg": {
       "converting": "Converting…",

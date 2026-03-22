@@ -1,30 +1,30 @@
 {
   "Metadata": {
-    "title": "GoPDF | Бесплатные и конфиденциальные онлайн-инструменты PDF",
-    "description": "Профессиональные инструменты PDF (объединение, разделение, сжатие, OCR, подпись), которые работают полностью в вашем браузере. 100% конфиденциально на gopdf.fyi."
+    "title": "GoPDF | Бесплатные и приватные онлайн-инструменты для PDF",
+    "description": "Профессиональные инструменты для PDF (объединение, разделение, сжатие, OCR, подпись) полностью в браузере. 100% приватно на gopdf.fyi."
   },
   "HomePage": {
-    "title": "Все инструменты PDF упрощены.",
-    "subtitle": "Быстро, бесплатно и работает полностью в вашем браузере. Никаких загрузок, никаких серверов, 100% конфиденциально.",
-    "slogan": "Рожден для удобства. Совершенен для вас.",
+    "title": "Каждый инструмент для PDF — проще.",
+    "subtitle": "Быстро, бесплатно и полностью в браузере. Без загрузок на серверы, 100% приватно.",
+    "slogan": "Создано для удобства. Доведено для вас.",
+    "heroTitlePrimary": "Создано для удобства.",
+    "heroTitleAccent": "Доведено для вас.",
+    "heroSubtitleBefore": "Быстро, бесплатно и полностью в браузере. Без загрузок на серверы,",
+    "heroPrivacy": "100% приватно.",
     "noSignup": "Регистрация не требуется",
-    "browserNative": "Работает в браузере",
+    "browserNative": "Нативно в браузере",
     "openSource": "Открытый исходный код",
-    "features": {
-      "privacy": "Надежная конфиденциальность",
-      "speed": "Молниеносная обработка",
-      "free": "Всегда бесплатно"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
+    "allPdfTools": "Все инструменты PDF",
+    "footerTagline": "Сделано для {brand} — профессионально, приватно и бесплатно.",
     "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+    "footerPrivacy": "Конфиденциальность",
+    "footerTerms": "Условия",
+    "footerOpenSource": "Открытый исходный код",
+    "features": {
+      "privacy": "Конфиденциальность, которой можно доверять",
+      "speed": "Молниеносно",
+      "free": "Всегда бесплатно"
+    }
   },
   "Tools": {
     "merge": "Объединить PDF",
@@ -35,391 +35,388 @@
     "pageNumbers": "Номера страниц",
     "edit": "Редактировать PDF",
     "pdfToWord": "PDF в Word",
+    "pdfToJpg": "PDF в JPG",
+    "jpgToPdf": "JPG в PDF",
     "sign": "Подписать PDF",
-    "organize": "Организовать страницы",
+    "organize": "Упорядочить страницы",
     "rotate": "Повернуть PDF",
     "protect": "Защитить PDF",
-    "unlock": "Разблокировать PDF",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
-  },
-  "History": {
-    "title": "Последние действия",
-    "empty": "Последних действий не найдено. Начните с использования одного из инструментов выше!",
-    "clearAll": "Clear All"
-  },
-  "Navigation": {
-    "allTools": "Все инструменты",
-    "pricing": "Цены",
-    "login": "Войти",
-    "signup": "Регистрация",
-    "signout": "Выйти"
+    "unlock": "Снять защиту PDF",
+    "crop": "Обрезать PDF",
+    "headerFooter": "Колонтитулы"
   },
   "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
+    "convert": "Конвертация",
+    "optimize": "Оптимизация",
+    "edit": "Правка",
+    "security": "Безопасность",
+    "sign": "Подпись"
   },
   "ToolsCatalog": {
     "ocr": {
       "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
+      "homeDesc": "Сделайте отсканированные PDF доступными для поиска",
+      "pageDesc": "Превратите отсканированные PDF в текст, который можно искать и выделять"
     },
     "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
+      "title": "Редактировать PDF",
+      "homeDesc": "Добавьте текст на любую страницу",
+      "pageDesc": "Минималистичный, но мощный редактор PDF"
     },
     "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
+      "title": "Объединить PDF",
+      "homeDesc": "Соберите PDF в один файл",
+      "pageDesc": "Объедините несколько PDF в один документ в нужном порядке"
     },
     "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
+      "title": "Разделить PDF",
+      "homeDesc": "Разбейте страницы по файлам",
+      "pageDesc": "Выберите страницы для извлечения или разделите весь документ"
     },
     "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
+      "title": "Сжать PDF",
+      "homeDesc": "Уменьшите размер файла",
+      "pageDesc": "Уменьшите размер PDF, сохраняя качество"
     },
     "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
+      "title": "Повернуть PDF",
+      "homeDesc": "Поверните страницы на любой угол",
+      "pageDesc": "Поверните все страницы PDF на 90°, 180° или 270°"
     },
     "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
+      "title": "PDF в JPG",
+      "homeDesc": "Страницы в изображения",
+      "pageDesc": "Каждая страница PDF — в качественное изображение JPEG"
     },
     "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
+      "title": "JPG в PDF",
+      "homeDesc": "Изображения в один PDF",
+      "pageDesc": "Превратите изображения (JPG, PNG) в один файл PDF"
     },
     "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
+      "title": "Водяной знак PDF",
+      "homeDesc": "Текст на каждой странице",
+      "pageDesc": "Добавьте текстовый или графический водяной знак"
     },
     "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
+      "title": "Защитить PDF",
+      "homeDesc": "Парольная защита",
+      "pageDesc": "Защитите PDF паролем"
     },
     "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
+      "title": "Снять защиту PDF",
+      "homeDesc": "Убрать пароль",
+      "pageDesc": "Снимите парольную защиту с PDF"
     },
     "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
+      "title": "Упорядочить страницы",
+      "homeDesc": "Переставить или удалить страницы",
+      "pageDesc": "Легко меняйте порядок, поворачивайте или удаляйте страницы в сетке"
     },
     "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
+      "title": "Подписать PDF",
+      "homeDesc": "Нарисуйте или введите подпись",
+      "pageDesc": "Создайте электронную подпись и разместите её в документе"
     },
     "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
+      "title": "Номера страниц",
+      "homeDesc": "Нумерация в PDF",
+      "pageDesc": "Добавьте настраиваемую нумерацию страниц"
     },
     "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
+      "title": "PDF в Word",
+      "homeDesc": "Текст в .docx",
+      "pageDesc": "Превратите PDF в редактируемый Word с точным извлечением текста"
     },
     "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
+      "title": "Обрезать PDF",
+      "homeDesc": "Обрезать поля страниц",
+      "pageDesc": "Обрежьте поля страниц PDF (визуальная обрезка)"
     },
     "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
+      "title": "Колонтитулы",
+      "homeDesc": "Текст на каждой странице",
+      "pageDesc": "Добавьте свой текст вверху и внизу каждой страницы"
     }
   },
+  "History": {
+    "title": "Недавняя активность",
+    "empty": "Нет недавней активности. Начните с одного из инструментов выше!",
+    "clearAll": "Очистить всё"
+  },
   "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+    "backToTools": "Ко всем инструментам",
+    "privacyFooter": "100% обработка на стороне клиента · Ваша приватность — наш приоритет"
+  },
+  "Navigation": {
+    "allTools": "Все инструменты",
+    "pricing": "Тарифы",
+    "login": "Вход",
+    "signup": "Регистрация",
+    "signout": "Выход"
   },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "С возвращением",
+    "subtitle": "Войдите в аккаунт",
+    "continueGoogle": "Продолжить с Google",
+    "or": "или",
+    "email": "Электронная почта",
+    "password": "Пароль",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "Войти",
+    "noAccount": "Нет аккаунта?",
+    "signUpFree": "Зарегистрироваться бесплатно",
+    "errorRequired": "Заполните все поля."
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "Создать аккаунт",
+    "subtitle": "Навсегда бесплатно — карта не нужна",
+    "google": "Регистрация через Google",
+    "or": "или",
+    "namePlaceholder": "Полное имя",
+    "emailPlaceholder": "Электронная почта",
+    "passwordPlaceholder": "Пароль",
+    "confirmPlaceholder": "Подтвердите пароль",
+    "submit": "Создать аккаунт",
+    "hasAccount": "Уже есть аккаунт?",
+    "signIn": "Войти",
+    "errorRequired": "Заполните все поля.",
+    "errorPasswordMatch": "Пароли не совпадают."
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
+    "heroTitle": "Простые и прозрачные тарифы",
+    "heroSubtitle": "Начните бесплатно. Расширьте возможности, когда понадобится.",
+    "monthly": "Ежемесячно",
+    "annual": "Ежегодно",
     "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
+    "planFree": "Бесплатно",
+    "planFreeDesc": "Для нерегулярного использования",
     "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
-    "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
-    "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "planPremiumDesc": "Для продвинутых пользователей",
+    "planTeams": "Команды",
+    "planTeamsDesc": "Для организаций",
+    "perForever": "/навсегда",
+    "perMo": "/мес",
+    "perUserMo": "/пользователь/мес",
+    "billedYear": "Оплата {amount}/год",
+    "minUsers": "Мин. 5 пользователей",
+    "mostPopular": "Популярный",
+    "ctaFree": "Начать бесплатно",
+    "ctaTrial": "Начать пробный период",
+    "compareTitle": "Сравнение тарифов",
+    "tableFeature": "Функция",
+    "featAllTools": "Все инструменты PDF",
+    "featFileLimit": "Лимит размера файла",
+    "featAds": "Реклама",
+    "featBatch": "Пакетная обработка",
+    "featApi": "Доступ к API",
+    "featPriority": "Приоритетная поддержка",
+    "featTeamMgmt": "Управление командой",
+    "featAdmin": "Панель администратора",
+    "unlimited": "Без ограничений",
+    "mb25": "25 МБ",
+    "premiumList1": "Всё из бесплатного",
+    "premiumList2": "Без лимита размера файла",
+    "premiumList3": "Без рекламы",
+    "premiumList4": "Пакетная обработка",
+    "premiumList5": "Доступ к API",
+    "premiumList6": "Приоритетная поддержка",
+    "freeList1": "Все инструменты PDF",
+    "freeList2": "До 25 МБ на файл",
+    "freeList3": "Показывается реклама",
+    "teamsList1": "Всё из Premium",
+    "teamsList2": "Управление командой",
+    "teamsList3": "Панель администратора",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "Выделенная поддержка"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "Страница не найдена",
+    "homeCta": "На главную"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
-    "mm": "mm"
+    "remove": "Удалить",
+    "clear": "Очистить",
+    "download": "Скачать",
+    "quality": "Качество",
+    "processing": "Обработка…",
+    "pageDiagram": "Страница",
+    "mm": "мм"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "Перетащите несколько PDF",
+      "mergingCount": "Объединение {count} PDF…",
+      "mergeCount": "Объединить {count} PDF",
+      "downloadMerged": "Скачать объединённый PDF"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "Максимальное сжатие",
+      "levelHighDesc": "Ниже качество, сильное сжатие",
+      "levelMedTitle": "Рекомендуется",
+      "levelMedDesc": "Хорошее качество и сжатие",
+      "levelLowTitle": "Слабее сжатие",
+      "levelLowDesc": "Высокое качество, меньше сжатия",
+      "compressing": "Сжатие…",
+      "compressAction": "Сжать PDF",
+      "reducedBy": "Уменьшено на {percent}%",
+      "optimized": "Оптимизировано!",
+      "downloadCompressed": "Скачать сжатый PDF"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "Извлечь каждую страницу",
+      "modeRanges": "Извлечь выбранные страницы",
+      "downloadSeparatePdfs": "Скачать {count} отдельных PDF",
+      "extractPagesOnePdf": "Извлечь {count} страниц в один PDF",
+      "successReady": "Готово! Файлы можно скачивать."
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "Введите отступ для срезки с каждой стороны (в мм)",
+      "top": "Сверху",
+      "left": "Слева",
+      "right": "Справа",
+      "bottom": "Снизу",
+      "cropBoxNote": "Это визуальная обрезка (CropBox). Скрытое содержимое можно вернуть, сняв обрезку.",
+      "cropping": "Обрезка…",
+      "cropAction": "Обрезать PDF",
+      "downloadCropped": "Скачать обрезанный PDF"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "Используйте {pageToken} и {totalToken} как плейсхолдеры",
+      "headerLabel": "Текст верхнего колонтитула",
+      "footerLabel": "Текст нижнего колонтитула",
+      "headerPlaceholder": "напр. Мой документ",
+      "footerPlaceholder": "напр. Страница {pageToken} из {totalToken}",
+      "fontSize": "Размер шрифта",
+      "color": "Цвет",
+      "marginPt": "Поле (pt)",
+      "adding": "Добавление…",
+      "applyAction": "Применить колонтитулы",
+      "downloadPdf": "Скачать PDF",
+      "defaultFooterForPdf": "Страница {pageToken} из {totalToken}"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "Изображения JPG или PNG",
+      "converting": "Конвертация…",
+      "createPdfImages": "{count, plural, one {Создать PDF: # изображение} few {Создать PDF: # изображения} many {Создать PDF: # изображений} other {Создать PDF: # изображений}}",
+      "downloadPdf": "Скачать PDF"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "Осталось страниц: {count}",
+      "dragReorder": "Перетащите плитки, чтобы изменить порядок страниц",
+      "pageTile": "Страница {n}",
+      "endOfFile": "Конец файла",
+      "applyingChanges": "Применение изменений…",
+      "saveOrganized": "Сохранить упорядоченный PDF",
+      "downloadFinal": "Скачать итоговый PDF"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
-      "startNumber": "Start #",
-      "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "appearance": "Внешний вид",
+      "prefix": "Префикс",
+      "startNumber": "Начать с №",
+      "suffix": "Суффикс",
+      "prefixPlaceholder": "Стр. ",
+      "color": "Цвет",
+      "livePreview": "Предпросмотр",
+      "placement": "Расположение",
+      "addingNumbers": "Добавление номеров…",
+      "addNumbers": "Добавить номера страниц",
+      "downloadNumbered": "Скачать PDF с номерами",
+      "fontSizeValue": "Размер шрифта: {size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "Конвертация…",
+      "convertJpg": "Конвертировать в JPG",
+      "downloadAllImages": "Скачать все {count} изображений",
+      "pageAlt": "Страница {page}"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "Извлечение текста",
+      "infoBody": "Инструмент извлекает текст с базовым выравниванием и потоком страниц. Сложное оформление, изображения и невыделяемый текст в Word могут не сохраниться.",
+      "converting": "Конвертация в Word…",
+      "convertAction": "Конвертировать в Word",
+      "errorConvert": "Не удалось конвертировать. PDF может быть зашифрован или состоять только из изображений.",
+      "completeTitle": "Конвертация завершена!",
+      "completeSubtitle": "Файл .docx готов к скачиванию",
+      "downloadWord": "Скачать файл Word"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "Введите пароль",
+      "confirmPassPlaceholder": "Подтвердите пароль",
+      "mismatch": "Пароли не совпадают",
+      "protecting": "Защита…",
+      "protectAction": "Защитить PDF",
+      "downloadProtected": "Скачать защищённый PDF"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "Поворот…",
+      "rotateDegrees": "Повернуть на {degrees}°",
+      "downloadRotated": "Скачать повёрнутый PDF"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "Введите пароль PDF",
+      "errorWrong": "Неверный пароль или файл не зашифрован.",
+      "unlocking": "Снятие защиты…",
+      "removePasswordAction": "Убрать пароль",
+      "downloadUnlocked": "Скачать PDF без защиты"
     },
     "watermark": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
-      "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tabText": "Текст",
+      "tabImage": "Изображение",
+      "labelWatermarkText": "Текст водяного знака",
+      "labelWatermarkImage": "Изображение водяного знака",
+      "uploadPngJpg": "Загрузить PNG или JPG",
+      "fontSizeValue": "Размер шрифта: {size}",
+      "opacityValue": "Непрозрачность: {percent}%",
+      "rotationValue": "Поворот: {degrees}°",
+      "color": "Цвет",
+      "position": "Позиция",
+      "tileAcross": "Замостить водяной знак по странице",
+      "adding": "Добавление водяного знака…",
+      "addWatermark": "Добавить водяной знак",
+      "downloadWatermarked": "Скачать PDF с водяным знаком"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "Нарисовать подпись",
+      "typeSig": "Ввести подпись",
+      "namePlaceholder": "Введите имя…",
+      "hintDraw": "Нарисуйте подпись выше",
+      "hintType": "Будет применён рукописный шрифт",
+      "back": "Назад",
+      "confirmSig": "Подтвердить подпись",
+      "pageOf": "СТРАНИЦА {current} ИЗ {total}",
+      "redraw": "Нарисовать подпись заново",
+      "dragPosition": "Перетащите подпись для позиционирования",
+      "applyingSig": "Применение подписи…",
+      "finalizeSave": "Завершить и сохранить",
+      "downloadNow": "Скачать сейчас"
     },
     "edit": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabText": "Текст",
+      "tabImage": "Изображение",
+      "sizeLabel": "Размер",
+      "pageOf": "Страница {current} из {total}",
+      "discard": "Отменить",
+      "clickInsertText": "Нажмите, чтобы вставить текст",
+      "clickAttachImage": "Нажмите, чтобы прикрепить изображение",
+      "typeTextPlaceholder": "Введите текст…",
+      "elementsOnPage": "Элементы на этой странице",
+      "imageEntry": "Изображение: {name}",
+      "savingChanges": "Сохранение…",
+      "saveEdited": "Сохранить отредактированный PDF",
+      "downloadNow": "Скачать сейчас"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "Как это работает",
+      "howBody": "Мы используем OCR для распознавания текста в отсканированном документе. Обработка полностью в браузере через Tesseract.js. Ничего не загружается на сервер.",
+      "ocrFailed": "OCR не удался. Убедитесь, что файл — корректный PDF.",
+      "processingPercent": "Обработка {progress}%",
+      "startOcr": "Запустить OCR",
+      "extractedText": "Извлечённый текст",
+      "copy": "Копировать",
+      "copied": "Скопировано",
+      "downloadTxt": "Скачать .txt"
     }
   }
 }

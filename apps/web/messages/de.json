@@ -1,425 +1,422 @@
 {
   "Metadata": {
-    "title": "GoPDF | Kostenlose und private Online-PDF-Tools",
-    "description": "Professionelle PDF-Tools (Zusammenführen, Teilen, Komprimieren, OCR, Signieren), die vollständig in Ihrem Browser ausgeführt werden. 100 % privat auf gopdf.fyi."
+    "title": "GoPDF | Kostenlose & private Online-PDF-Tools",
+    "description": "Professionelle PDF-Tools (Zusammenführen, Teilen, Komprimieren, OCR, Signieren) laufen vollständig im Browser. 100 % privat unter gopdf.fyi."
   },
   "HomePage": {
-    "title": "Jedes PDF-Werkzeug vereinfacht.",
-    "subtitle": "Schnell, kostenlos und läuft vollständig in Ihrem Browser. Keine Uploads, keine Server, 100% privat.",
-    "slogan": "Für Komfort geboren. Für Sie perfektioniert.",
-    "noSignup": "Keine Registrierung erforderlich",
+    "title": "Jedes PDF-Tool vereinfacht.",
+    "subtitle": "Schnell, kostenlos und vollständig im Browser. Keine Uploads, keine Server, 100 % privat.",
+    "slogan": "Geboren für Komfort. Perfektioniert für Sie.",
+    "heroTitlePrimary": "Geboren für Komfort.",
+    "heroTitleAccent": "Perfektioniert für Sie.",
+    "heroSubtitleBefore": "Schnell, kostenlos und vollständig im Browser. Keine Uploads, keine Server,",
+    "heroPrivacy": "100 % privat.",
+    "noSignup": "Keine Registrierung nötig",
     "browserNative": "Browser-nativ",
     "openSource": "Open Source",
+    "allPdfTools": "Alle PDF-Tools",
+    "footerTagline": "Gebaut für {brand} — professionell, privat und kostenlos.",
+    "footerBrand": "gopdf.fyi",
+    "footerPrivacy": "Datenschutz",
+    "footerTerms": "AGB",
+    "footerOpenSource": "Open Source",
     "features": {
       "privacy": "Vertrauenswürdiger Datenschutz",
-      "speed": "Blitzschnelle Bearbeitung",
+      "speed": "Blitzschnell",
       "free": "Immer kostenlos"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
-    "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+    }
   },
   "Tools": {
-    "merge": "PDF zusammenfügen",
+    "merge": "PDFs zusammenführen",
     "split": "PDF teilen",
     "compress": "PDF komprimieren",
-    "watermark": "PDF Wasserzeichen",
-    "ocr": "OCR PDF",
+    "watermark": "PDF-Wasserzeichen",
+    "ocr": "PDF-OCR",
     "pageNumbers": "Seitenzahlen",
     "edit": "PDF bearbeiten",
     "pdfToWord": "PDF zu Word",
-    "sign": "PDF unterschreiben",
-    "organize": "Seiten organisieren",
+    "pdfToJpg": "PDF zu JPG",
+    "jpgToPdf": "JPG zu PDF",
+    "sign": "PDF signieren",
+    "organize": "Seiten ordnen",
     "rotate": "PDF drehen",
     "protect": "PDF schützen",
     "unlock": "PDF entsperren",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
+    "crop": "PDF zuschneiden",
+    "headerFooter": "Kopf- & Fußzeile"
+  },
+  "NavGroups": {
+    "convert": "Konvertieren",
+    "optimize": "Optimieren",
+    "edit": "Bearbeiten",
+    "security": "Sicherheit",
+    "sign": "Signieren"
+  },
+  "ToolsCatalog": {
+    "ocr": {
+      "title": "PDF-OCR",
+      "homeDesc": "Gescannte PDFs durchsuchbar machen",
+      "pageDesc": "Gescannte PDFs in durchsuchbaren, markierbaren Text umwandeln"
+    },
+    "edit": {
+      "title": "PDF bearbeiten",
+      "homeDesc": "Text auf jeder Seite hinzufügen",
+      "pageDesc": "Ein minimalistischer und dennoch leistungsstarker PDF-Editor"
+    },
+    "merge": {
+      "title": "PDFs zusammenführen",
+      "homeDesc": "PDFs zu einer Datei verbinden",
+      "pageDesc": "Mehrere PDFs in der gewünschten Reihenfolge zu einem Dokument zusammenführen"
+    },
+    "split": {
+      "title": "PDF teilen",
+      "homeDesc": "Seiten in Dateien aufteilen",
+      "pageDesc": "Seiten extrahieren oder das gesamte Dokument teilen"
+    },
+    "compress": {
+      "title": "PDF komprimieren",
+      "homeDesc": "Dateigröße reduzieren",
+      "pageDesc": "PDF-Größe bei möglichst erhaltener Qualität verringern"
+    },
+    "rotate": {
+      "title": "PDF drehen",
+      "homeDesc": "Seiten in jedem Winkel drehen",
+      "pageDesc": "Alle Seiten eines PDF um 90°, 180° oder 270° drehen"
+    },
+    "pdfToJpg": {
+      "title": "PDF zu JPG",
+      "homeDesc": "Seiten in Bilder umwandeln",
+      "pageDesc": "Jede PDF-Seite in ein hochwertiges JPEG umwandeln"
+    },
+    "jpgToPdf": {
+      "title": "JPG zu PDF",
+      "homeDesc": "Bilder zu einem PDF machen",
+      "pageDesc": "Bilder (JPG, PNG) in eine einzelne PDF-Datei umwandeln"
+    },
+    "watermark": {
+      "title": "PDF-Wasserzeichen",
+      "homeDesc": "Text auf jeder Seite",
+      "pageDesc": "Professionelle Text- oder Bildwasserzeichen hinzufügen"
+    },
+    "protect": {
+      "title": "PDF schützen",
+      "homeDesc": "Passwortschutz hinzufügen",
+      "pageDesc": "Ihre PDF-Datei mit einem Passwort schützen"
+    },
+    "unlock": {
+      "title": "PDF entsperren",
+      "homeDesc": "Passwortschutz entfernen",
+      "pageDesc": "Passwortschutz von einer PDF-Datei entfernen"
+    },
+    "organize": {
+      "title": "Seiten ordnen",
+      "homeDesc": "Neu anordnen oder löschen",
+      "pageDesc": "Seiten im Raster mühelos sortieren, drehen oder löschen"
+    },
+    "sign": {
+      "title": "PDF signieren",
+      "homeDesc": "Unterschrift zeichnen oder eingeben",
+      "pageDesc": "Digitale Signatur erstellen und beliebig platzieren"
+    },
+    "pageNumbers": {
+      "title": "Seitenzahlen",
+      "homeDesc": "Seitenzahlen im PDF",
+      "pageDesc": "Anpassbare Seitenzahlen hinzufügen"
+    },
+    "pdfToWord": {
+      "title": "PDF zu Word",
+      "homeDesc": "Text als .docx extrahieren",
+      "pageDesc": "PDF mit präziser Textextraktion in ein bearbeitbares Word-Dokument umwandeln"
+    },
+    "crop": {
+      "title": "PDF zuschneiden",
+      "homeDesc": "Seitenränder trimmen",
+      "pageDesc": "Ränder der PDF-Seiten zuschneiden (visueller Crop)"
+    },
+    "headerFooter": {
+      "title": "Kopf- & Fußzeile",
+      "homeDesc": "Text auf jeder Seite",
+      "pageDesc": "Benutzerdefinierten Text oben und unten auf jeder Seite hinzufügen"
+    }
   },
   "History": {
-    "title": "Letzte Aktivitäten",
-    "empty": "Keine letzten Aktivitäten gefunden. Beginnen Sie mit einem der oben genannten Werkzeuge!",
-    "clearAll": "Clear All"
+    "title": "Letzte Aktivität",
+    "empty": "Keine letzte Aktivität. Starten Sie mit einem der Tools oben!",
+    "clearAll": "Alle löschen"
+  },
+  "ToolShell": {
+    "backToTools": "Zurück zu den Tools",
+    "privacyFooter": "100 % Verarbeitung im Browser · Ihre Privatsphäre hat Priorität"
   },
   "Navigation": {
-    "allTools": "Alle Werkzeuge",
+    "allTools": "Alle Tools",
     "pricing": "Preise",
     "login": "Anmelden",
     "signup": "Registrieren",
     "signout": "Abmelden"
   },
-  "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
-  },
-  "ToolsCatalog": {
-    "ocr": {
-      "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
-    },
-    "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
-    },
-    "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
-    },
-    "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
-    },
-    "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
-    },
-    "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
-    },
-    "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
-    },
-    "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
-    },
-    "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
-    },
-    "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
-    },
-    "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
-    },
-    "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
-    },
-    "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
-    },
-    "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
-    },
-    "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
-    },
-    "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
-    },
-    "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
-    }
-  },
-  "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
-  },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "Willkommen zurück",
+    "subtitle": "Melden Sie sich an",
+    "continueGoogle": "Mit Google fortfahren",
+    "or": "oder",
+    "email": "E-Mail",
+    "password": "Passwort",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "signUpFree": "Kostenlos registrieren",
+    "errorRequired": "Bitte alle Felder ausfüllen."
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "Konto erstellen",
+    "subtitle": "Für immer kostenlos — keine Kreditkarte nötig",
+    "google": "Mit Google registrieren",
+    "or": "oder",
+    "namePlaceholder": "Vollständiger Name",
+    "emailPlaceholder": "E-Mail",
+    "passwordPlaceholder": "Passwort",
+    "confirmPlaceholder": "Passwort bestätigen",
+    "submit": "Konto erstellen",
+    "hasAccount": "Bereits ein Konto?",
+    "signIn": "Anmelden",
+    "errorRequired": "Bitte alle Felder ausfüllen.",
+    "errorPasswordMatch": "Passwörter stimmen nicht überein."
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
-    "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
+    "heroTitle": "Einfache, transparente Preise",
+    "heroSubtitle": "Kostenlos starten. Upgraden, wenn Sie mehr brauchen.",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "annualDiscount": "−20 %",
+    "planFree": "Kostenlos",
+    "planFreeDesc": "Für gelegentliche Nutzung",
     "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
+    "planPremiumDesc": "Für Power-User",
     "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
+    "planTeamsDesc": "Für Organisationen",
+    "perForever": "/dauerhaft",
+    "perMo": "/Monat",
+    "perUserMo": "/Nutzer/Monat",
+    "billedYear": "{amount} USD pro Jahr abgerechnet",
+    "minUsers": "Mind. 5 Nutzer",
+    "mostPopular": "Am beliebtesten",
+    "ctaFree": "Kostenlos starten",
+    "ctaTrial": "Kostenlose Testversion starten",
+    "compareTitle": "Pläne vergleichen",
+    "tableFeature": "Funktion",
+    "featAllTools": "Alle PDF-Tools",
+    "featFileLimit": "Dateigrößenlimit",
+    "featAds": "Werbung",
+    "featBatch": "Stapelverarbeitung",
+    "featApi": "API-Zugang",
+    "featPriority": "Prioritäts-Support",
+    "featTeamMgmt": "Teamverwaltung",
+    "featAdmin": "Admin-Dashboard",
+    "unlimited": "Unbegrenzt",
     "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "premiumList1": "Alles aus Kostenlos",
+    "premiumList2": "Unbegrenzte Dateigröße",
+    "premiumList3": "Keine Werbung",
+    "premiumList4": "Stapelverarbeitung",
+    "premiumList5": "API-Zugang",
+    "premiumList6": "Prioritäts-Support",
+    "freeList1": "Alle PDF-Tools",
+    "freeList2": "Bis zu 25 MB pro Datei",
+    "freeList3": "Werbung wird angezeigt",
+    "teamsList1": "Alles aus Premium",
+    "teamsList2": "Teamverwaltung",
+    "teamsList3": "Admin-Dashboard",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "Dedizierter Support"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "Seite nicht gefunden",
+    "homeCta": "Zur Startseite"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
+    "remove": "Entfernen",
+    "clear": "Leeren",
+    "download": "Herunterladen",
+    "quality": "Qualität",
+    "processing": "Wird verarbeitet…",
+    "pageDiagram": "Seite",
     "mm": "mm"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "Mehrere PDF-Dateien ablegen",
+      "mergingCount": "{count} PDFs werden zusammengeführt…",
+      "mergeCount": "{count} PDFs zusammenführen",
+      "downloadMerged": "Zusammengeführtes PDF herunterladen"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "Maximale Kompression",
+      "levelHighDesc": "Geringere Qualität, hohe Kompression",
+      "levelMedTitle": "Empfohlen",
+      "levelMedDesc": "Gute Qualität, gute Kompression",
+      "levelLowTitle": "Weniger Kompression",
+      "levelLowDesc": "Hohe Qualität, weniger Kompression",
+      "compressing": "Wird komprimiert…",
+      "compressAction": "PDF komprimieren",
+      "reducedBy": "Um {percent} % reduziert",
+      "optimized": "Optimiert!",
+      "downloadCompressed": "Komprimiertes PDF herunterladen"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "Jede Seite extrahieren",
+      "modeRanges": "Bestimmte Seiten extrahieren",
+      "downloadSeparatePdfs": "{count} separate PDFs herunterladen",
+      "extractPagesOnePdf": "{count} Seiten in ein PDF extrahieren",
+      "successReady": "Fertig! Ihre Dateien sind bereit."
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "Rand zum Entfernen pro Seite in mm eingeben",
+      "top": "Oben",
+      "left": "Links",
+      "right": "Rechts",
+      "bottom": "Unten",
+      "cropBoxNote": "Dies ist ein visueller Zuschnitt (CropBox). Versteckter Inhalt kann durch Entfernen des Crops wiederhergestellt werden.",
+      "cropping": "Wird zugeschnitten…",
+      "cropAction": "PDF zuschneiden",
+      "downloadCropped": "Zugeschnittenes PDF herunterladen"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "{pageToken} und {totalToken} als Platzhalter verwenden",
+      "headerLabel": "Kopfzeilentext",
+      "footerLabel": "Fußzeilentext",
+      "headerPlaceholder": "z. B. Mein Dokument",
+      "footerPlaceholder": "z. B. Seite {pageToken} von {totalToken}",
+      "fontSize": "Schriftgröße",
+      "color": "Farbe",
+      "marginPt": "Rand (pt)",
+      "adding": "Wird hinzugefügt…",
+      "applyAction": "Kopf- & Fußzeile anwenden",
+      "downloadPdf": "PDF herunterladen",
+      "defaultFooterForPdf": "Seite {pageToken} von {totalToken}"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "JPG- oder PNG-Bilder",
+      "converting": "Wird konvertiert…",
+      "createPdfImages": "{count, plural, one {PDF aus # Bild erstellen} other {PDF aus # Bildern erstellen}}",
+      "downloadPdf": "PDF herunterladen"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "{count} Seiten verbleibend",
+      "dragReorder": "Kacheln ziehen, um Seiten zu sortieren",
+      "pageTile": "Seite {n}",
+      "endOfFile": "Dateiende",
+      "applyingChanges": "Änderungen werden angewendet…",
+      "saveOrganized": "Geordnetes PDF speichern",
+      "downloadFinal": "Finales PDF herunterladen"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
+      "appearance": "Erscheinungsbild",
+      "prefix": "Präfix",
       "startNumber": "Start #",
       "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "prefixPlaceholder": "Seite ",
+      "color": "Farbe",
+      "livePreview": "Live-Vorschau",
+      "placement": "Position",
+      "addingNumbers": "Seitenzahlen werden hinzugefügt…",
+      "addNumbers": "Seitenzahlen hinzufügen",
+      "downloadNumbered": "PDF mit Seitenzahlen herunterladen",
+      "fontSizeValue": "Schriftgröße: {size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "Wird konvertiert…",
+      "convertJpg": "In JPG konvertieren",
+      "downloadAllImages": "Alle {count} Bilder herunterladen",
+      "pageAlt": "Seite {page}"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "Textbasierte Extraktion",
+      "infoBody": "Dieses Tool konzentriert sich auf Textinhalt bei grundlegender Ausrichtung und Seitenfluss. Komplexe Formatierung, Bilder und nicht markierbarer Text gehen in Word möglicherweise verloren.",
+      "converting": "Wird in Word konvertiert…",
+      "convertAction": "In Word konvertieren",
+      "errorConvert": "Konvertierung fehlgeschlagen. PDF ist möglicherweise verschlüsselt oder nur Bild.",
+      "completeTitle": "Konvertierung abgeschlossen!",
+      "completeSubtitle": "Ihre .docx-Datei kann heruntergeladen werden",
+      "downloadWord": "Word-Datei herunterladen"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "Passwort eingeben",
+      "confirmPassPlaceholder": "Passwort bestätigen",
+      "mismatch": "Passwörter stimmen nicht überein",
+      "protecting": "Wird geschützt…",
+      "protectAction": "PDF schützen",
+      "downloadProtected": "Geschütztes PDF herunterladen"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "Wird gedreht…",
+      "rotateDegrees": "Um {degrees}° drehen",
+      "downloadRotated": "Gedrehtes PDF herunterladen"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "PDF-Passwort eingeben",
+      "errorWrong": "Falsches Passwort oder Datei ist nicht verschlüsselt.",
+      "unlocking": "Wird entsperrt…",
+      "removePasswordAction": "Passwort entfernen",
+      "downloadUnlocked": "Entsperrtes PDF herunterladen"
     },
     "watermark": {
       "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
+      "tabImage": "Bild",
+      "labelWatermarkText": "Wasserzeichentext",
+      "labelWatermarkImage": "Wasserzeichenbild",
+      "uploadPngJpg": "PNG oder JPG hochladen",
+      "fontSizeValue": "Schriftgröße: {size}",
+      "opacityValue": "Deckkraft: {percent} %",
+      "rotationValue": "Drehung: {degrees}°",
+      "color": "Farbe",
       "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tileAcross": "Wasserzeichen kacheln",
+      "adding": "Wasserzeichen wird hinzugefügt…",
+      "addWatermark": "Wasserzeichen hinzufügen",
+      "downloadWatermarked": "PDF mit Wasserzeichen herunterladen"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "Unterschrift zeichnen",
+      "typeSig": "Unterschrift eingeben",
+      "namePlaceholder": "Namen hier eingeben…",
+      "hintDraw": "Zeichnen Sie Ihre Unterschrift oben",
+      "hintType": "Eine Schreibschrift-Schriftart wird automatisch angewendet",
+      "back": "Zurück",
+      "confirmSig": "Unterschrift bestätigen",
+      "pageOf": "SEITE {current} VON {total}",
+      "redraw": "Unterschrift neu zeichnen",
+      "dragPosition": "Unterschrift zum Positionieren ziehen",
+      "applyingSig": "Unterschrift wird angewendet…",
+      "finalizeSave": "Abschließen & speichern",
+      "downloadNow": "Jetzt herunterladen"
     },
     "edit": {
       "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabImage": "Bild",
+      "sizeLabel": "Größe",
+      "pageOf": "Seite {current} von {total}",
+      "discard": "Verwerfen",
+      "clickInsertText": "Klicken Sie, um Text einzufügen",
+      "clickAttachImage": "Klicken Sie, um ein Bild anzufügen",
+      "typeTextPlaceholder": "Text eingeben…",
+      "elementsOnPage": "Elemente auf dieser Seite",
+      "imageEntry": "Bild: {name}",
+      "savingChanges": "Änderungen werden gespeichert…",
+      "saveEdited": "Bearbeitetes PDF speichern",
+      "downloadNow": "Jetzt herunterladen"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "So funktioniert es",
+      "howBody": "Wir nutzen OCR, um Text in Ihrem Scan zu erkennen. Der Vorgang läuft vollständig im Browser mit Tesseract.js. Nichts wird auf einen Server hochgeladen.",
+      "ocrFailed": "OCR fehlgeschlagen. Stellen Sie sicher, dass die Datei ein gültiges PDF ist.",
+      "processingPercent": "Verarbeitung {progress} %",
+      "startOcr": "OCR starten",
+      "extractedText": "Extrahierter Text",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "downloadTxt": ".txt herunterladen"
     }
   }
 }

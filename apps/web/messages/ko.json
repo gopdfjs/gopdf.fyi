@@ -1,425 +1,422 @@
 {
   "Metadata": {
-    "title": "GoPDF | 무료 및 비공개 온라인 PDF 도구",
-    "description": "전문 PDF 도구(병합, 분할, 압축, OCR, 서명)가 브라우저에서 완전히 실행됩니다. gopdf.fyi는 100% 비공개입니다."
+    "title": "GoPDF | 무료·비공개 온라인 PDF 도구",
+    "description": "병합, 분할, 압축, OCR, 서명 등 PDF 도구를 브라우저에서만 실행합니다. 100% 비공개. gopdf.fyi."
   },
   "HomePage": {
-    "title": "모든 PDF 도구를 간단하게.",
-    "subtitle": "빠르고 무료이며 브라우저에서 완전히 실행됩니다. 업로드와 서버가 필요 없는 100% 개인 정보 보호.",
-    "slogan": "편리함을 위해 태어나고, 당신을 위해 완성되었습니다.",
+    "title": "모든 PDF 작업을 더 단순하게.",
+    "subtitle": "빠르고 무료이며 브라우저에서만 실행됩니다. 업로드 없음, 서버 없음, 100% 비공개.",
+    "slogan": "편의를 위해 태어나 당신을 위해 완성되었습니다.",
+    "heroTitlePrimary": "편의를 위해 태어나",
+    "heroTitleAccent": "당신을 위해 완성되었습니다.",
+    "heroSubtitleBefore": "빠르고 무료이며 브라우저에서만 실행됩니다. 업로드 없음, 서버 없음,",
+    "heroPrivacy": "100% 비공개.",
     "noSignup": "가입 불필요",
     "browserNative": "브라우저 네이티브",
     "openSource": "오픈 소스",
-    "features": {
-      "privacy": "신뢰할 수 있는 개인 정보 보호",
-      "speed": "초고속 처리",
-      "free": "평생 무료"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
+    "allPdfTools": "모든 PDF 도구",
+    "footerTagline": "{brand}를 위해 — 전문적이고 비공개이며 무료입니다.",
     "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+    "footerPrivacy": "개인정보",
+    "footerTerms": "약관",
+    "footerOpenSource": "오픈 소스",
+    "features": {
+      "privacy": "믿을 수 있는 개인정보 보호",
+      "speed": "번개처럼 빠름",
+      "free": "항상 무료"
+    }
   },
   "Tools": {
-    "merge": "PDF 합치기",
-    "split": "PDF 나누기",
+    "merge": "PDF 병합",
+    "split": "PDF 분할",
     "compress": "PDF 압축",
-    "watermark": "워터마크 추가",
-    "ocr": "OCR 인식",
-    "pageNumbers": "페이지 번호 설정",
+    "watermark": "PDF 워터마크",
+    "ocr": "PDF OCR",
+    "pageNumbers": "쪽 번호",
     "edit": "PDF 편집",
-    "pdfToWord": "PDF를 Word로 변환",
+    "pdfToWord": "PDF를 Word로",
+    "pdfToJpg": "PDF를 JPG로",
+    "jpgToPdf": "JPG를 PDF로",
     "sign": "PDF 서명",
-    "organize": "페이지 구성",
+    "organize": "페이지 정리",
     "rotate": "PDF 회전",
-    "protect": "PDF 암호화",
-    "unlock": "PDF 암호 해제",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
-  },
-  "History": {
-    "title": "최근 활동",
-    "empty": "최근 활동이 없습니다. 위 도구 중 하나를 사용하여 시작해 보세요!",
-    "clearAll": "Clear All"
-  },
-  "Navigation": {
-    "allTools": "모든 도구",
-    "pricing": "가격",
-    "login": "로그인",
-    "signup": "회원 가입",
-    "signout": "로그아웃"
+    "protect": "PDF 보호",
+    "unlock": "PDF 잠금 해제",
+    "crop": "PDF 자르기",
+    "headerFooter": "머리글·바닥글"
   },
   "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
+    "convert": "변환",
+    "optimize": "최적화",
+    "edit": "편집",
+    "security": "보안",
+    "sign": "서명"
   },
   "ToolsCatalog": {
     "ocr": {
-      "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
+      "title": "PDF OCR",
+      "homeDesc": "스캔 PDF를 검색 가능하게",
+      "pageDesc": "스캔 PDF를 검색·선택 가능한 텍스트로 변환"
     },
     "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
+      "title": "PDF 편집",
+      "homeDesc": "원하는 페이지에 텍스트 추가",
+      "pageDesc": "미니멀하면서 강력한 PDF 편집기"
     },
     "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
+      "title": "PDF 병합",
+      "homeDesc": "여러 PDF를 하나로",
+      "pageDesc": "원하는 순서로 여러 PDF를 하나의 문서로 병합"
     },
     "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
+      "title": "PDF 분할",
+      "homeDesc": "페이지를 별도 파일로",
+      "pageDesc": "추출할 페이지를 선택하거나 문서 전체 분할"
     },
     "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
+      "title": "PDF 압축",
+      "homeDesc": "파일 크기 줄이기",
+      "pageDesc": "품질을 유지하며 PDF 크기 축소"
     },
     "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
+      "title": "PDF 회전",
+      "homeDesc": "페이지를 원하는 각도로",
+      "pageDesc": "PDF의 모든 페이지를 90°·180°·270° 회전"
     },
     "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
+      "title": "PDF를 JPG로",
+      "homeDesc": "페이지를 이미지로",
+      "pageDesc": "각 페이지를 고품질 JPEG로 변환"
     },
     "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
+      "title": "JPG를 PDF로",
+      "homeDesc": "이미지를 PDF로",
+      "pageDesc": "이미지(JPG, PNG)를 하나의 PDF로 변환"
     },
     "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
+      "title": "PDF 워터마크",
+      "homeDesc": "모든 페이지에 텍스트",
+      "pageDesc": "전문적인 텍스트 또는 이미지 워터마크 추가"
     },
     "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
+      "title": "PDF 보호",
+      "homeDesc": "암호로 보호",
+      "pageDesc": "PDF 파일에 암호 보호 추가"
     },
     "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
+      "title": "PDF 잠금 해제",
+      "homeDesc": "암호 보호 제거",
+      "pageDesc": "PDF의 암호 보호 제거"
     },
     "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
+      "title": "페이지 정리",
+      "homeDesc": "순서 바꾸기 또는 삭제",
+      "pageDesc": "그리드에서 페이지 순서·회전·삭제를 쉽게"
     },
     "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
+      "title": "PDF 서명",
+      "homeDesc": "그리기 또는 입력으로 서명",
+      "pageDesc": "전자 서명을 만들어 문서 어디에나 배치"
     },
     "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
+      "title": "쪽 번호",
+      "homeDesc": "PDF에 쪽 번호",
+      "pageDesc": "사용자 지정 쪽 번호 추가"
     },
     "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
+      "title": "PDF를 Word로",
+      "homeDesc": "텍스트를 .docx로 추출",
+      "pageDesc": "고정밀 텍스트 추출로 편집 가능한 Word 문서로 변환"
     },
     "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
+      "title": "PDF 자르기",
+      "homeDesc": "여백 자르기",
+      "pageDesc": "PDF 페이지 여백 자르기(시각적 자르기)"
     },
     "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
+      "title": "머리글·바닥글",
+      "homeDesc": "모든 페이지에 텍스트",
+      "pageDesc": "각 페이지 상단과 하단에 사용자 지정 텍스트 추가"
     }
   },
+  "History": {
+    "title": "최근 활동",
+    "empty": "최근 활동이 없습니다. 위 도구 중 하나로 시작하세요!",
+    "clearAll": "모두 지우기"
+  },
   "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+    "backToTools": "도구로 돌아가기",
+    "privacyFooter": "100% 클라이언트 측 처리 · 개인정보가 최우선입니다"
+  },
+  "Navigation": {
+    "allTools": "모든 도구",
+    "pricing": "요금",
+    "login": "로그인",
+    "signup": "가입",
+    "signout": "로그아웃"
   },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "다시 오신 것을 환영합니다",
+    "subtitle": "계정에 로그인",
+    "continueGoogle": "Google로 계속",
+    "or": "또는",
+    "email": "이메일",
+    "password": "비밀번호",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "로그인",
+    "noAccount": "계정이 없으신가요?",
+    "signUpFree": "무료 가입",
+    "errorRequired": "모든 항목을 입력하세요."
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "계정 만들기",
+    "subtitle": "영구 무료 — 신용카드 불필요",
+    "google": "Google로 가입",
+    "or": "또는",
+    "namePlaceholder": "이름",
+    "emailPlaceholder": "이메일",
+    "passwordPlaceholder": "비밀번호",
+    "confirmPlaceholder": "비밀번호 확인",
+    "submit": "계정 만들기",
+    "hasAccount": "이미 계정이 있으신가요?",
+    "signIn": "로그인",
+    "errorRequired": "모든 항목을 입력하세요.",
+    "errorPasswordMatch": "비밀번호가 일치하지 않습니다."
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
+    "heroTitle": "단순하고 투명한 요금",
+    "heroSubtitle": "무료로 시작하고 필요할 때 업그레이드하세요.",
+    "monthly": "월간",
+    "annual": "연간",
     "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
-    "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
-    "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
+    "planFree": "무료",
+    "planFreeDesc": "가끔 쓰는 분",
+    "planPremium": "프리미엄",
+    "planPremiumDesc": "파워 유저",
+    "planTeams": "팀",
+    "planTeamsDesc": "조직용",
+    "perForever": "/영구",
+    "perMo": "/월",
+    "perUserMo": "/사용자/월",
+    "billedYear": "연 {amount} USD 청구",
+    "minUsers": "최소 5명",
+    "mostPopular": "가장 인기",
+    "ctaFree": "무료로 시작",
+    "ctaTrial": "무료 체험 시작",
+    "compareTitle": "요금제 비교",
+    "tableFeature": "기능",
+    "featAllTools": "모든 PDF 도구",
+    "featFileLimit": "파일 크기 제한",
+    "featAds": "광고",
+    "featBatch": "일괄 처리",
+    "featApi": "API 액세스",
+    "featPriority": "우선 지원",
+    "featTeamMgmt": "팀 관리",
+    "featAdmin": "관리자 대시보드",
+    "unlimited": "무제한",
     "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "premiumList1": "무료의 모든 기능",
+    "premiumList2": "파일 크기 무제한",
+    "premiumList3": "광고 없음",
+    "premiumList4": "일괄 처리",
+    "premiumList5": "API 액세스",
+    "premiumList6": "우선 지원",
+    "freeList1": "모든 PDF 도구",
+    "freeList2": "파일당 최대 25 MB",
+    "freeList3": "광고 표시",
+    "teamsList1": "프리미엄의 모든 기능",
+    "teamsList2": "팀 관리",
+    "teamsList3": "관리자 대시보드",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "전담 지원"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "페이지를 찾을 수 없습니다",
+    "homeCta": "홈으로"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
+    "remove": "제거",
+    "clear": "지우기",
+    "download": "다운로드",
+    "quality": "품질",
+    "processing": "처리 중…",
+    "pageDiagram": "페이지",
     "mm": "mm"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "PDF 여러 개를 놓으세요",
+      "mergingCount": "PDF {count}개 병합 중…",
+      "mergeCount": "PDF {count}개 병합",
+      "downloadMerged": "병합된 PDF 다운로드"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "최대 압축",
+      "levelHighDesc": "품질은 낮지만 압축률 높음",
+      "levelMedTitle": "권장",
+      "levelMedDesc": "품질과 압축의 균형",
+      "levelLowTitle": "낮은 압축",
+      "levelLowDesc": "고품질, 압축 적음",
+      "compressing": "압축 중…",
+      "compressAction": "PDF 압축",
+      "reducedBy": "{percent}% 감소",
+      "optimized": "최적화됨!",
+      "downloadCompressed": "압축된 PDF 다운로드"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "페이지마다 별도 추출",
+      "modeRanges": "선택한 페이지 추출",
+      "downloadSeparatePdfs": "별도 PDF {count}개 다운로드",
+      "extractPagesOnePdf": "{count}페이지를 하나의 PDF로",
+      "successReady": "완료! 파일이 준비되었습니다."
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "각 변에서 제거할 여백(mm) 입력",
+      "top": "위",
+      "left": "왼쪽",
+      "right": "오른쪽",
+      "bottom": "아래",
+      "cropBoxNote": "시각적 자르기(CropBox)입니다. 숨겨진 내용은 자르기를 제거하면 복구할 수 있습니다.",
+      "cropping": "자르는 중…",
+      "cropAction": "PDF 자르기",
+      "downloadCropped": "잘린 PDF 다운로드"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "{pageToken}과 {totalToken}을 토큰으로 사용",
+      "headerLabel": "머리글 텍스트",
+      "footerLabel": "바닥글 텍스트",
+      "headerPlaceholder": "예: 내 문서",
+      "footerPlaceholder": "예: {pageToken} / {totalToken} 페이지",
+      "fontSize": "글꼴 크기",
+      "color": "색",
+      "marginPt": "여백(pt)",
+      "adding": "추가 중…",
+      "applyAction": "머리글·바닥글 적용",
+      "downloadPdf": "PDF 다운로드",
+      "defaultFooterForPdf": "{pageToken} / {totalToken} 페이지"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "JPG 또는 PNG 이미지",
+      "converting": "변환 중…",
+      "createPdfImages": "{count, plural, other {이미지 #개로 PDF 만들기}}",
+      "downloadPdf": "PDF 다운로드"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "페이지 {count}개 남음",
+      "dragReorder": "타일을 드래그해 순서 변경",
+      "pageTile": "{n}페이지",
+      "endOfFile": "파일 끝",
+      "applyingChanges": "변경 적용 중…",
+      "saveOrganized": "정리된 PDF 저장",
+      "downloadFinal": "최종 PDF 다운로드"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
-      "startNumber": "Start #",
-      "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "appearance": "모양",
+      "prefix": "접두사",
+      "startNumber": "시작 번호",
+      "suffix": "접미사",
+      "prefixPlaceholder": "페이지 ",
+      "color": "색",
+      "livePreview": "실시간 미리보기",
+      "placement": "배치",
+      "addingNumbers": "쪽 번호 추가 중…",
+      "addNumbers": "쪽 번호 추가",
+      "downloadNumbered": "번호가 있는 PDF 다운로드",
+      "fontSizeValue": "글꼴 크기: {size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "변환 중…",
+      "convertJpg": "JPG로 변환",
+      "downloadAllImages": "이미지 {count}개 모두 다운로드",
+      "pageAlt": "{page}페이지"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "텍스트 기반 추출",
+      "infoBody": "이 도구는 텍스트 추출과 기본 정렬·쪽 나눔 유지에 중점을 둡니다. 복잡한 서식, 이미지, 선택할 수 없는 텍스트는 Word에 유지되지 않을 수 있습니다.",
+      "converting": "Word로 변환 중…",
+      "convertAction": "Word로 변환",
+      "errorConvert": "변환에 실패했습니다. PDF가 암호화되었거나 이미지만 있을 수 있습니다.",
+      "completeTitle": "변환 완료!",
+      "completeSubtitle": ".docx 다운로드 준비됨",
+      "downloadWord": "Word 파일 다운로드"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "암호 입력",
+      "confirmPassPlaceholder": "암호 확인",
+      "mismatch": "암호가 일치하지 않습니다",
+      "protecting": "보호 중…",
+      "protectAction": "PDF 보호",
+      "downloadProtected": "보호된 PDF 다운로드"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "회전 중…",
+      "rotateDegrees": "{degrees}° 회전",
+      "downloadRotated": "회전된 PDF 다운로드"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "PDF 암호 입력",
+      "errorWrong": "암호가 틀리거나 파일이 암호화되지 않았습니다.",
+      "unlocking": "잠금 해제 중…",
+      "removePasswordAction": "암호 제거",
+      "downloadUnlocked": "잠금 해제된 PDF 다운로드"
     },
     "watermark": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
-      "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tabText": "텍스트",
+      "tabImage": "이미지",
+      "labelWatermarkText": "워터마크 텍스트",
+      "labelWatermarkImage": "워터마크 이미지",
+      "uploadPngJpg": "PNG 또는 JPG 업로드",
+      "fontSizeValue": "글꼴 크기: {size}",
+      "opacityValue": "불투명도: {percent}%",
+      "rotationValue": "회전: {degrees}°",
+      "color": "색",
+      "position": "위치",
+      "tileAcross": "페이지 전체에 워터마크 타일",
+      "adding": "워터마크 추가 중…",
+      "addWatermark": "워터마크 추가",
+      "downloadWatermarked": "워터마크 PDF 다운로드"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "손으로 서명",
+      "typeSig": "입력 서명",
+      "namePlaceholder": "이름을 입력하세요…",
+      "hintDraw": "위에 서명을 그리세요",
+      "hintType": "필기체 스타일 글꼴이 자동 적용됩니다",
+      "back": "뒤로",
+      "confirmSig": "서명 확인",
+      "pageOf": "{total}페이지 중 {current}페이지",
+      "redraw": "서명 다시 그리기",
+      "dragPosition": "서명을 드래그해 위치 조정",
+      "applyingSig": "서명 적용 중…",
+      "finalizeSave": "완료 및 저장",
+      "downloadNow": "지금 다운로드"
     },
     "edit": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabText": "텍스트",
+      "tabImage": "이미지",
+      "sizeLabel": "크기",
+      "pageOf": "{total}페이지 중 {current}페이지",
+      "discard": "취소",
+      "clickInsertText": "클릭하여 텍스트 삽입",
+      "clickAttachImage": "클릭하여 이미지 첨부",
+      "typeTextPlaceholder": "텍스트 입력…",
+      "elementsOnPage": "이 페이지의 요소",
+      "imageEntry": "이미지: {name}",
+      "savingChanges": "저장 중…",
+      "saveEdited": "편집된 PDF 저장",
+      "downloadNow": "지금 다운로드"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "작동 방식",
+      "howBody": "스캔 문서에서 OCR로 텍스트를 인식합니다. 브라우저의 Tesseract.js로만 처리되며 서버에 업로드되지 않습니다.",
+      "ocrFailed": "OCR에 실패했습니다. 유효한 PDF인지 확인하세요.",
+      "processingPercent": "처리 중 {progress}%",
+      "startOcr": "OCR 시작",
+      "extractedText": "추출된 텍스트",
+      "copy": "복사",
+      "copied": "복사됨",
+      "downloadTxt": ".txt 다운로드"
     }
   }
 }

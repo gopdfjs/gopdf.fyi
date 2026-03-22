@@ -8,6 +8,12 @@
     "lint": {
       "dependsOn": ["^build"]
     },
+    "test": {
+      "outputs": []
+    },
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

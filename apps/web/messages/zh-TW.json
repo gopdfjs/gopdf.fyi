@@ -1,425 +1,422 @@
 {
   "Metadata": {
-    "title": "GoPDF | 免費私密的線上 PDF 工具",
-    "description": "專業的 PDF 工具（合併、拆分、壓縮、OCR、簽名），完全在您的瀏覽器中運行。gopdf.fyi 100% 私密。"
+    "title": "GoPDF | 免費私人在線 PDF 工具",
+    "description": "專業 PDF 工具（合併、分割、壓縮、OCR、簽署）完全在瀏覽器中執行。100% 私密，造訪 gopdf.fyi。"
   },
   "HomePage": {
-    "title": "每一個 PDF 工具都變得簡單。",
-    "subtitle": "快速、免費，完全在瀏覽器中運行。無需上傳，無需伺服器，100% 私密。",
-    "slogan": "為便捷而生，為你而精。",
+    "title": "讓每一種 PDF 操作更簡單。",
+    "subtitle": "快速、免費，完全在瀏覽器中執行。無需上傳、無伺服器，100% 私密。",
+    "slogan": "為便捷而生，為你而完善。",
+    "heroTitlePrimary": "為便捷而生。",
+    "heroTitleAccent": "為你而完善。",
+    "heroSubtitleBefore": "快速、免費，完全在瀏覽器中執行。無需上傳、無伺服器，",
+    "heroPrivacy": "100% 私密。",
     "noSignup": "無需註冊",
     "browserNative": "瀏覽器原生",
     "openSource": "開源",
+    "allPdfTools": "全部 PDF 工具",
+    "footerTagline": "為 {brand} 打造 — 專業、私密且免費。",
+    "footerBrand": "gopdf.fyi",
+    "footerPrivacy": "隱私",
+    "footerTerms": "條款",
+    "footerOpenSource": "開源",
     "features": {
       "privacy": "值得信賴的隱私",
       "speed": "極速處理",
-      "free": "永久免費"
-    },
-    "heroTitlePrimary": "Born for Convenience.",
-    "heroTitleAccent": "Perfected for You.",
-    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
-    "heroPrivacy": "100% private.",
-    "allPdfTools": "All PDF Tools",
-    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
-    "footerBrand": "gopdf.fyi",
-    "footerPrivacy": "Privacy",
-    "footerTerms": "Terms",
-    "footerOpenSource": "Open Source"
+      "free": "始終免費"
+    }
   },
   "Tools": {
     "merge": "合併 PDF",
-    "split": "拆分 PDF",
+    "split": "分割 PDF",
     "compress": "壓縮 PDF",
-    "watermark": "水印 PDF",
-    "ocr": "OCR 識別",
-    "pageNumbers": "頁碼設置",
+    "watermark": "PDF 浮水印",
+    "ocr": "PDF 文字辨識",
+    "pageNumbers": "頁碼",
     "edit": "編輯 PDF",
     "pdfToWord": "PDF 轉 Word",
-    "sign": "簽名 PDF",
-    "organize": "管理頁面",
+    "pdfToJpg": "PDF 轉 JPG",
+    "jpgToPdf": "JPG 轉 PDF",
+    "sign": "簽署 PDF",
+    "organize": "整理頁面",
     "rotate": "旋轉 PDF",
-    "protect": "加密 PDF",
-    "unlock": "解密 PDF",
-    "pdfToJpg": "PDF to JPG",
-    "jpgToPdf": "JPG to PDF",
-    "crop": "Crop PDF",
-    "headerFooter": "Header & Footer"
-  },
-  "History": {
-    "title": "最近活動",
-    "empty": "暫無最近活動。從上方嘗試使用一個工具吧！",
-    "clearAll": "Clear All"
-  },
-  "Navigation": {
-    "allTools": "所有工具",
-    "pricing": "價格",
-    "login": "登錄",
-    "signup": "註册",
-    "signout": "退出登錄"
+    "protect": "保護 PDF",
+    "unlock": "解除 PDF 密碼",
+    "crop": "裁剪 PDF",
+    "headerFooter": "頁首與頁尾"
   },
   "NavGroups": {
-    "convert": "Convert",
-    "optimize": "Optimize",
-    "edit": "Edit",
-    "security": "Security",
-    "sign": "Sign"
+    "convert": "轉換",
+    "optimize": "最佳化",
+    "edit": "編輯",
+    "security": "安全",
+    "sign": "簽署"
   },
   "ToolsCatalog": {
     "ocr": {
-      "title": "OCR PDF",
-      "homeDesc": "Make scanned PDFs searchable",
-      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
+      "title": "PDF 文字辨識",
+      "homeDesc": "讓掃描版 PDF 可搜尋",
+      "pageDesc": "將掃描版 PDF 轉為可搜尋、可選取的文字"
     },
     "edit": {
-      "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
+      "title": "編輯 PDF",
+      "homeDesc": "在任意頁面新增文字",
+      "pageDesc": "簡潔而強大的 PDF 文件編輯器"
     },
     "merge": {
-      "title": "Merge PDF",
-      "homeDesc": "Combine PDFs into one",
-      "pageDesc": "Combine multiple PDF files into one document in the order you want"
+      "title": "合併 PDF",
+      "homeDesc": "將多個 PDF 合併為一個",
+      "pageDesc": "依您需要的順序將多個 PDF 合併為一個文件"
     },
     "split": {
-      "title": "Split PDF",
-      "homeDesc": "Separate pages into files",
-      "pageDesc": "Pick pages to extract or split the entire document"
+      "title": "分割 PDF",
+      "homeDesc": "將頁面拆成多個檔案",
+      "pageDesc": "選擇要擷取的頁面，或分割整份文件"
     },
     "compress": {
-      "title": "Compress PDF",
-      "homeDesc": "Reduce file size",
-      "pageDesc": "Reduce PDF file size while preserving quality"
+      "title": "壓縮 PDF",
+      "homeDesc": "縮小檔案大小",
+      "pageDesc": "在盡量保持品質的前提下縮小 PDF 大小"
     },
     "rotate": {
-      "title": "Rotate PDF",
-      "homeDesc": "Rotate pages any angle",
-      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
+      "title": "旋轉 PDF",
+      "homeDesc": "依任意角度旋轉頁面",
+      "pageDesc": "將 PDF 全部頁面旋轉 90°、180° 或 270°"
     },
     "pdfToJpg": {
-      "title": "PDF to JPG",
-      "homeDesc": "Convert pages to images",
-      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
+      "title": "PDF 轉 JPG",
+      "homeDesc": "將頁面轉為圖片",
+      "pageDesc": "將每一頁轉為高品質 JPEG 圖片"
     },
     "jpgToPdf": {
-      "title": "JPG to PDF",
-      "homeDesc": "Turn images into a PDF",
-      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
+      "title": "JPG 轉 PDF",
+      "homeDesc": "將圖片轉為 PDF",
+      "pageDesc": "將圖片（JPG、PNG）合併為單一 PDF 檔案"
     },
     "watermark": {
-      "title": "Watermark PDF",
-      "homeDesc": "Stamp text on every page",
-      "pageDesc": "Add professional text or image watermarks to your PDF"
+      "title": "PDF 浮水印",
+      "homeDesc": "在每一頁加上文字",
+      "pageDesc": "為 PDF 新增專業的文字或圖片浮水印"
     },
     "protect": {
-      "title": "Protect PDF",
-      "homeDesc": "Add password security",
-      "pageDesc": "Add password protection to your PDF file"
+      "title": "保護 PDF",
+      "homeDesc": "新增密碼保護",
+      "pageDesc": "為 PDF 檔案設定密碼保護"
     },
     "unlock": {
-      "title": "Unlock PDF",
-      "homeDesc": "Remove password protection",
-      "pageDesc": "Remove password protection from a PDF file"
+      "title": "解除 PDF 密碼",
+      "homeDesc": "移除密碼保護",
+      "pageDesc": "移除 PDF 檔案的密碼保護"
     },
     "organize": {
-      "title": "Organize Pages",
-      "homeDesc": "Reorder or delete pages",
-      "pageDesc": "Effortlessly reorder, rotate, or delete pages with a visual grid"
+      "title": "整理頁面",
+      "homeDesc": "重排或刪除頁面",
+      "pageDesc": "在可視化網格中輕鬆重排、旋轉或刪除頁面"
     },
     "sign": {
-      "title": "Sign PDF",
-      "homeDesc": "Draw or type your signature",
-      "pageDesc": "Create a digital signature and place it anywhere on your document"
+      "title": "簽署 PDF",
+      "homeDesc": "手寫或鍵入簽名",
+      "pageDesc": "建立電子簽名並放置在文件任意位置"
     },
     "pageNumbers": {
-      "title": "Page Numbers",
-      "homeDesc": "Add page numbers to PDF",
-      "pageDesc": "Add customizable page numbering to your PDF document"
+      "title": "新增頁碼",
+      "homeDesc": "為 PDF 新增頁碼",
+      "pageDesc": "為 PDF 新增可自訂的頁碼"
     },
     "pdfToWord": {
-      "title": "PDF to Word",
-      "homeDesc": "Extract text as .docx",
-      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
+      "title": "PDF 轉 Word",
+      "homeDesc": "擷取文字為 .docx",
+      "pageDesc": "高精度擷取文字，將 PDF 轉為可編輯的 Word 文件"
     },
     "crop": {
-      "title": "Crop PDF",
-      "homeDesc": "Trim page margins",
-      "pageDesc": "Trim margins from your PDF pages (visual crop)"
+      "title": "裁剪 PDF",
+      "homeDesc": "裁切頁邊距",
+      "pageDesc": "裁切 PDF 頁面邊距（可視化裁剪）"
     },
     "headerFooter": {
-      "title": "Header & Footer",
-      "homeDesc": "Add text to every page",
-      "pageDesc": "Add custom text to the top and bottom of every page"
+      "title": "頁首與頁尾",
+      "homeDesc": "在每一頁新增文字",
+      "pageDesc": "在每一頁頂部與底部新增自訂文字"
     }
   },
+  "History": {
+    "title": "最近活動",
+    "empty": "尚無最近活動。請先從上方選擇一項工具開始使用！",
+    "clearAll": "全部清除"
+  },
   "ToolShell": {
-    "backToTools": "Back to Tools",
-    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+    "backToTools": "返回工具",
+    "privacyFooter": "100% 本機處理 · 您的隱私是我們的首要考量"
+  },
+  "Navigation": {
+    "allTools": "全部工具",
+    "pricing": "價格",
+    "login": "登入",
+    "signup": "註冊",
+    "signout": "登出"
   },
   "AuthLogin": {
-    "welcomeBack": "Welcome back",
-    "subtitle": "Sign in to your account",
-    "continueGoogle": "Continue with Google",
-    "or": "or",
-    "email": "Email",
-    "password": "Password",
+    "welcomeBack": "歡迎回來",
+    "subtitle": "登入您的帳戶",
+    "continueGoogle": "使用 Google 繼續",
+    "or": "或",
+    "email": "電子郵件",
+    "password": "密碼",
     "emailPlaceholder": "you@example.com",
     "passwordPlaceholder": "••••••••",
-    "signIn": "Sign in",
-    "noAccount": "No account?",
-    "signUpFree": "Sign up free",
-    "errorRequired": "Please fill in all fields."
+    "signIn": "登入",
+    "noAccount": "還沒有帳戶？",
+    "signUpFree": "免費註冊",
+    "errorRequired": "請填寫所有欄位。"
   },
   "AuthRegister": {
-    "title": "Create account",
-    "subtitle": "Free forever — no credit card needed",
-    "google": "Sign up with Google",
-    "or": "or",
-    "namePlaceholder": "Full name",
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
-    "confirmPlaceholder": "Confirm password",
-    "submit": "Create account",
-    "hasAccount": "Already have an account?",
-    "signIn": "Sign in",
-    "errorRequired": "Please fill in all fields.",
-    "errorPasswordMatch": "Passwords do not match."
+    "title": "建立帳戶",
+    "subtitle": "永久免費 — 無需信用卡",
+    "google": "使用 Google 註冊",
+    "or": "或",
+    "namePlaceholder": "姓名",
+    "emailPlaceholder": "電子郵件",
+    "passwordPlaceholder": "密碼",
+    "confirmPlaceholder": "確認密碼",
+    "submit": "建立帳戶",
+    "hasAccount": "已有帳戶？",
+    "signIn": "登入",
+    "errorRequired": "請填寫所有欄位。",
+    "errorPasswordMatch": "兩次輸入的密碼不一致。"
   },
   "PricingPage": {
-    "heroTitle": "Simple, transparent pricing",
-    "heroSubtitle": "Start free. Upgrade when you need more.",
-    "monthly": "Monthly",
-    "annual": "Annual",
+    "heroTitle": "簡單透明的定價",
+    "heroSubtitle": "免費開始，需要時再升級。",
+    "monthly": "按月",
+    "annual": "按年",
     "annualDiscount": "−20%",
-    "planFree": "Free",
-    "planFreeDesc": "For occasional use",
-    "planPremium": "Premium",
-    "planPremiumDesc": "For power users",
-    "planTeams": "Teams",
-    "planTeamsDesc": "For organizations",
-    "perForever": "/forever",
-    "perMo": "/mo",
-    "perUserMo": "/user/mo",
-    "billedYear": "Billed ${amount}/year",
-    "minUsers": "Min. 5 users",
-    "mostPopular": "Most Popular",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start free trial",
-    "compareTitle": "Compare plans",
-    "tableFeature": "Feature",
-    "featAllTools": "All PDF tools",
-    "featFileLimit": "File size limit",
-    "featAds": "Ads",
-    "featBatch": "Batch processing",
-    "featApi": "API access",
-    "featPriority": "Priority support",
-    "featTeamMgmt": "Team management",
-    "featAdmin": "Admin dashboard",
-    "unlimited": "Unlimited",
+    "planFree": "免費",
+    "planFreeDesc": "偶爾使用",
+    "planPremium": "進階版",
+    "planPremiumDesc": "重度使用者",
+    "planTeams": "團隊版",
+    "planTeamsDesc": "適合組織",
+    "perForever": "/永久",
+    "perMo": "/月",
+    "perUserMo": "/人/月",
+    "billedYear": "按年計費 {amount} 美元",
+    "minUsers": "至少 5 位使用者",
+    "mostPopular": "最受歡迎",
+    "ctaFree": "免費開始",
+    "ctaTrial": "開始免費試用",
+    "compareTitle": "方案比較",
+    "tableFeature": "功能",
+    "featAllTools": "全部 PDF 工具",
+    "featFileLimit": "單一檔案大小限制",
+    "featAds": "廣告",
+    "featBatch": "批次處理",
+    "featApi": "API 存取",
+    "featPriority": "優先支援",
+    "featTeamMgmt": "團隊管理",
+    "featAdmin": "管理後台",
+    "unlimited": "無限制",
     "mb25": "25 MB",
-    "premiumList1": "Everything in Free",
-    "premiumList2": "Unlimited file size",
-    "premiumList3": "No ads",
-    "premiumList4": "Batch processing",
-    "premiumList5": "API access",
-    "premiumList6": "Priority support",
-    "freeList1": "All PDF tools",
-    "freeList2": "Up to 25 MB per file",
-    "freeList3": "Ads shown",
-    "teamsList1": "Everything in Premium",
-    "teamsList2": "Team management",
-    "teamsList3": "Admin dashboard",
+    "premiumList1": "包含免費版全部功能",
+    "premiumList2": "無單一檔案大小限制",
+    "premiumList3": "無廣告",
+    "premiumList4": "批次處理",
+    "premiumList5": "API 存取",
+    "premiumList6": "優先支援",
+    "freeList1": "全部 PDF 工具",
+    "freeList2": "單一檔案最高 25 MB",
+    "freeList3": "顯示廣告",
+    "teamsList1": "包含進階版全部功能",
+    "teamsList2": "團隊管理",
+    "teamsList3": "管理後台",
     "teamsList4": "SSO / SAML",
-    "teamsList5": "Dedicated support"
+    "teamsList5": "專屬支援"
   },
   "NotFound": {
-    "title": "Page not found",
-    "homeCta": "Go home"
+    "title": "找不到頁面",
+    "homeCta": "返回首頁"
   },
   "ToolCommon": {
-    "remove": "Remove",
-    "clear": "Clear",
-    "download": "Download",
-    "quality": "Quality",
-    "processing": "Processing…",
-    "pageDiagram": "Page",
-    "mm": "mm"
+    "remove": "移除",
+    "clear": "清空",
+    "download": "下載",
+    "quality": "品質",
+    "processing": "處理中…",
+    "pageDiagram": "頁面",
+    "mm": "公釐"
   },
   "ToolPages": {
     "merge": {
-      "dropLabel": "Drop multiple PDF files",
-      "mergingCount": "Merging {count} PDFs…",
-      "mergeCount": "Merge {count} PDFs",
-      "downloadMerged": "Download merged PDF"
+      "dropLabel": "拖入多個 PDF 檔案",
+      "mergingCount": "正在合併 {count} 個 PDF…",
+      "mergeCount": "合併 {count} 個 PDF",
+      "downloadMerged": "下載合併後的 PDF"
     },
     "compress": {
-      "levelHighTitle": "Extreme Compression",
-      "levelHighDesc": "Less quality, high compression",
-      "levelMedTitle": "Recommended",
-      "levelMedDesc": "Good quality, good compression",
-      "levelLowTitle": "Less Compression",
-      "levelLowDesc": "High quality, less compression",
-      "compressing": "Compressing…",
-      "compressAction": "Compress PDF",
-      "reducedBy": "Reduced by {percent}%",
-      "optimized": "Optimized!",
-      "downloadCompressed": "Download compressed PDF"
+      "levelHighTitle": "極限壓縮",
+      "levelHighDesc": "畫質較低，壓縮率高",
+      "levelMedTitle": "建議",
+      "levelMedDesc": "畫質與壓縮平衡較佳",
+      "levelLowTitle": "輕度壓縮",
+      "levelLowDesc": "畫質高，壓縮較少",
+      "compressing": "正在壓縮…",
+      "compressAction": "壓縮 PDF",
+      "reducedBy": "已縮小 {percent}%",
+      "optimized": "已最佳化！",
+      "downloadCompressed": "下載壓縮後的 PDF"
     },
     "split": {
-      "modeAll": "Extract every page",
-      "modeRanges": "Extract specific pages",
-      "downloadSeparatePdfs": "Download {count} separate PDFs",
-      "extractPagesOnePdf": "Extract {count} pages to one PDF",
-      "successReady": "Success! Your files are ready."
+      "modeAll": "每頁單獨匯出",
+      "modeRanges": "匯出所選頁面",
+      "downloadSeparatePdfs": "下載 {count} 個獨立 PDF",
+      "extractPagesOnePdf": "將 {count} 頁合併為一個 PDF",
+      "successReady": "完成！檔案已就緒。"
     },
     "crop": {
-      "marginHint": "Enter margin to remove from each side (in mm)",
-      "top": "Top",
-      "left": "Left",
-      "right": "Right",
-      "bottom": "Bottom",
-      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
-      "cropping": "Cropping…",
-      "cropAction": "Crop PDF",
-      "downloadCropped": "Download cropped PDF"
+      "marginHint": "輸入要從各邊裁掉的邊距（單位：公釐）",
+      "top": "上",
+      "left": "左",
+      "right": "右",
+      "bottom": "下",
+      "cropBoxNote": "這是可視化裁剪（CropBox）。被隱藏的內容在移除裁剪後仍可復原。",
+      "cropping": "正在裁剪…",
+      "cropAction": "裁剪 PDF",
+      "downloadCropped": "下載裁剪後的 PDF"
     },
     "headerFooter": {
-      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
-      "pageTokenLabel": "{page}",
-      "totalTokenLabel": "{total}",
-      "headerLabel": "Header text",
-      "footerLabel": "Footer text",
-      "headerPlaceholder": "e.g. My Document",
-      "footerPlaceholder": "e.g. Page {page} of {total}",
-      "fontSize": "Font size",
-      "color": "Color",
-      "marginPt": "Margin (pt)",
-      "adding": "Adding…",
-      "applyAction": "Apply header & footer",
-      "downloadPdf": "Download PDF",
-      "defaultFooterPattern": "Page {page} of {total}",
-      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+      "tokensLine": "使用 {pageToken} 與 {totalToken} 作為占位符",
+      "headerLabel": "頁首文字",
+      "footerLabel": "頁尾文字",
+      "headerPlaceholder": "例如：我的文件",
+      "footerPlaceholder": "例如：第 {pageToken} 頁，共 {totalToken} 頁",
+      "fontSize": "字型大小",
+      "color": "顏色",
+      "marginPt": "邊距（pt）",
+      "adding": "正在新增…",
+      "applyAction": "套用頁首與頁尾",
+      "downloadPdf": "下載 PDF",
+      "defaultFooterForPdf": "第 {pageToken} 頁，共 {totalToken} 頁"
     },
     "jpgToPdf": {
-      "dropLabel": "JPG or PNG images",
-      "converting": "Converting…",
-      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
-      "downloadPdf": "Download PDF"
+      "dropLabel": "JPG 或 PNG 圖片",
+      "converting": "正在轉換…",
+      "createPdfImages": "{count, plural, other {從 # 張圖片建立 PDF}}",
+      "downloadPdf": "下載 PDF"
     },
     "organize": {
-      "pagesRemaining": "{count} Pages remaining",
-      "dragReorder": "Drag tiles to reorder pages",
-      "pageTile": "Page {n}",
-      "endOfFile": "End of file",
-      "applyingChanges": "Applying Changes…",
-      "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "pagesRemaining": "剩餘 {count} 頁",
+      "dragReorder": "拖動縮圖以調整頁面順序",
+      "pageTile": "第 {n} 頁",
+      "endOfFile": "檔案結尾",
+      "applyingChanges": "正在套用變更…",
+      "saveOrganized": "儲存整理後的 PDF",
+      "downloadFinal": "下載最終 PDF"
     },
     "pageNumbers": {
-      "appearance": "Appearance",
-      "prefix": "Prefix",
-      "startNumber": "Start #",
-      "suffix": "Suffix",
-      "prefixPlaceholder": "Page ",
-      "livePreview": "Live Preview",
-      "placement": "Placement",
-      "addingNumbers": "Adding numbers…",
-      "addNumbers": "Add Page Numbers",
-      "downloadNumbered": "Download numbered PDF",
-      "fontSizeValue": "Font Size: {size}",
-      "color": "Color"
+      "appearance": "外觀",
+      "prefix": "前綴",
+      "startNumber": "起始編號",
+      "suffix": "後綴",
+      "prefixPlaceholder": "第 ",
+      "color": "顏色",
+      "livePreview": "即時預覽",
+      "placement": "位置",
+      "addingNumbers": "正在新增頁碼…",
+      "addNumbers": "新增頁碼",
+      "downloadNumbered": "下載已加頁碼的 PDF",
+      "fontSizeValue": "字型大小：{size}"
     },
     "pdfToJpg": {
-      "converting": "Converting…",
-      "convertJpg": "Convert to JPG",
-      "downloadAllImages": "Download all {count} images",
-      "pageAlt": "Page {page}"
+      "converting": "正在轉換…",
+      "convertJpg": "轉換為 JPG",
+      "downloadAllImages": "下載全部 {count} 張圖片",
+      "pageAlt": "第 {page} 頁"
     },
     "pdfToWord": {
-      "infoTitle": "Text-Based Extraction",
-      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
-      "converting": "Converting to Word…",
-      "convertAction": "Convert to Word",
-      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
-      "completeTitle": "Conversion Complete!",
-      "completeSubtitle": "Your .docx is ready for download",
-      "downloadWord": "Download Word File"
+      "infoTitle": "以文字為主的擷取",
+      "infoBody": "本工具著重擷取文字內容並盡量保持基本對齊與分頁。複雜排版、圖片以及不可選取的文字可能無法完整保留到 Word 中。",
+      "converting": "正在轉換為 Word…",
+      "convertAction": "轉換為 Word",
+      "errorConvert": "轉換失敗。PDF 可能已加密或僅為掃描圖。",
+      "completeTitle": "轉換完成！",
+      "completeSubtitle": "您的 .docx 已可下載",
+      "downloadWord": "下載 Word 檔案"
     },
     "protect": {
-      "passPlaceholder": "Enter password",
-      "confirmPassPlaceholder": "Confirm password",
-      "mismatch": "Passwords do not match",
-      "protecting": "Protecting…",
-      "protectAction": "Protect PDF",
-      "downloadProtected": "Download protected PDF"
+      "passPlaceholder": "輸入密碼",
+      "confirmPassPlaceholder": "確認密碼",
+      "mismatch": "兩次密碼不一致",
+      "protecting": "正在保護…",
+      "protectAction": "保護 PDF",
+      "downloadProtected": "下載受保護的 PDF"
     },
     "rotate": {
-      "rotating": "Rotating…",
-      "rotateDegrees": "Rotate {degrees}°",
-      "downloadRotated": "Download rotated PDF"
+      "rotating": "正在旋轉…",
+      "rotateDegrees": "旋轉 {degrees}°",
+      "downloadRotated": "下載旋轉後的 PDF"
     },
     "unlock": {
-      "passPlaceholder": "Enter PDF password",
-      "errorWrong": "Wrong password or file is not encrypted.",
-      "unlocking": "Unlocking…",
-      "removePasswordAction": "Remove password",
-      "downloadUnlocked": "Download unlocked PDF"
+      "passPlaceholder": "輸入 PDF 密碼",
+      "errorWrong": "密碼錯誤或檔案未加密。",
+      "unlocking": "正在解鎖…",
+      "removePasswordAction": "移除密碼",
+      "downloadUnlocked": "下載解鎖後的 PDF"
     },
     "watermark": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "labelWatermarkText": "Watermark Text",
-      "labelWatermarkImage": "Watermark Image",
-      "uploadPngJpg": "Upload PNG or JPG",
-      "fontSizeValue": "Font Size: {size}",
-      "opacityValue": "Opacity: {percent}%",
-      "rotationValue": "Rotation: {degrees}°",
-      "color": "Color",
-      "position": "Position",
-      "tileAcross": "Tile watermark across page",
-      "adding": "Adding watermark…",
-      "addWatermark": "Add Watermark",
-      "downloadWatermarked": "Download watermarked PDF"
+      "tabText": "文字",
+      "tabImage": "圖片",
+      "labelWatermarkText": "浮水印文字",
+      "labelWatermarkImage": "浮水印圖片",
+      "uploadPngJpg": "上傳 PNG 或 JPG",
+      "fontSizeValue": "字型大小：{size}",
+      "opacityValue": "不透明度：{percent}%",
+      "rotationValue": "旋轉：{degrees}°",
+      "color": "顏色",
+      "position": "位置",
+      "tileAcross": "平鋪浮水印鋪滿頁面",
+      "adding": "正在新增浮水印…",
+      "addWatermark": "新增浮水印",
+      "downloadWatermarked": "下載含浮水印的 PDF"
     },
     "sign": {
-      "drawSig": "Draw Signature",
-      "typeSig": "Type Signature",
-      "namePlaceholder": "Type your name here…",
-      "hintDraw": "Draw your signature above",
-      "hintType": "Digital script font will be applied automatically",
-      "back": "Back",
-      "confirmSig": "Confirm Signature",
-      "pageOf": "PAGE {current} OF {total}",
-      "redraw": "Redraw signature",
-      "dragPosition": "Drag the signature to position it correctly",
-      "applyingSig": "Applying Signature…",
-      "finalizeSave": "Finalize & Save",
-      "downloadNow": "Download Now"
+      "drawSig": "手寫簽名",
+      "typeSig": "鍵入簽名",
+      "namePlaceholder": "在此輸入您的姓名…",
+      "hintDraw": "在上方區域手寫簽名",
+      "hintType": "將自動套用手寫風格字型",
+      "back": "返回",
+      "confirmSig": "確認簽名",
+      "pageOf": "第 {current} 頁，共 {total} 頁",
+      "redraw": "重新簽名",
+      "dragPosition": "拖動簽名到合適位置",
+      "applyingSig": "正在套用簽名…",
+      "finalizeSave": "完成並儲存",
+      "downloadNow": "立即下載"
     },
     "edit": {
-      "tabText": "Text",
-      "tabImage": "Image",
-      "sizeLabel": "Size",
-      "pageOf": "Page {current} of {total}",
-      "discard": "Discard",
-      "clickInsertText": "Click anywhere to insert text",
-      "clickAttachImage": "Click anywhere to attach image",
-      "typeTextPlaceholder": "Type text…",
-      "elementsOnPage": "Elements on this page",
-      "imageEntry": "Image: {name}",
-      "savingChanges": "Saving Changes…",
-      "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "tabText": "文字",
+      "tabImage": "圖片",
+      "sizeLabel": "大小",
+      "pageOf": "第 {current} 頁，共 {total} 頁",
+      "discard": "放棄",
+      "clickInsertText": "點擊任意位置插入文字",
+      "clickAttachImage": "點擊任意位置插入圖片",
+      "typeTextPlaceholder": "輸入文字…",
+      "elementsOnPage": "本頁元素",
+      "imageEntry": "圖片：{name}",
+      "savingChanges": "正在儲存…",
+      "saveEdited": "儲存編輯後的 PDF",
+      "downloadNow": "立即下載"
     },
     "ocr": {
-      "howTitle": "How it works",
-      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
-      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
-      "processingPercent": "Processing {progress}%",
-      "startOcr": "Start OCR",
-      "extractedText": "Extracted Text",
-      "copy": "Copy",
-      "copied": "Copied",
-      "downloadTxt": "Download .txt"
+      "howTitle": "運作方式",
+      "howBody": "我們使用光學字元辨識（OCR）從掃描文件中辨識文字。全程在您的瀏覽器中透過 Tesseract.js 完成，不會上傳到任何伺服器。",
+      "ocrFailed": "OCR 失敗。請確認檔案為有效 PDF。",
+      "processingPercent": "處理中 {progress}%",
+      "startOcr": "開始辨識",
+      "extractedText": "辨識出的文字",
+      "copy": "複製",
+      "copied": "已複製",
+      "downloadTxt": "下載 .txt"
     }
   }
 }
