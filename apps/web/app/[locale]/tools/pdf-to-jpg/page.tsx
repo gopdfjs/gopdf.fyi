@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -62,9 +63,16 @@ export default function PdfToJpgPage() {
           </button>
           <div className="grid grid-cols-3 gap-3">
             {images.map(({ blob, page }) => (
-              <div key={page} className="relative group cursor-pointer rounded-lg overflow-hidden shadow"
+              <div key={page} className="relative group cursor-pointer rounded-lg overflow-hidden shadow aspect-[3/4] bg-gray-100"
                 onClick={() => downloadImageBlob(blob, `page_${page}.jpg`)}>
-                <img src={URL.createObjectURL(blob)} alt={t("pageAlt", { page })} className="w-full" />
+                <Image
+                  src={URL.createObjectURL(blob)}
+                  alt={t("pageAlt", { page })}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 33vw, 200px"
+                  unoptimized
+                />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="text-white text-xs font-medium">{tc("download")}</span>
                 </div>

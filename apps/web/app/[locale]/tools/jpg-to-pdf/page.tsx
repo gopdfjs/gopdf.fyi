@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -33,8 +34,15 @@ export default function JpgToPdfPage() {
         <>
           <div className="mt-4 grid grid-cols-4 gap-3">
             {files.map((f, i) => (
-              <div key={i} className="relative group rounded-lg overflow-hidden border">
-                <img src={URL.createObjectURL(f)} alt={f.name} className="w-full aspect-square object-cover" />
+              <div key={i} className="relative group rounded-lg overflow-hidden border aspect-square">
+                <Image
+                  src={URL.createObjectURL(f)}
+                  alt={f.name}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 25vw, 200px"
+                  unoptimized
+                />
                 <button onClick={() => setFiles((prev) => prev.filter((_, j) => j !== i))}
                   className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   ✕

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import NextImage from "next/image";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -141,11 +142,14 @@ export default function ExtractImagesPage() {
                   className="group relative bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer"
                   onClick={() => downloadImageBlob(img.blob, `extracted_${img.page}_${idx}.png`)}
                 >
-                  <div className="aspect-square bg-gray-50 flex items-center justify-center overflow-hidden">
-                    <img 
-                      src={URL.createObjectURL(img.blob)} 
+                  <div className="aspect-square bg-gray-50 relative overflow-hidden">
+                    <NextImage
+                      src={URL.createObjectURL(img.blob)}
                       alt={t("imageAlt", { index: idx + 1, page: img.page })}
-                      className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500"
+                      fill
+                      className="object-contain group-hover:scale-110 transition-transform duration-500"
+                      sizes="(max-width: 768px) 50vw, 200px"
+                      unoptimized
                     />
                   </div>
                   <div className="absolute inset-0 bg-brand/80 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-2">
