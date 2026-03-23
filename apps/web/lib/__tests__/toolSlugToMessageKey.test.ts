@@ -1,0 +1,19 @@
+import { describe, it, expect } from "vitest";
+import { getToolCatalogKey } from "../toolSlugToMessageKey";
+
+describe("getToolCatalogKey", () => {
+  it("should map known slugs correctly", () => {
+    expect(getToolCatalogKey("merge")).toBe("merge");
+    expect(getToolCatalogKey("split")).toBe("split");
+    expect(getToolCatalogKey("compress")).toBe("compress");
+  });
+
+  it("should handle multi-word slugs", () => {
+    expect(getToolCatalogKey("jpg-to-pdf")).toBe("jpgToPdf");
+    expect(getToolCatalogKey("pdf-to-word")).toBe("pdfToWord");
+  });
+
+  it("should throw if no mapping exists", () => {
+    expect(() => getToolCatalogKey("unknown-tool")).toThrow();
+  });
+});

@@ -461,10 +461,6 @@
       "metaCreator": "クリエイター",
       "metaProducer": "プロデューサー",
       "metaCreatedAt": "作成日時",
-      "internalMetrics": "内部構造メトリクス",
-      "imageStreams": "画像ストリーム",
-      "rawImageSize": "生の画像サイズ",
-      "formXObjects": "フォーム XObjects",
       "fontDeclarations": "フォント宣言",
       "tabs": {
         "overview": "Overview",

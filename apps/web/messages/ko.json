@@ -460,10 +460,6 @@
       "metaCreator": "제작자",
       "metaProducer": "프로듀서",
       "metaCreatedAt": "작성일",
-      "internalMetrics": "내부 구조 메트릭",
-      "imageStreams": "이미지 스트림",
-      "rawImageSize": "원본 이미지 크기",
-      "formXObjects": "양식 XObjects",
       "fontDeclarations": "글꼴 선언",
       "metaAuthor": "작성자",
       "tabs": {

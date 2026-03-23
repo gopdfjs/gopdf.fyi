@@ -8,7 +8,9 @@
         "start": "next start",
         "lint": "eslint",
         "messages:sync": "gopdf-locale sync",
-        "messages:prune": "gopdf-locale prune"
+        "messages:prune": "gopdf-locale prune",
+        "test": "vitest run",
+        "test:watch": "vitest"
     },
     "dependencies": {
         "@cantoo/pdf-lib": "^2.6.5",
@@ -41,6 +43,12 @@
         "eslint": "^9",
         "eslint-config-next": "16.2.1",
         "tailwindcss": "^4",
+        "@vitejs/plugin-react": "^4.3.4",
+        "jsdom": "^26.0.0",
+        "@testing-library/react": "^16.2.0",
+        "@testing-library/jest-dom": "^6.6.3",
+        "@testing-library/dom": "^10.4.0",
+        "vitest": "^3.0.5",
         "typescript": "^5"
     }
 }

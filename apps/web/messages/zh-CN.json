@@ -450,10 +450,6 @@
       "metaCreator": "创建者",
       "metaProducer": "生成器",
       "metaCreatedAt": "创建时间",
-      "internalMetrics": "内部结构指标",
-      "imageStreams": "图像流",
-      "rawImageSize": "原始图像总大小",
-      "formXObjects": "表单嵌套 (Form XObjects)",
       "fontDeclarations": "字体声明",
       "tabs": {
         "overview": "Overview",

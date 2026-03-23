@@ -461,10 +461,6 @@
       "metaCreator": "Создатель",
       "metaProducer": "Продюсер",
       "metaCreatedAt": "Создано",
-      "internalMetrics": "Метрики внутренней структуры",
-      "imageStreams": "Потоки изображений",
-      "rawImageSize": "Исходный размер изображения",
-      "formXObjects": "Формы XObjects",
       "fontDeclarations": "Объявления шрифтов",
       "tabs": {
         "overview": "Overview",

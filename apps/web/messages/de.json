@@ -461,10 +461,6 @@
       "metaCreator": "Ersteller",
       "metaProducer": "Produzent",
       "metaCreatedAt": "Erstellt am",
-      "internalMetrics": "Interne Strukturmetriken",
-      "imageStreams": "Bild-Streams",
-      "rawImageSize": "Unkomprimierte Bildgröße",
-      "formXObjects": "Formular-XObjects",
       "fontDeclarations": "Schriftartdeklarationen",
       "tabs": {
         "overview": "Overview",

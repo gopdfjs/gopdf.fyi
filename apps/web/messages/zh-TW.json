@@ -461,10 +461,6 @@
       "metaCreator": "建立者",
       "metaProducer": "產生器",
       "metaCreatedAt": "建立時間",
-      "internalMetrics": "內部結構指標",
-      "imageStreams": "圖片串流",
-      "rawImageSize": "原始圖片總大小",
-      "formXObjects": "表單巢狀 (Form XObjects)",
       "fontDeclarations": "字型宣告",
       "tabs": {
         "overview": "Overview",

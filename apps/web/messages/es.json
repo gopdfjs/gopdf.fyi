@@ -461,10 +461,6 @@
       "metaCreator": "Creador",
       "metaProducer": "Productor",
       "metaCreatedAt": "Creado en",
-      "internalMetrics": "Métricas de Estructura Interna",
-      "imageStreams": "Flujos de imagen",
-      "rawImageSize": "Tamaño de Imagen Original",
-      "formXObjects": "XObjects de Formulario",
       "fontDeclarations": "Declaraciones de Fuentes",
       "tabs": {
         "overview": "Overview",
