@@ -5,8 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@gopdf/i18n";
 import "../globals.css";
-import { AuthProvider } from "../components/AuthProvider";
-import Header from "../components/Header";
+import { AuthProvider, Header, Footer } from "@gopdf/ui";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({
@@ -57,7 +56,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <AuthProvider>
             <Header />
-            {children}
+            <main className="flex-1 flex flex-col">{children}</main>
+            <Footer />
           </AuthProvider>
         </NextIntlClientProvider>
       </body>

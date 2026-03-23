@@ -491,5 +491,45 @@
          "noFonts": "No embedded fonts found."
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last Updated: March 2026",
+    "intro": "At GoPDF.fyi, we take your privacy seriously. This document explains how we handle your data.",
+    "browserNativeTitle": "100% Browser-Native Processing",
+    "browserNativeDesc": "Unlike other PDF tools, GoPDF.fyi does NOT upload your files to any server. All processing (merging, splitting, OCR, analysis) happens directly in your browser's memory using technologies like WebAssembly and Tesseract.js. Your files never leave your computer.",
+    "noDataCollectionTitle": "No Data Collection",
+    "noDataCollectionDesc": "We do not store your PDF files, their contents, or your personal information on our infrastructure. Your recent activity history is stored only in your browser's local storage (localStorage) and never transmitted to us.",
+    "analyticsTitle": "Anonymous Analytics",
+    "analyticsDesc": "We may use privacy-respecting, anonymous analytics (such as page view counts) to understand how our tools are used and improve the service. These analytics do not include any information about your files, their contents, or your identity.",
+    "cookiesTitle": "Cookies & Local Storage",
+    "cookiesDesc": "GoPDF.fyi does not use tracking cookies. We use your browser's localStorage solely to save your tool history and preferences for your convenience. No data is shared with third parties. You can clear this at any time in the 'History' section or by clearing your browser data.",
+    "ageTitle": "Age Requirement",
+    "ageDesc": "GoPDF.fyi is intended for users aged 13 and over. We do not knowingly collect any information from children under 13. If you believe a child under 13 has used this service, please contact us.",
+    "dataRightsTitle": "Your Data Rights",
+    "dataRightsDesc": "Because we do not collect or store your personal data on our servers, there is no personal data for us to retrieve, export, or delete on your behalf. To remove your local history, use the 'History' section in the app or clear your browser's localStorage.",
+    "governingLawTitle": "Governing Law",
+    "governingLawDesc": "This Privacy Policy is governed by the laws of the jurisdiction in which GoPDF.fyi operates. If you have privacy concerns or questions, please contact us at gopdf.fyi@gmail.com."
+  },
+  "TermsPage": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last Updated: March 2026",
+    "acceptance": "By using GoPDF.fyi, you agree to these terms. If you do not agree, please discontinue use of the service.",
+    "noWarrantyTitle": "Disclaimer of Warranties",
+    "noWarrantyDesc": "GoPDF.fyi is provided 'AS IS' and 'AS AVAILABLE' without any warranties, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement. We do not guarantee that the tools will produce perfect results for every PDF file or that the service will be uninterrupted or error-free.",
+    "limitationLiabilityTitle": "Limitation of Liability",
+    "limitationLiabilityDesc": "To the maximum extent permitted by applicable law, GoPDF.fyi and its creators shall not be liable for any direct, indirect, incidental, special, or consequential damages arising from the use of our tools. This includes, but is not limited to, data loss or document corruption during processing. Our total liability to you for any claim shall not exceed the amount you paid us in the twelve months preceding the claim, or $10 USD, whichever is greater.",
+    "usageTitle": "Acceptable Use",
+    "usageDesc": "You are responsible for the documents you process. You must have the legal right to modify, analyze, or otherwise process any files you use with our service. You agree not to use GoPDF.fyi for any unlawful purpose or in any way that could harm, disable, or impair the service.",
+    "intellectualPropertyTitle": "Intellectual Property",
+    "intellectualPropertyDesc": "GoPDF.fyi respects intellectual property rights. You represent that you own or have the necessary rights to any documents you process through our service. We claim no ownership over your files. All GoPDF.fyi trademarks, logos, and service marks are the property of their respective owners.",
+    "terminationTitle": "Termination",
+    "terminationDesc": "We reserve the right to restrict or terminate access to GoPDF.fyi at our discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties.",
+    "disputeTitle": "Dispute Resolution",
+    "disputeDesc": "Any dispute arising from your use of GoPDF.fyi shall first be attempted to be resolved through good-faith negotiation. If unresolved, disputes shall be submitted to binding arbitration under applicable rules, unless prohibited by your local law. Class action waiver: you agree to resolve disputes individually, not as part of a class action.",
+    "governingLawTitle": "Governing Law",
+    "governingLawDesc": "These Terms are governed by and construed in accordance with applicable law. Any legal action not subject to arbitration shall be brought in the courts of competent jurisdiction.",
+    "changesTitle": "Changes to Terms",
+    "changesDesc": "We reserve the right to modify these terms at any time. We will indicate the date of the last update at the top of this page. Continued use of the service after changes constitutes acceptance of the new terms."
   }
 }

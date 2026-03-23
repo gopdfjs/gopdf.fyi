@@ -463,33 +463,73 @@
       "fontDeclarations": "글꼴 선언",
       "metaAuthor": "작성자",
       "tabs": {
-        "overview": "Overview",
-        "metadata": "Metadata",
-        "content": "Content",
-        "security": "Security"
+        "overview": "개요",
+        "metadata": "메타데이터",
+        "content": "콘텐츠",
+        "security": "보안"
       },
       "metrics": {
-        "version": "PDF Version",
-        "linearized": "Linearized (Fast Web View)",
-        "yes": "Yes",
-        "no": "No",
-        "embeddedFiles": "Embedded Files",
+        "version": "PDF 버전",
+        "linearized": "선형화(빠른 웹 보기)",
+        "yes": "예",
+        "no": "아니오",
+        "embeddedFiles": "임베디드 파일",
         "xobjects": "XObjects"
       },
       "permissions": {
-        "title": "Document Permissions",
-        "printing": "Printing",
-        "modifying": "Modifying",
-        "copying": "Content Copying",
-        "annotating": "Commenting/Annotating",
-        "allowed": "Allowed",
-        "notAllowed": "Not Allowed"
+        "title": "문서 권한",
+        "printing": "인쇄",
+        "modifying": "수정",
+        "copying": "콘텐츠 복사",
+        "annotating": "주석/메모",
+        "allowed": "허용",
+        "notAllowed": "허용 안 함"
       },
       "contentBreakdown": {
-        "pages": "Pages Details",
-        "fonts": "Fonts Inventory",
-        "noFonts": "No embedded fonts found."
+        "pages": "페이지 상세",
+        "fonts": "글꼴 목록",
+        "noFonts": "임베디드 글꼴이 없습니다."
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "개인정보 처리방침",
+    "lastUpdated": "최종 업데이트: 2026년 3월",
+    "intro": "GoPDF.fyi는 사용자의 개인정보를 소중히 여깁니다. 본 문서는 귀하의 데이터를 처리하는 방법을 설명합니다.",
+    "browserNativeTitle": "100% 브라우저 네이티브 처리",
+    "browserNativeDesc": "다른 PDF 도구와 달리 GoPDF.fyi는 사용자의 파일을 서버에 업로드하지 않습니다. 모든 처리(병합, 분할, OCR, 분석)는 WebAssembly 및 Tesseract.js와 같은 기술을 사용하여 브라우저 메모리에서 직접 수행됩니다. 파일은 귀하의 컴퓨터를 절대 떠나지 않습니다.",
+    "noDataCollectionTitle": "데이터 수집 없음",
+    "noDataCollectionDesc": "당사는 사용자의 PDF 파일, 내용 또는 개인정보를 인프라에 저장하지 않습니다. 최근 활동 내역은 브라우저의 로컬 저장소(localStorage)에만 저장됩니다.",
+    "analyticsTitle": "익명 분석",
+    "analyticsDesc": "서비스 개선을 위해 익명 분석을 사용할 수 있으나, 여기에는 파일이나 내용에 관한 정보가 포함되지 않습니다.",
+    "cookiesTitle": "쿠키 및 저장소",
+    "cookiesDesc": "편의를 위해 로컬 저장소를 사용하여 도구 기록 및 환경설정을 저장합니다. '기록' 섹션에서 또는 브라우저 데이터를 삭제하여 언제든지 이를 지울 수 있습니다.",
+    "ageTitle": "연령 요건",
+    "ageDesc": "GoPDF.fyi는 만 13세 이상 사용자를 대상으로 합니다. 13세 미만 아동으로부터 고의로 정보를 수집하지 않습니다. 13세 미만이 서비스를 이용한 것으로 보이면 문의해 주세요.",
+    "dataRightsTitle": "귀하의 데이터 권리",
+    "dataRightsDesc": "당사는 서버에 개인 데이터를 수집·저장하지 않으므로, 대신 조회·내보내기·삭제할 개인 데이터가 없습니다. 로컬 기록을 지우려면 앱의 ‘최근 활동’에서 삭제하거나 브라우저의 localStorage를 지우세요.",
+    "governingLawTitle": "준거법",
+    "governingLawDesc": "본 개인정보 처리방침은 GoPDF.fyi가 운영되는 관할의 법률이 적용됩니다. 문의: gopdf.fyi@gmail.com."
+  },
+  "TermsPage": {
+    "title": "서비스 이용약관",
+    "lastUpdated": "최종 업데이트: 2026년 3월",
+    "acceptance": "GoPDF.fyi를 이용함으로써 귀하는 본 약관에 동의하게 됩니다.",
+    "noWarrantyTitle": "보증 면책",
+    "noWarrantyDesc": "GoPDF.fyi는 '있는 그대로' 및 '이용 가능한 대로' 제공되며, 명시적 또는 묵시적인 어떠한 보증도 제공하지 않습니다. 모든 PDF 파일에 대해 완벽한 결과를 보장하지 않습니다.",
+    "limitationLiabilityTitle": "책임의 제한",
+    "limitationLiabilityDesc": "GoPDF.fyi와 그 제작자는 본 도구의 사용으로 인해 발생하는 직접적, 간접적 또는 파생적 손해에 대해 책임을 지지 않습니다. 여기에는 데이터 손실이나 문서 손상이 포함되나 이에 국한되지 않습니다.",
+    "usageTitle": "허용되는 사용",
+    "usageDesc": "귀하가 처리하는 문서에 대한 책임은 귀하에게 있습니다. 사용하는 파일을 수정하거나 분석할 법적 권리가 있는지 확인하십시오.",
+    "changesTitle": "약관의 변경",
+    "changesDesc": "당사는 언제든지 본 약관을 수정할 권리를 보유합니다. 서비스를 계속 이용하는 것은 새로운 약관에 동의하는 것으로 간주됩니다.",
+    "intellectualPropertyTitle": "지적 재산권",
+    "intellectualPropertyDesc": "GoPDF.fyi는 지적 재산권을 존중합니다. 귀하는 서비스를 통해 처리하는 문서에 대해 소유하거나 필요한 권리를 보유함을 진술합니다. 당사는 귀하의 파일에 대한 소유권을 주장하지 않습니다. GoPDF.fyi 상표·로고·서비스 마크는 각 소유자에게 귀속됩니다.",
+    "terminationTitle": "이용 종료",
+    "terminationDesc": "본 약관 위반 또는 다른 이용자·당사·제3자에게 해가 된다고 판단되는 행위에 대해, 당사는 사전 통지 없이 GoPDF.fyi 접근을 제한하거나 종료할 권리를 보유합니다.",
+    "disputeTitle": "분쟁 해결",
+    "disputeDesc": "GoPDF.fyi 이용과 관련된 분쟁은 우선 성실한 협상으로 해결합니다. 해결되지 않으면 현지 법률이 금지하지 않는 한 적용 규칙에 따른 구속력 있는 중재에 부칩니다. 집단 소송 포기: 분쟁은 개별적으로만 해결합니다.",
+    "governingLawTitle": "준거법",
+    "governingLawDesc": "본 약관은 적용 법률에 따릅니다. 중재 대상이 아닌 소송은 관할 법원에 제기합니다."
   }
 }

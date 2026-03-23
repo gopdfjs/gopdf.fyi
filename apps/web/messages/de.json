@@ -463,33 +463,73 @@
       "metaCreatedAt": "Erstellt am",
       "fontDeclarations": "Schriftartdeklarationen",
       "tabs": {
-        "overview": "Overview",
-        "metadata": "Metadata",
-        "content": "Content",
-        "security": "Security"
+        "overview": "Übersicht",
+        "metadata": "Metadaten",
+        "content": "Inhalt",
+        "security": "Sicherheit"
       },
       "metrics": {
-        "version": "PDF Version",
-        "linearized": "Linearized (Fast Web View)",
-        "yes": "Yes",
-        "no": "No",
-        "embeddedFiles": "Embedded Files",
+        "version": "PDF-Version",
+        "linearized": "Linearisiert (Fast Web View)",
+        "yes": "Ja",
+        "no": "Nein",
+        "embeddedFiles": "Eingebettete Dateien",
         "xobjects": "XObjects"
       },
       "permissions": {
-        "title": "Document Permissions",
-        "printing": "Printing",
-        "modifying": "Modifying",
-        "copying": "Content Copying",
-        "annotating": "Commenting/Annotating",
-        "allowed": "Allowed",
-        "notAllowed": "Not Allowed"
+        "title": "Dokumentberechtigungen",
+        "printing": "Drucken",
+        "modifying": "Ändern",
+        "copying": "Inhalt kopieren",
+        "annotating": "Kommentieren/Anmerken",
+        "allowed": "Erlaubt",
+        "notAllowed": "Nicht erlaubt"
       },
       "contentBreakdown": {
-        "pages": "Pages Details",
-        "fonts": "Fonts Inventory",
-        "noFonts": "No embedded fonts found."
+        "pages": "Seitendetails",
+        "fonts": "Schriftartenbestand",
+        "noFonts": "Keine eingebetteten Schriftarten gefunden."
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "Datenschutzerklärung",
+    "lastUpdated": "Zuletzt aktualisiert: März 2026",
+    "intro": "Wir bei GoPDF.fyi nehmen Ihren Datenschutz sehr ernst. Dieses Dokument erklärt, wie wir mit Ihren Daten umgehen.",
+    "browserNativeTitle": "100 % browserbasierte Verarbeitung",
+    "browserNativeDesc": "Im Gegensatz zu anderen PDF-Tools lädt GoPDF.fyi Ihre Dateien NICHT auf einen Server hoch. Die gesamte Verarbeitung (Zusammenführen, Teilen, OCR, Analyse) erfolgt direkt im Speicher Ihres Browsers unter Verwendung von Technologien wie WebAssembly und Tesseract.js. Ihre Dateien verlassen niemals Ihren Computer.",
+    "noDataCollectionTitle": "Keine Datenerfassung",
+    "noDataCollectionDesc": "Wir speichern weder Ihre PDF-Dateien noch deren Inhalte oder Ihre persönlichen Daten auf unserer Infrastruktur. Ihr aktueller Aktivitätsverlauf wird ausschließlich im lokalen Speicher Ihres Browsers (localStorage) gespeichert.",
+    "analyticsTitle": "Anonyme Analysen",
+    "analyticsDesc": "Wir verwenden unter Umständen anonyme Analysen, um unseren Service zu verbessern. Diese enthalten jedoch niemals Informationen über Ihre Dateien oder deren Inhalte.",
+    "cookiesTitle": "Cookies & Speicher",
+    "cookiesDesc": "Wir verwenden den lokalen Speicher, um Ihren Tool-Verlauf und Ihre Einstellungen für Ihre Bequemlichkeit zu speichern. Sie können diesen jederzeit im Bereich 'Verlauf' oder durch Löschen Ihrer Browserdaten leeren.",
+    "ageTitle": "Altersvoraussetzung",
+    "ageDesc": "GoPDF.fyi richtet sich an Nutzer ab 13 Jahren. Wir erheben wissentlich keine Daten von Kindern unter 13. Wenn Sie glauben, dass ein Kind unter 13 diesen Dienst genutzt hat, kontaktieren Sie uns bitte.",
+    "dataRightsTitle": "Ihre Rechte an Daten",
+    "dataRightsDesc": "Da wir keine personenbezogenen Daten auf unseren Servern speichern, können wir keine Daten für Sie abrufen, exportieren oder löschen. Um Ihren lokalen Verlauf zu entfernen, nutzen Sie den Bereich „Letzte Aktivität“ in der App oder löschen Sie den localStorage Ihres Browsers.",
+    "governingLawTitle": "Anwendbares Recht",
+    "governingLawDesc": "Diese Datenschutzerklärung unterliegt den Gesetzen der Rechtsordnung, in der GoPDF.fyi tätig ist. Bei Datenschutzfragen erreichen Sie uns unter gopdf.fyi@gmail.com."
+  },
+  "TermsPage": {
+    "title": "Nutzungsbedingungen",
+    "lastUpdated": "Zuletzt aktualisiert: März 2026",
+    "acceptance": "Durch die Nutzung von GoPDF.fyi erklären Sie sich mit diesen Bedingungen einverstanden.",
+    "noWarrantyTitle": "Haftungsausschluss",
+    "noWarrantyDesc": "GoPDF.fyi wird 'WIE BESEHEN' und 'NACH VERFÜGBARKEIT' ohne jegliche Gewährleistung, weder ausdrücklich noch stillschweigend, bereitgestellt. Wir garantieren nicht, dass die Tools für jede PDF-Datei perfekte Ergebnisse liefern.",
+    "limitationLiabilityTitle": "Haftungsbeschränkung",
+    "limitationLiabilityDesc": "GoPDF.fyi und seine Ersteller haften nicht für direkte, indirekte oder Folgeschäden, die sich aus der Nutzung unserer Tools ergeben. Dies umfasst unter anderem Datenverlust oder Dokumentenbeschädigung während der Verarbeitung.",
+    "usageTitle": "Zulässige Nutzung",
+    "usageDesc": "Sie sind für die von Ihnen verarbeiteten Dokumente verantwortlich. Stellen Sie sicher, dass Sie das gesetzliche Recht haben, die Dateien, die Sie mit unserem Service nutzen, zu ändern oder zu analysieren.",
+    "changesTitle": "Änderungen der Bedingungen",
+    "changesDesc": "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Die fortgesetzte Nutzung des Dienstes stellt die Annahme der neuen Bedingungen dar.",
+    "intellectualPropertyTitle": "Geistiges Eigentum",
+    "intellectualPropertyDesc": "GoPDF.fyi achtet Rechte des geistigen Eigentums. Sie erklären, dass Sie über die Dokumente, die Sie über unseren Service verarbeiten, verfügen oder die erforderlichen Rechte besitzen. Wir beanspruchen kein Eigentum an Ihren Dateien. Marken und Logos von GoPDF.fyi gehören den jeweiligen Rechteinhabern.",
+    "terminationTitle": "Beendigung des Zugangs",
+    "terminationDesc": "Wir behalten uns vor, den Zugang zu GoPDF.fyi nach eigenem Ermessen ohne Vorankündigung einzuschränken oder zu beenden, wenn wir der Meinung sind, dass dies gegen diese Bedingungen verstößt oder anderen Nutzern, uns oder Dritten schadet.",
+    "disputeTitle": "Streitbeilegung",
+    "disputeDesc": "Streitigkeiten aus der Nutzung von GoPDF.fyi sind zunächst in gutem Glauben zu klären. Bleibt eine Einigung aus, unterliegen Streitigkeiten – sofern nach lokalem Recht zulässig – bindender Schlichtung. Verzicht auf Sammelklagen: Sie stimmen zu, Streitigkeiten nur individuell zu klären.",
+    "governingLawTitle": "Anwendbares Recht",
+    "governingLawDesc": "Diese Bedingungen unterliegen geltendem Recht. Gerichtsverfahren, die nicht der Schlichtung unterliegen, sind vor den zuständigen Gerichten einzubringen."
   }
 }

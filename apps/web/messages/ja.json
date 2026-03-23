@@ -463,33 +463,73 @@
       "metaCreatedAt": "作成日時",
       "fontDeclarations": "フォント宣言",
       "tabs": {
-        "overview": "Overview",
-        "metadata": "Metadata",
-        "content": "Content",
-        "security": "Security"
+        "overview": "概要",
+        "metadata": "メタデータ",
+        "content": "コンテンツ",
+        "security": "セキュリティ"
       },
       "metrics": {
-        "version": "PDF Version",
-        "linearized": "Linearized (Fast Web View)",
-        "yes": "Yes",
-        "no": "No",
-        "embeddedFiles": "Embedded Files",
+        "version": "PDF バージョン",
+        "linearized": "線形化（高速 Web 表示）",
+        "yes": "はい",
+        "no": "いいえ",
+        "embeddedFiles": "埋め込みファイル",
         "xobjects": "XObjects"
       },
       "permissions": {
-        "title": "Document Permissions",
-        "printing": "Printing",
-        "modifying": "Modifying",
-        "copying": "Content Copying",
-        "annotating": "Commenting/Annotating",
-        "allowed": "Allowed",
-        "notAllowed": "Not Allowed"
+        "title": "文書の権限",
+        "printing": "印刷",
+        "modifying": "変更",
+        "copying": "コンテンツのコピー",
+        "annotating": "コメント／注釈",
+        "allowed": "許可",
+        "notAllowed": "不許可"
       },
       "contentBreakdown": {
-        "pages": "Pages Details",
-        "fonts": "Fonts Inventory",
-        "noFonts": "No embedded fonts found."
+        "pages": "ページの詳細",
+        "fonts": "フォント一覧",
+        "noFonts": "埋め込みフォントが見つかりません。"
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "プライバシーポリシー",
+    "lastUpdated": "最終更新日：2026年3月",
+    "intro": "GoPDF.fyi では、お客様のプライバシーを最優先に考えています。この文書では、お客様のデータの取り扱いについて説明します。",
+    "browserNativeTitle": "100% ブラウザ内処理",
+    "browserNativeDesc": "他の PDF ツールとは異なり、GoPDF.fyi はお客様のファイルをサーバーにアップロードしません。すべての処理（結合、分割、OCR、分析）は、WebAssembly や Tesseract.js などの技術を使用して、ブラウザのメモリ内で直接行われます。ファイルがお客様のコンピュータの外に出ることはありません。",
+    "noDataCollectionTitle": "データ収集なし",
+    "noDataCollectionDesc": "弊社は、お客様の PDF ファイル、その内容、または個人情報をインフラストラクチャに保存しません。最近のアクティビティ履歴は、ブラウザのローカルストレージ (localStorage) にのみ保存されます。",
+    "analyticsTitle": "匿名分析",
+    "analyticsDesc": "サービスの向上のために匿名のアナリティクスを使用する場合がありますが、これにファイルやその内容に関する情報が含まれることはありません。",
+    "cookiesTitle": "Cookie とストレージ",
+    "cookiesDesc": "利便性のために、ローカルストレージを使用してツールの履歴や設定を保存しています。これらは「履歴」セクションから、またはブラウザのデータを消去することで、いつでも削除できます。",
+    "ageTitle": "年齢要件",
+    "ageDesc": "GoPDF.fyi は満 13 歳以上のユーザーを対象としています。13 歳未満のお子様から意図的に情報を収集することはありません。13 歳未満の利用があったと思われる場合はお問い合わせください。",
+    "dataRightsTitle": "お客様のデータに関する権利",
+    "dataRightsDesc": "当社はサーバー上でお客様の個人データを収集・保存しないため、代わりに取得・エクスポート・削除できる個人データはありません。ローカルの履歴を消すには、アプリの「最近のアクティビティ」から削除するか、ブラウザの localStorage を消去してください。",
+    "governingLawTitle": "準拠法",
+    "governingLawDesc": "本プライバシーポリシーは、GoPDF.fyi が運営される法域の法律に従います。お問い合わせは gopdf.fyi@gmail.com まで。"
+  },
+  "TermsPage": {
+    "title": "利用規約",
+    "lastUpdated": "最終更新日：2026年3月",
+    "acceptance": "GoPDF.fyi を利用することにより、本規約に同意したものとみなされます。",
+    "noWarrantyTitle": "免責事項",
+    "noWarrantyDesc": "GoPDF.fyi は「現状有姿」かつ「提供可能な範囲」で提供され、明示または黙示を問わず、いかなる保証もいたしません。すべての PDF ファイルに対して完璧な結果が得られることを保証するものではありません。",
+    "limitationLiabilityTitle": "責任の制限",
+    "limitationLiabilityDesc": "GoPDF.fyi およびその作成者は、本ツールの使用から生じるいかなる直接的、間接的、または派生的な損害についても責任を負いません。これには、処理中のデータ損失や文書の破損が含まれますが、これらに限定されません。",
+    "usageTitle": "適切な使用",
+    "usageDesc": "処理する文書については、お客様が責任を負うものとします。使用するファイルの変更または分析を行う法的権利を有していることを確認してください。",
+    "changesTitle": "規約の変更",
+    "changesDesc": "弊社はいつでも本規約を変更する権利を留保します。サービスの継続的な利用は、新しい規約への同意とみなされます。",
+    "intellectualPropertyTitle": "知的財産権",
+    "intellectualPropertyDesc": "GoPDF.fyi は知的財産権を尊重します。お客様は、本サービスを通じて処理する文書について、所有権または必要な権利を有することを表明します。当社はお客様のファイルに対する所有権を主張しません。GoPDF.fyi の商標・ロゴ・サービスマークは各権利者に帰属します。",
+    "terminationTitle": "利用停止",
+    "terminationDesc": "本規約に違反する行為、または他の利用者・当社・第三者に有害と判断される行為があった場合、当社は予告なく GoPDF.fyi へのアクセスを制限または終了する権利を留保します。",
+    "disputeTitle": "紛争解決",
+    "disputeDesc": "GoPDF.fyi の利用に関する紛争は、まず誠意をもって協議により解決を図ります。解決しない場合、現地法で禁止されない限り、適用される規則に基づく拘束力のある仲裁に付託されます。集団訴訟の放棄：紛争は個別に解決するものとし、集団訴訟の一員として提起しません。",
+    "governingLawTitle": "準拠法",
+    "governingLawDesc": "本規約は適用法に従って解釈されます。仲裁の対象とならない訴訟は、管轄裁判所に提起されます。"
   }
 }

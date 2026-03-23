@@ -463,33 +463,73 @@
       "metaCreatedAt": "建立時間",
       "fontDeclarations": "字型宣告",
       "tabs": {
-        "overview": "Overview",
-        "metadata": "Metadata",
-        "content": "Content",
-        "security": "Security"
+        "overview": "概覽",
+        "metadata": "中繼資料",
+        "content": "內容",
+        "security": "安全性"
       },
       "metrics": {
-        "version": "PDF Version",
-        "linearized": "Linearized (Fast Web View)",
-        "yes": "Yes",
-        "no": "No",
-        "embeddedFiles": "Embedded Files",
+        "version": "PDF 版本",
+        "linearized": "線性化（快速網頁檢視）",
+        "yes": "是",
+        "no": "否",
+        "embeddedFiles": "嵌入檔案",
         "xobjects": "XObjects"
       },
       "permissions": {
-        "title": "Document Permissions",
-        "printing": "Printing",
-        "modifying": "Modifying",
-        "copying": "Content Copying",
-        "annotating": "Commenting/Annotating",
-        "allowed": "Allowed",
-        "notAllowed": "Not Allowed"
+        "title": "文件權限",
+        "printing": "列印",
+        "modifying": "修改",
+        "copying": "內容複製",
+        "annotating": "註解／標註",
+        "allowed": "允許",
+        "notAllowed": "不允許"
       },
       "contentBreakdown": {
-        "pages": "Pages Details",
-        "fonts": "Fonts Inventory",
-        "noFonts": "No embedded fonts found."
+        "pages": "頁面詳情",
+        "fonts": "字型清單",
+        "noFonts": "未發現嵌入字型。"
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "隱私權政策",
+    "lastUpdated": "最後更新：2026年3月",
+    "intro": "在 GoPDF.fyi，我們非常重視您的隱私。此文件解釋了我們如何處理您的數據。",
+    "browserNativeTitle": "100% 瀏覽器原生處理",
+    "browserNativeDesc": "與其他 PDF 工具不同，GoPDF.fyi 不會將您的文件上傳到任何伺服器。所有處理（合併、分割、OCR、分析）都直接在您的瀏覽器記憶體中進行，使用 WebAssembly 和 Tesseract.js 等技術。您的文件永遠不會離開您的電腦。",
+    "noDataCollectionTitle": "不收集數據",
+    "noDataCollectionDesc": "我們不會在我們的基礎設施上儲存您的 PDF 文件、其內容或您的個人資訊。您的最近活動歷史紀錄僅儲存在瀏覽器的本地儲存空間 (localStorage) 中。",
+    "analyticsTitle": "匿名分析",
+    "analyticsDesc": "我們可能會使用匿名分析來改善我們的服務，但這些資訊絕不會包含有關您的文件或其內容的資訊。",
+    "cookiesTitle": "Cookie 與存儲",
+    "cookiesDesc": "為了您的方便，我們使用本地儲存空間來儲存您的工具歷史紀錄和偏好。您可以隨時在「歷史紀錄」部分或透過清除瀏覽器數據來清除這些內容。",
+    "ageTitle": "年齡要求",
+    "ageDesc": "GoPDF.fyi 面向年滿 13 歲的使用者。我們不會故意收集 13 歲以下兒童的任何資訊。若您認為有 13 歲以下兒童使用了本服務，請與我們聯絡。",
+    "dataRightsTitle": "您的資料權利",
+    "dataRightsDesc": "由於我們不在伺服器上收集或儲存您的個人資料，因此無法代為擷取、匯出或刪除個人資料。若要清除本機紀錄，請在應用程式內使用「最近活動」區塊，或清除瀏覽器的 localStorage。",
+    "governingLawTitle": "適用法律",
+    "governingLawDesc": "本隱私權政策受 GoPDF.fyi 營運所在地法律管轄。如有隱私問題或疑問，請寄信至 gopdf.fyi@gmail.com。"
+  },
+  "TermsPage": {
+    "title": "服務條款",
+    "lastUpdated": "最後更新：2026年3月",
+    "acceptance": "使用 GoPDF.fyi 即表示您同意這些條款。",
+    "noWarrantyTitle": "免責聲明",
+    "noWarrantyDesc": "GoPDF.fyi 按「現狀」且「可用」的方式提供，不提供任何明示或暗示的保證。我們不保證這些工具能為每個 PDF 文件產生完美的結果。",
+    "limitationLiabilityTitle": "責任限制",
+    "limitationLiabilityDesc": "GoPDF.fyi 及其創作者不對因使用我們的工具而產生的任何直接、間接或後果性損害負責。這包括但不限於處理過程中的數據丟失或文件損壞。",
+    "usageTitle": "可接受的使用方式",
+    "usageDesc": "您應為處理的文件負責。請確保您擁有修改或分析所用文件的合法權利。",
+    "changesTitle": "條款變更",
+    "changesDesc": "我們保留隨時修改這些條款的權利。繼續使用服務即表示接受新條款。",
+    "intellectualPropertyTitle": "智慧財產權",
+    "intellectualPropertyDesc": "GoPDF.fyi 尊重智慧財產權。您聲明對透過本服務處理的文件擁有或具備必要權利。我們對您的檔案不主張任何所有權。GoPDF.fyi 商標、標誌與服務標章歸各自權利人所有。",
+    "terminationTitle": "終止",
+    "terminationDesc": "若我們認為行為違反本條款或對其他使用者、我們或第三方有害，我們保留自行決定限制或終止對 GoPDF.fyi 存取權的權利，恕不另行通知。",
+    "disputeTitle": "爭議解決",
+    "disputeDesc": "因使用 GoPDF.fyi 產生的爭議，應先嘗試以善意協商解決。若無法解決，除您所在地法律禁止外，爭議應依適用規則提交具拘束力之仲裁。集體訴訟之放棄：您同意僅以個人身分解決爭議，不作為集體訴訟之一員。",
+    "governingLawTitle": "適用法律",
+    "governingLawDesc": "本條款受適用法律管轄並解釋。不受仲裁拘束之訴訟應向有管轄權之法院提起。"
   }
 }

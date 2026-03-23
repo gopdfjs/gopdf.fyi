@@ -463,33 +463,73 @@
       "metaCreatedAt": "Creado en",
       "fontDeclarations": "Declaraciones de Fuentes",
       "tabs": {
-        "overview": "Overview",
-        "metadata": "Metadata",
-        "content": "Content",
-        "security": "Security"
+        "overview": "Resumen",
+        "metadata": "Metadatos",
+        "content": "Contenido",
+        "security": "Seguridad"
       },
       "metrics": {
-        "version": "PDF Version",
-        "linearized": "Linearized (Fast Web View)",
-        "yes": "Yes",
+        "version": "Versión PDF",
+        "linearized": "Linearizado (vista web rápida)",
+        "yes": "Sí",
         "no": "No",
-        "embeddedFiles": "Embedded Files",
+        "embeddedFiles": "Archivos incrustados",
         "xobjects": "XObjects"
       },
       "permissions": {
-        "title": "Document Permissions",
-        "printing": "Printing",
-        "modifying": "Modifying",
-        "copying": "Content Copying",
-        "annotating": "Commenting/Annotating",
-        "allowed": "Allowed",
-        "notAllowed": "Not Allowed"
+        "title": "Permisos del documento",
+        "printing": "Impresión",
+        "modifying": "Modificación",
+        "copying": "Copiar contenido",
+        "annotating": "Comentarios/Anotaciones",
+        "allowed": "Permitido",
+        "notAllowed": "No permitido"
       },
       "contentBreakdown": {
-        "pages": "Pages Details",
-        "fonts": "Fonts Inventory",
-        "noFonts": "No embedded fonts found."
+        "pages": "Detalles de páginas",
+        "fonts": "Inventario de fuentes",
+        "noFonts": "No se encontraron fuentes incrustadas."
       }
     }
+  },
+  "PrivacyPage": {
+    "title": "Política de Privacidad",
+    "lastUpdated": "Última actualización: marzo de 2026",
+    "intro": "En GoPDF.fyi, nos tomamos muy en serio su privacidad. Este documento explica cómo manejamos sus datos.",
+    "browserNativeTitle": "Procesamiento 100% nativo en el navegador",
+    "browserNativeDesc": "A diferencia de otras herramientas PDF, GoPDF.fyi NO sube sus archivos a ningún servidor. Todo el procesamiento (combinar, dividir, OCR, análisis) ocurre directamente en la memoria de su navegador utilizando tecnologías como WebAssembly y Tesseract.js. Sus archivos nunca salen de su computadora.",
+    "noDataCollectionTitle": "Sin recopilación de datos",
+    "noDataCollectionDesc": "No almacenamos sus archivos PDF, su contenido ni su información personal en nuestra infraestructura. Su historial de actividad reciente se almacena únicamente en el almacenamiento local de su navegador (localStorage).",
+    "analyticsTitle": "Analítica anónima",
+    "analyticsDesc": "Podemos utilizar analíticas anónimas para mejorar nuestro servicio, pero estas nunca incluyen información sobre sus archivos o su contenido.",
+    "cookiesTitle": "Cookies y almacenamiento",
+    "cookiesDesc": "Utilizamos el almacenamiento local para guardar su historial de herramientas y preferencias para su conveniencia. Puede borrar esto en cualquier momento en la sección 'Historial' o borrando los datos de su navegador.",
+    "ageTitle": "Requisito de edad",
+    "ageDesc": "GoPDF.fyi está destinado a usuarios de 13 años o más. No recopilamos deliberadamente información de menores de 13 años. Si cree que un menor de 13 años ha usado este servicio, contáctenos.",
+    "dataRightsTitle": "Sus derechos sobre los datos",
+    "dataRightsDesc": "Como no recopilamos ni almacenamos sus datos personales en nuestros servidores, no hay datos personales que podamos recuperar, exportar o eliminar en su nombre. Para borrar su historial local, use la sección «Actividad reciente» en la aplicación o borre el localStorage de su navegador.",
+    "governingLawTitle": "Ley aplicable",
+    "governingLawDesc": "Esta política de privacidad se rige por las leyes de la jurisdicción en la que opera GoPDF.fyi. Si tiene dudas de privacidad, escriba a gopdf.fyi@gmail.com."
+  },
+  "TermsPage": {
+    "title": "Términos de Servicio",
+    "lastUpdated": "Última actualización: marzo de 2026",
+    "acceptance": "Al usar GoPDF.fyi, usted acepta estos términos.",
+    "noWarrantyTitle": "Renuncia de garantías",
+    "noWarrantyDesc": "GoPDF.fyi se proporciona 'TAL CUAL' y 'SEGÚN DISPONIBILIDAD' sin ninguna garantía, expresa o implícita. No garantizamos que las herramientas produzcan resultados perfectos para cada archivo PDF.",
+    "limitationLiabilityTitle": "Limitación de responsabilidad",
+    "limitationLiabilityDesc": "GoPDF.fyi y sus creadores no serán responsables de ningún daño directo, indirecto o consecuente derivado del uso de nuestras herramientas. Esto incluye, pero no se limita a, la pérdida de datos o la corrupción de documentos durante el procesamiento.",
+    "usageTitle": "Uso aceptable",
+    "usageDesc": "Usted es responsable de los documentos que procesa. Asegúrese de tener el derecho legal de modificar o analizar los archivos que utiliza con nuestro servicio.",
+    "changesTitle": "Cambios en los términos",
+    "changesDesc": "Nos reservamos el derecho de modificar estos términos en cualquier momento. El uso continuado del servicio constituye la aceptación de los nuevos términos.",
+    "intellectualPropertyTitle": "Propiedad intelectual",
+    "intellectualPropertyDesc": "GoPDF.fyi respeta los derechos de propiedad intelectual. Usted declara ser titular o tener los derechos necesarios sobre los documentos que procesa con nuestro servicio. No reclamamos ningún derecho de propiedad sobre sus archivos. Las marcas y logotipos de GoPDF.fyi pertenecen a sus respectivos titulares.",
+    "terminationTitle": "Terminación",
+    "terminationDesc": "Nos reservamos el derecho de restringir o terminar el acceso a GoPDF.fyi a nuestra discreción y sin previo aviso si consideramos que la conducta infringe estos términos o perjudica a otros usuarios, a nosotros o a terceros.",
+    "disputeTitle": "Resolución de disputas",
+    "disputeDesc": "Cualquier disputa derivada del uso de GoPDF.fyi se intentará resolver primero mediante negociación de buena fe. Si no se resuelve, las disputas se someterán a arbitraje vinculante según las reglas aplicables, salvo que la ley local lo prohíba. Renuncia a acciones colectivas: usted acepta resolver las disputas de forma individual, no como parte de una demanda colectiva.",
+    "governingLawTitle": "Ley aplicable",
+    "governingLawDesc": "Estos términos se rigen por la ley aplicable. Las acciones judiciales no sujetas a arbitraje se plantearán ante los tribunales competentes."
   }
 }

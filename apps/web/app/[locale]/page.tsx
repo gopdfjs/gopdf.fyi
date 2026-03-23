@@ -165,22 +165,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <footer className="border-t bg-white py-12 px-4 mt-20">
-        <div className="max-w-7xl mx-auto flex flex-col items-center gap-4">
-          <p className="text-gray-500 text-sm font-medium tracking-tight">
-            {t("footerTagline", { brand: t("footerBrand") })}
-          </p>
-          <div className="flex gap-6 text-[10px] text-gray-400 font-bold uppercase tracking-widest">
-            <Link href="#" className="hover:text-brand transition-colors">
-              {t("footerPrivacy")}
-            </Link>
-            <Link href="#" className="hover:text-brand transition-colors">
-              {t("footerTerms")}
-            </Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

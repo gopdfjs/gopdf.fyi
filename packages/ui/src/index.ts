@@ -10,3 +10,4 @@ export { default as PageThumbnail } from "./PageThumbnail";
 export { default as PdfViewer } from "./PdfViewer";
 export { default as ToolShell } from "./ToolShell";
 export { default as LanguagePicker } from "./LanguagePicker";
+export { default as Footer } from "./Footer";
