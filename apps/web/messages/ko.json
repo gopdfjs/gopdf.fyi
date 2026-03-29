@@ -60,8 +60,8 @@
     },
     "edit": {
       "title": "PDF 편집",
-      "homeDesc": "원하는 페이지에 텍스트 추가",
-      "pageDesc": "미니멀하면서 강력한 PDF 편집기"
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
     },
     "merge": {
       "title": "PDF 병합",
@@ -421,7 +421,9 @@
       "imageEntry": "이미지: {name}",
       "savingChanges": "저장 중…",
       "saveEdited": "편집된 PDF 저장",
-      "downloadNow": "지금 다운로드"
+      "downloadNow": "지금 다운로드",
+      "selectAndMove": "요소 선택 및 이동",
+      "clickOrDragToInsert": "클릭하거나 드래그하여 삽입"
     },
     "ocr": {
       "howTitle": "작동 방식",

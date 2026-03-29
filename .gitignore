@@ -58,6 +58,19 @@ pnpm-debug.log*
 
 # OS
 *.lnk
+.pnpm-store
 .next
 .turbo
-.pnpm-store
+
+# playwright
+test-results/
+playwright-report/
+blob-report/
+**/playwright/.cache/
+e2e/fixtures/sample.pdf
+# Playwright logs
+*.log
+test-results/
+playwright-report/
+blob-report/
+

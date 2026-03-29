@@ -60,8 +60,8 @@
     },
     "edit": {
       "title": "Редактировать PDF",
-      "homeDesc": "Добавьте текст на любую страницу",
-      "pageDesc": "Минималистичный, но мощный редактор PDF"
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
     },
     "merge": {
       "title": "Объединить PDF",
@@ -421,7 +421,9 @@
       "imageEntry": "Изображение: {name}",
       "savingChanges": "Сохранение…",
       "saveEdited": "Сохранить отредактированный PDF",
-      "downloadNow": "Скачать сейчас"
+      "downloadNow": "Скачать сейчас",
+      "selectAndMove": "Выберите и переместите элементы",
+      "clickOrDragToInsert": "Нажмите или перетащите для вставки"
     },
     "ocr": {
       "howTitle": "Как это работает",

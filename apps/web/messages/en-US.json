@@ -60,8 +60,8 @@
     },
     "edit": {
       "title": "Edit PDF",
-      "homeDesc": "Add text to any page",
-      "pageDesc": "A minimalist yet powerful editor for your PDF documents"
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
     },
     "merge": {
       "title": "Merge PDF",
@@ -421,7 +421,9 @@
       "imageEntry": "Image: {name}",
       "savingChanges": "Saving Changes…",
       "saveEdited": "Save Edited PDF",
-      "downloadNow": "Download Now"
+      "downloadNow": "Download Now",
+      "selectAndMove": "Select and move elements",
+      "clickOrDragToInsert": "Click or drag to insert"
     },
     "ocr": {
       "howTitle": "How it works",
@@ -469,26 +471,26 @@
         "security": "Security"
       },
       "metrics": {
-         "version": "PDF Version",
-         "linearized": "Linearized (Fast Web View)",
-         "yes": "Yes",
-         "no": "No",
-         "embeddedFiles": "Embedded Files",
-         "xobjects": "XObjects"
+        "version": "PDF Version",
+        "linearized": "Linearized (Fast Web View)",
+        "yes": "Yes",
+        "no": "No",
+        "embeddedFiles": "Embedded Files",
+        "xobjects": "XObjects"
       },
       "permissions": {
-         "title": "Document Permissions",
-         "printing": "Printing",
-         "modifying": "Modifying",
-         "copying": "Content Copying",
-         "annotating": "Commenting/Annotating",
-         "allowed": "Allowed",
-         "notAllowed": "Not Allowed"
+        "title": "Document Permissions",
+        "printing": "Printing",
+        "modifying": "Modifying",
+        "copying": "Content Copying",
+        "annotating": "Commenting/Annotating",
+        "allowed": "Allowed",
+        "notAllowed": "Not Allowed"
       },
       "contentBreakdown": {
-         "pages": "Pages Details",
-         "fonts": "Fonts Inventory",
-         "noFonts": "No embedded fonts found."
+        "pages": "Pages Details",
+        "fonts": "Fonts Inventory",
+        "noFonts": "No embedded fonts found."
       }
     }
   },

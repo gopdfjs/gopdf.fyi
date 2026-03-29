@@ -11,6 +11,11 @@
     "test": {
       "outputs": []
     },
+    "test:e2e": {
+      "dependsOn": [],
+      "outputs": ["e2e/test-results/**", "e2e/playwright-report/**"],
+      "cache": false
+    },
     "test:coverage": {
       "outputs": ["coverage/**"]
     },

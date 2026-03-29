@@ -60,8 +60,8 @@
     },
     "edit": {
       "title": "PDF 編集",
-      "homeDesc": "任意のページにテキストを追加",
-      "pageDesc": "ミニマルで強力な PDF エディター"
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
     },
     "merge": {
       "title": "PDF 結合",
@@ -421,7 +421,9 @@
       "imageEntry": "画像：{name}",
       "savingChanges": "保存中…",
       "saveEdited": "編集した PDF を保存",
-      "downloadNow": "今すぐダウンロード"
+      "downloadNow": "今すぐダウンロード",
+      "selectAndMove": "要素を選択して移動",
+      "clickOrDragToInsert": "クリックまたはドラッグして挿入"
     },
     "ocr": {
       "howTitle": "仕組み",

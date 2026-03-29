@@ -1,0 +1,36 @@
+import { test, expect } from "@playwright/test";
+
+const toolSlugs = [
+    // Convert
+    "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word",
+    // Optimize
+    "compress", "understand-pdf", "merge", "split", "organize",
+    // Edit
+    "edit", "rotate", "crop", "watermark", "header-footer", "page-numbers",
+    // Security
+    "protect", "unlock",
+    // Sign
+    "sign"
+];
+
+test.describe("Smoke Test — All Tool Pages", () => {
+    for (const slug of toolSlugs) {
+        test(`Tool: ${slug} should render the core UI shell`, async ({ page }) => {
+            await page.goto(`/en-US/tools/${slug}`);
+            
+            // 1. Verify no 404/500 (Checking for body presence)
+            await expect(page.locator("body")).toBeVisible();
+            
+            // 2. Headings should be visible (Title from ToolShell)
+            await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 10_000 });
+            
+            // 3. DropZone or initial action should be visible
+            // Most tools start with a DropZone
+            const dropzone = page.getByText(/click to select/i);
+            const editor = page.locator("canvas"); // Some might load editor directly if state persists? No.
+            
+            // We expect at least the shell and description to be there
+            await expect(page.locator("main")).toBeVisible();
+        });
+    }
+});

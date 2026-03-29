@@ -60,8 +60,8 @@
     },
     "edit": {
       "title": "Editar PDF",
-      "homeDesc": "Añade texto en cualquier página",
-      "pageDesc": "Un editor minimalista pero potente para tus documentos PDF"
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
     },
     "merge": {
       "title": "Combinar PDF",
@@ -421,7 +421,9 @@
       "imageEntry": "Imagen: {name}",
       "savingChanges": "Guardando cambios…",
       "saveEdited": "Guardar PDF editado",
-      "downloadNow": "Descargar ahora"
+      "downloadNow": "Descargar ahora",
+      "selectAndMove": "Seleccionar y mover elementos",
+      "clickOrDragToInsert": "Haz clic o arrastra para insertar"
     },
     "ocr": {
       "howTitle": "Cómo funciona",
