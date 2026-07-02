@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -11,7 +11,9 @@ import {
     fabricObjectsToAnnotations,
     type SerializedFabricObject,
 } from "@/lib/tools/fabricAnnotations";
-import { computeFitDisplayScale, MAX_DISPLAY_SCALE, pageDisplaySize } from "@/lib/tools/editCanvasScale";
+import { computeFitDisplayScale, pageDisplaySize } from "@/lib/tools/editCanvasScale";
+import { startPdfPageRender } from "@/lib/tools/renderPdfToCanvas";
+import { scaleSerializedFabricObjects } from "@/lib/tools/scaleSerializedFabricObjects";
 import {
     Type,
     ImageIcon,
@@ -59,7 +61,8 @@ export default function EditPage() {
     const [canUndo, setCanUndo] = useState(false);
     const [canRedo, setCanRedo] = useState(false);
     const [isReady, setIsReady] = useState(false);
-    const [displayScale, setDisplayScale] = useState(MAX_DISPLAY_SCALE);
+    const [displayScale, setDisplayScale] = useState(1);
+    const [layoutReady, setLayoutReady] = useState(false);
 
     // Per-page Fabric canvas + history
     const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -78,7 +81,8 @@ export default function EditPage() {
     const historyIdx = useRef<Record<number, number>>({});
 
     const pageInfo = pageInfos[currentPage];
-    const pageSize = pageInfo ? pageDisplaySize(pageInfo.width, pageInfo.height, displayScale) : null;
+    const pageSize = pageInfo && layoutReady ? pageDisplaySize(pageInfo.width, pageInfo.height, displayScale) : null;
+    const canvasStackKey = pageSize ? `${currentPage}-${displayScale.toFixed(4)}` : null;
 
     /** Sync React UI from Fabric object list. Stable ref — must not retrigger initFabric. */
     const syncState = useCallback((fc: Canvas) => {
@@ -110,23 +114,46 @@ export default function EditPage() {
         }
         setPageInfos(infos);
         setCurrentPage(0);
+        setLayoutReady(false);
+        setDisplayScale(1);
     };
 
-    /** Scale from PDF page size; only shrink when page overflows layout width. */
-    useEffect(() => {
+    /** Measure fit scale before paint so PDF + Fabric share one size. */
+    useLayoutEffect(() => {
         const layout = layoutRef.current;
-        if (!layout || !pageInfo) return;
+        if (!layout || !pageInfo) {
+            setLayoutReady(false);
+            return;
+        }
 
         const updateScale = () => {
-            const next = computeFitDisplayScale(pageInfo.width, layout.clientWidth);
-            setDisplayScale((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+            const width = layout.clientWidth;
+            if (width < 120) return;
+
+            const next = computeFitDisplayScale(pageInfo.width, width);
+            setDisplayScale((prev) => {
+                if (Math.abs(prev - next) < 0.01) return prev;
+
+                if (fcRef.current) {
+                    pageObjects.current[currentPage] = fcRef.current
+                        .getObjects()
+                        .map(serializeFabricObject);
+                    pageObjects.current[currentPage] = scaleSerializedFabricObjects(
+                        pageObjects.current[currentPage],
+                        next / prev,
+                    );
+                }
+
+                return next;
+            });
+            setLayoutReady(true);
         };
 
         updateScale();
         const observer = new ResizeObserver(updateScale);
         observer.observe(layout);
         return () => observer.disconnect();
-    }, [pageInfo, file]);
+    }, [pageInfo, file, currentPage]);
 
     // ───────────────────────────────────────────────
     // Render PDF page to background canvas
@@ -137,13 +164,12 @@ export default function EditPage() {
         const { pdfjs } = await import("@/lib/pdfWorker");
         const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
         const page = await pdf.getPage(currentPage + 1);
-        const viewport = page.getViewport({ scale: displayScale });
         const canvas = pdfCanvasRef.current;
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        const task = page.render({ canvasContext: canvas.getContext("2d")!, viewport, canvas: canvas as unknown as HTMLCanvasElement });
+        const { task } = startPdfPageRender(page, canvas, displayScale);
         renderTaskRef.current = task;
-        try { await task.promise; } catch { return; }
+        try {
+            await task.promise;
+        } catch { return; }
         renderTaskRef.current = null;
     }, [file, currentPage, pageInfos, displayScale]);
 
@@ -156,11 +182,8 @@ export default function EditPage() {
         const w = pageInfo.width * displayScale;
         const h = pageInfo.height * displayScale;
 
-        // Save current page objects before switching
-        if (fcRef.current) {
-            pageObjects.current[currentPage] = fcRef.current.getObjects().map(serializeFabricObject);
-            fcRef.current.dispose();
-        }
+        fcRef.current?.dispose();
+        fcRef.current = null;
 
         const { Canvas } = await import("fabric");
 
@@ -222,11 +245,22 @@ export default function EditPage() {
     }, [pageInfo, currentPage, syncState, displayScale]);
 
     useEffect(() => {
+        if (!layoutReady || !canvasStackKey) return;
+
+        const pageIdx = currentPage;
         let cleanup: (() => void) | undefined;
         setIsReady(false);
         renderPdfPage().then(() => initFabric().then((c) => { cleanup = c; }));
-        return () => { cleanup?.(); };
-    }, [renderPdfPage, initFabric]);
+        return () => {
+            if (fcRef.current) {
+                pageObjects.current[pageIdx] = fcRef.current
+                    .getObjects()
+                    .map(serializeFabricObject);
+            }
+            cleanup?.();
+            fcRef.current = null;
+        };
+    }, [layoutReady, canvasStackKey, renderPdfPage, initFabric, currentPage]);
 
     // ───────────────────────────────────────────────
     // History helpers
@@ -527,21 +561,19 @@ export default function EditPage() {
                     </p>
 
                     {/* ── Canvas stage (sized by PDF page, not a fixed viewport) ── */}
-                    {pageSize && (
-                        <div className="w-full border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center">
+                    {pageSize && canvasStackKey && (
+                        <div className="w-full overflow-x-auto border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center">
                             <div
-                                className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white shrink-0"
+                                key={canvasStackKey}
+                                className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white shrink-0 overflow-hidden"
                                 style={{ width: pageSize.width, height: pageSize.height }}
                             >
                                 <canvas
                                     ref={pdfCanvasRef}
                                     className="block"
-                                    style={{ width: pageSize.width, height: pageSize.height, pointerEvents: "none" }}
+                                    style={{ pointerEvents: "none" }}
                                 />
-                                <div
-                                    className="absolute left-0 top-0 pointer-events-auto"
-                                    style={{ width: pageSize.width, height: pageSize.height }}
-                                >
+                                <div className="absolute inset-0">
                                     <canvas ref={fabricCanvasRef} className="block" />
                                 </div>
                             </div>
