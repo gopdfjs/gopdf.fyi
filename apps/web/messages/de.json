@@ -43,7 +43,8 @@
     "crop": "PDF zuschneiden",
     "headerFooter": "Kopf- & Fußzeile",
     "extractImages": "Bilder extrahieren",
-    "understandPdf": "PDF analysieren"
+    "understandPdf": "PDF analysieren",
+    "compare": "PDF vergleichen"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -147,6 +148,11 @@
       "title": "PDF analysieren",
       "homeDesc": "PDF-Struktur analysieren",
       "pageDesc": "Detaillierte Strukturmetriken und versteckte Metadaten Ihres PDFs enthüllen"
+    },
+    "compare": {
+      "title": "PDF vergleichen",
+      "homeDesc": "Zwei PDF-Versionen nebeneinander vergleichen",
+      "pageDesc": "Visuelle und Textunterschiede zwischen zwei PDF-Dateien vollständig im Browser hervorheben"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "Schriftartenbestand",
         "noFonts": "Keine eingebetteten Schriftarten gefunden."
       }
+    },
+    "compare": {
+      "dropLabel": "Genau 2 PDF-Dateien zum Vergleich ablegen",
+      "needTwoPdfs": "Bitte wählen Sie genau 2 PDF-Dateien aus.",
+      "loadFailed": "Eine oder beide PDFs konnten nicht geladen werden.",
+      "modeVisual": "Visueller Vergleich",
+      "modeText": "Textvergleich",
+      "swap": "A / B tauschen",
+      "discard": "Verwerfen",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

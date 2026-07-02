@@ -43,7 +43,8 @@
     "crop": "Crop PDF",
     "headerFooter": "Header & Footer",
     "extractImages": "Extract Images",
-    "understandPdf": "Understand PDF"
+    "understandPdf": "Understand PDF",
+    "compare": "Compare PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -147,6 +148,11 @@
       "title": "Extract Images",
       "homeDesc": "Extract embedded images from PDF",
       "pageDesc": "Extract all embedded raster images from your PDF pages with one click"
+    },
+    "compare": {
+      "title": "Compare PDF",
+      "homeDesc": "Diff two PDF versions side-by-side",
+      "pageDesc": "Highlight visual and text differences between two PDF files entirely in your browser"
     }
   },
   "History": {
@@ -446,6 +452,18 @@
       "downloadAll": "Download All Images ({count})",
       "imageAlt": "Extracted Image {index} from Page {page}",
       "noImages": "No images found in this PDF."
+    },
+    "compare": {
+      "dropLabel": "Drop exactly 2 PDF files to compare",
+      "needTwoPdfs": "Please select exactly 2 PDF files.",
+      "loadFailed": "Could not load one or both PDFs.",
+      "modeVisual": "Visual Diff",
+      "modeText": "Text Diff",
+      "swap": "Swap A / B",
+      "discard": "Discard",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     },
     "understand": {
       "title": "Understand PDF",

@@ -43,7 +43,8 @@
     "crop": "Recortar PDF",
     "headerFooter": "Encabezado y pie",
     "extractImages": "Extraer Imágenes",
-    "understandPdf": "Analizar PDF"
+    "understandPdf": "Analizar PDF",
+    "compare": "Comparar PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -147,6 +148,11 @@
       "title": "Analizar PDF",
       "homeDesc": "Analizar estructura del PDF",
       "pageDesc": "Revela métricas estructurales profundas y metadatos ocultos de tu PDF"
+    },
+    "compare": {
+      "title": "Comparar PDF",
+      "homeDesc": "Comparar dos versiones de PDF lado a lado",
+      "pageDesc": "Resaltar diferencias visuales y de texto entre dos archivos PDF en el navegador"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "Inventario de fuentes",
         "noFonts": "No se encontraron fuentes incrustadas."
       }
+    },
+    "compare": {
+      "dropLabel": "Suelta exactamente 2 archivos PDF para comparar",
+      "needTwoPdfs": "Selecciona exactamente 2 archivos PDF.",
+      "loadFailed": "No se pudieron cargar uno o ambos PDF.",
+      "modeVisual": "Diferencias visuales",
+      "modeText": "Diferencias de texto",
+      "swap": "Intercambiar A / B",
+      "discard": "Descartar",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

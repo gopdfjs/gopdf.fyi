@@ -1,6 +1,6 @@
 # RFC 0053 - Compare PDF
 
-- **Status**: Proposed (design revised 2026-07-02; supersedes the 2026-03-22 draft)
+- **Status**: Implemented (v1 — 2026-07-02)
 - **Author**: Antigravity
 - **Date**: 2026-03-22
 
@@ -38,13 +38,12 @@ Per RFC 0057's decision matrix this tool stays **JS**: the bottleneck is pdf.js 
 ## 4. Architecture
 
 ```
-apps/web/lib/tools/compare.ts          ← pure logic, no React
-    renderPagePair(docA, docB, n, scale) → { canvasA, canvasB }
-    visualDiff(imgA, imgB)              → { diffCanvas, changedPixels }
-    extractPageText(doc, n)             → PositionedWord[]
-    textDiff(wordsA, wordsB)            → { ops: DiffOp[], rectsA: Rect[], rectsB: Rect[] }
+packages/compare/                        ← pure compare logic (@gopdf/compare)
+    renderPagePair, visualDiff, textDiff, ComparePageCache, …
 
-apps/web/app/[locale]/tools/compare/page.tsx   ← viewer UI
+apps/web/lib/tools/compare/loadPdf.ts    ← pdf.js worker adapter
+apps/web/lib/tools/compare/index.ts      ← re-exports @gopdf/compare + loadComparePdf
+apps/web/app/[locale]/tools/compare/     ← viewer UI
 ```
 
 ### 4.1 Rendering pipeline (memory strategy)

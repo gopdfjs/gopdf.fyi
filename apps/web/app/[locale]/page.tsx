@@ -25,6 +25,7 @@ import {
   Trash2,
   Clock,
   Search,
+  GitCompare,
   Activity,
   ImagePlus,
 } from "lucide-react";
@@ -33,6 +34,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "ocr", icon: <Search className="w-6 h-6" /> },
   { slug: "edit", icon: <FileEdit className="w-6 h-6" /> },
   { slug: "merge", icon: <Combine className="w-6 h-6" /> },
+  { slug: "compare", icon: <GitCompare className="w-6 h-6" /> },
   { slug: "split", icon: <Scissors className="w-6 h-6" /> },
   { slug: "compress", icon: <Minimize2 className="w-6 h-6" /> },
   { slug: "rotate", icon: <RotateCw className="w-6 h-6" /> },

@@ -43,7 +43,8 @@
     "crop": "Rogner PDF",
     "headerFooter": "En-tête et pied de page",
     "extractImages": "Extraire des images",
-    "understandPdf": "Analyser le PDF"
+    "understandPdf": "Analyser le PDF",
+    "compare": "Comparer PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -147,6 +148,11 @@
       "title": "Analyser le PDF",
       "homeDesc": "Analyser la structure du PDF",
       "pageDesc": "Révélez les métriques structurelles détaillées et les métadonnées cachées de votre PDF"
+    },
+    "compare": {
+      "title": "Comparer PDF",
+      "homeDesc": "Comparer deux versions PDF côte à côte",
+      "pageDesc": "Mettre en évidence les différences visuelles et textuelles entre deux fichiers PDF dans le navigateur"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "Inventaire des polices",
         "noFonts": "Aucune police intégrée trouvée."
       }
+    },
+    "compare": {
+      "dropLabel": "Déposez exactement 2 fichiers PDF à comparer",
+      "needTwoPdfs": "Veuillez sélectionner exactement 2 fichiers PDF.",
+      "loadFailed": "Impossible de charger un ou les deux PDF.",
+      "modeVisual": "Diff visuel",
+      "modeText": "Diff texte",
+      "swap": "Inverser A / B",
+      "discard": "Abandonner",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

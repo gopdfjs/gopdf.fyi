@@ -43,7 +43,8 @@
     "crop": "Обрезать PDF",
     "headerFooter": "Колонтитулы",
     "extractImages": "Извлечь изображения",
-    "understandPdf": "Анализ PDF"
+    "understandPdf": "Анализ PDF",
+    "compare": "Сравнить PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -147,6 +148,11 @@
       "title": "Анализ PDF",
       "homeDesc": "Анализ структуры PDF",
       "pageDesc": "Раскрывает глубокие структурные метрики и скрытые метаданные вашего PDF"
+    },
+    "compare": {
+      "title": "Сравнить PDF",
+      "homeDesc": "Сравнить две версии PDF рядом",
+      "pageDesc": "Подсветить визуальные и текстовые различия между двумя PDF в браузере"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "Список шрифтов",
         "noFonts": "Встроенные шрифты не найдены."
       }
+    },
+    "compare": {
+      "dropLabel": "Перетащите ровно 2 PDF для сравнения",
+      "needTwoPdfs": "Выберите ровно 2 PDF-файла.",
+      "loadFailed": "Не удалось загрузить один или оба PDF.",
+      "modeVisual": "Визуальное сравнение",
+      "modeText": "Сравнение текста",
+      "swap": "Поменять A / B",
+      "discard": "Сбросить",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

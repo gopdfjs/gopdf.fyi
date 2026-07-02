@@ -43,7 +43,8 @@
     "crop": "PDF 자르기",
     "headerFooter": "머리글·바닥글",
     "extractImages": "이미지 추출",
-    "understandPdf": "PDF 분석"
+    "understandPdf": "PDF 분석",
+    "compare": "PDF 비교"
   },
   "NavGroups": {
     "convert": "변환",
@@ -147,6 +148,11 @@
       "title": "PDF 분석",
       "homeDesc": "PDF 구조 분석",
       "pageDesc": "PDF의 심층적인 구조 지표와 숨겨진 메타데이터를 확인합니다."
+    },
+    "compare": {
+      "title": "PDF 비교",
+      "homeDesc": "두 PDF 버전을 나란히 비교",
+      "pageDesc": "브라우저에서 두 PDF의 시각·텍스트 차이를 강조"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "글꼴 목록",
         "noFonts": "임베디드 글꼴이 없습니다."
       }
+    },
+    "compare": {
+      "dropLabel": "비교할 PDF 2개를 드롭하세요",
+      "needTwoPdfs": "PDF 파일 2개를 선택하세요.",
+      "loadFailed": "PDF를 불러오지 못했습니다.",
+      "modeVisual": "시각적 비교",
+      "modeText": "텍스트 비교",
+      "swap": "A / B 바꾸기",
+      "discard": "취소",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

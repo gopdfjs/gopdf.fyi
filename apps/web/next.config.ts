@@ -6,7 +6,7 @@ const withNextIntl = createNextIntlPlugin(
 );
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["react-pdf", "pdfjs-dist", "@gopdf/ui"],
+  transpilePackages: ["react-pdf", "pdfjs-dist", "@gopdf/ui", "@gopdf/compare"],
   turbopack: {
     resolveAlias: {
       canvas: "./lib/canvas-stub.ts",

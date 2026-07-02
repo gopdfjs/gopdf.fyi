@@ -43,7 +43,8 @@
     "crop": "PDF トリミング",
     "headerFooter": "ヘッダーとフッター",
     "extractImages": "画像を抽出",
-    "understandPdf": "PDFを分析"
+    "understandPdf": "PDFを分析",
+    "compare": "PDF比較"
   },
   "NavGroups": {
     "convert": "変換",
@@ -147,6 +148,11 @@
       "title": "PDFを分析",
       "homeDesc": "PDFの構造を分析",
       "pageDesc": "PDFの深い構造指標と隠されたメタデータを明らかにします"
+    },
+    "compare": {
+      "title": "PDF比較",
+      "homeDesc": "2つのPDF版を並べて比較",
+      "pageDesc": "ブラウザ内で2つのPDFの視覚・テキスト差分をハイライト"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "フォント一覧",
         "noFonts": "埋め込みフォントが見つかりません。"
       }
+    },
+    "compare": {
+      "dropLabel": "比較するPDFを2つドロップ",
+      "needTwoPdfs": "PDFファイルを2つ選択してください。",
+      "loadFailed": "PDFの読み込みに失敗しました。",
+      "modeVisual": "視覚差分",
+      "modeText": "テキスト差分",
+      "swap": "A / B を入れ替え",
+      "discard": "破棄",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

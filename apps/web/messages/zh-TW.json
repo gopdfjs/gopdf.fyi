@@ -43,7 +43,8 @@
     "crop": "裁剪 PDF",
     "headerFooter": "頁首與頁尾",
     "extractImages": "提取圖片",
-    "understandPdf": "分析 PDF"
+    "understandPdf": "分析 PDF",
+    "compare": "比較 PDF"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -147,6 +148,11 @@
       "title": "分析 PDF",
       "homeDesc": "分析 PDF 結構",
       "pageDesc": "深入解析 PDF 的內部結構與隱藏中繼資料"
+    },
+    "compare": {
+      "title": "比較 PDF",
+      "homeDesc": "並排比較兩個 PDF 版本",
+      "pageDesc": "在瀏覽器中高亮兩個 PDF 的視覺與文字差異"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
         "fonts": "字型清單",
         "noFonts": "未發現嵌入字型。"
       }
+    },
+    "compare": {
+      "dropLabel": "拖放恰好 2 個 PDF 進行比較",
+      "needTwoPdfs": "請選擇恰好 2 個 PDF 檔案。",
+      "loadFailed": "無法載入一或兩個 PDF。",
+      "modeVisual": "視覺比對",
+      "modeText": "文字比對",
+      "swap": "交換 A / B",
+      "discard": "捨棄",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

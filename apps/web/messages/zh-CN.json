@@ -43,7 +43,8 @@
     "crop": "裁剪 PDF",
     "headerFooter": "页眉与页脚",
     "extractImages": "提取图片",
-    "understandPdf": "分析 PDF"
+    "understandPdf": "分析 PDF",
+    "compare": "比较 PDF"
   },
   "NavGroups": {
     "convert": "转换",
@@ -147,6 +148,11 @@
       "title": "提取图片",
       "homeDesc": "提取 PDF 内嵌图片",
       "pageDesc": "一键提取 PDF 页面中所有内嵌的栅格图片"
+    },
+    "compare": {
+      "title": "比较 PDF",
+      "homeDesc": "并排对比两个 PDF 版本",
+      "pageDesc": "在浏览器中高亮两个 PDF 的视觉与文本差异"
     }
   },
   "History": {
@@ -496,6 +502,18 @@
       "copy": "复制",
       "copied": "已复制",
       "downloadTxt": "下载 .txt"
+    },
+    "compare": {
+      "dropLabel": "拖放恰好 2 个 PDF 进行比较",
+      "needTwoPdfs": "请选择恰好 2 个 PDF 文件。",
+      "loadFailed": "无法加载一个或两个 PDF。",
+      "modeVisual": "视觉对比",
+      "modeText": "文本对比",
+      "swap": "交换 A / B",
+      "discard": "放弃",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
     }
   },
   "PrivacyPage": {

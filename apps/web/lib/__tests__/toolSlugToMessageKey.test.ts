@@ -13,6 +13,10 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("pdf-to-word")).toBe("pdfToWord");
   });
 
+  it("should map compare slug", () => {
+    expect(getToolCatalogKey("compare")).toBe("compare");
+  });
+
   it("should throw if no mapping exists", () => {
     expect(() => getToolCatalogKey("unknown-tool")).toThrow();
   });
