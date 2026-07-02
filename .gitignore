@@ -73,4 +73,7 @@ e2e/fixtures/sample.pdf
 test-results/
 playwright-report/
 blob-report/
-
+.codegraph/
+.nuwa/
+!.nuwa/persona/
+FEEDBACK.md

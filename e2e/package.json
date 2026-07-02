@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "pdf-lib": "^1.17.1"
   }
 }

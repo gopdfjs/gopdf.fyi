@@ -5,7 +5,13 @@ import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { applyEdits, type Annotation } from "@/lib/tools/edit";
+import { applyEdits } from "@/lib/tools/edit";
+import {
+    DISPLAY_SCALE,
+    FABRIC_SERIALIZE_FIELDS,
+    fabricObjectsToAnnotations,
+    type SerializedFabricObject,
+} from "@/lib/tools/fabricAnnotations";
 import {
     Type,
     ImageIcon,
@@ -25,34 +31,15 @@ import type { Canvas, FabricObject } from "fabric";
 type PdfPageInfo = { width: number; height: number };
 type Tool = "select" | "text" | "image" | "rect" | "ellipse" | "line";
 
-// How many display pixels per PDF point
-const DISPLAY_SCALE = 1.5;
+// How many display pixels per PDF point (see fabricAnnotations.ts)
 
 function uid() {
     return Math.random().toString(36).slice(2, 10);
 }
 
-interface SerializedFabricObject {
-    id: string;
-    annotationType: Tool;
-    type?: string;
-    left?: number;
-    top?: number;
-    width?: number;
-    height?: number;
-    scaleX?: number;
-    scaleY?: number;
-    fontSize?: number;
-    fill?: string;
-    stroke?: string;
-    strokeWidth?: number;
-    text?: string;
-    rx?: number;
-    ry?: number;
-    x1?: number;
-    y1?: number;
-    x2?: number;
-    y2?: number;
+function serializeFabricObject(o: FabricObject): SerializedFabricObject {
+    return (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject })
+        .toObject([...FABRIC_SERIALIZE_FIELDS]);
 }
 
 export default function EditPage() {
@@ -88,6 +75,14 @@ export default function EditPage() {
     const historyIdx = useRef<Record<number, number>>({});
 
     const pageInfo = pageInfos[currentPage];
+
+    /** Sync React UI from Fabric object list. Stable ref — must not retrigger initFabric. */
+    const syncState = useCallback((fc: Canvas) => {
+        const count = fc.getObjects().length;
+        console.log(`[EditPage] Syncing state: ${count} objects`);
+        setHasObjects(count > 0);
+        setResult(null);
+    }, []);
 
     // ───────────────────────────────────────────────
     // Load PDF file
@@ -143,7 +138,7 @@ export default function EditPage() {
 
         // Save current page objects before switching
         if (fcRef.current) {
-            pageObjects.current[currentPage] = fcRef.current.getObjects().map((o) => (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject }).toObject(["id", "annotationType"]));
+            pageObjects.current[currentPage] = fcRef.current.getObjects().map(serializeFabricObject);
             fcRef.current.dispose();
         }
 
@@ -156,6 +151,11 @@ export default function EditPage() {
             backgroundColor: "transparent",
         });
         fcRef.current = fc;
+
+        // E2E / dev hook — read object geometry without DOM hacks
+        if (process.env.NODE_ENV !== "production") {
+            (window as Window & { __fc?: Canvas }).__fc = fc;
+        }
 
         // Restore saved objects for this page
         if (pageObjects.current[currentPage]?.length) {
@@ -194,9 +194,12 @@ export default function EditPage() {
         console.log("[EditPage] Editor ready");
         return () => {
             window.removeEventListener("keydown", onKey);
+            if (process.env.NODE_ENV !== "production") {
+                delete (window as Window & { __fc?: Canvas }).__fc;
+            }
             fc.dispose();
         };
-    }, [pageInfo, currentPage, syncState]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [pageInfo, currentPage, syncState]);
 
     useEffect(() => {
         let cleanup: (() => void) | undefined;
@@ -209,7 +212,7 @@ export default function EditPage() {
     // History helpers
     // ───────────────────────────────────────────────
     function pushHistory(fc: Canvas) {
-        const snap = JSON.stringify(fc.toObject(["id", "annotationType"]));
+        const snap = JSON.stringify(fc.toObject([...FABRIC_SERIALIZE_FIELDS]));
         const pg = currentPage;
         if (!history.current[pg]) { history.current[pg] = []; historyIdx.current[pg] = -1; }
         const idx = historyIdx.current[pg];
@@ -252,13 +255,6 @@ export default function EditPage() {
         }
         fc.renderAll();
         syncState(fc);
-    }
-
-    function syncState(fc: Canvas) {
-        const count = fc.getObjects().length;
-        console.log(`[EditPage] Syncing state: ${count} objects`);
-        setHasObjects(count > 0);
-        setResult(null);
     }
 
     // ───────────────────────────────────────────────
@@ -326,9 +322,14 @@ export default function EditPage() {
     async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
         const img = e.target.files?.[0];
         if (!img || !fcRef.current) return;
-        const url = URL.createObjectURL(img);
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result as string);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(img);
+        });
         const { FabricImage } = await import("fabric");
-        const fabricImg = await FabricImage.fromURL(url);
+        const fabricImg = await FabricImage.fromURL(dataUrl);
         fabricImg.set({ left: 80, top: 80, cornerColor: "#4F46E5" });
         fabricImg.scaleToWidth(200);
         (fabricImg as unknown as { annotationType: Tool }).annotationType = "image";
@@ -336,6 +337,7 @@ export default function EditPage() {
         fcRef.current.setActiveObject(fabricImg);
         fcRef.current.renderAll();
         pushHistory(fcRef.current);
+        syncState(fcRef.current);
         e.target.value = "";
     }
 
@@ -378,6 +380,7 @@ export default function EditPage() {
             fcRef.current.discardActiveObject();
             fcRef.current.renderAll();
             pushHistory(fcRef.current);
+            syncState(fcRef.current);
         }
     }
 
@@ -389,55 +392,14 @@ export default function EditPage() {
         setProcessing(true);
 
         try {
-            // Save current page
             const currentObjects = fcRef.current?.getObjects() ?? [];
-            pageObjects.current[currentPage] = currentObjects.map((o) => (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject }).toObject(["annotationType"]));
+            pageObjects.current[currentPage] = currentObjects.map(serializeFabricObject);
 
-            const allAnnotations: Annotation[] = [];
-            const cw = pageInfo.width * DISPLAY_SCALE;
-            const ch = pageInfo.height * DISPLAY_SCALE;
-
-            // Convert all pages
-            for (const [pageIdxStr, objects] of Object.entries(pageObjects.current)) {
-                const pageIdx = Number(pageIdxStr);
-                const pi = pageInfos[pageIdx];
-                if (!pi) continue;
-
-                for (const raw of objects) {
-                    const o = raw;
-                    const type = (o.annotationType || o.type || "") as string;
-                    // Convert Fabric CSS coords → PDF points
-                    // Fabric: left = left edge, top = top edge (top-left origin)
-                    // PDF: x = left, y = bottom (bottom-left origin)
-                    const left = o.left ?? 0;
-                    const top = o.top ?? 0;
-                    const w = (o.width ?? 0) * (o.scaleX ?? 1);
-                    const h = (o.height ?? 0) * (o.scaleY ?? 1);
-                    const pdfX = (left / cw) * pi.width;
-                    const pdfY = pi.height - ((top + h) / ch) * pi.height;
-
-                    if (type === "rect") {
-                        allAnnotations.push({ id: uid(), type: "rect", pageIndex: pageIdx, x: pdfX, y: pdfY, width: (w / cw) * pi.width, height: (h / ch) * pi.height, color: (o.stroke ?? "#000000") });
-                    } else if (type === "ellipse") {
-                        const rx = (o.rx ?? 50) * (o.scaleX ?? 1);
-                        const ry = (o.ry ?? 30) * (o.scaleY ?? 1);
-                        allAnnotations.push({ id: uid(), type: "ellipse", pageIndex: pageIdx, x: pdfX, y: pdfY, width: (rx * 2 / cw) * pi.width, height: (ry * 2 / ch) * pi.height, color: (o.stroke ?? "#000000") });
-                    } else if (type === "line") {
-                        const x1 = (o.x1 ?? 0) + left;
-                        const y1 = (o.y1 ?? 0) + top;
-                        const x2 = (o.x2 ?? 0) + left;
-                        const y2 = (o.y2 ?? 0) + top;
-                        allAnnotations.push({ id: uid(), type: "line", pageIndex: pageIdx, x: (x1 / cw) * pi.width, y: pi.height - (y1 / ch) * pi.height, width: ((x2 - x1) / cw) * pi.width, height: -((y2 - y1) / ch) * pi.height, color: (o.stroke ?? "#000000"), strokeWidth: o.strokeWidth });
-                    } else if (type === "text" || type === "i-text") {
-                        const textPdfY = pi.height - (top / ch) * pi.height;
-                        const size = (o.fontSize ?? 16) / DISPLAY_SCALE;
-                        allAnnotations.push({ id: uid(), type: "text", pageIndex: pageIdx, x: pdfX, y: textPdfY, text: o.text ?? "", fontSize: size, color: o.fill ?? "#000000" });
-                    } else if (type === "image") {
-                        // images encoded as data URL in object serialization
-                        // skip for now — image support requires re-fetching source
-                    }
-                }
-            }
+            const allAnnotations = await fabricObjectsToAnnotations(
+                pageObjects.current,
+                pageInfos,
+                { displayScale: DISPLAY_SCALE, createId: uid },
+            );
 
             const bytes = await applyEdits(file, allAnnotations);
             setResult(bytes);
