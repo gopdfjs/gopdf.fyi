@@ -9,7 +9,7 @@ function mockCanvas() {
 }
 
 describe("startPdfPageRender", () => {
-    it("sets canvas size and starts render without canvas element param", () => {
+    it("sets canvas size and starts render with canvas element", () => {
         const { canvas, ctx } = mockCanvas();
         const task = { promise: Promise.resolve() };
         const render = vi.fn().mockReturnValue(task);
@@ -24,7 +24,7 @@ describe("startPdfPageRender", () => {
         expect(page.getViewport).toHaveBeenCalledWith({ scale: 1.5 });
         expect(canvas.width).toBe(300);
         expect(canvas.height).toBe(400);
-        expect(render).toHaveBeenCalledWith({ canvasContext: ctx, viewport });
+        expect(render).toHaveBeenCalledWith({ canvas, canvasContext: ctx, viewport });
         expect(result.task).toBe(task);
         expect(result.width).toBe(300);
     });

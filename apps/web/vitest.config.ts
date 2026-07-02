@@ -8,6 +8,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./test/setup.ts"],
     globals: true,
+    exclude: [
+      "**/node_modules/**",
+      "**/dist/**",
+      /** Symlinked to packages/ui — covered by @gopdf/ui tests */
+      "**/app/components/**",
+    ],
   },
   resolve: {
     alias: {
