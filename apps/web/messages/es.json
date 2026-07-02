@@ -243,7 +243,11 @@
   },
   "NotFound": {
     "title": "Página no encontrada",
-    "homeCta": "Ir al inicio"
+    "homeCta": "Ir al inicio",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "Quitar",

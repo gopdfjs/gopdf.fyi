@@ -243,7 +243,11 @@
   },
   "NotFound": {
     "title": "页面未找到",
-    "homeCta": "返回首页"
+    "homeCta": "返回首页",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "移除",

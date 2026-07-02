@@ -7,11 +7,11 @@ import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import { applyEdits } from "@/lib/tools/edit";
 import {
-    DISPLAY_SCALE,
     FABRIC_SERIALIZE_FIELDS,
     fabricObjectsToAnnotations,
     type SerializedFabricObject,
 } from "@/lib/tools/fabricAnnotations";
+import { computeFitDisplayScale, MAX_DISPLAY_SCALE, pageDisplaySize } from "@/lib/tools/editCanvasScale";
 import {
     Type,
     ImageIcon,
@@ -59,10 +59,13 @@ export default function EditPage() {
     const [canUndo, setCanUndo] = useState(false);
     const [canRedo, setCanRedo] = useState(false);
     const [isReady, setIsReady] = useState(false);
+    const [displayScale, setDisplayScale] = useState(MAX_DISPLAY_SCALE);
 
     // Per-page Fabric canvas + history
     const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
     const fabricCanvasRef = useRef<HTMLCanvasElement>(null);
+    /** Full-width editor column — stable width for PDF scale (stage grows with page). */
+    const layoutRef = useRef<HTMLDivElement>(null);
     const fcRef = useRef<Canvas | null>(null); // fabric.Canvas instance
     const imageInputRef = useRef<HTMLInputElement>(null);
     const renderTaskRef = useRef<{ cancel: () => void } | null>(null);
@@ -75,6 +78,7 @@ export default function EditPage() {
     const historyIdx = useRef<Record<number, number>>({});
 
     const pageInfo = pageInfos[currentPage];
+    const pageSize = pageInfo ? pageDisplaySize(pageInfo.width, pageInfo.height, displayScale) : null;
 
     /** Sync React UI from Fabric object list. Stable ref — must not retrigger initFabric. */
     const syncState = useCallback((fc: Canvas) => {
@@ -108,6 +112,22 @@ export default function EditPage() {
         setCurrentPage(0);
     };
 
+    /** Scale from PDF page size; only shrink when page overflows layout width. */
+    useEffect(() => {
+        const layout = layoutRef.current;
+        if (!layout || !pageInfo) return;
+
+        const updateScale = () => {
+            const next = computeFitDisplayScale(pageInfo.width, layout.clientWidth);
+            setDisplayScale((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+        };
+
+        updateScale();
+        const observer = new ResizeObserver(updateScale);
+        observer.observe(layout);
+        return () => observer.disconnect();
+    }, [pageInfo, file]);
+
     // ───────────────────────────────────────────────
     // Render PDF page to background canvas
     // ───────────────────────────────────────────────
@@ -117,7 +137,7 @@ export default function EditPage() {
         const { pdfjs } = await import("@/lib/pdfWorker");
         const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
         const page = await pdf.getPage(currentPage + 1);
-        const viewport = page.getViewport({ scale: DISPLAY_SCALE });
+        const viewport = page.getViewport({ scale: displayScale });
         const canvas = pdfCanvasRef.current;
         canvas.width = viewport.width;
         canvas.height = viewport.height;
@@ -125,7 +145,7 @@ export default function EditPage() {
         renderTaskRef.current = task;
         try { await task.promise; } catch { return; }
         renderTaskRef.current = null;
-    }, [file, currentPage, pageInfos]);
+    }, [file, currentPage, pageInfos, displayScale]);
 
     // ───────────────────────────────────────────────
     // Init / re-init Fabric.js canvas on page change
@@ -133,8 +153,8 @@ export default function EditPage() {
     const initFabric = useCallback(async () => {
         if (!pageInfo || !fabricCanvasRef.current) return;
 
-        const w = pageInfo.width * DISPLAY_SCALE;
-        const h = pageInfo.height * DISPLAY_SCALE;
+        const w = pageInfo.width * displayScale;
+        const h = pageInfo.height * displayScale;
 
         // Save current page objects before switching
         if (fcRef.current) {
@@ -199,7 +219,7 @@ export default function EditPage() {
             }
             fc.dispose();
         };
-    }, [pageInfo, currentPage, syncState]);
+    }, [pageInfo, currentPage, syncState, displayScale]);
 
     useEffect(() => {
         let cleanup: (() => void) | undefined;
@@ -301,7 +321,7 @@ export default function EditPage() {
         const { IText } = await import("fabric");
         const obj = new IText("Double-click to edit", {
             left: 80, top: 80,
-            fontSize: fontSize * DISPLAY_SCALE,
+            fontSize: fontSize * displayScale,
             fill: color,
             fontFamily: "Inter, system-ui, sans-serif",
             fontWeight: "bold",
@@ -398,7 +418,7 @@ export default function EditPage() {
             const allAnnotations = await fabricObjectsToAnnotations(
                 pageObjects.current,
                 pageInfos,
-                { displayScale: DISPLAY_SCALE, createId: uid },
+                { displayScale, createId: uid },
             );
 
             const bytes = await applyEdits(file, allAnnotations);
@@ -430,7 +450,7 @@ export default function EditPage() {
             {!file ? (
                 <DropZone onFiles={([f]) => loadFile(f)} />
             ) : (
-                <div className="flex flex-col gap-4 h-full min-h-0">
+                <div ref={layoutRef} className="flex flex-col gap-4 w-full">
 
                     {/* ── Toolbar ── */}
                     <div className="flex flex-wrap items-center gap-2 bg-white border border-gray-100 rounded-2xl px-4 py-3 shadow-sm">
@@ -506,22 +526,27 @@ export default function EditPage() {
                             : `Click a tool to add it · then drag, resize & rotate freely`}
                     </p>
 
-                    {/* ── Canvas stage ── */}
-                    <div className="relative flex-1 min-h-0 overflow-auto border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center items-start">
-                        {/* Stacked canvases inside a single positioned wrapper */}
-                        <div
-                            className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white"
-                            style={{ width: pageInfo ? pageInfo.width * DISPLAY_SCALE : "auto" }}
-                        >
-                            {/* Layer 1 — PDF background (non-interactive) */}
-                            <canvas ref={pdfCanvasRef} className="block" style={{ pointerEvents: "none" }} />
-
-                            {/* Layer 2 — Fabric.js (interactive, stacked on top) */}
-                            <div className="absolute inset-0">
-                                <canvas ref={fabricCanvasRef} />
+                    {/* ── Canvas stage (sized by PDF page, not a fixed viewport) ── */}
+                    {pageSize && (
+                        <div className="w-full border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center">
+                            <div
+                                className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white shrink-0"
+                                style={{ width: pageSize.width, height: pageSize.height }}
+                            >
+                                <canvas
+                                    ref={pdfCanvasRef}
+                                    className="block"
+                                    style={{ width: pageSize.width, height: pageSize.height, pointerEvents: "none" }}
+                                />
+                                <div
+                                    className="absolute left-0 top-0 pointer-events-auto"
+                                    style={{ width: pageSize.width, height: pageSize.height }}
+                                >
+                                    <canvas ref={fabricCanvasRef} className="block" />
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* ── Actions ── */}
                     <div className="flex gap-4 pt-2">

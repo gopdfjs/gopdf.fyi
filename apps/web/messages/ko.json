@@ -243,7 +243,11 @@
   },
   "NotFound": {
     "title": "페이지를 찾을 수 없습니다",
-    "homeCta": "홈으로"
+    "homeCta": "홈으로",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "제거",

@@ -242,8 +242,12 @@
     "teamsList5": "Dedicated support"
   },
   "NotFound": {
+    "code": "404",
     "title": "Page not found",
-    "homeCta": "Go home"
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "homeCta": "Go home",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "Remove",
