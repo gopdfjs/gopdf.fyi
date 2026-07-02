@@ -19,7 +19,7 @@ export function startPdfPageRender(
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas 2D context unavailable");
 
-    const task = page.render({ canvasContext: ctx, viewport });
+    const task = page.render({ canvas, canvasContext: ctx, viewport });
     return { width: viewport.width, height: viewport.height, task };
 }
 
