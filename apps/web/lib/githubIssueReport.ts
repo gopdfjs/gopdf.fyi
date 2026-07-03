@@ -21,6 +21,20 @@ export const APP_VERSION =
     ? process.env.NEXT_PUBLIC_APP_VERSION
     : "0.2.1";
 
+export const DEFAULT_SITE_URL = "https://gopdf.fyi" as const;
+
+/** Public site origin for issue context (not the dev server URL). */
+export const SITE_URL =
+  typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL
+    ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "")
+    : DEFAULT_SITE_URL;
+
+/** SSR-safe canonical page URL: SITE_URL + locale pathname. */
+export function buildCanonicalPageUrl(pathname: string): string {
+  const normalizedPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return `${SITE_URL}${normalizedPath}`;
+}
+
 export interface IssueReportContext {
   pageUrl: string;
   locale: string;

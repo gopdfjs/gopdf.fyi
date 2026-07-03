@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildCanonicalPageUrl,
   buildGitHubIssueUrl,
   buildIssueBody,
   buildIssueTitle,
@@ -47,6 +48,11 @@ describe("githubIssueReport", () => {
     });
     expect(title.length).toBeLessThanOrEqual(80);
     expect(title.startsWith("[Bug]")).toBe(true);
+  });
+
+  it("builds canonical page URL from pathname", () => {
+    expect(buildCanonicalPageUrl("/zh-CN/tools/sign")).toBe("https://gopdf.fyi/zh-CN/tools/sign");
+    expect(buildCanonicalPageUrl("en-US/tools/merge")).toBe("https://gopdf.fyi/en-US/tools/merge");
   });
 
   it("parses tool slug and locale from pathname", () => {

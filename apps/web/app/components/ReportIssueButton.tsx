@@ -6,6 +6,7 @@ import { usePathname } from "@gopdf/i18n";
 import { useLocale, useTranslations } from "next-intl";
 import {
   REPORT_ISSUE_API_PATH,
+  buildCanonicalPageUrl,
   buildGitHubIssueUrl,
   buildIssueBody,
   buildIssueTitle,
@@ -17,9 +18,17 @@ import {
 
 type Props = {
   className?: string;
+  variant?: "link" | "tool";
   toolTitle?: string;
   errorMessage?: string;
 };
+
+function getTriggerClass(variant: "link" | "tool"): string {
+  if (variant === "tool") {
+    return "inline-flex items-center gap-2 shrink-0 rounded-xl border border-brand/30 bg-brand/5 px-4 py-2.5 text-sm font-bold text-brand hover:bg-brand/10 transition-colors shadow-sm";
+  }
+  return "inline-flex items-center gap-1.5 text-sm font-semibold text-gray-600 hover:text-brand transition-colors";
+}
 
 type SubmitState =
   | { status: "idle" }
@@ -27,7 +36,12 @@ type SubmitState =
   | { status: "success"; issueUrl: string; issueNumber: number }
   | { status: "error"; message: string };
 
-export default function ReportIssueButton({ className = "", toolTitle, errorMessage }: Props) {
+export default function ReportIssueButton({
+  className = "",
+  variant = "link",
+  toolTitle,
+  errorMessage,
+}: Props) {
   const t = useTranslations("ReportIssue");
   const tTools = useTranslations("Tools");
   const locale = useLocale();
@@ -39,7 +53,7 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
   const [copied, setCopied] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
 
-  const reportContext = useMemo((): IssueReportContext => {
+  const baseContext = useMemo((): Omit<IssueReportContext, "userAgent"> => {
     const toolSlug = parseToolSlugFromPathname(pathname);
     const catalogKey = resolveToolCatalogKey(toolSlug);
     let resolvedTitle = toolTitle;
@@ -50,20 +64,19 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
       resolvedTitle = toolSlug;
     }
 
-    const pageUrl =
-      typeof window !== "undefined"
-        ? window.location.href
-        : `https://gopdf.fyi${pathname}`;
-
     return {
-      pageUrl,
+      pageUrl: buildCanonicalPageUrl(pathname),
       locale: locale || parseLocaleFromPathname(pathname),
       toolSlug,
       toolTitle: resolvedTitle,
       errorMessage,
-      userAgent: typeof navigator !== "undefined" ? navigator.userAgent : undefined,
     };
   }, [pathname, locale, toolTitle, errorMessage, tTools]);
+
+  const resolveReportContext = (): IssueReportContext => ({
+    ...baseContext,
+    userAgent: navigator.userAgent,
+  });
 
   const resetDialog = () => {
     setCopied(false);
@@ -83,7 +96,7 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
   const buildInput = () => ({
     description,
     steps,
-    context: reportContext,
+    context: resolveReportContext(),
   });
 
   const submitReport = async () => {
@@ -97,7 +110,7 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
         body: JSON.stringify({
           description,
           steps,
-          context: reportContext,
+          context: resolveReportContext(),
           website: honeypot,
         }),
       });
@@ -155,7 +168,7 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
       <button
         type="button"
         onClick={openDialog}
-        className={`${TRIGGER_CLASS[variant]} ${className}`}
+        className={`${getTriggerClass(variant)} ${className}`.trim()}
       >
         <Bug className="w-3.5 h-3.5" />
         {t("trigger")}
@@ -236,10 +249,10 @@ export default function ReportIssueButton({ className = "", toolTitle, errorMess
                   <p className="font-bold text-gray-500 uppercase tracking-wide text-[10px]">
                     {t("contextLabel")}
                   </p>
-                  <p>{reportContext.pageUrl}</p>
-                  {reportContext.toolTitle && <p>{reportContext.toolTitle}</p>}
-                  {reportContext.errorMessage && (
-                    <p className="text-red-600">{reportContext.errorMessage}</p>
+                  <p>{baseContext.pageUrl}</p>
+                  {baseContext.toolTitle && <p>{baseContext.toolTitle}</p>}
+                  {baseContext.errorMessage && (
+                    <p className="text-red-600">{baseContext.errorMessage}</p>
                   )}
                 </div>
 
