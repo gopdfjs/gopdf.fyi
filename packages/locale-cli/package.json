@@ -1,6 +1,6 @@
 {
   "name": "@gopdf/locale-cli",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "private": true,
   "description": "CLI to sync and prune next-intl locale JSON files against en-US.json",
   "type": "module",

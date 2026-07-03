@@ -1,6 +1,6 @@
 {
   "name": "@gopdf/component",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Generic React components for PDF — no Tailwind. Styled UI: apps/web/app/components/.",
   "scripts": {
