@@ -13,6 +13,8 @@
     "validate": "pnpm check:deps && pnpm check:i18n && pnpm test && pnpm lint && pnpm build",
     "check:deps": "node scripts/check-package-deps.mjs",
     "check:i18n": "node scripts/scan-i18n-gaps.mjs",
+    "review:changes": "node scripts/review-changes.mjs",
+    "test:scripts": "node --test scripts/__tests__/**/*.test.mjs",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "prepare": "husky"

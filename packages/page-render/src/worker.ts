@@ -1,10 +1,36 @@
-import * as pdfjs from "pdfjs-dist";
+import type * as PdfJs from "pdfjs-dist";
 
-if (typeof globalThis.window !== "undefined") {
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-        "pdfjs-dist/build/pdf.worker.min.mjs",
-        import.meta.url,
-    ).toString();
+let pdfjsInstance: typeof PdfJs | null = null;
+let pdfjsLoad: Promise<typeof PdfJs> | null = null;
+
+/** Load pdf.js once in the browser; never imports pdfjs-dist during SSR module evaluation. */
+export async function getPdfjs(): Promise<typeof PdfJs> {
+    if (typeof window === "undefined") {
+        throw new Error("pdf.js requires a browser environment");
+    }
+    if (pdfjsInstance) return pdfjsInstance;
+    pdfjsLoad ??= import("pdfjs-dist").then((mod) => {
+        mod.GlobalWorkerOptions.workerSrc = new URL(
+            "pdfjs-dist/build/pdf.worker.min.mjs",
+            import.meta.url,
+        ).toString();
+        pdfjsInstance = mod;
+        return mod;
+    });
+    return pdfjsLoad;
 }
 
-export { pdfjs };
+/** Lazy facade — existing call sites use `await pdfjs.getDocument(...).promise`. */
+export const pdfjs = {
+    getDocument(...args: Parameters<typeof PdfJs.getDocument>) {
+        return {
+            promise: getPdfjs().then((mod) => mod.getDocument(...args).promise),
+        };
+    },
+    get OPS() {
+        if (!pdfjsInstance) {
+            throw new Error("pdf.js OPS is available after the first getDocument call");
+        }
+        return pdfjsInstance.OPS;
+    },
+} as typeof PdfJs;
