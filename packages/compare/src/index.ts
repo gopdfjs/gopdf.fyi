@@ -7,6 +7,7 @@ export {
     mergePageBoxes,
     releaseCanvas,
     renderPageIntoBox,
+    cloneCanvas,
 } from "./renderPage";
 export type { PageBoxPt } from "./renderPage";
 export { visualDiffCanvas } from "./visualDiff";

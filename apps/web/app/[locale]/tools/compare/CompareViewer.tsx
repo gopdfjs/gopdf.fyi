@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
     ComparePageCache,
+    cloneCanvas,
     diffPdfText,
     type ComparePdfDocument,
     type TextChangeItem,
@@ -69,7 +70,11 @@ export default function CompareViewer({
                 diffCanvas = visual?.diffCanvas ?? null;
                 stats[i] = { visual: visual?.changedPixels ?? 0 };
             }
-            next[i] = { canvasA: pair.canvasA, canvasB: pair.canvasB, diff: diffCanvas };
+            next[i] = {
+                canvasA: cloneCanvas(pair.canvasA),
+                canvasB: cloneCanvas(pair.canvasB),
+                diff: diffCanvas ? cloneCanvas(diffCanvas) : null,
+            };
         }
 
         for (const change of textResult.changes) {

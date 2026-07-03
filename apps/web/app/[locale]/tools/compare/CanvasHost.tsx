@@ -16,7 +16,7 @@ export function CanvasHost({ canvas, label, overlayRects = [] }: CanvasHostProps
         const host = hostRef.current;
         if (!host) return;
         host.replaceChildren();
-        if (!canvas) {
+        if (!canvas || canvas.width === 0 || canvas.height === 0) {
             host.classList.add("flex", "items-center", "justify-center", "text-gray-400", "text-sm");
             host.textContent = label;
             return;

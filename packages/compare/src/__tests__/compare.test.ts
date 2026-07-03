@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { COMPARE_DISPLAY_SCALE, COMPARE_MAX_PAGE_PIXELS } from "../constants";
-import { computeCompareRenderScale, mergePageBoxes } from "../renderPage";
+import { computeCompareRenderScale, mergePageBoxes, cloneCanvas } from "../renderPage";
 import { findWordsByOffsetRange, mergeLineRects } from "../textDiff";
 import type { PositionedWord } from "../types";
 
@@ -23,6 +23,25 @@ describe("mergePageBoxes", () => {
         expect(
             mergePageBoxes({ width: 100, height: 200 }, { width: 150, height: 180 }),
         ).toEqual({ width: 150, height: 200 });
+    });
+});
+
+describe("cloneCanvas", () => {
+    it("returns null for zero-sized canvas", () => {
+        const empty = document.createElement("canvas");
+        empty.width = 0;
+        empty.height = 0;
+        expect(cloneCanvas(empty)).toBeNull();
+        expect(cloneCanvas(null)).toBeNull();
+    });
+
+    it("copies pixel dimensions", () => {
+        const source = document.createElement("canvas");
+        source.width = 10;
+        source.height = 20;
+        const clone = cloneCanvas(source);
+        expect(clone?.width).toBe(10);
+        expect(clone?.height).toBe(20);
     });
 });
 
