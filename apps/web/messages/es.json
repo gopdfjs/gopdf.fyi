@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown a PDF",
     "pdfToExcel": "PDF a Excel",
     "pdfToPpt": "PDF a PowerPoint",
-    "redact": "Redactar PDF"
+    "redact": "Redactar PDF",
+    "repair": "Reparar PDF",
+    "grayscale": "PDF en escala de grises"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -183,6 +185,16 @@
       "title": "Redactar PDF",
       "homeDesc": "Eliminar contenido sensible permanentemente",
       "pageDesc": "Dibuje áreas de redacción o detecte SSN, tarjetas y correos — aplanado seguro en el cliente"
+    },
+    "repair": {
+      "title": "Reparar PDF",
+      "homeDesc": "Reparar archivos PDF dañados",
+      "pageDesc": "Recuperar tablas xref y trailers dañados — reconstrucción en el cliente"
+    },
+    "grayscale": {
+      "title": "PDF en escala de grises",
+      "homeDesc": "Convertir PDF a escala de grises para imprimir",
+      "pageDesc": "Convierta páginas a color en gris o blanco y negro de alto contraste — en el cliente"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "Descargar PDF redactado",
       "errorApply": "Error al redactar. El PDF puede estar cifrado.",
       "errorScan": "Error en la búsqueda de patrones."
+    },
+    "repair": {
+      "infoBody": "Suba un PDF que no se abre o se corrompió al descargar. Reconstruimos la estructura y validamos el resultado antes de descargar.",
+      "repairAction": "Reparar PDF",
+      "repairing": "Reparando…",
+      "repairingPage": "Procesando página {current} de {total}…",
+      "completeTitle": "Reparación completada",
+      "downloadRepaired": "Descargar PDF reparado",
+      "errorRepair": "Reparación fallida. El archivo puede no ser un PDF o estar demasiado dañado.",
+      "reportTitle": "Informe de recuperación",
+      "strategyLabel": "Estrategia",
+      "strategy_pdfLibRebuild": "Reconstrucción estructural (vectores preservados)",
+      "strategy_pdfjsRasterRebuild": "Reconstrucción visual (páginas rasterizadas)",
+      "objectsFound": "Objetos PDF encontrados",
+      "objectsWithEndobj": "Objetos con endobj",
+      "orphanObjects": "Objetos huérfanos",
+      "inputPages": "Páginas de entrada",
+      "outputPages": "Páginas de salida",
+      "validatedYes": "Salida validada — segura para abrir",
+      "validatedNo": "Validación fallida",
+      "warningsTitle": "Advertencias",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Suba un PDF para convertir cada página a escala de grises. Vista previa de la página 1 y descarga.",
+      "modeLabel": "Modo de conversión",
+      "modeGrayscale": "Escala de grises",
+      "modeBw": "Blanco y negro (alto contraste)",
+      "previewLabel": "Vista previa (página 1)",
+      "previewColor": "Original",
+      "previewGray": "Convertido",
+      "convertAction": "Convertir a escala de grises",
+      "converting": "Convirtiendo…",
+      "convertingPage": "Procesando página {current} de {total}…",
+      "completeTitle": "Conversión completada",
+      "downloadGrayscale": "Descargar PDF en escala de grises",
+      "errorConvert": "Conversión fallida. El PDF puede estar cifrado o ser ilegible.",
+      "savingsLabel": "Tamaño: {before} KB → {after} KB ({percent}% cambio)"
     }
   },
   "PrivacyPage": {

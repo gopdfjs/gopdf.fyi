@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown 转 PDF",
     "pdfToExcel": "PDF 转 Excel",
     "pdfToPpt": "PDF 转 PPT",
-    "redact": "PDF 涂黑"
+    "redact": "PDF 涂黑",
+    "repair": "修复 PDF",
+    "grayscale": "PDF 转灰度"
   },
   "NavGroups": {
     "convert": "转换",
@@ -183,6 +185,16 @@
       "title": "PDF 涂黑",
       "homeDesc": "永久移除敏感内容",
       "pageDesc": "绘制涂黑区域或查找 SSN、银行卡和邮箱 — 客户端安全扁平化"
+    },
+    "repair": {
+      "title": "修复 PDF",
+      "homeDesc": "修复损坏的 PDF 文件",
+      "pageDesc": "恢复损坏的 xref 表和 trailer — 客户端重建"
+    },
+    "grayscale": {
+      "title": "PDF 转灰度",
+      "homeDesc": "将 PDF 转为灰度，便于打印",
+      "pageDesc": "将彩色页面转为灰度或高对比度黑白 — 纯客户端"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "下载涂黑后的 PDF",
       "errorApply": "涂黑失败，PDF 可能已加密或无法读取。",
       "errorScan": "模式扫描失败。"
+    },
+    "repair": {
+      "infoBody": "上传一个或多个无法打开或下载损坏的 PDF。加密文件可填密码。重建结构、验证后单独下载或 ZIP 打包。",
+      "repairAction": "修复 PDF",
+      "repairing": "正在修复…",
+      "repairingPage": "正在处理第 {current} 页，共 {total} 页…",
+      "completeTitle": "修复完成",
+      "downloadRepaired": "下载修复后的 PDF",
+      "errorRepair": "修复失败。文件可能不是 PDF 或损坏过于严重。",
+      "reportTitle": "恢复报告",
+      "strategyLabel": "策略",
+      "strategy_pdfLibRebuild": "结构重建（保留矢量）",
+      "strategy_pdfjsRasterRebuild": "视觉重建（页面栅格化）",
+      "objectsFound": "发现的 PDF 对象",
+      "objectsWithEndobj": "含 endobj 的对象",
+      "orphanObjects": "孤立对象",
+      "inputPages": "输入页数",
+      "outputPages": "输出页数",
+      "validatedYes": "输出已验证 — 可安全打开",
+      "validatedNo": "验证失败",
+      "warningsTitle": "警告",
+      "repairAllAction": "修复全部 PDF",
+      "repairingFile": "正在修复第 {current} 个，共 {total} 个：{name}",
+      "passPlaceholder": "PDF 密码（如已加密）",
+      "batchHint": "已选 {count} 个文件 — 可单独下载或 ZIP",
+      "clearFiles": "清除全部文件",
+      "batchCompleteTitle": "批量修复完成 — {success}/{total} 成功",
+      "downloadZip": "下载 ZIP 包",
+      "fileFailed": "修复失败",
+      "strategy_xrefSurgeryRebuild": "Xref 手术 + 结构重建"
+    },
+    "grayscale": {
+      "infoBody": "上传 PDF，将每一页转为灰度。预览第 1 页后下载适合打印的文件。",
+      "modeLabel": "转换模式",
+      "modeGrayscale": "灰度（各级灰色）",
+      "modeBw": "黑白（高对比度）",
+      "previewLabel": "预览（第 1 页）",
+      "previewColor": "原图",
+      "previewGray": "转换后",
+      "convertAction": "转为灰度",
+      "converting": "正在转换…",
+      "convertingPage": "正在处理第 {current} 页，共 {total} 页…",
+      "completeTitle": "转换完成",
+      "downloadGrayscale": "下载灰度 PDF",
+      "errorConvert": "转换失败。PDF 可能已加密或无法读取。",
+      "savingsLabel": "大小：{before} KB → {after} KB（变化 {percent}%）"
     }
   },
   "PrivacyPage": {

@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     "@gopdf/document",
     "@gopdf/extract",
     "@gopdf/redact",
+    "@gopdf/repair",
+    "@gopdf/grayscale",
     "@gopdf/inspect",
     "@gopdf/page-render",
     "@gopdf/shrink",

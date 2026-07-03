@@ -49,7 +49,9 @@
     "compare": "Compare PDF",
     "htmlToPdf": "HTML to PDF",
     "markdownToPdf": "Markdown to PDF",
-    "redact": "Redact PDF"
+    "redact": "Redact PDF",
+    "repair": "Repair PDF",
+    "grayscale": "Grayscale PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -183,6 +185,16 @@
       "title": "Redact PDF",
       "homeDesc": "Permanently remove sensitive content",
       "pageDesc": "Draw redaction boxes or find SSN, cards, and emails — client-side secure flatten"
+    },
+    "repair": {
+      "title": "Repair PDF",
+      "homeDesc": "Fix corrupted or broken PDF files",
+      "pageDesc": "Recover damaged xref tables and trailers — client-side rebuild"
+    },
+    "grayscale": {
+      "title": "Grayscale PDF",
+      "homeDesc": "Convert PDF to grayscale for printing",
+      "pageDesc": "Turn color pages into gray or high-contrast black & white — client-side"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "Download redacted PDF",
       "errorApply": "Redaction failed. The PDF may be encrypted or unreadable.",
       "errorScan": "Pattern scan failed."
+    },
+    "repair": {
+      "infoBody": "Upload one or more PDFs that fail to open or were corrupted during download. Optional password for encrypted files. We rebuild structure, validate, then offer download or ZIP.",
+      "repairAction": "Repair PDF",
+      "repairing": "Repairing…",
+      "repairingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Repair complete",
+      "downloadRepaired": "Download repaired PDF",
+      "errorRepair": "Repair failed. The file may not be a PDF or is too damaged to recover.",
+      "reportTitle": "Recovery report",
+      "strategyLabel": "Strategy",
+      "strategy_pdfLibRebuild": "Structure rebuild (vectors preserved)",
+      "strategy_pdfjsRasterRebuild": "Visual rebuild (pages rasterized)",
+      "objectsFound": "PDF objects found",
+      "objectsWithEndobj": "Objects with endobj",
+      "orphanObjects": "Orphan objects",
+      "inputPages": "Input pages",
+      "outputPages": "Output pages",
+      "validatedYes": "Output validated — safe to open",
+      "validatedNo": "Validation failed",
+      "warningsTitle": "Warnings",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Upload a PDF to convert every page to grayscale. Preview page 1, then download a print-friendly file.",
+      "modeLabel": "Conversion mode",
+      "modeGrayscale": "Grayscale (shades of gray)",
+      "modeBw": "Black & White (high contrast)",
+      "previewLabel": "Preview (page 1)",
+      "previewColor": "Original",
+      "previewGray": "Converted",
+      "convertAction": "Convert to grayscale",
+      "converting": "Converting…",
+      "convertingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Conversion complete",
+      "downloadGrayscale": "Download grayscale PDF",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "savingsLabel": "Size: {before} KB → {after} KB ({percent}% change)"
     }
   },
   "PrivacyPage": {

@@ -11,6 +11,8 @@
   "protect": "protect",
   "unlock": "unlock",
   "redact": "redact",
+  "repair": "repair",
+  "grayscale": "grayscale",
   "organize": "organize",
   "sign": "sign",
   "page-numbers": "pageNumbers",

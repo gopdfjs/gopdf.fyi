@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown в PDF",
     "pdfToExcel": "PDF в Excel",
     "pdfToPpt": "PDF в PowerPoint",
-    "redact": "Закрасить PDF"
+    "redact": "Закрасить PDF",
+    "repair": "Восстановить PDF",
+    "grayscale": "PDF в оттенках серого"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -183,6 +185,16 @@
       "title": "Закрасить PDF",
       "homeDesc": "Навсегда удалить конфиденциальное",
       "pageDesc": "Области закраски или поиск SSN, карт и email — безопасное сглаживание в браузере"
+    },
+    "repair": {
+      "title": "Восстановить PDF",
+      "homeDesc": "Исправить повреждённые PDF",
+      "pageDesc": "Восстановление xref и trailer — пересборка в браузере"
+    },
+    "grayscale": {
+      "title": "PDF в оттенках серого",
+      "homeDesc": "Конвертация PDF в серый для печати",
+      "pageDesc": "Цветные страницы в серый или контрастный ч/б — на клиенте"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "Скачать PDF",
       "errorApply": "Ошибка закраски. PDF может быть зашифрован.",
       "errorScan": "Ошибка поиска шаблонов."
+    },
+    "repair": {
+      "infoBody": "Загрузите PDF, который не открывается или повреждён при скачивании. Мы пересоберём структуру и проверим результат перед загрузкой.",
+      "repairAction": "Восстановить PDF",
+      "repairing": "Восстановление…",
+      "repairingPage": "Обработка {current} из {total}…",
+      "completeTitle": "Восстановление завершено",
+      "downloadRepaired": "Скачать восстановленный PDF",
+      "errorRepair": "Не удалось восстановить. Файл может не быть PDF или слишком повреждён.",
+      "reportTitle": "Отчёт о восстановлении",
+      "strategyLabel": "Стратегия",
+      "strategy_pdfLibRebuild": "Пересборка структуры (векторы сохранены)",
+      "strategy_pdfjsRasterRebuild": "Визуальная пересборка (страницы растеризованы)",
+      "objectsFound": "Найдено PDF-объектов",
+      "objectsWithEndobj": "Объекты с endobj",
+      "orphanObjects": "Сиротские объекты",
+      "inputPages": "Входные страницы",
+      "outputPages": "Выходные страницы",
+      "validatedYes": "Выход проверен — безопасно открывать",
+      "validatedNo": "Проверка не пройдена",
+      "warningsTitle": "Предупреждения",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Загрузите PDF для конвертации всех страниц в серый. Предпросмотр страницы 1, затем скачивание.",
+      "modeLabel": "Режим конвертации",
+      "modeGrayscale": "Оттенки серого",
+      "modeBw": "Ч/б (высокий контраст)",
+      "previewLabel": "Предпросмотр (стр. 1)",
+      "previewColor": "Оригинал",
+      "previewGray": "Конвертировано",
+      "convertAction": "Конвертировать в серый",
+      "converting": "Конвертация…",
+      "convertingPage": "Страница {current} из {total}…",
+      "completeTitle": "Конвертация завершена",
+      "downloadGrayscale": "Скачать PDF в сером",
+      "errorConvert": "Ошибка конвертации. PDF может быть зашифрован или нечитаем.",
+      "savingsLabel": "Размер: {before} КБ → {after} КБ ({percent}% изменение)"
     }
   },
   "PrivacyPage": {

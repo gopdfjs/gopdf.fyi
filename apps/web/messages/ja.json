@@ -49,7 +49,9 @@
     "markdownToPdf": "MarkdownをPDFに",
     "pdfToExcel": "PDFをExcelに",
     "pdfToPpt": "PDFをPowerPointに",
-    "redact": "PDF墨消し"
+    "redact": "PDF墨消し",
+    "repair": "PDF修復",
+    "grayscale": "PDFをグレースケールに"
   },
   "NavGroups": {
     "convert": "変換",
@@ -183,6 +185,16 @@
       "title": "PDF墨消し",
       "homeDesc": "機密情報を完全に削除",
       "pageDesc": "墨消し範囲を描画、またはSSN・カード・メールを検出 — クライアント側で安全に平坦化"
+    },
+    "repair": {
+      "title": "PDF修復",
+      "homeDesc": "破損したPDFを修復",
+      "pageDesc": "破損したxrefとトレーラーを回復 — クライアント側で再構築"
+    },
+    "grayscale": {
+      "title": "PDFをグレースケールに",
+      "homeDesc": "印刷向けにPDFをグレースケールに変換",
+      "pageDesc": "カラーページをグレーまたは高コントラストの白黒に — クライアント側"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "墨消しPDFをダウンロード",
       "errorApply": "墨消しに失敗しました。PDFが暗号化されている可能性があります。",
       "errorScan": "パターン検索に失敗しました。"
+    },
+    "repair": {
+      "infoBody": "開けない、またはダウンロード中に破損したPDFをアップロードしてください。構造を再構築し、ダウンロード前に結果を検証します。",
+      "repairAction": "PDFを修復",
+      "repairing": "修復中…",
+      "repairingPage": "{total}ページ中{current}ページを処理中…",
+      "completeTitle": "修復完了",
+      "downloadRepaired": "修復済みPDFをダウンロード",
+      "errorRepair": "修復に失敗しました。PDFではないか、損傷が深刻すぎる可能性があります。",
+      "reportTitle": "回復レポート",
+      "strategyLabel": "戦略",
+      "strategy_pdfLibRebuild": "構造再構築（ベクター保持）",
+      "strategy_pdfjsRasterRebuild": "視覚的再構築（ページをラスター化）",
+      "objectsFound": "検出されたPDFオブジェクト",
+      "objectsWithEndobj": "endobj付きオブジェクト",
+      "orphanObjects": "孤立オブジェクト",
+      "inputPages": "入力ページ数",
+      "outputPages": "出力ページ数",
+      "validatedYes": "出力を検証済み — 安全に開けます",
+      "validatedNo": "検証失敗",
+      "warningsTitle": "警告",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "PDFをアップロードして全ページをグレースケールに変換。1ページ目をプレビューしてからダウンロード。",
+      "modeLabel": "変換モード",
+      "modeGrayscale": "グレースケール",
+      "modeBw": "白黒（高コントラスト）",
+      "previewLabel": "プレビュー（1ページ目）",
+      "previewColor": "元",
+      "previewGray": "変換後",
+      "convertAction": "グレースケールに変換",
+      "converting": "変換中…",
+      "convertingPage": "ページ {current} / {total} を処理中…",
+      "completeTitle": "変換完了",
+      "downloadGrayscale": "グレースケールPDFをダウンロード",
+      "errorConvert": "変換に失敗しました。PDFが暗号化されているか読み取れません。",
+      "savingsLabel": "サイズ: {before} KB → {after} KB（{percent}% 変化）"
     }
   },
   "PrivacyPage": {

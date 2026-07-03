@@ -130,8 +130,15 @@ Use **static** `import` everywhere. The only exception is `apps/web/i18n/request
 
 1. **Design first** — Expand the RFC in `.spec/rfc/00XX-*.md` to the same depth as completed **0024** / **0025** / **0026** (package placement, data model, pipeline, UI, i18n key list, tests, success criteria) **before** writing feature code.
 2. **Status** — Keep `Proposed` / `Draft` until § success criteria are all `[x]` and verified. Then move to `.spec/rfc/completed/` with `Completed` date.
-3. **No TBD / no defer** — Never end an RFC with “follow-up”, “future”, or `TBD` rows. Every out-of-scope item gets its **own numbered RFC file** in `.spec/rfc/` (e.g. 0026 → 0072–0075), each with objective, problem, scope, success criteria. Link from parent § “Follow-up RFCs”.
-4. **No scope creep in parent** — Parent RFC implements only its §13 criteria; spin siblings for OCR, custom patterns, appearance, etc.
+3. **§13 = ship list** — Everything in the parent RFC success criteria (§13) **must be implemented** in that RFC’s task. Do **not** punt §13 items to sibling RFCs or leave them unbuilt.
+4. **Bigger work → full sibling RFC** — Features **out of scope** for the current RFC (too large, different tool, later milestone) get a **separate numbered RFC** at the **same depth** as 0024–0026 (not a stub). Example: 0026 → 0072–0075 are real specs, not “Out of scope for 0026” one-pagers.
+5. **No TBD / no defer in prose** — Never end an RFC with “follow-up”, “future”, or `TBD`. Link sibling RFCs from § “Follow-up RFCs” only when they are **fully written** or explicitly **not** part of §13.
+6. **No scope creep in parent** — Do not add §13 items mid-implementation without updating the RFC first. Do not create sibling RFC files just to avoid writing design or code for work that belongs in the parent.
+
+**Anti-patterns (never again):**
+- Stub sibling RFC (`0076-foo.md` with 10 lines) instead of designing in parent or writing a full sibling.
+- Listing batch / xref / password in §15 “follow-up” while §13 says single-file only — either §13 includes them and you build them, or §15 points to a **full** sibling RFC and they stay out of §13.
+- Shipping code + registry without `translate_locales.js` → 11 locales (see RFC 0071).
 
 ### New tool implementation (after RFC approved)
 

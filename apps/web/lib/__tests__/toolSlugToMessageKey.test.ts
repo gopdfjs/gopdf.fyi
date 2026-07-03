@@ -14,6 +14,8 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("pdf-to-excel")).toBe("pdfToExcel");
     expect(getToolCatalogKey("pdf-to-ppt")).toBe("pdfToPpt");
     expect(getToolCatalogKey("redact")).toBe("redact");
+    expect(getToolCatalogKey("repair")).toBe("repair");
+    expect(getToolCatalogKey("grayscale")).toBe("grayscale");
   });
 
   it("should map compare slug", () => {

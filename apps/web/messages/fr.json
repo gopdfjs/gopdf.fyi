@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown en PDF",
     "pdfToExcel": "PDF en Excel",
     "pdfToPpt": "PDF en PowerPoint",
-    "redact": "Caviarder PDF"
+    "redact": "Caviarder PDF",
+    "repair": "Réparer PDF",
+    "grayscale": "PDF en niveaux de gris"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -183,6 +185,16 @@
       "title": "Caviarder PDF",
       "homeDesc": "Supprimer définitivement le contenu sensible",
       "pageDesc": "Dessinez des zones ou détectez SSN, cartes et e-mails — aplatissement sécurisé côté client"
+    },
+    "repair": {
+      "title": "Réparer PDF",
+      "homeDesc": "Réparer des PDF corrompus",
+      "pageDesc": "Récupérer xref et trailer endommagés — reconstruction côté client"
+    },
+    "grayscale": {
+      "title": "PDF en niveaux de gris",
+      "homeDesc": "Convertir un PDF en niveaux de gris pour l'impression",
+      "pageDesc": "Pages couleur en gris ou noir et blanc à fort contraste — côté client"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "Télécharger le PDF caviardé",
       "errorApply": "Échec du caviardage. Le PDF est peut-être chiffré.",
       "errorScan": "Échec de la recherche de motifs."
+    },
+    "repair": {
+      "infoBody": "Importez un PDF qui ne s'ouvre pas ou corrompu au téléchargement. Nous reconstruisons la structure et validons le résultat avant téléchargement.",
+      "repairAction": "Réparer PDF",
+      "repairing": "Réparation en cours…",
+      "repairingPage": "Traitement de la page {current} sur {total}…",
+      "completeTitle": "Réparation terminée",
+      "downloadRepaired": "Télécharger le PDF réparé",
+      "errorRepair": "Échec de la réparation. Le fichier n'est peut-être pas un PDF ou est trop endommagé.",
+      "reportTitle": "Rapport de récupération",
+      "strategyLabel": "Stratégie",
+      "strategy_pdfLibRebuild": "Reconstruction structurelle (vecteurs conservés)",
+      "strategy_pdfjsRasterRebuild": "Reconstruction visuelle (pages rasterisées)",
+      "objectsFound": "Objets PDF trouvés",
+      "objectsWithEndobj": "Objets avec endobj",
+      "orphanObjects": "Objets orphelins",
+      "inputPages": "Pages d'entrée",
+      "outputPages": "Pages de sortie",
+      "validatedYes": "Sortie validée — ouverture sûre",
+      "validatedNo": "Échec de la validation",
+      "warningsTitle": "Avertissements",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Importez un PDF pour convertir chaque page en niveaux de gris. Aperçu de la page 1, puis téléchargement.",
+      "modeLabel": "Mode de conversion",
+      "modeGrayscale": "Niveaux de gris",
+      "modeBw": "Noir et blanc (contraste élevé)",
+      "previewLabel": "Aperçu (page 1)",
+      "previewColor": "Original",
+      "previewGray": "Converti",
+      "convertAction": "Convertir en niveaux de gris",
+      "converting": "Conversion en cours…",
+      "convertingPage": "Traitement de la page {current} sur {total}…",
+      "completeTitle": "Conversion terminée",
+      "downloadGrayscale": "Télécharger le PDF en niveaux de gris",
+      "errorConvert": "Échec de la conversion. Le PDF est peut-être chiffré ou illisible.",
+      "savingsLabel": "Taille : {before} Ko → {after} Ko ({percent} % de variation)"
     }
   },
   "PrivacyPage": {

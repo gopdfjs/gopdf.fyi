@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown 轉 PDF",
     "pdfToExcel": "PDF 轉 Excel",
     "pdfToPpt": "PDF 轉 PPT",
-    "redact": "PDF 塗黑"
+    "redact": "PDF 塗黑",
+    "repair": "修復 PDF",
+    "grayscale": "PDF 轉灰階"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -183,6 +185,16 @@
       "title": "PDF 塗黑",
       "homeDesc": "永久移除敏感內容",
       "pageDesc": "繪製塗黑區域或查找 SSN、金融卡與 email — 用戶端安全扁平化"
+    },
+    "repair": {
+      "title": "修復 PDF",
+      "homeDesc": "修復損壞的 PDF 檔案",
+      "pageDesc": "恢復損壞的 xref 表與 trailer — 用戶端重建"
+    },
+    "grayscale": {
+      "title": "PDF 轉灰階",
+      "homeDesc": "將 PDF 轉為灰階，便於列印",
+      "pageDesc": "將彩色頁面轉為灰階或高對比黑白 — 純用戶端"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "下載塗黑後的 PDF",
       "errorApply": "塗黑失敗，PDF 可能已加密或無法讀取。",
       "errorScan": "模式掃描失敗。"
+    },
+    "repair": {
+      "infoBody": "上傳一個或多個無法開啟或下載損壞的 PDF。加密檔可填密碼。重建結構、驗證後單獨下載或 ZIP。",
+      "repairAction": "修復 PDF",
+      "repairing": "正在修復…",
+      "repairingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "修復完成",
+      "downloadRepaired": "下載修復後的 PDF",
+      "errorRepair": "修復失敗。檔案可能不是 PDF 或損壞過於嚴重。",
+      "reportTitle": "恢復報告",
+      "strategyLabel": "策略",
+      "strategy_pdfLibRebuild": "結構重建（保留向量）",
+      "strategy_pdfjsRasterRebuild": "視覺重建（頁面點陣化）",
+      "objectsFound": "發現的 PDF 物件",
+      "objectsWithEndobj": "含 endobj 的物件",
+      "orphanObjects": "孤立物件",
+      "inputPages": "輸入頁數",
+      "outputPages": "輸出頁數",
+      "validatedYes": "輸出已驗證 — 可安全開啟",
+      "validatedNo": "驗證失敗",
+      "warningsTitle": "警告",
+      "repairAllAction": "修復全部 PDF",
+      "repairingFile": "正在修復第 {current} 個，共 {total} 個：{name}",
+      "passPlaceholder": "PDF 密碼（如已加密）",
+      "batchHint": "已選 {count} 個檔案 — 可單獨下載或 ZIP",
+      "clearFiles": "清除全部檔案",
+      "batchCompleteTitle": "批量修復完成 — {success}/{total} 成功",
+      "downloadZip": "下載 ZIP 包",
+      "fileFailed": "修復失敗",
+      "strategy_xrefSurgeryRebuild": "Xref 手術 + 結構重建"
+    },
+    "grayscale": {
+      "infoBody": "上傳 PDF，將每一頁轉為灰階。預覽第 1 頁後下載適合列印的檔案。",
+      "modeLabel": "轉換模式",
+      "modeGrayscale": "灰階（各級灰色）",
+      "modeBw": "黑白（高對比）",
+      "previewLabel": "預覽（第 1 頁）",
+      "previewColor": "原圖",
+      "previewGray": "轉換後",
+      "convertAction": "轉為灰階",
+      "converting": "正在轉換…",
+      "convertingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "轉換完成",
+      "downloadGrayscale": "下載灰階 PDF",
+      "errorConvert": "轉換失敗。PDF 可能已加密或無法讀取。",
+      "savingsLabel": "大小：{before} KB → {after} KB（變化 {percent}%）"
     }
   },
   "PrivacyPage": {

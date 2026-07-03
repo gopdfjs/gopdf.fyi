@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown을 PDF로",
     "pdfToExcel": "PDF를 Excel로",
     "pdfToPpt": "PDF를 PowerPoint로",
-    "redact": "PDF 수정"
+    "redact": "PDF 수정",
+    "repair": "PDF 복구",
+    "grayscale": "PDF 흑백 변환"
   },
   "NavGroups": {
     "convert": "변환",
@@ -183,6 +185,16 @@
       "title": "PDF 수정",
       "homeDesc": "민감한 내용 영구 삭제",
       "pageDesc": "수정 영역 그리기 또는 SSN, 카드, 이메일 찾기 — 클라이언트 보안 평탄화"
+    },
+    "repair": {
+      "title": "PDF 복구",
+      "homeDesc": "손상된 PDF 파일 복구",
+      "pageDesc": "손상된 xref 및 트레일러 복구 — 클라이언트 재구축"
+    },
+    "grayscale": {
+      "title": "PDF 흑백 변환",
+      "homeDesc": "인쇄용 PDF를 흑백으로 변환",
+      "pageDesc": "컬러 페이지를 회색조 또는 고대비 흑백으로 — 클라이언트에서"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "수정된 PDF 다운로드",
       "errorApply": "수정 실패. PDF가 암호화되었을 수 있습니다.",
       "errorScan": "패턴 검색 실패."
+    },
+    "repair": {
+      "infoBody": "열리지 않거나 다운로드 중 손상된 PDF를 업로드하세요. 구조를 재구축하고 다운로드 전 결과를 검증합니다.",
+      "repairAction": "PDF 복구",
+      "repairing": "복구 중…",
+      "repairingPage": "{total}페이지 중 {current}페이지 처리 중…",
+      "completeTitle": "복구 완료",
+      "downloadRepaired": "복구된 PDF 다운로드",
+      "errorRepair": "복구 실패. PDF가 아니거나 손상이 심각할 수 있습니다.",
+      "reportTitle": "복구 보고서",
+      "strategyLabel": "전략",
+      "strategy_pdfLibRebuild": "구조 재구축 (벡터 유지)",
+      "strategy_pdfjsRasterRebuild": "시각적 재구축 (페이지 래스터화)",
+      "objectsFound": "발견된 PDF 객체",
+      "objectsWithEndobj": "endobj 있는 객체",
+      "orphanObjects": "고아 객체",
+      "inputPages": "입력 페이지",
+      "outputPages": "출력 페이지",
+      "validatedYes": "출력 검증됨 — 안전하게 열 수 있음",
+      "validatedNo": "검증 실패",
+      "warningsTitle": "경고",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "PDF를 업로드하여 모든 페이지를 흑백으로 변환합니다. 1페이지 미리보기 후 다운로드.",
+      "modeLabel": "변환 모드",
+      "modeGrayscale": "그레이스케일",
+      "modeBw": "흑백 (고대비)",
+      "previewLabel": "미리보기 (1페이지)",
+      "previewColor": "원본",
+      "previewGray": "변환됨",
+      "convertAction": "흑백으로 변환",
+      "converting": "변환 중…",
+      "convertingPage": "페이지 {current}/{total} 처리 중…",
+      "completeTitle": "변환 완료",
+      "downloadGrayscale": "흑백 PDF 다운로드",
+      "errorConvert": "변환 실패. PDF가 암호화되었거나 읽을 수 없습니다.",
+      "savingsLabel": "크기: {before} KB → {after} KB ({percent}% 변화)"
     }
   },
   "PrivacyPage": {

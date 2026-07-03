@@ -29,6 +29,8 @@
         "@gopdf/inspect": "workspace:*",
         "@gopdf/page-render": "workspace:*",
         "@gopdf/redact": "workspace:*",
+        "@gopdf/repair": "workspace:*",
+        "@gopdf/grayscale": "workspace:*",
         "@gopdf/shrink": "workspace:*",
         "@gopdf/component": "workspace:*",
         "@types/react-signature-canvas": "^1.0.7",

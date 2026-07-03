@@ -49,7 +49,9 @@
     "markdownToPdf": "Markdown zu PDF",
     "pdfToExcel": "PDF zu Excel",
     "pdfToPpt": "PDF zu PowerPoint",
-    "redact": "PDF schwärzen"
+    "redact": "PDF schwärzen",
+    "repair": "PDF reparieren",
+    "grayscale": "PDF in Graustufen"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -183,6 +185,16 @@
       "title": "PDF schwärzen",
       "homeDesc": "Sensible Inhalte dauerhaft entfernen",
       "pageDesc": "Schwärzungsbereiche zeichnen oder SSN, Karten und E-Mails finden — sichere Client-Flatten"
+    },
+    "repair": {
+      "title": "PDF reparieren",
+      "homeDesc": "Beschädigte PDF-Dateien reparieren",
+      "pageDesc": "Beschädigte xref-Tabellen und Trailer wiederherstellen — Client-Rebuild"
+    },
+    "grayscale": {
+      "title": "PDF in Graustufen",
+      "homeDesc": "PDF für den Druck in Graustufen konvertieren",
+      "pageDesc": "Farbseiten in Grau oder kontrastreiches Schwarz-Weiß umwandeln — clientseitig"
     }
   },
   "History": {
@@ -643,6 +655,52 @@
       "downloadRedacted": "Geschwärztes PDF herunterladen",
       "errorApply": "Schwärzung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
       "errorScan": "Mustersuche fehlgeschlagen."
+    },
+    "repair": {
+      "infoBody": "Laden Sie eine PDF hoch, die sich nicht öffnen lässt oder beim Download beschädigt wurde. Wir bauen die Struktur neu auf und validieren das Ergebnis vor dem Download.",
+      "repairAction": "PDF reparieren",
+      "repairing": "Reparatur läuft…",
+      "repairingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Reparatur abgeschlossen",
+      "downloadRepaired": "Repariertes PDF herunterladen",
+      "errorRepair": "Reparatur fehlgeschlagen. Die Datei ist möglicherweise keine PDF oder zu stark beschädigt.",
+      "reportTitle": "Wiederherstellungsbericht",
+      "strategyLabel": "Strategie",
+      "strategy_pdfLibRebuild": "Struktur-Rebuild (Vektoren erhalten)",
+      "strategy_pdfjsRasterRebuild": "Visueller Rebuild (Seiten rasterisiert)",
+      "objectsFound": "Gefundene PDF-Objekte",
+      "objectsWithEndobj": "Objekte mit endobj",
+      "orphanObjects": "Verwaiste Objekte",
+      "inputPages": "Eingabeseiten",
+      "outputPages": "Ausgabeseiten",
+      "validatedYes": "Ausgabe validiert — sicher öffenbar",
+      "validatedNo": "Validierung fehlgeschlagen",
+      "warningsTitle": "Warnungen",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Laden Sie ein PDF hoch, um jede Seite in Graustufen zu konvertieren. Vorschau von Seite 1, dann Download.",
+      "modeLabel": "Konvertierungsmodus",
+      "modeGrayscale": "Graustufen",
+      "modeBw": "Schwarz-Weiß (hoher Kontrast)",
+      "previewLabel": "Vorschau (Seite 1)",
+      "previewColor": "Original",
+      "previewGray": "Konvertiert",
+      "convertAction": "In Graustufen konvertieren",
+      "converting": "Konvertierung läuft…",
+      "convertingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Konvertierung abgeschlossen",
+      "downloadGrayscale": "Graustufen-PDF herunterladen",
+      "errorConvert": "Konvertierung fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar.",
+      "savingsLabel": "Größe: {before} KB → {after} KB ({percent}% Änderung)"
     }
   },
   "PrivacyPage": {

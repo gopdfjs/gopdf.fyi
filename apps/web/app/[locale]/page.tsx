@@ -33,6 +33,8 @@ import {
   Presentation,
   FileSpreadsheet,
   Eraser,
+  Wrench,
+  Palette,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -42,6 +44,8 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "compare", icon: <GitCompare className="w-6 h-6" /> },
   { slug: "split", icon: <Scissors className="w-6 h-6" /> },
   { slug: "compress", icon: <Minimize2 className="w-6 h-6" /> },
+  { slug: "repair", icon: <Wrench className="w-6 h-6" /> },
+  { slug: "grayscale", icon: <Palette className="w-6 h-6" /> },
   { slug: "rotate", icon: <RotateCw className="w-6 h-6" /> },
   { slug: "pdf-to-jpg", icon: <ImageIcon className="w-6 h-6" /> },
   { slug: "jpg-to-pdf", icon: <FileImage className="w-6 h-6" /> },
