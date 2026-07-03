@@ -101,9 +101,9 @@ Reuses shared `PageSelector` + `PageThumbnail` from split tool.
 
 ## 8. Registration & i18n
 
-- Slug: `pdf-to-ppt` → `pdfToPpt`
-- Spec: `.claude/skills/i18n-sync/specs/pdf-to-ppt.json` (22 keys × 11 locales)
-- Verify: `pnpm check:i18n`
+- Slug: `pdf-to-ppt` → `pdfToPpt` in `apps/web/lib/toolSlugRegistry.json`
+- Spec: `.claude/skills/i18n-sync/specs/pdf-to-ppt.json` (18 keys × 11 locales)
+- Verify: `pnpm check:i18n` (reads registry — see RFC 0071)
 
 ## 9. Security & privacy
 

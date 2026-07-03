@@ -192,10 +192,11 @@ domHeight = bounds.height * scale
 
 ## 8. Registration & i18n
 
-- Slug: `pdf-to-excel` → message key `pdfToExcel`
-- `toolSlugToMessageKey.ts`, `Header` convert group, `HOME_TOOL_SLUGS`, smoke e2e
+- Slug: `pdf-to-excel` → `pdfToExcel` in `apps/web/lib/toolSlugRegistry.json`
+- `Header` convert group, `HOME_TOOL_SLUGS`, smoke e2e
 - Keys: `Tools.pdfToExcel`, `ToolsCatalog.pdfToExcel`, `ToolPages.pdfToExcel.*` (22 strings)
 - Spec: `.claude/skills/i18n-sync/specs/pdf-to-excel.json`
+- Verify: `pnpm check:i18n` (reads registry — see RFC 0071)
 - Apply: `node .claude/skills/i18n-sync/scripts/translate_locales.js .claude/skills/i18n-sync/specs/pdf-to-excel.json`
 - Verify: `pnpm check:i18n`
 

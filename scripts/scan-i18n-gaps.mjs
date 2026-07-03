@@ -2,22 +2,18 @@
 /** Scan locale JSON for missing keys referenced by tool slugs + HtmlPdfWorkbench. */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MESSAGES_DIR = path.join(ROOT, "apps/web/messages");
+const TOOL_SLUG_REGISTRY = path.join(ROOT, "apps/web/lib/toolSlugRegistry.json");
+
 const LOCALES = [
   "de", "en-CA", "en-GB", "en-US", "es", "fr", "ja", "ko", "ru", "zh-CN", "zh-TW",
 ];
 
-const TOOL_SLUG_TO_KEY = {
-  ocr: "ocr", edit: "edit", merge: "merge", split: "split", compress: "compress",
-  rotate: "rotate", "pdf-to-jpg": "pdfToJpg", "jpg-to-pdf": "jpgToPdf",
-  watermark: "watermark", protect: "protect", unlock: "unlock", organize: "organize",
-  sign: "sign", "page-numbers": "pageNumbers", "pdf-to-word": "pdfToWord",
-  crop: "crop", "header-footer": "headerFooter", "extract-images": "extractImages",
-  "understand-pdf": "understandPdf", compare: "compare",
-  "html-to-pdf": "htmlToPdf", "markdown-to-pdf": "markdownToPdf",
-};
+/** Single source of truth: apps/web/lib/toolSlugRegistry.json (also used by toolSlugToMessageKey.ts). */
+const TOOL_SLUG_TO_KEY = JSON.parse(fs.readFileSync(TOOL_SLUG_REGISTRY, "utf8"));
 
 const WORKBENCH_KEYS = [
   "loadFile", "pageSize", "orientation", "portrait", "landscape", "margin",
