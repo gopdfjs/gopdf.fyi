@@ -44,7 +44,9 @@
     "headerFooter": "Колонтитулы",
     "extractImages": "Извлечь изображения",
     "understandPdf": "Анализ PDF",
-    "compare": "Сравнить PDF"
+    "compare": "Сравнить PDF",
+    "htmlToPdf": "HTML в PDF",
+    "markdownToPdf": "Markdown в PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -153,6 +155,16 @@
       "title": "Сравнить PDF",
       "homeDesc": "Сравнить две версии PDF рядом",
       "pageDesc": "Подсветить визуальные и текстовые различия между двумя PDF в браузере"
+    },
+    "htmlToPdf": {
+      "title": "HTML в PDF",
+      "homeDesc": "Конвертировать HTML в PDF",
+      "pageDesc": "Вставьте или загрузите HTML и конвертируйте в PDF в браузере"
+    },
+    "markdownToPdf": {
+      "title": "Markdown в PDF",
+      "homeDesc": "Пишите Markdown, экспортируйте PDF",
+      "pageDesc": "Пишите Markdown с предпросмотром и скачивайте PDF на клиенте"
     }
   },
   "History": {
@@ -515,6 +527,44 @@
       "noTextDiff": "No text differences found.",
       "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
       "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Загрузить файл",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Печать…",
+      "placeholder": "Вставьте HTML сюда…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Конвертация… {percent}%",
+      "convert": "Конвертировать в PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Загрузить файл",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Печать…",
+      "placeholder": "Введите Markdown здесь…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Конвертация… {percent}%",
+      "convert": "Конвертировать в PDF",
+      "download": "Download PDF"
     }
   },
   "PrivacyPage": {

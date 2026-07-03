@@ -44,7 +44,9 @@
     "headerFooter": "页眉与页脚",
     "extractImages": "提取图片",
     "understandPdf": "分析 PDF",
-    "compare": "比较 PDF"
+    "compare": "比较 PDF",
+    "htmlToPdf": "HTML 转 PDF",
+    "markdownToPdf": "Markdown 转 PDF"
   },
   "NavGroups": {
     "convert": "转换",
@@ -153,6 +155,16 @@
       "title": "比较 PDF",
       "homeDesc": "并排对比两个 PDF 版本",
       "pageDesc": "在浏览器中高亮两个 PDF 的视觉与文本差异"
+    },
+    "htmlToPdf": {
+      "title": "HTML 转 PDF",
+      "homeDesc": "将 HTML 源码转为 PDF",
+      "pageDesc": "粘贴或上传 HTML，在浏览器中转换为 PDF"
+    },
+    "markdownToPdf": {
+      "title": "Markdown 转 PDF",
+      "homeDesc": "编写 Markdown，导出 PDF",
+      "pageDesc": "实时预览 Markdown，在客户端下载 PDF"
     }
   },
   "History": {
@@ -515,6 +527,44 @@
       "noTextDiff": "No text differences found.",
       "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
       "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "加载文件",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "打印…",
+      "placeholder": "在此粘贴 HTML…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "转换中… {percent}%",
+      "convert": "转换为 PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "加载文件",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "打印…",
+      "placeholder": "在此编写 Markdown…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "转换中… {percent}%",
+      "convert": "转换为 PDF",
+      "download": "Download PDF"
     }
   },
   "PrivacyPage": {

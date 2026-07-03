@@ -44,7 +44,9 @@
     "headerFooter": "Kopf- & Fußzeile",
     "extractImages": "Bilder extrahieren",
     "understandPdf": "PDF analysieren",
-    "compare": "PDF vergleichen"
+    "compare": "PDF vergleichen",
+    "htmlToPdf": "HTML zu PDF",
+    "markdownToPdf": "Markdown zu PDF"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -153,6 +155,16 @@
       "title": "PDF vergleichen",
       "homeDesc": "Zwei PDF-Versionen nebeneinander vergleichen",
       "pageDesc": "Visuelle und Textunterschiede zwischen zwei PDF-Dateien vollständig im Browser hervorheben"
+    },
+    "htmlToPdf": {
+      "title": "HTML zu PDF",
+      "homeDesc": "HTML-Quelltext in PDF umwandeln",
+      "pageDesc": "HTML einfügen oder hochladen und vollständig im Browser in PDF konvertieren"
+    },
+    "markdownToPdf": {
+      "title": "Markdown zu PDF",
+      "homeDesc": "Markdown schreiben, PDF exportieren",
+      "pageDesc": "Markdown mit Live-Vorschau verfassen und clientseitig als PDF herunterladen"
     }
   },
   "History": {
@@ -515,6 +527,44 @@
       "noTextDiff": "No text differences found.",
       "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
       "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Datei laden",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Drucken…",
+      "placeholder": "HTML hier einfügen…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Konvertierung… {percent}%",
+      "convert": "In PDF konvertieren",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Datei laden",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Drucken…",
+      "placeholder": "Markdown hier schreiben…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Konvertierung… {percent}%",
+      "convert": "In PDF konvertieren",
+      "download": "Download PDF"
     }
   },
   "PrivacyPage": {

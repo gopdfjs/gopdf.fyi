@@ -44,7 +44,9 @@
     "headerFooter": "頁首與頁尾",
     "extractImages": "提取圖片",
     "understandPdf": "分析 PDF",
-    "compare": "比較 PDF"
+    "compare": "比較 PDF",
+    "htmlToPdf": "HTML 轉 PDF",
+    "markdownToPdf": "Markdown 轉 PDF"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -153,6 +155,16 @@
       "title": "比較 PDF",
       "homeDesc": "並排比較兩個 PDF 版本",
       "pageDesc": "在瀏覽器中高亮兩個 PDF 的視覺與文字差異"
+    },
+    "htmlToPdf": {
+      "title": "HTML 轉 PDF",
+      "homeDesc": "將 HTML 原始碼轉為 PDF",
+      "pageDesc": "貼上或上傳 HTML，在瀏覽器中轉換為 PDF"
+    },
+    "markdownToPdf": {
+      "title": "Markdown 轉 PDF",
+      "homeDesc": "撰寫 Markdown，匯出 PDF",
+      "pageDesc": "即時預覽 Markdown，在客戶端下載 PDF"
     }
   },
   "History": {
@@ -515,6 +527,44 @@
       "noTextDiff": "No text differences found.",
       "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
       "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "載入檔案",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "列印…",
+      "placeholder": "在此貼上 HTML…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "轉換中… {percent}%",
+      "convert": "轉換為 PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "載入檔案",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "列印…",
+      "placeholder": "在此撰寫 Markdown…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "轉換中… {percent}%",
+      "convert": "轉換為 PDF",
+      "download": "Download PDF"
     }
   },
   "PrivacyPage": {

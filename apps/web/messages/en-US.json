@@ -44,7 +44,9 @@
     "headerFooter": "Header & Footer",
     "extractImages": "Extract Images",
     "understandPdf": "Understand PDF",
-    "compare": "Compare PDF"
+    "compare": "Compare PDF",
+    "htmlToPdf": "HTML to PDF",
+    "markdownToPdf": "Markdown to PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -153,6 +155,16 @@
       "title": "Compare PDF",
       "homeDesc": "Diff two PDF versions side-by-side",
       "pageDesc": "Highlight visual and text differences between two PDF files entirely in your browser"
+    },
+    "htmlToPdf": {
+      "title": "HTML to PDF",
+      "homeDesc": "Convert HTML source to PDF",
+      "pageDesc": "Paste or upload HTML and convert to a PDF entirely in your browser"
+    },
+    "markdownToPdf": {
+      "title": "Markdown to PDF",
+      "homeDesc": "Write Markdown, export PDF",
+      "pageDesc": "Compose Markdown with live preview and download a PDF client-side"
     }
   },
   "History": {
@@ -515,6 +527,44 @@
         "fonts": "Fonts Inventory",
         "noFonts": "No embedded fonts found."
       }
+    },
+    "htmlToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Paste HTML here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Write Markdown here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
     }
   },
   "PrivacyPage": {
