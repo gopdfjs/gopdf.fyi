@@ -1,10 +1,11 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
-import { Modal } from "@gopdf/ui";
+import Modal from "@/app/components/Modal";
 import { ocrPdf } from "@/lib/tools/ocr";
 import { Search, Loader2, Download, Copy, Check } from "lucide-react";
 
@@ -26,7 +27,7 @@ export default function OCRPage() {
     try {
       const result = await ocrPdf(file, "eng", (p) => setProgress(Math.round(p * 100)));
       setText(result);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "extracted_text.txt",
         tool: shortTitle,

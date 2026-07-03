@@ -20,6 +20,8 @@ export const TOOL_SLUG_TO_MESSAGE_KEY: Record<string, string> = {
   "extract-images": "extractImages",
   "understand-pdf": "understandPdf",
   compare: "compare",
+  "html-to-pdf": "htmlToPdf",
+  "markdown-to-pdf": "markdownToPdf",
 };
 
 export function getToolCatalogKey(slug: string): string {

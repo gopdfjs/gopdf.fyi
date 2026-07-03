@@ -1,3 +1,4 @@
-/** Web adapter: re-exports compare package + pdf.js worker loader. */
-export * from "@gopdf/compare";
+/** Web adapter: re-exports @gopdf/diff + pdf.js loader. */
+export * from "@gopdf/diff";
 export { loadComparePdf } from "./loadPdf";
+export type { ComparePdfDocument } from "@gopdf/diff";

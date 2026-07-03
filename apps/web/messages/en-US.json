@@ -461,6 +461,7 @@
       "modeText": "Text Diff",
       "swap": "Swap A / B",
       "discard": "Discard",
+      "loading": "Rendering pages…",
       "noPage": "No page",
       "noTextDiff": "No text differences found.",
       "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."

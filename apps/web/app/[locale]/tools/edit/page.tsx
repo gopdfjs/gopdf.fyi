@@ -1,4 +1,6 @@
 "use client";
+import { pdfjs } from "@/lib/pdfWorker";
+import { useHistoryStore } from "@/lib/store";
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
@@ -28,7 +30,16 @@ import {
     Undo2,
     Redo2,
 } from "lucide-react";
-import type { Canvas, FabricObject } from "fabric";
+import {
+    Canvas,
+    util,
+    Rect,
+    Ellipse,
+    Line,
+    IText,
+    FabricImage,
+    type FabricObject,
+} from "fabric";
 
 type PdfPageInfo = { width: number; height: number };
 type Tool = "select" | "text" | "image" | "rect" | "ellipse" | "line";
@@ -103,7 +114,7 @@ export default function EditPage() {
         history.current = {};
         historyIdx.current = {};
         const buf = await f.arrayBuffer();
-        const { pdfjs } = await import("@/lib/pdfWorker");
+        
         const pdf = await pdfjs.getDocument({ data: buf }).promise;
         setNumPages(pdf.numPages);
         const infos: PdfPageInfo[] = [];
@@ -161,7 +172,7 @@ export default function EditPage() {
     const renderPdfPage = useCallback(async () => {
         if (!file || !pdfCanvasRef.current || !pageInfos[currentPage]) return;
         if (renderTaskRef.current) { renderTaskRef.current.cancel(); renderTaskRef.current = null; }
-        const { pdfjs } = await import("@/lib/pdfWorker");
+        
         const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
         const page = await pdf.getPage(currentPage + 1);
         const canvas = pdfCanvasRef.current;
@@ -185,8 +196,6 @@ export default function EditPage() {
         fcRef.current?.dispose();
         fcRef.current = null;
 
-        const { Canvas } = await import("fabric");
-
         const fc = new Canvas(fabricCanvasRef.current, {
             width: w,
             height: h,
@@ -202,7 +211,6 @@ export default function EditPage() {
 
         // Restore saved objects for this page
         if (pageObjects.current[currentPage]?.length) {
-            const { util } = await import("fabric");
             await Promise.all(
                 pageObjects.current[currentPage].map(async (obj: SerializedFabricObject) => {
                     const fabricObj = await util.enlivenObjects([obj as unknown as object]);
@@ -300,7 +308,6 @@ export default function EditPage() {
     }
 
     async function restoreSnapshot(fc: Canvas, snap: string) {
-        const { util } = await import("fabric");
         const data = JSON.parse(snap);
         fc.clear();
         if (data.objects?.length) {
@@ -316,7 +323,6 @@ export default function EditPage() {
     // ───────────────────────────────────────────────
     async function addRect() {
         if (!fcRef.current) return;
-        const { Rect } = await import("fabric");
         const obj = new Rect({ left: 80, top: 80, width: 200, height: 100, fill: color + "80", stroke: color, strokeWidth: 2, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "rect";
         fcRef.current.add(obj);
@@ -328,7 +334,6 @@ export default function EditPage() {
 
     async function addEllipse() {
         if (!fcRef.current) return;
-        const { Ellipse } = await import("fabric");
         const obj = new Ellipse({ left: 80, top: 80, rx: 100, ry: 60, fill: color + "80", stroke: color, strokeWidth: 2, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "ellipse";
         fcRef.current.add(obj);
@@ -340,7 +345,6 @@ export default function EditPage() {
 
     async function addLine() {
         if (!fcRef.current) return;
-        const { Line } = await import("fabric");
         const obj = new Line([50, 50, 300, 50], { stroke: color, strokeWidth: 3, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "line";
         fcRef.current.add(obj);
@@ -352,7 +356,6 @@ export default function EditPage() {
 
     async function addText() {
         if (!fcRef.current) return;
-        const { IText } = await import("fabric");
         const obj = new IText("Double-click to edit", {
             left: 80, top: 80,
             fontSize: fontSize * displayScale,
@@ -382,7 +385,6 @@ export default function EditPage() {
             reader.onerror = () => reject(reader.error);
             reader.readAsDataURL(img);
         });
-        const { FabricImage } = await import("fabric");
         const fabricImg = await FabricImage.fromURL(dataUrl);
         fabricImg.set({ left: 80, top: 80, cornerColor: "#4F46E5" });
         fabricImg.scaleToWidth(200);
@@ -457,7 +459,7 @@ export default function EditPage() {
 
             const bytes = await applyEdits(file, allAnnotations);
             setResult(bytes);
-            const { useHistoryStore } = await import("@/lib/store");
+            
             useHistoryStore.getState().addItem({ name: "edited.pdf", tool: shortTitle, size: bytes.byteLength });
         } finally {
             setProcessing(false);

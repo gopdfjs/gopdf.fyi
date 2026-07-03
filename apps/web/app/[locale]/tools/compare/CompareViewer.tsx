@@ -39,6 +39,7 @@ export default function CompareViewer({
     const syncingRef = useRef(false);
 
     const [textDiff, setTextDiff] = useState<TextDiffResult | null>(null);
+    const [loading, setLoading] = useState(true);
     const [pageRenders, setPageRenders] = useState<
         Record<number, { canvasA: HTMLCanvasElement | null; canvasB: HTMLCanvasElement | null; diff?: HTMLCanvasElement | null }>
     >({});
@@ -54,38 +55,45 @@ export default function CompareViewer({
         const cache = cacheRef.current;
         if (!cache) return;
 
-        const pair0 = await cache.getPagePair(0);
-        const textResult = await diffPdfText(docA, docB, pair0.scale);
-        setTextDiff(textResult);
+        setLoading(true);
+        setPageRenders({});
 
-        const next: typeof pageRenders = {};
-        const stats: Record<number, { visual?: number; text?: number }> = {};
-        const limit = Math.min(pageCount, 30);
+        try {
+            const pair0 = await cache.getPagePair(0);
+            const textResult = await diffPdfText(docA, docB, pair0.scale);
+            setTextDiff(textResult);
 
-        for (let i = 0; i < limit; i++) {
-            const pair = await cache.getPagePair(i);
-            let diffCanvas: HTMLCanvasElement | null = null;
-            if (mode === "visual") {
-                const visual = await cache.getVisualDiff(i);
-                diffCanvas = visual?.diffCanvas ?? null;
-                stats[i] = { visual: visual?.changedPixels ?? 0 };
+            const next: typeof pageRenders = {};
+            const stats: Record<number, { visual?: number; text?: number }> = {};
+            const limit = Math.min(pageCount, 30);
+
+            for (let i = 0; i < limit; i++) {
+                const pair = await cache.getPagePair(i);
+                let diffCanvas: HTMLCanvasElement | null = null;
+                if (mode === "visual") {
+                    const visual = await cache.getVisualDiff(i);
+                    diffCanvas = visual?.diffCanvas ?? null;
+                    stats[i] = { visual: visual?.changedPixels ?? 0 };
+                }
+                next[i] = {
+                    canvasA: cloneCanvas(pair.canvasA),
+                    canvasB: cloneCanvas(pair.canvasB),
+                    diff: diffCanvas ? cloneCanvas(diffCanvas) : null,
+                };
             }
-            next[i] = {
-                canvasA: cloneCanvas(pair.canvasA),
-                canvasB: cloneCanvas(pair.canvasB),
-                diff: diffCanvas ? cloneCanvas(diffCanvas) : null,
-            };
-        }
 
-        for (const change of textResult.changes) {
-            stats[change.pageIndex] = {
-                ...stats[change.pageIndex],
-                text: (stats[change.pageIndex]?.text ?? 0) + 1,
-            };
-        }
+            for (const change of textResult.changes) {
+                stats[change.pageIndex] = {
+                    ...stats[change.pageIndex],
+                    text: (stats[change.pageIndex]?.text ?? 0) + 1,
+                };
+            }
 
-        setPageRenders(next);
-        onPageStats?.(stats);
+            setPageRenders(next);
+            onPageStats?.(stats);
+        } finally {
+            setLoading(false);
+        }
     }, [docA, docB, pageCount, mode, onPageStats]);
 
     useEffect(() => {
@@ -133,6 +141,10 @@ export default function CompareViewer({
                 <span className="truncate max-w-[40%]">A: {fileNameA} ({docA.numPages}p)</span>
                 <span className="truncate max-w-[40%] text-right">B: {fileNameB} ({docB.numPages}p)</span>
             </div>
+
+            {loading && (
+                <p className="text-center text-sm font-semibold text-gray-500">{t("loading")}</p>
+            )}
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div

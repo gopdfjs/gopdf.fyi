@@ -10,7 +10,8 @@
     "ToolPages.compare.modeVisual": "Visual Diff",
     "ToolPages.compare.modeText": "Text Diff",
     "ToolPages.compare.swap": "Swap A / B",
-    "ToolPages.compare.discard": "Discard"
+    "ToolPages.compare.discard": "Discard",
+    "ToolPages.compare.loading": "Rendering pages…"
   },
   "de": {
     "Tools.compare": "PDF vergleichen",

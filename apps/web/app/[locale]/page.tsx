@@ -28,6 +28,8 @@ import {
   GitCompare,
   Activity,
   ImagePlus,
+  Code,
+  FileCode,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -51,6 +53,8 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "header-footer", icon: <Layout className="w-6 h-6" /> },
   { slug: "extract-images", icon: <ImagePlus className="w-6 h-6" /> },
   { slug: "understand-pdf", icon: <Activity className="w-6 h-6" /> },
+  { slug: "html-to-pdf", icon: <Code className="w-6 h-6" /> },
+  { slug: "markdown-to-pdf", icon: <FileCode className="w-6 h-6" /> },
 ];
 
 export default function Home() {

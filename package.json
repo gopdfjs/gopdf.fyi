@@ -10,7 +10,8 @@
     "lint": "turbo lint",
     "build:wasm": "pnpm --filter=@gopdf/pdf-wasm build:wasm",
     "build:wasm:dev": "pnpm --filter=@gopdf/pdf-wasm build:dev",
-    "validate": "pnpm test && pnpm lint && pnpm build",
+    "validate": "pnpm check:deps && pnpm test && pnpm lint && pnpm build",
+    "check:deps": "node scripts/check-package-deps.mjs",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "prepare": "husky"

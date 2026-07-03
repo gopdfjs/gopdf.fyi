@@ -11,8 +11,6 @@ export default defineConfig({
     exclude: [
       "**/node_modules/**",
       "**/dist/**",
-      /** Symlinked to packages/ui — covered by @gopdf/ui tests */
-      "**/app/components/**",
     ],
   },
   resolve: {

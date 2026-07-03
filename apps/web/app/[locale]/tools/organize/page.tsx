@@ -1,4 +1,6 @@
 "use client";
+import { pdfjs } from "@/lib/pdfWorker";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
@@ -6,7 +8,7 @@ import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import PageThumbnail from "@/app/components/PageThumbnail";
-import { organizePdf } from "@gopdf/ops";
+import { organizePdf } from "@/lib/tools/organize";
 import { 
   ArrowRight, 
   GripVertical, 
@@ -21,6 +23,7 @@ export default function OrganizePage() {
   const tc = useTranslations("ToolCommon");
   const { title, pageDesc, shortTitle } = useToolCatalog("organize");
   const [file, setFile] = useState<File | null>(null);
+  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [order, setOrder] = useState<number[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
@@ -31,7 +34,8 @@ export default function OrganizePage() {
     setFile(f);
     setResult(null);
     const buf = await f.arrayBuffer();
-    const { pdfjs } = await import("@/lib/pdfWorker");
+    setPdfBytes(new Uint8Array(buf));
+
     const pdf = await pdfjs.getDocument({ data: buf }).promise;
     setOrder(Array.from({ length: pdf.numPages }, (_, i) => i));
   };
@@ -78,7 +82,7 @@ export default function OrganizePage() {
     try {
       const bytes = await organizePdf(file, order);
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "organized.pdf",
         tool: shortTitle,
@@ -107,7 +111,7 @@ export default function OrganizePage() {
                </div>
             </div>
             <div className="flex gap-2">
-               <button onClick={() => { setFile(null); setOrder([]); setResult(null); }}
+               <button onClick={() => { setFile(null); setPdfBytes(null); setOrder([]); setResult(null); }}
                   className="px-4 py-2 text-[10px] font-bold text-gray-400 hover:text-red-500 uppercase tracking-widest transition-colors">
                   {tc("clear")}
                </button>
@@ -134,8 +138,10 @@ export default function OrganizePage() {
                   ${dragOverIdx === i ? "border-brand border-dashed scale-105 shadow-xl" : "border-gray-100 hover:border-brand/40"}
                   cursor-grab active:cursor-grabbing overflow-hidden`}
               >
-                <div className="w-full h-full pointer-events-none">
-                  <PageThumbnail file={file} pageIndex={pageIdx} width={300} />
+                <div className="w-full h-full pointer-events-none flex items-center justify-center">
+                  {pdfBytes && (
+                    <PageThumbnail pdfBytes={pdfBytes} pageIndex={pageIdx} width={300} />
+                  )}
                 </div>
                 
                 {/* Overlay Info */}

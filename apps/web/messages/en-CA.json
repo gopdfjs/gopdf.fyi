@@ -513,7 +513,8 @@
       "discard": "Discard",
       "noPage": "No page",
       "noTextDiff": "No text differences found.",
-      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff."
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
     }
   },
   "PrivacyPage": {

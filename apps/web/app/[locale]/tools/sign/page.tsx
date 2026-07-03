@@ -1,11 +1,13 @@
 "use client";
+import { pdfjs } from "@/lib/pdfWorker";
+import { useHistoryStore } from "@/lib/store";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { signPdf } from "@gopdf/ops";
+import { signPdf } from "@/lib/tools/sign";
 import SignatureCanvas from "react-signature-canvas";
 import { 
   PenTool, 
@@ -46,7 +48,7 @@ export default function SignPage() {
     setFile(f); setResult(null); setPlacement(null); setSigDataUrl(null);
     const buf = await f.arrayBuffer();
 
-    const { pdfjs } = await import("@/lib/pdfWorker");
+    
     const pdf = await pdfjs.getDocument({ data: buf }).promise;
     setNumPages(pdf.numPages);
     const page = await pdf.getPage(1);
@@ -77,7 +79,7 @@ export default function SignPage() {
   const renderPdfWithSig = useCallback(async (url: string, pos: { x: number; y: number }) => {
     if (!file || !pdfCanvasRef.current) return;
     if (renderTask.current) { renderTask.current.cancel(); renderTask.current = null; }
-    const { pdfjs } = await import("@/lib/pdfWorker");
+    
     const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
     const page = await pdf.getPage(currentPage + 1);
     const viewport = page.getViewport({ scale: SCALE });
@@ -142,7 +144,7 @@ export default function SignPage() {
         width: placement.w, height: placement.h,
       });
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "signed.pdf",
         tool: shortTitle,

@@ -38,11 +38,13 @@ Per RFC 0057's decision matrix this tool stays **JS**: the bottleneck is pdf.js 
 ## 4. Architecture
 
 ```
-packages/compare/                        ← pure compare logic (@gopdf/compare)
-    renderPagePair, visualDiff, textDiff, ComparePageCache, …
+packages/browser-files/                  ← readFileAsArrayBuffer (@gopdf/browser-files)
+packages/document/                       ← merge, split, … (@gopdf/document)
+packages/page-render/                    ← worker, loadDocument, renderPage (@gopdf/page-render)
+packages/diff/                           ← visual + text diff (@gopdf/diff)
 
-apps/web/lib/tools/compare/loadPdf.ts    ← pdf.js worker adapter
-apps/web/lib/tools/compare/index.ts      ← re-exports @gopdf/compare + loadComparePdf
+apps/web/lib/tools/*.ts                  ← thin re-exports only; pages use @/lib/tools/*
+apps/web/lib/tools/compare/loadPdf.ts    ← web entry (uses @gopdf/page-render)
 apps/web/app/[locale]/tools/compare/     ← viewer UI
 ```
 

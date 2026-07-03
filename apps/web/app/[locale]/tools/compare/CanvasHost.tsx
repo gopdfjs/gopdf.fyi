@@ -26,6 +26,7 @@ export function CanvasHost({ canvas, label, overlayRects = [] }: CanvasHostProps
         clone.width = canvas.width;
         clone.height = canvas.height;
         clone.className = "block max-w-full h-auto";
+        clone.dataset.testid = "compare-page-canvas";
         clone.getContext("2d")?.drawImage(canvas, 0, 0);
         host.appendChild(clone);
     }, [canvas, label]);
@@ -33,7 +34,7 @@ export function CanvasHost({ canvas, label, overlayRects = [] }: CanvasHostProps
     return (
         <div className="relative inline-block max-w-full">
             <div ref={hostRef} className="min-h-[120px] bg-white" />
-            {canvas && overlayRects.length > 0 && (
+            {canvas && canvas.width > 0 && canvas.height > 0 && overlayRects.length > 0 && (
                 <svg
                     className="absolute left-0 top-0 pointer-events-none"
                     width={canvas.width}

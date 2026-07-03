@@ -1,10 +1,12 @@
 "use client";
+import { pdfjs } from "@/lib/pdfWorker";
+import { useHistoryStore } from "@/lib/store";
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
-import { splitPdf } from "@gopdf/ops";
+import { splitPdf } from "@/lib/tools/split";
 import { downloadBlob } from "@/lib/downloadBlob";
 import PageSelector from "@/app/components/PageSelector";
 
@@ -22,7 +24,7 @@ export default function SplitPage() {
     if (file) {
       (async () => {
         const buf = await file.arrayBuffer();
-        const { pdfjs } = await import("@/lib/pdfWorker");
+        
         const pdf = await pdfjs.getDocument({ data: buf }).promise;
         setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
       })();
@@ -47,7 +49,7 @@ export default function SplitPage() {
         : [selectedPages]; 
       
       const parts = await splitPdf(file, ranges);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       parts.forEach((bytes, i) => {
         const name = mode === "all" 
           ? `page_${selectedPages[i] + 1}.pdf`

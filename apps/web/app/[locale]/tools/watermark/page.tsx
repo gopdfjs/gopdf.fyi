@@ -1,11 +1,12 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { watermarkPdf, WatermarkPosition } from "@gopdf/ops";
+import { watermarkPdf, WatermarkPosition } from "@/lib/tools/watermark";
 import { Type, ImageIcon, Grid3X3, ArrowRight } from "lucide-react";
 
 const positions: WatermarkPosition[] = [
@@ -38,7 +39,7 @@ export default function WatermarkPage() {
       const bytes = await watermarkPdf(file, { text: type === "text" ? text : undefined, image: type === "image" ? image || undefined : undefined }, 
         { fontSize, opacity, rotation, color, tile, position });
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "watermarked.pdf",
         tool: shortTitle,
