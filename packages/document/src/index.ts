@@ -9,6 +9,8 @@ export * from "./organize";
 export * from "./jpgToPdf";
 export * from "./crop";
 export * from "./halve";
+export * from "./nup";
+export * from "./formFiller";
 export * from "./sign";
 export * from "./headerFooter";
 export * from "./pageNumbers";

@@ -52,7 +52,9 @@
     "redact": "PDF 수정",
     "repair": "PDF 복구",
     "grayscale": "PDF 흑백 변환",
-    "halve": "PDF 반으로 나누기"
+    "halve": "PDF 반으로 나누기",
+    "nUp": "N-up PDF",
+    "formFiller": "PDF 양식 작성"
   },
   "NavGroups": {
     "convert": "변환",
@@ -201,6 +203,16 @@
       "title": "PDF 반으로 나누기",
       "homeDesc": "양면 스프레드 페이지를 반으로 분할",
       "pageDesc": "각 페이지를 가운데서 분할 — 스캔한 책에 적합"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "한 장에 여러 페이지",
+      "pageDesc": "PDF 페이지를 더 적은 장수로 배치 — 2-up, 4-up 등 컴팩트 인쇄용"
+    },
+    "formFiller": {
+      "title": "PDF 양식 작성",
+      "homeDesc": "대화형 AcroForm 필드 작성",
+      "pageDesc": "브라우저에서 PDF 양식 필드를 감지하고 작성 — 사이드바 및 오버레이"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "페이지 분할 중…",
       "halveAction": "PDF 반으로 나누기",
       "downloadHalved": "분할된 PDF 다운로드"
+    },
+    "nUp": {
+      "layoutLabel": "한 장당 페이지 수",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "페이지 순서",
+      "sortZ": "Z 순서 (왼쪽→오른쪽)",
+      "sortN": "N 순서 (위→아래)",
+      "marginLabel": "페이지 간격",
+      "marginHint": "배치된 페이지 사이 간격(PDF 포인트).",
+      "processing": "N-up 레이아웃 생성 중…",
+      "action": "N-up PDF 만들기",
+      "download": "N-up PDF 다운로드"
+    },
+    "formFiller": {
+      "scanning": "양식 필드 스캔 중…",
+      "noFields": "이 PDF에서 대화형 양식 필드를 찾을 수 없습니다.",
+      "loadError": "이 PDF를 읽을 수 없습니다. 다른 파일을 시도하세요.",
+      "fieldsTitle": "양식 필드 ({count}개)",
+      "readOnly": "읽기 전용",
+      "selectOption": "선택…",
+      "pageIndicator": "{total}페이지 중 {current}페이지",
+      "flattenLabel": "양식 평탄화 (편집 불가 출력)",
+      "requiredError": "필수 필드를 입력하세요: {fields}",
+      "applyError": "양식 값을 적용할 수 없습니다.",
+      "filling": "양식 데이터 적용 중…",
+      "fillAction": "적용 및 다운로드",
+      "downloadFilled": "작성된 PDF 다운로드"
     }
   },
   "PrivacyPage": {

@@ -52,7 +52,9 @@
     "redact": "PDF schwärzen",
     "repair": "PDF reparieren",
     "grayscale": "PDF in Graustufen",
-    "halve": "PDF halbieren"
+    "halve": "PDF halbieren",
+    "nUp": "N-up PDF",
+    "formFiller": "PDF-Formular ausfüllen"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -201,6 +203,16 @@
       "title": "PDF halbieren",
       "homeDesc": "Doppelseiten in der Mitte teilen",
       "pageDesc": "Jede Seite in der Mitte teilen — ideal für gescannte Buchspreads"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Mehrere Seiten pro Blatt",
+      "pageDesc": "PDF-Seiten auf weniger Blätter kacheln — 2-up, 4-up und mehr für kompaktes Drucken"
+    },
+    "formFiller": {
+      "title": "PDF-Formular ausfüllen",
+      "homeDesc": "Interaktive AcroForm-Felder ausfüllen",
+      "pageDesc": "PDF-Formularfelder im Browser erkennen und ausfüllen — Seitenleiste und Overlay"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "Seiten werden geteilt…",
       "halveAction": "PDF halbieren",
       "downloadHalved": "Geteiltes PDF herunterladen"
+    },
+    "nUp": {
+      "layoutLabel": "Seiten pro Blatt",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Seitenreihenfolge",
+      "sortZ": "Z-Reihenfolge (links→rechts)",
+      "sortN": "N-Reihenfolge (oben→unten)",
+      "marginLabel": "Abstand zwischen Seiten",
+      "marginHint": "Abstand in PDF-Punkten zwischen den gekachelten Seiten.",
+      "processing": "N-up-Layout wird erstellt…",
+      "action": "N-up-PDF erstellen",
+      "download": "N-up-PDF herunterladen"
+    },
+    "formFiller": {
+      "scanning": "Formularfelder werden gescannt…",
+      "noFields": "In diesem PDF wurden keine interaktiven Formularfelder gefunden.",
+      "loadError": "PDF konnte nicht gelesen werden. Versuchen Sie eine andere Datei.",
+      "fieldsTitle": "Formularfelder ({count})",
+      "readOnly": "schreibgeschützt",
+      "selectOption": "Auswählen…",
+      "pageIndicator": "Seite {current} von {total}",
+      "flattenLabel": "Formular flatten (nicht bearbeitbar)",
+      "requiredError": "Bitte Pflichtfelder ausfüllen: {fields}",
+      "applyError": "Formularwerte konnten nicht angewendet werden.",
+      "filling": "Formulardaten werden angewendet…",
+      "fillAction": "Anwenden & herunterladen",
+      "downloadFilled": "Ausgefülltes PDF herunterladen"
     }
   },
   "PrivacyPage": {

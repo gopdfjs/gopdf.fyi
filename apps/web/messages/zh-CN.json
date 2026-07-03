@@ -52,7 +52,9 @@
     "redact": "PDF 涂黑",
     "repair": "修复 PDF",
     "grayscale": "PDF 转灰度",
-    "halve": "PDF 对半分割"
+    "halve": "PDF 对半分割",
+    "nUp": "N-up PDF",
+    "formFiller": "填写 PDF 表单"
   },
   "NavGroups": {
     "convert": "转换",
@@ -201,6 +203,16 @@
       "title": "PDF 对半分割",
       "homeDesc": "将跨页扫描一分为二",
       "pageDesc": "沿中线分割每一页 — 适合扫描书籍跨页"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "多页合一",
+      "pageDesc": "将 PDF 页面拼到更少张纸上 — 2-up、4-up 等，适合省纸打印"
+    },
+    "formFiller": {
+      "title": "填写 PDF 表单",
+      "homeDesc": "填写交互式 AcroForm 字段",
+      "pageDesc": "在浏览器中检测并填写 PDF 表单字段 — 侧边栏编辑器与页面叠加输入"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "正在分割页面…",
       "halveAction": "对半分割 PDF",
       "downloadHalved": "下载分割后的 PDF"
+    },
+    "nUp": {
+      "layoutLabel": "每页版数",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "页面顺序",
+      "sortZ": "Z 序（从左到右）",
+      "sortN": "N 序（从上到下）",
+      "marginLabel": "页面间距",
+      "marginHint": "拼页之间的间距（PDF 点）。",
+      "processing": "正在生成 N-up 布局…",
+      "action": "生成 N-up PDF",
+      "download": "下载 N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "正在扫描表单字段…",
+      "noFields": "此 PDF 中未找到交互式表单字段。",
+      "loadError": "无法读取此 PDF，请尝试其他文件。",
+      "fieldsTitle": "表单字段（{count}）",
+      "readOnly": "只读",
+      "selectOption": "请选择…",
+      "pageIndicator": "第 {current} 页，共 {total} 页",
+      "flattenLabel": "扁平化表单（输出不可再编辑）",
+      "requiredError": "请填写必填字段：{fields}",
+      "applyError": "无法应用表单值，请重试。",
+      "filling": "正在应用表单数据…",
+      "fillAction": "应用并下载",
+      "downloadFilled": "下载已填写 PDF"
     }
   },
   "PrivacyPage": {

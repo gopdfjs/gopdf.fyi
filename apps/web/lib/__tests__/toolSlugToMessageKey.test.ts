@@ -16,6 +16,8 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("redact")).toBe("redact");
     expect(getToolCatalogKey("repair")).toBe("repair");
     expect(getToolCatalogKey("grayscale")).toBe("grayscale");
+    expect(getToolCatalogKey("n-up")).toBe("nUp");
+    expect(getToolCatalogKey("form-filler")).toBe("formFiller");
   });
 
   it("should map compare slug", () => {

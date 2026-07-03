@@ -21,6 +21,8 @@
   "pdf-to-ppt": "pdfToPpt",
   "crop": "crop",
   "halve": "halve",
+  "n-up": "nUp",
+  "form-filler": "formFiller",
   "header-footer": "headerFooter",
   "extract-images": "extractImages",
   "understand-pdf": "understandPdf",

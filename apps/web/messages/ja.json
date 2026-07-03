@@ -52,7 +52,9 @@
     "redact": "PDF墨消し",
     "repair": "PDF修復",
     "grayscale": "PDFをグレースケールに",
-    "halve": "PDFを半分に分割"
+    "halve": "PDFを半分に分割",
+    "nUp": "N-up PDF",
+    "formFiller": "PDFフォーム入力"
   },
   "NavGroups": {
     "convert": "変換",
@@ -201,6 +203,16 @@
       "title": "PDFを半分に分割",
       "homeDesc": "見開きページを半分に分割",
       "pageDesc": "各ページを中央で分割 — スキャンした書籍に最適"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "1枚に複数ページ",
+      "pageDesc": "PDFページを少ない枚数に配置 — 2-up、4-upなどコンパクト印刷向け"
+    },
+    "formFiller": {
+      "title": "PDFフォーム入力",
+      "homeDesc": "インタラクティブなAcroFormフィールドを入力",
+      "pageDesc": "ブラウザでPDFフォームフィールドを検出・入力 — サイドバーとオーバーレイ"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "ページを分割中…",
       "halveAction": "PDFを半分に分割",
       "downloadHalved": "分割したPDFをダウンロード"
+    },
+    "nUp": {
+      "layoutLabel": "1枚あたりのページ数",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "ページ順",
+      "sortZ": "Z順（左→右）",
+      "sortN": "N順（上→下）",
+      "marginLabel": "ページ間の余白",
+      "marginHint": "配置ページ間のPDFポイント単位の間隔。",
+      "processing": "N-upレイアウトを作成中…",
+      "action": "N-up PDFを作成",
+      "download": "N-up PDFをダウンロード"
+    },
+    "formFiller": {
+      "scanning": "フォームフィールドをスキャン中…",
+      "noFields": "このPDFにインタラクティブなフォームフィールドは見つかりませんでした。",
+      "loadError": "このPDFを読み込めませんでした。別のファイルをお試しください。",
+      "fieldsTitle": "フォームフィールド（{count}）",
+      "readOnly": "読み取り専用",
+      "selectOption": "選択…",
+      "pageIndicator": "{total}ページ中{current}ページ",
+      "flattenLabel": "フォームをフラット化（編集不可の出力）",
+      "requiredError": "必須フィールドを入力してください: {fields}",
+      "applyError": "フォーム値を適用できませんでした。",
+      "filling": "フォームデータを適用中…",
+      "fillAction": "適用してダウンロード",
+      "downloadFilled": "入力済みPDFをダウンロード"
     }
   },
   "PrivacyPage": {

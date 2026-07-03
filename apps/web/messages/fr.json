@@ -52,7 +52,9 @@
     "redact": "Caviarder PDF",
     "repair": "Réparer PDF",
     "grayscale": "PDF en niveaux de gris",
-    "halve": "Diviser le PDF en deux"
+    "halve": "Diviser le PDF en deux",
+    "nUp": "PDF N-up",
+    "formFiller": "Remplir formulaire PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -201,6 +203,16 @@
       "title": "Diviser le PDF en deux",
       "homeDesc": "Couper les doubles pages en deux",
       "pageDesc": "Divisez chaque page au milieu — idéal pour les livres scannés"
+    },
+    "nUp": {
+      "title": "PDF N-up",
+      "homeDesc": "Plusieurs pages par feuille",
+      "pageDesc": "Regroupez les pages PDF sur moins de feuilles — 2-up, 4-up et plus pour une impression compacte"
+    },
+    "formFiller": {
+      "title": "Remplir formulaire PDF",
+      "homeDesc": "Compléter les champs AcroForm interactifs",
+      "pageDesc": "Détectez et remplissez les champs de formulaire PDF dans le navigateur — panneau latéral et superposition"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "Division des pages…",
       "halveAction": "Diviser le PDF",
       "downloadHalved": "Télécharger le PDF divisé"
+    },
+    "nUp": {
+      "layoutLabel": "Pages par feuille",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Ordre des pages",
+      "sortZ": "Ordre Z (gauche→droite)",
+      "sortN": "Ordre N (haut→bas)",
+      "marginLabel": "Espace entre les pages",
+      "marginHint": "Espacement en points PDF entre les pages disposées.",
+      "processing": "Création de la mise en page N-up…",
+      "action": "Créer un PDF N-up",
+      "download": "Télécharger le PDF N-up"
+    },
+    "formFiller": {
+      "scanning": "Analyse des champs du formulaire…",
+      "noFields": "Aucun champ de formulaire interactif trouvé dans ce PDF.",
+      "loadError": "Impossible de lire ce PDF. Essayez un autre fichier.",
+      "fieldsTitle": "Champs du formulaire ({count})",
+      "readOnly": "lecture seule",
+      "selectOption": "Sélectionner…",
+      "pageIndicator": "Page {current} sur {total}",
+      "flattenLabel": "Aplatir le formulaire (sortie non modifiable)",
+      "requiredError": "Veuillez remplir les champs obligatoires : {fields}",
+      "applyError": "Impossible d'appliquer les valeurs du formulaire.",
+      "filling": "Application des données du formulaire…",
+      "fillAction": "Appliquer et télécharger",
+      "downloadFilled": "Télécharger le PDF rempli"
     }
   },
   "PrivacyPage": {

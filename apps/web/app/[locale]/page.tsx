@@ -22,7 +22,9 @@ import {
   FileText,
   Columns2,
   Crop,
+  LayoutGrid,
   Layout,
+  ClipboardList,
   Trash2,
   Clock,
   Search,
@@ -62,6 +64,8 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "pdf-to-ppt", icon: <Presentation className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
   { slug: "halve", icon: <Columns2 className="w-6 h-6" /> },
+  { slug: "n-up", icon: <LayoutGrid className="w-6 h-6" /> },
+  { slug: "form-filler", icon: <ClipboardList className="w-6 h-6" /> },
   { slug: "header-footer", icon: <Layout className="w-6 h-6" /> },
   { slug: "extract-images", icon: <ImagePlus className="w-6 h-6" /> },
   { slug: "understand-pdf", icon: <Activity className="w-6 h-6" /> },
@@ -160,7 +164,7 @@ export default function Home() {
             <h2 className="text-xl font-bold text-gray-900">{t("allPdfTools")}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-            {HOME_TOOL_SLUGS.map(({ slug, icon }) => {
+            {HOME_TOOL_SLUGS.filter(({ slug }) => slug in TOOL_SLUG_TO_MESSAGE_KEY).map(({ slug, icon }) => {
               const key = TOOL_SLUG_TO_MESSAGE_KEY[slug];
               return (
                 <Link

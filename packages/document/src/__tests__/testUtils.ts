@@ -1,14 +1,17 @@
 import fs from "fs";
 import path from "path";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, StandardFonts } from "pdf-lib";
 
 /**
  * Creates a mock PDF with a specific number of pages.
+ * Each page includes text so pdf-lib can embed pages (N-up).
  */
 export async function createMockPdf(pageCount: number): Promise<File> {
   const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
   for (let i = 0; i < pageCount; i++) {
-    doc.addPage([200, 200]);
+    const page = doc.addPage([200, 200]);
+    page.drawText(`Page ${i + 1}`, { x: 50, y: 100, size: 12, font });
   }
   const bytes = await doc.save();
   return new File([bytes], `mock-${pageCount}.pdf`, { type: "application/pdf" });

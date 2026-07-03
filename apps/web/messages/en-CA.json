@@ -52,7 +52,9 @@
     "redact": "Redact PDF",
     "repair": "Repair PDF",
     "grayscale": "Grayscale PDF",
-    "halve": "Halve PDF"
+    "halve": "Halve PDF",
+    "nUp": "N-up PDF",
+    "formFiller": "Fill PDF Form"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -201,6 +203,16 @@
       "title": "Halve PDF",
       "homeDesc": "Split spread pages in half",
       "pageDesc": "Split each page down the middle — ideal for scanned book spreads"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Multiple pages per sheet",
+      "pageDesc": "Tile PDF pages onto fewer sheets — 2-up, 4-up, and more for compact printing"
+    },
+    "formFiller": {
+      "title": "Fill PDF Form",
+      "homeDesc": "Complete interactive AcroForm fields",
+      "pageDesc": "Detect and fill PDF form fields in your browser — sidebar editor and on-page overlays"
     }
   },
   "History": {
@@ -717,6 +729,39 @@
       "halving": "Halving pages…",
       "halveAction": "Halve PDF",
       "downloadHalved": "Download halved PDF"
+    },
+    "nUp": {
+      "layoutLabel": "Pages per sheet",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Page order",
+      "sortZ": "Z-order (left→right)",
+      "sortN": "N-order (top→bottom)",
+      "marginLabel": "Gap between pages",
+      "marginHint": "Spacing in PDF points between tiled pages.",
+      "processing": "Building N-up layout…",
+      "action": "Create N-up PDF",
+      "download": "Download N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "Scanning form fields…",
+      "noFields": "No interactive form fields were found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "fieldsTitle": "Form fields ({count})",
+      "readOnly": "read-only",
+      "selectOption": "Select…",
+      "pageIndicator": "Page {current} of {total}",
+      "flattenLabel": "Flatten form (non-editable output)",
+      "requiredError": "Please fill required fields: {fields}",
+      "applyError": "Could not apply form values. Try again.",
+      "filling": "Applying form data…",
+      "fillAction": "Apply & download",
+      "downloadFilled": "Download filled PDF"
     }
   },
   "PrivacyPage": {

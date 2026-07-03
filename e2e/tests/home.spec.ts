@@ -21,6 +21,8 @@ test.describe("Home page", () => {
             "Sign PDF",
             "Watermark PDF",
             "OCR PDF",
+            "N-up PDF",
+            "Fill PDF Form",
         ];
         for (const tool of toolLinks) {
             await expect(
