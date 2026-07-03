@@ -46,7 +46,8 @@
     "understandPdf": "分析 PDF",
     "compare": "比較 PDF",
     "htmlToPdf": "HTML 轉 PDF",
-    "markdownToPdf": "Markdown 轉 PDF"
+    "markdownToPdf": "Markdown 轉 PDF",
+    "pdfToExcel": "PDF 轉 Excel"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -165,6 +166,11 @@
       "title": "Markdown 轉 PDF",
       "homeDesc": "撰寫 Markdown，匯出 PDF",
       "pageDesc": "即時預覽 Markdown，在客戶端下載 PDF"
+    },
+    "pdfToExcel": {
+      "title": "PDF 轉 Excel",
+      "homeDesc": "擷取表格為 .xlsx 或 CSV",
+      "pageDesc": "偵測 PDF 中的表格資料，預覽並調整欄位後匯出為 Excel 或 CSV"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "轉換中… {percent}%",
       "convert": "轉換為 PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "透過文字對齊偵測表格，無需框線。匯出前可用 +/- 調整欄位邊界。",
+      "tablesDetected": "個表格已偵測",
+      "scanning": "正在掃描 PDF…",
+      "scanningPage": "正在掃描第 {current} 頁，共 {total} 頁…",
+      "errorAnalyze": "無法讀取 PDF，可能已加密或僅為掃描圖。",
+      "errorExport": "匯出失敗。請調整偵測參數或至少選擇一個表格。",
+      "refineTitle": "表格調整",
+      "columnTolerance": "欄位對齊容差",
+      "noTables": "未在此文件中找到對齊的表格。",
+      "tableLabel": "第 {page} 頁 — {rows}×{cols}",
+      "formatLabel": "格式",
+      "sheetModeLabel": "工作表",
+      "sheetSingle": "單一工作表",
+      "sheetPerPage": "每頁一表",
+      "exportAction": "匯出",
+      "exporting": "正在匯出…",
+      "completeTitle": "匯出完成",
+      "downloadExport": "下載檔案"
     }
   },
   "PrivacyPage": {

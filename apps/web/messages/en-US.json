@@ -33,6 +33,7 @@
     "pageNumbers": "Page Numbers",
     "edit": "Edit PDF",
     "pdfToWord": "PDF to Word",
+    "pdfToExcel": "PDF to Excel",
     "pdfToJpg": "PDF to JPG",
     "jpgToPdf": "JPG to PDF",
     "sign": "Sign PDF",
@@ -135,6 +136,11 @@
       "title": "PDF to Word",
       "homeDesc": "Extract text as .docx",
       "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
+    },
+    "pdfToExcel": {
+      "title": "PDF to Excel",
+      "homeDesc": "Extract tables to .xlsx or CSV",
+      "pageDesc": "Detect tabular data in your PDF and export to Excel or CSV with preview and column refinement"
     },
     "crop": {
       "title": "Crop PDF",
@@ -378,6 +384,26 @@
       "completeSubtitle": "Your .docx is ready for download",
       "downloadWord": "Download Word File",
       "convertingPage": "Processing page {current} of {total}..."
+    },
+    "pdfToExcel": {
+      "infoBody": "Tables are detected from text alignment — borders are not required. Adjust column boundaries with the +/- controls before export.",
+      "tablesDetected": "table(s) detected",
+      "scanning": "Scanning PDF…",
+      "scanningPage": "Scanning page {current} of {total}…",
+      "errorAnalyze": "Failed to read PDF. It may be encrypted or image-only.",
+      "errorExport": "Export failed. Try adjusting detection or include at least one table.",
+      "refineTitle": "Table refinement",
+      "columnTolerance": "Column snap tolerance",
+      "noTables": "No aligned tables found on this document.",
+      "tableLabel": "Page {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Sheets",
+      "sheetSingle": "Single sheet",
+      "sheetPerPage": "Sheet per page",
+      "exportAction": "Export",
+      "exporting": "Exporting…",
+      "completeTitle": "Export ready",
+      "downloadExport": "Download file"
     },
     "protect": {
       "passPlaceholder": "Enter password",

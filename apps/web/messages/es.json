@@ -46,7 +46,8 @@
     "understandPdf": "Analizar PDF",
     "compare": "Comparar PDF",
     "htmlToPdf": "HTML a PDF",
-    "markdownToPdf": "Markdown a PDF"
+    "markdownToPdf": "Markdown a PDF",
+    "pdfToExcel": "PDF a Excel"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -165,6 +166,11 @@
       "title": "Markdown a PDF",
       "homeDesc": "Escribe Markdown, exporta PDF",
       "pageDesc": "Redacta Markdown con vista previa en vivo y descarga el PDF en el cliente"
+    },
+    "pdfToExcel": {
+      "title": "PDF a Excel",
+      "homeDesc": "Extraer tablas a .xlsx o CSV",
+      "pageDesc": "Detecta datos tabulares en tu PDF y expórtalos a Excel o CSV con vista previa y ajuste de columnas"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "Convirtiendo… {percent}%",
       "convert": "Convertir a PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Las tablas se detectan por alineación de texto; no hacen falta bordes. Ajusta los límites de columna con +/- antes de exportar.",
+      "tablesDetected": "tabla(s) detectada(s)",
+      "scanning": "Escaneando PDF…",
+      "scanningPage": "Escaneando página {current} de {total}…",
+      "errorAnalyze": "No se pudo leer el PDF. Puede estar cifrado o ser solo imagen.",
+      "errorExport": "Error al exportar. Ajusta la detección o incluye al menos una tabla.",
+      "refineTitle": "Refinar tabla",
+      "columnTolerance": "Tolerancia de columnas",
+      "noTables": "No se encontraron tablas alineadas en este documento.",
+      "tableLabel": "Página {page} — {rows}×{cols}",
+      "formatLabel": "Formato",
+      "sheetModeLabel": "Hojas",
+      "sheetSingle": "Hoja única",
+      "sheetPerPage": "Hoja por página",
+      "exportAction": "Exportar",
+      "exporting": "Exportando…",
+      "completeTitle": "Exportación lista",
+      "downloadExport": "Descargar archivo"
     }
   },
   "PrivacyPage": {

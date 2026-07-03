@@ -30,6 +30,7 @@ import {
   ImagePlus,
   Code,
   FileCode,
+  FileSpreadsheet,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -49,6 +50,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "sign", icon: <PenTool className="w-6 h-6" /> },
   { slug: "page-numbers", icon: <Hash className="w-6 h-6" /> },
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
+  { slug: "pdf-to-excel", icon: <FileSpreadsheet className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
   { slug: "header-footer", icon: <Layout className="w-6 h-6" /> },
   { slug: "extract-images", icon: <ImagePlus className="w-6 h-6" /> },

@@ -46,7 +46,8 @@
     "understandPdf": "Understand PDF",
     "compare": "Compare PDF",
     "htmlToPdf": "HTML to PDF",
-    "markdownToPdf": "Markdown to PDF"
+    "markdownToPdf": "Markdown to PDF",
+    "pdfToExcel": "PDF to Excel"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -165,6 +166,11 @@
       "title": "Markdown to PDF",
       "homeDesc": "Write Markdown, export PDF",
       "pageDesc": "Compose Markdown with live preview and download a PDF client-side"
+    },
+    "pdfToExcel": {
+      "title": "PDF to Excel",
+      "homeDesc": "Extract tables to .xlsx or CSV",
+      "pageDesc": "Detect tabular data in your PDF and export to Excel or CSV with preview and column refinement"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "Converting… {percent}%",
       "convert": "Convert to PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Tables are detected from text alignment — borders are not required. Adjust column boundaries with the +/- controls before export.",
+      "tablesDetected": "table(s) detected",
+      "scanning": "Scanning PDF…",
+      "scanningPage": "Scanning page {current} of {total}…",
+      "errorAnalyze": "Failed to read PDF. It may be encrypted or image-only.",
+      "errorExport": "Export failed. Try adjusting detection or include at least one table.",
+      "refineTitle": "Table refinement",
+      "columnTolerance": "Column snap tolerance",
+      "noTables": "No aligned tables found on this document.",
+      "tableLabel": "Page {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Sheets",
+      "sheetSingle": "Single sheet",
+      "sheetPerPage": "Sheet per page",
+      "exportAction": "Export",
+      "exporting": "Exporting…",
+      "completeTitle": "Export ready",
+      "downloadExport": "Download file"
     }
   },
   "PrivacyPage": {

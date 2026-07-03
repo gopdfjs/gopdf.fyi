@@ -46,7 +46,8 @@
     "understandPdf": "Analyser le PDF",
     "compare": "Comparer PDF",
     "htmlToPdf": "HTML en PDF",
-    "markdownToPdf": "Markdown en PDF"
+    "markdownToPdf": "Markdown en PDF",
+    "pdfToExcel": "PDF en Excel"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -165,6 +166,11 @@
       "title": "Markdown en PDF",
       "homeDesc": "Rédigez en Markdown, exportez en PDF",
       "pageDesc": "Composez du Markdown avec aperçu en direct et téléchargez le PDF côté client"
+    },
+    "pdfToExcel": {
+      "title": "PDF en Excel",
+      "homeDesc": "Extraire les tableaux en .xlsx ou CSV",
+      "pageDesc": "Détectez les données tabulaires dans votre PDF et exportez vers Excel ou CSV avec aperçu et ajustement des colonnes"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "Conversion… {percent} %",
       "convert": "Convertir en PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Les tableaux sont détectés par l'alignement du texte — les bordures ne sont pas nécessaires. Ajustez les colonnes avec +/- avant l'export.",
+      "tablesDetected": "tableau(x) détecté(s)",
+      "scanning": "Analyse du PDF…",
+      "scanningPage": "Analyse de la page {current} sur {total}…",
+      "errorAnalyze": "Impossible de lire le PDF. Il est peut-être chiffré ou constitué d'images uniquement.",
+      "errorExport": "Échec de l'export. Ajustez la détection ou incluez au moins un tableau.",
+      "refineTitle": "Affiner le tableau",
+      "columnTolerance": "Tolérance d'alignement des colonnes",
+      "noTables": "Aucun tableau aligné trouvé dans ce document.",
+      "tableLabel": "Page {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Feuilles",
+      "sheetSingle": "Feuille unique",
+      "sheetPerPage": "Feuille par page",
+      "exportAction": "Exporter",
+      "exporting": "Export en cours…",
+      "completeTitle": "Export prêt",
+      "downloadExport": "Télécharger le fichier"
     }
   },
   "PrivacyPage": {

@@ -15,6 +15,7 @@ export const TOOL_SLUG_TO_MESSAGE_KEY: Record<string, string> = {
   sign: "sign",
   "page-numbers": "pageNumbers",
   "pdf-to-word": "pdfToWord",
+  "pdf-to-excel": "pdfToExcel",
   crop: "crop",
   "header-footer": "headerFooter",
   "extract-images": "extractImages",

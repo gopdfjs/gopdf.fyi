@@ -10,6 +10,7 @@
     "./pdfToJpg": "./src/pdfToJpg.ts",
     "./extractImages": "./src/extractImages.ts",
     "./pdfToWord": "./src/pdfToWord.ts",
+    "./pdfToExcel": "./src/pdfToExcel/index.ts",
     "./ocr": "./src/ocr.ts"
   },
   "scripts": { "test": "vitest run" },
@@ -17,6 +18,7 @@
     "@gopdf/browser-files": "workspace:*",
     "@gopdf/page-render": "workspace:*",
     "docx": "^9.6.1",
+    "exceljs": "^4.4.0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.4.296",
     "tesseract.js": "^7.0.0"

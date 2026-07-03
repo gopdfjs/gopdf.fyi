@@ -46,7 +46,8 @@
     "understandPdf": "分析 PDF",
     "compare": "比较 PDF",
     "htmlToPdf": "HTML 转 PDF",
-    "markdownToPdf": "Markdown 转 PDF"
+    "markdownToPdf": "Markdown 转 PDF",
+    "pdfToExcel": "PDF 转 Excel"
   },
   "NavGroups": {
     "convert": "转换",
@@ -165,6 +166,11 @@
       "title": "Markdown 转 PDF",
       "homeDesc": "编写 Markdown，导出 PDF",
       "pageDesc": "实时预览 Markdown，在客户端下载 PDF"
+    },
+    "pdfToExcel": {
+      "title": "PDF 转 Excel",
+      "homeDesc": "提取表格为 .xlsx 或 CSV",
+      "pageDesc": "检测 PDF 中的表格数据，预览并调整列边界后导出为 Excel 或 CSV"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "转换中… {percent}%",
       "convert": "转换为 PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "通过文字对齐检测表格，无需边框线。导出前可用 +/- 调整列边界。",
+      "tablesDetected": "个表格已检测",
+      "scanning": "正在扫描 PDF…",
+      "scanningPage": "正在扫描第 {current} 页，共 {total} 页…",
+      "errorAnalyze": "无法读取 PDF，可能已加密或仅为扫描图。",
+      "errorExport": "导出失败。请调整检测参数或至少选择一个表格。",
+      "refineTitle": "表格调整",
+      "columnTolerance": "列对齐容差",
+      "noTables": "未在此文档中发现对齐的表格。",
+      "tableLabel": "第 {page} 页 — {rows}×{cols}",
+      "formatLabel": "格式",
+      "sheetModeLabel": "工作表",
+      "sheetSingle": "单工作表",
+      "sheetPerPage": "每页一表",
+      "exportAction": "导出",
+      "exporting": "正在导出…",
+      "completeTitle": "导出完成",
+      "downloadExport": "下载文件"
     }
   },
   "PrivacyPage": {

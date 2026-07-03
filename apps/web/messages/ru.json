@@ -46,7 +46,8 @@
     "understandPdf": "Анализ PDF",
     "compare": "Сравнить PDF",
     "htmlToPdf": "HTML в PDF",
-    "markdownToPdf": "Markdown в PDF"
+    "markdownToPdf": "Markdown в PDF",
+    "pdfToExcel": "PDF в Excel"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -165,6 +166,11 @@
       "title": "Markdown в PDF",
       "homeDesc": "Пишите Markdown, экспортируйте PDF",
       "pageDesc": "Пишите Markdown с предпросмотром и скачивайте PDF на клиенте"
+    },
+    "pdfToExcel": {
+      "title": "PDF в Excel",
+      "homeDesc": "Извлечь таблицы в .xlsx или CSV",
+      "pageDesc": "Обнаружение табличных данных в PDF и экспорт в Excel или CSV с предпросмотром и настройкой столбцов"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "Конвертация… {percent}%",
       "convert": "Конвертировать в PDF",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Таблицы определяются по выравниванию текста — границы не обязательны. Настройте столбцы кнопками +/- перед экспортом.",
+      "tablesDetected": "таблиц(ы) обнаружено",
+      "scanning": "Сканирование PDF…",
+      "scanningPage": "Сканирование страницы {current} из {total}…",
+      "errorAnalyze": "Не удалось прочитать PDF. Возможно, он зашифрован или содержит только изображения.",
+      "errorExport": "Ошибка экспорта. Настройте обнаружение или выберите хотя бы одну таблицу.",
+      "refineTitle": "Уточнение таблицы",
+      "columnTolerance": "Допуск привязки столбцов",
+      "noTables": "В этом документе не найдено выровненных таблиц.",
+      "tableLabel": "Стр. {page} — {rows}×{cols}",
+      "formatLabel": "Формат",
+      "sheetModeLabel": "Листы",
+      "sheetSingle": "Один лист",
+      "sheetPerPage": "Лист на страницу",
+      "exportAction": "Экспорт",
+      "exporting": "Экспорт…",
+      "completeTitle": "Экспорт готов",
+      "downloadExport": "Скачать файл"
     }
   },
   "PrivacyPage": {

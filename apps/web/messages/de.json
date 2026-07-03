@@ -46,7 +46,8 @@
     "understandPdf": "PDF analysieren",
     "compare": "PDF vergleichen",
     "htmlToPdf": "HTML zu PDF",
-    "markdownToPdf": "Markdown zu PDF"
+    "markdownToPdf": "Markdown zu PDF",
+    "pdfToExcel": "PDF zu Excel"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -165,6 +166,11 @@
       "title": "Markdown zu PDF",
       "homeDesc": "Markdown schreiben, PDF exportieren",
       "pageDesc": "Markdown mit Live-Vorschau verfassen und clientseitig als PDF herunterladen"
+    },
+    "pdfToExcel": {
+      "title": "PDF zu Excel",
+      "homeDesc": "Tabellen als .xlsx oder CSV exportieren",
+      "pageDesc": "Tabellendaten im PDF erkennen und mit Vorschau und Spaltenanpassung nach Excel oder CSV exportieren"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "Konvertierung… {percent}%",
       "convert": "In PDF konvertieren",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Tabellen werden anhand der Textausrichtung erkannt — Rahmenlinien sind nicht nötig. Spaltenränder vor dem Export mit +/- anpassen.",
+      "tablesDetected": "Tabelle(n) erkannt",
+      "scanning": "PDF wird gescannt…",
+      "scanningPage": "Seite {current} von {total} wird gescannt…",
+      "errorAnalyze": "PDF konnte nicht gelesen werden. Möglicherweise verschlüsselt oder nur Bild.",
+      "errorExport": "Export fehlgeschlagen. Erkennung anpassen oder mindestens eine Tabelle auswählen.",
+      "refineTitle": "Tabellen verfeinern",
+      "columnTolerance": "Spalten-Snap-Toleranz",
+      "noTables": "Keine ausgerichteten Tabellen in diesem Dokument gefunden.",
+      "tableLabel": "Seite {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Blätter",
+      "sheetSingle": "Ein Blatt",
+      "sheetPerPage": "Blatt pro Seite",
+      "exportAction": "Exportieren",
+      "exporting": "Export läuft…",
+      "completeTitle": "Export bereit",
+      "downloadExport": "Datei herunterladen"
     }
   },
   "PrivacyPage": {

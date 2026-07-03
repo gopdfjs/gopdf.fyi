@@ -46,7 +46,8 @@
     "understandPdf": "PDFを分析",
     "compare": "PDF比較",
     "htmlToPdf": "HTMLをPDFに",
-    "markdownToPdf": "MarkdownをPDFに"
+    "markdownToPdf": "MarkdownをPDFに",
+    "pdfToExcel": "PDFをExcelに"
   },
   "NavGroups": {
     "convert": "変換",
@@ -165,6 +166,11 @@
       "title": "MarkdownをPDFに",
       "homeDesc": "Markdownを書いてPDF出力",
       "pageDesc": "ライブプレビュー付きMarkdownをクライアント側でPDFに"
+    },
+    "pdfToExcel": {
+      "title": "PDFをExcelに",
+      "homeDesc": "表を.xlsxまたはCSVで抽出",
+      "pageDesc": "PDF内の表データを検出し、プレビューと列調整でExcelまたはCSVにエクスポート"
     }
   },
   "History": {
@@ -565,6 +571,26 @@
       "converting": "変換中… {percent}%",
       "convert": "PDFに変換",
       "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "表は文字の配置から検出します — 罫線は不要です。エクスポート前に+/-で列境界を調整してください。",
+      "tablesDetected": "件の表を検出",
+      "scanning": "PDFをスキャン中…",
+      "scanningPage": "{total}ページ中{current}ページ目をスキャン中…",
+      "errorAnalyze": "PDFを読み取れませんでした。暗号化されているか、画像のみの可能性があります。",
+      "errorExport": "エクスポートに失敗しました。検出設定を調整するか、表を1つ以上選択してください。",
+      "refineTitle": "表の調整",
+      "columnTolerance": "列スナップ許容値",
+      "noTables": "この文書に整列した表は見つかりませんでした。",
+      "tableLabel": "ページ {page} — {rows}×{cols}",
+      "formatLabel": "形式",
+      "sheetModeLabel": "シート",
+      "sheetSingle": "単一シート",
+      "sheetPerPage": "ページごとにシート",
+      "exportAction": "エクスポート",
+      "exporting": "エクスポート中…",
+      "completeTitle": "エクスポート完了",
+      "downloadExport": "ファイルをダウンロード"
     }
   },
   "PrivacyPage": {

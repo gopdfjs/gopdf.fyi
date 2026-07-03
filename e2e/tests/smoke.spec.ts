@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const toolSlugs = [
     // Convert
-    "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word", "html-to-pdf", "markdown-to-pdf",
+    "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word", "pdf-to-excel", "html-to-pdf", "markdown-to-pdf",
     // Optimize
     "compress", "understand-pdf", "merge", "split", "organize",
     // Edit

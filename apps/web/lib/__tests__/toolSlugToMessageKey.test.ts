@@ -11,6 +11,7 @@ describe("getToolCatalogKey", () => {
   it("should handle multi-word slugs", () => {
     expect(getToolCatalogKey("jpg-to-pdf")).toBe("jpgToPdf");
     expect(getToolCatalogKey("pdf-to-word")).toBe("pdfToWord");
+    expect(getToolCatalogKey("pdf-to-excel")).toBe("pdfToExcel");
   });
 
   it("should map compare slug", () => {
