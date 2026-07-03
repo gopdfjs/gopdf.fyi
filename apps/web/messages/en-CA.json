@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML to PDF",
     "markdownToPdf": "Markdown to PDF",
     "pdfToExcel": "PDF to Excel",
-    "pdfToPpt": "PDF to PPT"
+    "pdfToPpt": "PDF to PPT",
+    "redact": "Redact PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -177,6 +178,11 @@
       "title": "PDF to PowerPoint",
       "homeDesc": "Turn PDF pages into editable slides",
       "pageDesc": "Convert PDF pages to an editable PowerPoint deck with background images and text boxes"
+    },
+    "redact": {
+      "title": "Redact PDF",
+      "homeDesc": "Permanently remove sensitive content",
+      "pageDesc": "Draw redaction boxes or find SSN, cards, and emails — client-side secure flatten"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
       "completeTitle": "Presentation ready",
       "downloadPpt": "Download PowerPoint file"
+    },
+    "redact": {
+      "infoBody": "Drag boxes over sensitive areas. Affected pages are rasterized so text cannot be recovered.",
+      "drawHint": "Click and drag on the page to add a redaction area",
+      "previewLabel": "Preview redaction (ghost overlay)",
+      "patternLabel": "Auto-detect patterns",
+      "pattern_ssn": "Social Security numbers",
+      "pattern_creditCard": "Credit card numbers",
+      "pattern_email": "Email addresses",
+      "findPatternsAction": "Find on all pages",
+      "pageLabel": "Page {current} of {total}",
+      "regionsCount": "{count} redaction area(s)",
+      "regionItem": "Page {page}",
+      "removeRegion": "Remove",
+      "removeFile": "Remove file",
+      "scrubMetadataLabel": "Clear document metadata",
+      "scrubMetadataHint": "Removes title, author, subject, and keywords from the output",
+      "applyAction": "Apply redaction",
+      "applying": "Applying redaction…",
+      "applyingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Redaction complete",
+      "downloadRedacted": "Download redacted PDF",
+      "errorApply": "Redaction failed. The PDF may be encrypted or unreadable.",
+      "errorScan": "Pattern scan failed."
     }
   },
   "PrivacyPage": {

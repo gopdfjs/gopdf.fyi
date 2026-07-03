@@ -32,6 +32,7 @@ import {
   FileCode,
   Presentation,
   FileSpreadsheet,
+  Eraser,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -46,6 +47,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "jpg-to-pdf", icon: <FileImage className="w-6 h-6" /> },
   { slug: "watermark", icon: <Type className="w-6 h-6" /> },
   { slug: "protect", icon: <Lock className="w-6 h-6" /> },
+  { slug: "redact", icon: <Eraser className="w-6 h-6" /> },
   { slug: "unlock", icon: <Unlock className="w-6 h-6" /> },
   { slug: "organize", icon: <FileCheck className="w-6 h-6" /> },
   { slug: "sign", icon: <PenTool className="w-6 h-6" /> },

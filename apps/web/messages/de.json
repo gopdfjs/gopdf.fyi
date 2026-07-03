@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML zu PDF",
     "markdownToPdf": "Markdown zu PDF",
     "pdfToExcel": "PDF zu Excel",
-    "pdfToPpt": "PDF zu PowerPoint"
+    "pdfToPpt": "PDF zu PowerPoint",
+    "redact": "PDF schwärzen"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -177,6 +178,11 @@
       "title": "PDF zu PowerPoint",
       "homeDesc": "PDF-Seiten in bearbeitbare Folien umwandeln",
       "pageDesc": "PDF-Seiten in eine bearbeitbare PowerPoint-Präsentation mit Hintergrundbildern und Textfeldern konvertieren"
+    },
+    "redact": {
+      "title": "PDF schwärzen",
+      "homeDesc": "Sensible Inhalte dauerhaft entfernen",
+      "pageDesc": "Schwärzungsbereiche zeichnen oder SSN, Karten und E-Mails finden — sichere Client-Flatten"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "Konvertierung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
       "completeTitle": "Präsentation bereit",
       "downloadPpt": "PowerPoint-Datei herunterladen"
+    },
+    "redact": {
+      "infoBody": "Ziehen Sie Kästen über sensible Bereiche. Betroffene Seiten werden rasterisiert, Text ist nicht wiederherstellbar.",
+      "drawHint": "Klicken und ziehen, um einen Schwärzungsbereich hinzuzufügen",
+      "previewLabel": "Schwärzung in der Vorschau",
+      "patternLabel": "Muster automatisch erkennen",
+      "pattern_ssn": "Sozialversicherungsnummern",
+      "pattern_creditCard": "Kreditkartennummern",
+      "pattern_email": "E-Mail-Adressen",
+      "findPatternsAction": "Auf allen Seiten suchen",
+      "pageLabel": "Seite {current} von {total}",
+      "regionsCount": "{count} Schwärzungsbereich(e)",
+      "regionItem": "Seite {page}",
+      "removeRegion": "Entfernen",
+      "removeFile": "Datei entfernen",
+      "scrubMetadataLabel": "Metadaten löschen",
+      "scrubMetadataHint": "Entfernt Titel, Autor, Betreff und Stichwörter aus der Ausgabe",
+      "applyAction": "Schwärzung anwenden",
+      "applying": "Schwärzung wird angewendet…",
+      "applyingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Schwärzung abgeschlossen",
+      "downloadRedacted": "Geschwärztes PDF herunterladen",
+      "errorApply": "Schwärzung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
+      "errorScan": "Mustersuche fehlgeschlagen."
     }
   },
   "PrivacyPage": {

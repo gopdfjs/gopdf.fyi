@@ -31,6 +31,7 @@ packages/
   annotate/       @gopdf/annotate         — Fabric/edit annotations on PDF pages
   shrink/         @gopdf/shrink           — compress / reduce PDF size
   extract/        @gopdf/extract          — pdfToJpg, extractImages, pdfToWord, ocr
+  redact/         @gopdf/redact           — secure PDF redaction (raster flatten)
   inspect/        @gopdf/inspect          — PDF structure analysis (understand)
   author/         @gopdf/author           — htmlToPdf, markdownToPdf
   diff/           @gopdf/diff             — visual + text compare (uses page-render)
@@ -119,3 +120,34 @@ Use **static** `import` everywhere. The only exception is `apps/web/i18n/request
 | understand | `@gopdf/inspect` |
 | html/markdown to PDF | `@gopdf/author` |
 | compare | `@gopdf/diff` |
+| redact | `@gopdf/redact` |
+
+## Golden rules — RFC & features
+
+**Read before any RFC or new tool.** Violations have shipped broken locales and false-green `check:i18n`.
+
+### RFC workflow
+
+1. **Design first** — Expand the RFC in `.spec/rfc/00XX-*.md` to the same depth as completed **0024** / **0025** / **0026** (package placement, data model, pipeline, UI, i18n key list, tests, success criteria) **before** writing feature code.
+2. **Status** — Keep `Proposed` / `Draft` until § success criteria are all `[x]` and verified. Then move to `.spec/rfc/completed/` with `Completed` date.
+3. **No TBD / no defer** — Never end an RFC with “follow-up”, “future”, or `TBD` rows. Every out-of-scope item gets its **own numbered RFC file** in `.spec/rfc/` (e.g. 0026 → 0072–0075), each with objective, problem, scope, success criteria. Link from parent § “Follow-up RFCs”.
+4. **No scope creep in parent** — Parent RFC implements only its §13 criteria; spin siblings for OCR, custom patterns, appearance, etc.
+
+### New tool implementation (after RFC approved)
+
+Match completed tool RFCs + **RFC 0071**:
+
+| Step | Deliverable |
+|------|-------------|
+| Registry | `apps/web/lib/toolSlugRegistry.json` — single slug map (app + `pnpm check:i18n`) |
+| Logic | `packages/<domain>/` pure functions + Vitest |
+| Web | `apps/web/lib/tools/<name>.ts` re-export; `app/[locale]/tools/<slug>/page.tsx` |
+| Wire | Header group, `HOME_TOOL_SLUGS`, smoke e2e slug list |
+| i18n | `.claude/skills/i18n-sync/specs/<feature>.json` → `node .claude/skills/i18n-sync/scripts/translate_locales.js …` (**11 locales**). `messages:sync` alone is **English only** — not sufficient. |
+| Verify | `pnpm check:i18n` · `pnpm --filter @gopdf/i18n test` · `pnpm --filter @gopdf/web build` |
+
+Skills: `.claude/skills/i18n-sync/SKILL.md`, `.claude/skills/gopdf-web-locale-messages/SKILL.md`.
+
+### Commits
+
+Do not mark RFC complete or commit a tool without i18n spec applied and registry updated. Pre-commit runs `check:i18n` — registry must list every new slug or foreign locales crash at runtime (`MISSING_MESSAGE`).

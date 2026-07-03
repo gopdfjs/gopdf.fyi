@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML в PDF",
     "markdownToPdf": "Markdown в PDF",
     "pdfToExcel": "PDF в Excel",
-    "pdfToPpt": "PDF в PowerPoint"
+    "pdfToPpt": "PDF в PowerPoint",
+    "redact": "Закрасить PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -177,6 +178,11 @@
       "title": "PDF в PowerPoint",
       "homeDesc": "Превратить страницы PDF в редактируемые слайды",
       "pageDesc": "Конвертация страниц PDF в редактируемую презентацию PowerPoint с фоновыми изображениями и текстовыми блоками"
+    },
+    "redact": {
+      "title": "Закрасить PDF",
+      "homeDesc": "Навсегда удалить конфиденциальное",
+      "pageDesc": "Области закраски или поиск SSN, карт и email — безопасное сглаживание в браузере"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "Ошибка конвертации. PDF может быть зашифрован.",
       "completeTitle": "Презентация готова",
       "downloadPpt": "Скачать файл PowerPoint"
+    },
+    "redact": {
+      "infoBody": "Обведите чувствительные области. Затронутые страницы растеризуются — текст нельзя восстановить.",
+      "drawHint": "Щёлкните и перетащите на странице, чтобы добавить область",
+      "previewLabel": "Предпросмотр закраски",
+      "patternLabel": "Автопоиск шаблонов",
+      "pattern_ssn": "Номера SSN",
+      "pattern_creditCard": "Номера банковских карт",
+      "pattern_email": "Адреса email",
+      "findPatternsAction": "Искать на всех страницах",
+      "pageLabel": "Страница {current} из {total}",
+      "regionsCount": "Областей: {count}",
+      "regionItem": "Стр. {page}",
+      "removeRegion": "Удалить",
+      "removeFile": "Убрать файл",
+      "scrubMetadataLabel": "Очистить метаданные",
+      "scrubMetadataHint": "Удаляет заголовок, автора, тему и ключевые слова",
+      "applyAction": "Применить закраску",
+      "applying": "Применение закраски…",
+      "applyingPage": "Обработка {current} из {total}…",
+      "completeTitle": "Закраска завершена",
+      "downloadRedacted": "Скачать PDF",
+      "errorApply": "Ошибка закраски. PDF может быть зашифрован.",
+      "errorScan": "Ошибка поиска шаблонов."
     }
   },
   "PrivacyPage": {

@@ -48,7 +48,8 @@
     "htmlToPdf": "HTMLをPDFに",
     "markdownToPdf": "MarkdownをPDFに",
     "pdfToExcel": "PDFをExcelに",
-    "pdfToPpt": "PDFをPowerPointに"
+    "pdfToPpt": "PDFをPowerPointに",
+    "redact": "PDF墨消し"
   },
   "NavGroups": {
     "convert": "変換",
@@ -177,6 +178,11 @@
       "title": "PDFをPowerPointに",
       "homeDesc": "PDFページを編集可能なスライドに",
       "pageDesc": "PDFページを背景画像とテキストボックス付きの編集可能なPowerPointに変換"
+    },
+    "redact": {
+      "title": "PDF墨消し",
+      "homeDesc": "機密情報を完全に削除",
+      "pageDesc": "墨消し範囲を描画、またはSSN・カード・メールを検出 — クライアント側で安全に平坦化"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "変換に失敗しました。PDFが暗号化されている可能性があります。",
       "completeTitle": "プレゼン完成",
       "downloadPpt": "PowerPointファイルをダウンロード"
+    },
+    "redact": {
+      "infoBody": "機密部分に枠を描画します。対象ページはラスター化され、テキストは復元できません。",
+      "drawHint": "ページ上をドラッグして墨消し範囲を追加",
+      "previewLabel": "墨消しプレビュー",
+      "patternLabel": "パターン自動検出",
+      "pattern_ssn": "社会保障番号",
+      "pattern_creditCard": "クレジットカード番号",
+      "pattern_email": "メールアドレス",
+      "findPatternsAction": "全ページで検索",
+      "pageLabel": "{total}ページ中{current}ページ",
+      "regionsCount": "墨消し範囲 {count} 件",
+      "regionItem": "{page}ページ",
+      "removeRegion": "削除",
+      "removeFile": "ファイルを削除",
+      "scrubMetadataLabel": "メタデータをクリア",
+      "scrubMetadataHint": "出力からタイトル、作成者、件名、キーワードを削除",
+      "applyAction": "墨消しを適用",
+      "applying": "墨消しを適用中…",
+      "applyingPage": "{total}ページ中{current}ページを処理中…",
+      "completeTitle": "墨消し完了",
+      "downloadRedacted": "墨消しPDFをダウンロード",
+      "errorApply": "墨消しに失敗しました。PDFが暗号化されている可能性があります。",
+      "errorScan": "パターン検索に失敗しました。"
     }
   },
   "PrivacyPage": {

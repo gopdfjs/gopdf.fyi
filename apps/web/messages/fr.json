@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML en PDF",
     "markdownToPdf": "Markdown en PDF",
     "pdfToExcel": "PDF en Excel",
-    "pdfToPpt": "PDF en PowerPoint"
+    "pdfToPpt": "PDF en PowerPoint",
+    "redact": "Caviarder PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -177,6 +178,11 @@
       "title": "PDF en PowerPoint",
       "homeDesc": "Transformer les pages PDF en diapositives modifiables",
       "pageDesc": "Convertir des pages PDF en présentation PowerPoint modifiable avec images de fond et zones de texte"
+    },
+    "redact": {
+      "title": "Caviarder PDF",
+      "homeDesc": "Supprimer définitivement le contenu sensible",
+      "pageDesc": "Dessinez des zones ou détectez SSN, cartes et e-mails — aplatissement sécurisé côté client"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "Échec de la conversion. Le PDF est peut-être chiffré.",
       "completeTitle": "Présentation prête",
       "downloadPpt": "Télécharger le fichier PowerPoint"
+    },
+    "redact": {
+      "infoBody": "Dessinez des zones sur le contenu sensible. Les pages concernées sont rasterisées : le texte ne peut pas être récupéré.",
+      "drawHint": "Cliquez et faites glisser sur la page pour ajouter une zone",
+      "previewLabel": "Aperçu du caviardage",
+      "patternLabel": "Détection automatique de motifs",
+      "pattern_ssn": "Numéros de sécurité sociale",
+      "pattern_creditCard": "Numéros de carte bancaire",
+      "pattern_email": "Adresses e-mail",
+      "findPatternsAction": "Rechercher sur toutes les pages",
+      "pageLabel": "Page {current} sur {total}",
+      "regionsCount": "{count} zone(s) de caviardage",
+      "regionItem": "Page {page}",
+      "removeRegion": "Supprimer",
+      "removeFile": "Retirer le fichier",
+      "scrubMetadataLabel": "Effacer les métadonnées",
+      "scrubMetadataHint": "Supprime titre, auteur, sujet et mots-clés du fichier de sortie",
+      "applyAction": "Appliquer le caviardage",
+      "applying": "Caviardage en cours…",
+      "applyingPage": "Traitement de la page {current} sur {total}…",
+      "completeTitle": "Caviardage terminé",
+      "downloadRedacted": "Télécharger le PDF caviardé",
+      "errorApply": "Échec du caviardage. Le PDF est peut-être chiffré.",
+      "errorScan": "Échec de la recherche de motifs."
     }
   },
   "PrivacyPage": {

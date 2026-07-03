@@ -8,7 +8,7 @@ const toolSlugs = [
     // Edit
     "edit", "rotate", "crop", "watermark", "header-footer", "page-numbers",
     // Security
-    "protect", "unlock",
+    "protect", "unlock", "redact",
     // Sign
     "sign"
 ];

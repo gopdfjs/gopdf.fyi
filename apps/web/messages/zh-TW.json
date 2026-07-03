@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML 轉 PDF",
     "markdownToPdf": "Markdown 轉 PDF",
     "pdfToExcel": "PDF 轉 Excel",
-    "pdfToPpt": "PDF 轉 PPT"
+    "pdfToPpt": "PDF 轉 PPT",
+    "redact": "PDF 塗黑"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -177,6 +178,11 @@
       "title": "PDF 轉 PowerPoint",
       "homeDesc": "將 PDF 頁面轉為可編輯投影片",
       "pageDesc": "將 PDF 頁面轉換為含背景圖與文字方塊的可編輯 PowerPoint 簡報"
+    },
+    "redact": {
+      "title": "PDF 塗黑",
+      "homeDesc": "永久移除敏感內容",
+      "pageDesc": "繪製塗黑區域或查找 SSN、金融卡與 email — 用戶端安全扁平化"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "轉換失敗，PDF 可能已加密或無法讀取。",
       "completeTitle": "簡報已就緒",
       "downloadPpt": "下載 PowerPoint 檔案"
+    },
+    "redact": {
+      "infoBody": "在敏感區域拖曳框選。受影響頁面將被點陣化，文字無法復原。",
+      "drawHint": "在頁面上點擊並拖曳以新增塗黑區域",
+      "previewLabel": "塗黑預覽（半透明）",
+      "patternLabel": "自動偵測模式",
+      "pattern_ssn": "社會安全號碼",
+      "pattern_creditCard": "信用卡號",
+      "pattern_email": "電子郵件地址",
+      "findPatternsAction": "在所有頁面查找",
+      "pageLabel": "第 {current} 頁，共 {total} 頁",
+      "regionsCount": "{count} 個塗黑區域",
+      "regionItem": "第 {page} 頁",
+      "removeRegion": "移除",
+      "removeFile": "移除檔案",
+      "scrubMetadataLabel": "清除文件中繼資料",
+      "scrubMetadataHint": "從輸出移除標題、作者、主旨與關鍵字",
+      "applyAction": "套用塗黑",
+      "applying": "正在套用塗黑…",
+      "applyingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "塗黑完成",
+      "downloadRedacted": "下載塗黑後的 PDF",
+      "errorApply": "塗黑失敗，PDF 可能已加密或無法讀取。",
+      "errorScan": "模式掃描失敗。"
     }
   },
   "PrivacyPage": {

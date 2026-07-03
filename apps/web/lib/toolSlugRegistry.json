@@ -10,6 +10,7 @@
   "watermark": "watermark",
   "protect": "protect",
   "unlock": "unlock",
+  "redact": "redact",
   "organize": "organize",
   "sign": "sign",
   "page-numbers": "pageNumbers",

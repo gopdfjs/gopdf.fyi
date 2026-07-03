@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML a PDF",
     "markdownToPdf": "Markdown a PDF",
     "pdfToExcel": "PDF a Excel",
-    "pdfToPpt": "PDF a PowerPoint"
+    "pdfToPpt": "PDF a PowerPoint",
+    "redact": "Redactar PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -177,6 +178,11 @@
       "title": "PDF a PowerPoint",
       "homeDesc": "Convierte páginas PDF en diapositivas editables",
       "pageDesc": "Convierte páginas PDF en una presentación PowerPoint editable con imágenes de fondo y cuadros de texto"
+    },
+    "redact": {
+      "title": "Redactar PDF",
+      "homeDesc": "Eliminar contenido sensible permanentemente",
+      "pageDesc": "Dibuje áreas de redacción o detecte SSN, tarjetas y correos — aplanado seguro en el cliente"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "Error al convertir. El PDF puede estar cifrado.",
       "completeTitle": "Presentación lista",
       "downloadPpt": "Descargar archivo PowerPoint"
+    },
+    "redact": {
+      "infoBody": "Arrastre cajas sobre áreas sensibles. Las páginas afectadas se rasterizan para que el texto no se recupere.",
+      "drawHint": "Haga clic y arrastre en la página para añadir un área de redacción",
+      "previewLabel": "Vista previa de redacción",
+      "patternLabel": "Detectar patrones automáticamente",
+      "pattern_ssn": "Números de Seguro Social",
+      "pattern_creditCard": "Números de tarjeta de crédito",
+      "pattern_email": "Direcciones de correo",
+      "findPatternsAction": "Buscar en todas las páginas",
+      "pageLabel": "Página {current} de {total}",
+      "regionsCount": "{count} área(s) de redacción",
+      "regionItem": "Página {page}",
+      "removeRegion": "Eliminar",
+      "removeFile": "Quitar archivo",
+      "scrubMetadataLabel": "Borrar metadatos del documento",
+      "scrubMetadataHint": "Elimina título, autor, asunto y palabras clave de la salida",
+      "applyAction": "Aplicar redacción",
+      "applying": "Aplicando redacción…",
+      "applyingPage": "Procesando página {current} de {total}…",
+      "completeTitle": "Redacción completada",
+      "downloadRedacted": "Descargar PDF redactado",
+      "errorApply": "Error al redactar. El PDF puede estar cifrado.",
+      "errorScan": "Error en la búsqueda de patrones."
     }
   },
   "PrivacyPage": {

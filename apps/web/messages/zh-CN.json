@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML 转 PDF",
     "markdownToPdf": "Markdown 转 PDF",
     "pdfToExcel": "PDF 转 Excel",
-    "pdfToPpt": "PDF 转 PPT"
+    "pdfToPpt": "PDF 转 PPT",
+    "redact": "PDF 涂黑"
   },
   "NavGroups": {
     "convert": "转换",
@@ -177,6 +178,11 @@
       "title": "PDF 转 PowerPoint",
       "homeDesc": "将 PDF 页面转为可编辑幻灯片",
       "pageDesc": "将 PDF 页面转换为带背景图和文本框的可编辑 PowerPoint 演示文稿"
+    },
+    "redact": {
+      "title": "PDF 涂黑",
+      "homeDesc": "永久移除敏感内容",
+      "pageDesc": "绘制涂黑区域或查找 SSN、银行卡和邮箱 — 客户端安全扁平化"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "转换失败，PDF 可能已加密或无法读取。",
       "completeTitle": "演示文稿已就绪",
       "downloadPpt": "下载 PowerPoint 文件"
+    },
+    "redact": {
+      "infoBody": "在敏感区域拖拽框选。受影响页面将被栅格化，文本无法恢复。",
+      "drawHint": "在页面上点击并拖拽以添加涂黑区域",
+      "previewLabel": "涂黑预览（半透明）",
+      "patternLabel": "自动检测模式",
+      "pattern_ssn": "社会安全号码",
+      "pattern_creditCard": "信用卡号",
+      "pattern_email": "电子邮件地址",
+      "findPatternsAction": "在所有页面查找",
+      "pageLabel": "第 {current} 页，共 {total} 页",
+      "regionsCount": "{count} 个涂黑区域",
+      "regionItem": "第 {page} 页",
+      "removeRegion": "移除",
+      "removeFile": "移除文件",
+      "scrubMetadataLabel": "清除文档元数据",
+      "scrubMetadataHint": "从输出中移除标题、作者、主题和关键词",
+      "applyAction": "应用涂黑",
+      "applying": "正在应用涂黑…",
+      "applyingPage": "正在处理第 {current} 页，共 {total} 页…",
+      "completeTitle": "涂黑完成",
+      "downloadRedacted": "下载涂黑后的 PDF",
+      "errorApply": "涂黑失败，PDF 可能已加密或无法读取。",
+      "errorScan": "模式扫描失败。"
     }
   },
   "PrivacyPage": {

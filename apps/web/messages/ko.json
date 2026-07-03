@@ -48,7 +48,8 @@
     "htmlToPdf": "HTML을 PDF로",
     "markdownToPdf": "Markdown을 PDF로",
     "pdfToExcel": "PDF를 Excel로",
-    "pdfToPpt": "PDF를 PowerPoint로"
+    "pdfToPpt": "PDF를 PowerPoint로",
+    "redact": "PDF 수정"
   },
   "NavGroups": {
     "convert": "변환",
@@ -177,6 +178,11 @@
       "title": "PDF를 PowerPoint로",
       "homeDesc": "PDF 페이지를 편집 가능한 슬라이드로",
       "pageDesc": "PDF 페이지를 배경 이미지와 텍스트 상자가 있는 편집 가능한 PowerPoint로 변환"
+    },
+    "redact": {
+      "title": "PDF 수정",
+      "homeDesc": "민감한 내용 영구 삭제",
+      "pageDesc": "수정 영역 그리기 또는 SSN, 카드, 이메일 찾기 — 클라이언트 보안 평탄화"
     }
   },
   "History": {
@@ -613,6 +619,30 @@
       "errorConvert": "변환 실패. PDF가 암호화되었을 수 있습니다.",
       "completeTitle": "프레젠테이션 준비 완료",
       "downloadPpt": "PowerPoint 파일 다운로드"
+    },
+    "redact": {
+      "infoBody": "민감 영역에 상자를 그립니다. 해당 페이지는 래스터화되어 텍스트를 복구할 수 없습니다.",
+      "drawHint": "페이지에서 클릭 후 드래그하여 수정 영역 추가",
+      "previewLabel": "수정 미리보기",
+      "patternLabel": "패턴 자동 감지",
+      "pattern_ssn": "사회보장번호",
+      "pattern_creditCard": "신용카드 번호",
+      "pattern_email": "이메일 주소",
+      "findPatternsAction": "모든 페이지에서 찾기",
+      "pageLabel": "{total}페이지 중 {current}페이지",
+      "regionsCount": "수정 영역 {count}개",
+      "regionItem": "{page}페이지",
+      "removeRegion": "제거",
+      "removeFile": "파일 제거",
+      "scrubMetadataLabel": "문서 메타데이터 지우기",
+      "scrubMetadataHint": "출력에서 제목, 작성자, 주제, 키워드 제거",
+      "applyAction": "수정 적용",
+      "applying": "수정 적용 중…",
+      "applyingPage": "{total}페이지 중 {current}페이지 처리 중…",
+      "completeTitle": "수정 완료",
+      "downloadRedacted": "수정된 PDF 다운로드",
+      "errorApply": "수정 실패. PDF가 암호화되었을 수 있습니다.",
+      "errorScan": "패턴 검색 실패."
     }
   },
   "PrivacyPage": {

@@ -11,7 +11,7 @@ const toolGroups = [
   { groupKey: "convert", tools: [{ slug: "pdf-to-jpg", nameKey: "pdfToJpg" }, { slug: "jpg-to-pdf", nameKey: "jpgToPdf" }, { slug: "extract-images", nameKey: "extractImages" }, { slug: "pdf-to-word", nameKey: "pdfToWord" }, { slug: "pdf-to-excel", nameKey: "pdfToExcel" }, { slug: "pdf-to-ppt", nameKey: "pdfToPpt" }, { slug: "html-to-pdf", nameKey: "htmlToPdf" }, { slug: "markdown-to-pdf", nameKey: "markdownToPdf" }] },
   { groupKey: "optimize", tools: [{ slug: "compress", nameKey: "compress" }, { slug: "compare", nameKey: "compare" }, { slug: "understand-pdf", nameKey: "understandPdf" }, { slug: "merge", nameKey: "merge" }, { slug: "split", nameKey: "split" }, { slug: "organize", nameKey: "organize" }] },
   { groupKey: "edit", tools: [{ slug: "edit", nameKey: "edit" }, { slug: "rotate", nameKey: "rotate" }, { slug: "crop", nameKey: "crop" }, { slug: "watermark", nameKey: "watermark" }, { slug: "header-footer", nameKey: "headerFooter" }, { slug: "page-numbers", nameKey: "pageNumbers" }] },
-  { groupKey: "security", tools: [{ slug: "protect", nameKey: "protect" }, { slug: "unlock", nameKey: "unlock" }] },
+  { groupKey: "security", tools: [{ slug: "protect", nameKey: "protect" }, { slug: "unlock", nameKey: "unlock" }, { slug: "redact", nameKey: "redact" }] },
   { groupKey: "sign", tools: [{ slug: "sign", nameKey: "sign" }] },
 ] as const;
 
