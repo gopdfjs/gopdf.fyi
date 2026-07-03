@@ -47,7 +47,8 @@
     "compare": "Сравнить PDF",
     "htmlToPdf": "HTML в PDF",
     "markdownToPdf": "Markdown в PDF",
-    "pdfToExcel": "PDF в Excel"
+    "pdfToExcel": "PDF в Excel",
+    "pdfToPpt": "PDF в PowerPoint"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -171,6 +172,11 @@
       "title": "PDF в Excel",
       "homeDesc": "Извлечь таблицы в .xlsx или CSV",
       "pageDesc": "Обнаружение табличных данных в PDF и экспорт в Excel или CSV с предпросмотром и настройкой столбцов"
+    },
+    "pdfToPpt": {
+      "title": "PDF в PowerPoint",
+      "homeDesc": "Превратить страницы PDF в редактируемые слайды",
+      "pageDesc": "Конвертация страниц PDF в редактируемую презентацию PowerPoint с фоновыми изображениями и текстовыми блоками"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "Экспорт…",
       "completeTitle": "Экспорт готов",
       "downloadExport": "Скачать файл"
+    },
+    "pdfToPpt": {
+      "infoBody": "Каждая выбранная страница становится слайдом. В режиме фонового изображения растр страницы остаётся фоном с редактируемыми текстовыми блоками сверху.",
+      "pagesSelected": "стр. выбрано",
+      "layoutLabel": "Размер слайда",
+      "layout169": "16:9 широкий",
+      "layout43": "4:3 стандарт",
+      "templateLabel": "Шаблон макета",
+      "templateBackground": "Фон + текст",
+      "templateEditable": "Только редактируемый текст",
+      "converting": "Создание презентации…",
+      "convertingPage": "Обработка слайда {current} из {total}…",
+      "convertAction": "Конвертировать в PowerPoint",
+      "errorConvert": "Ошибка конвертации. PDF может быть зашифрован.",
+      "completeTitle": "Презентация готова",
+      "downloadPpt": "Скачать файл PowerPoint"
     }
   },
   "PrivacyPage": {

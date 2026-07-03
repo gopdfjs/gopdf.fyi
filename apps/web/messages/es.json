@@ -47,7 +47,8 @@
     "compare": "Comparar PDF",
     "htmlToPdf": "HTML a PDF",
     "markdownToPdf": "Markdown a PDF",
-    "pdfToExcel": "PDF a Excel"
+    "pdfToExcel": "PDF a Excel",
+    "pdfToPpt": "PDF a PowerPoint"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -171,6 +172,11 @@
       "title": "PDF a Excel",
       "homeDesc": "Extraer tablas a .xlsx o CSV",
       "pageDesc": "Detecta datos tabulares en tu PDF y expórtalos a Excel o CSV con vista previa y ajuste de columnas"
+    },
+    "pdfToPpt": {
+      "title": "PDF a PowerPoint",
+      "homeDesc": "Convierte páginas PDF en diapositivas editables",
+      "pageDesc": "Convierte páginas PDF en una presentación PowerPoint editable con imágenes de fondo y cuadros de texto"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "Exportando…",
       "completeTitle": "Exportación lista",
       "downloadExport": "Descargar archivo"
+    },
+    "pdfToPpt": {
+      "infoBody": "Cada página seleccionada se convierte en una diapositiva. El modo imagen de fondo conserva la página rasterizada como fondo con cuadros de texto editables encima.",
+      "pagesSelected": "página(s) seleccionada(s)",
+      "layoutLabel": "Tamaño de diapositiva",
+      "layout169": "16:9 panorámico",
+      "layout43": "4:3 estándar",
+      "templateLabel": "Plantilla de diseño",
+      "templateBackground": "Imagen de fondo + texto",
+      "templateEditable": "Solo texto editable",
+      "converting": "Creando presentación…",
+      "convertingPage": "Procesando diapositiva {current} de {total}…",
+      "convertAction": "Convertir a PowerPoint",
+      "errorConvert": "Error al convertir. El PDF puede estar cifrado.",
+      "completeTitle": "Presentación lista",
+      "downloadPpt": "Descargar archivo PowerPoint"
     }
   },
   "PrivacyPage": {

@@ -12,6 +12,7 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("jpg-to-pdf")).toBe("jpgToPdf");
     expect(getToolCatalogKey("pdf-to-word")).toBe("pdfToWord");
     expect(getToolCatalogKey("pdf-to-excel")).toBe("pdfToExcel");
+    expect(getToolCatalogKey("pdf-to-ppt")).toBe("pdfToPpt");
   });
 
   it("should map compare slug", () => {

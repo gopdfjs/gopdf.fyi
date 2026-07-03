@@ -47,7 +47,8 @@
     "compare": "Compare PDF",
     "htmlToPdf": "HTML to PDF",
     "markdownToPdf": "Markdown to PDF",
-    "pdfToExcel": "PDF to Excel"
+    "pdfToExcel": "PDF to Excel",
+    "pdfToPpt": "PDF to PPT"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -171,6 +172,11 @@
       "title": "PDF to Excel",
       "homeDesc": "Extract tables to .xlsx or CSV",
       "pageDesc": "Detect tabular data in your PDF and export to Excel or CSV with preview and column refinement"
+    },
+    "pdfToPpt": {
+      "title": "PDF to PowerPoint",
+      "homeDesc": "Turn PDF pages into editable slides",
+      "pageDesc": "Convert PDF pages to an editable PowerPoint deck with background images and text boxes"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "Exporting…",
       "completeTitle": "Export ready",
       "downloadExport": "Download file"
+    },
+    "pdfToPpt": {
+      "infoBody": "Each selected page becomes one slide. Background-image mode keeps the page raster as a slide background with editable text boxes on top.",
+      "pagesSelected": "page(s) selected",
+      "layoutLabel": "Slide size",
+      "layout169": "16:9 widescreen",
+      "layout43": "4:3 standard",
+      "templateLabel": "Layout template",
+      "templateBackground": "Background image + text",
+      "templateEditable": "Editable text only",
+      "converting": "Building presentation…",
+      "convertingPage": "Processing slide {current} of {total}…",
+      "convertAction": "Convert to PowerPoint",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "completeTitle": "Presentation ready",
+      "downloadPpt": "Download PowerPoint file"
     }
   },
   "PrivacyPage": {

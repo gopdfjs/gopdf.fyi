@@ -47,7 +47,8 @@
     "compare": "比較 PDF",
     "htmlToPdf": "HTML 轉 PDF",
     "markdownToPdf": "Markdown 轉 PDF",
-    "pdfToExcel": "PDF 轉 Excel"
+    "pdfToExcel": "PDF 轉 Excel",
+    "pdfToPpt": "PDF 轉 PPT"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -171,6 +172,11 @@
       "title": "PDF 轉 Excel",
       "homeDesc": "擷取表格為 .xlsx 或 CSV",
       "pageDesc": "偵測 PDF 中的表格資料，預覽並調整欄位後匯出為 Excel 或 CSV"
+    },
+    "pdfToPpt": {
+      "title": "PDF 轉 PowerPoint",
+      "homeDesc": "將 PDF 頁面轉為可編輯投影片",
+      "pageDesc": "將 PDF 頁面轉換為含背景圖與文字方塊的可編輯 PowerPoint 簡報"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "正在匯出…",
       "completeTitle": "匯出完成",
       "downloadExport": "下載檔案"
+    },
+    "pdfToPpt": {
+      "infoBody": "每個選取的頁面會產生一張投影片。背景圖模式保留頁面點陣作為背景，並在上層疊加可編輯文字方塊。",
+      "pagesSelected": "頁已選",
+      "layoutLabel": "投影片尺寸",
+      "layout169": "16:9 寬螢幕",
+      "layout43": "4:3 標準",
+      "templateLabel": "版面範本",
+      "templateBackground": "背景圖 + 文字",
+      "templateEditable": "僅可編輯文字",
+      "converting": "正在建立簡報…",
+      "convertingPage": "正在處理第 {current} 張，共 {total} 張…",
+      "convertAction": "轉換為 PowerPoint",
+      "errorConvert": "轉換失敗，PDF 可能已加密或無法讀取。",
+      "completeTitle": "簡報已就緒",
+      "downloadPpt": "下載 PowerPoint 檔案"
     }
   },
   "PrivacyPage": {

@@ -47,7 +47,8 @@
     "compare": "PDF比較",
     "htmlToPdf": "HTMLをPDFに",
     "markdownToPdf": "MarkdownをPDFに",
-    "pdfToExcel": "PDFをExcelに"
+    "pdfToExcel": "PDFをExcelに",
+    "pdfToPpt": "PDFをPowerPointに"
   },
   "NavGroups": {
     "convert": "変換",
@@ -171,6 +172,11 @@
       "title": "PDFをExcelに",
       "homeDesc": "表を.xlsxまたはCSVで抽出",
       "pageDesc": "PDF内の表データを検出し、プレビューと列調整でExcelまたはCSVにエクスポート"
+    },
+    "pdfToPpt": {
+      "title": "PDFをPowerPointに",
+      "homeDesc": "PDFページを編集可能なスライドに",
+      "pageDesc": "PDFページを背景画像とテキストボックス付きの編集可能なPowerPointに変換"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "エクスポート中…",
       "completeTitle": "エクスポート完了",
       "downloadExport": "ファイルをダウンロード"
+    },
+    "pdfToPpt": {
+      "infoBody": "選択した各ページが1スライドになります。背景画像モードではページのラスターを背景にし、編集可能なテキストボックスを重ねます。",
+      "pagesSelected": "ページ選択中",
+      "layoutLabel": "スライドサイズ",
+      "layout169": "16:9 ワイド",
+      "layout43": "4:3 標準",
+      "templateLabel": "レイアウトテンプレート",
+      "templateBackground": "背景画像 + テキスト",
+      "templateEditable": "テキストのみ",
+      "converting": "プレゼンを作成中…",
+      "convertingPage": "スライド {current}/{total} を処理中…",
+      "convertAction": "PowerPointに変換",
+      "errorConvert": "変換に失敗しました。PDFが暗号化されている可能性があります。",
+      "completeTitle": "プレゼン完成",
+      "downloadPpt": "PowerPointファイルをダウンロード"
     }
   },
   "PrivacyPage": {

@@ -47,7 +47,8 @@
     "compare": "Comparer PDF",
     "htmlToPdf": "HTML en PDF",
     "markdownToPdf": "Markdown en PDF",
-    "pdfToExcel": "PDF en Excel"
+    "pdfToExcel": "PDF en Excel",
+    "pdfToPpt": "PDF en PowerPoint"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -171,6 +172,11 @@
       "title": "PDF en Excel",
       "homeDesc": "Extraire les tableaux en .xlsx ou CSV",
       "pageDesc": "Détectez les données tabulaires dans votre PDF et exportez vers Excel ou CSV avec aperçu et ajustement des colonnes"
+    },
+    "pdfToPpt": {
+      "title": "PDF en PowerPoint",
+      "homeDesc": "Transformer les pages PDF en diapositives modifiables",
+      "pageDesc": "Convertir des pages PDF en présentation PowerPoint modifiable avec images de fond et zones de texte"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "Export en cours…",
       "completeTitle": "Export prêt",
       "downloadExport": "Télécharger le fichier"
+    },
+    "pdfToPpt": {
+      "infoBody": "Chaque page sélectionnée devient une diapositive. Le mode image de fond conserve le raster de la page en arrière-plan avec des zones de texte modifiables par-dessus.",
+      "pagesSelected": "page(s) sélectionnée(s)",
+      "layoutLabel": "Format de diapositive",
+      "layout169": "16:9 écran large",
+      "layout43": "4:3 standard",
+      "templateLabel": "Modèle de mise en page",
+      "templateBackground": "Image de fond + texte",
+      "templateEditable": "Texte modifiable uniquement",
+      "converting": "Création de la présentation…",
+      "convertingPage": "Traitement de la diapositive {current} sur {total}…",
+      "convertAction": "Convertir en PowerPoint",
+      "errorConvert": "Échec de la conversion. Le PDF est peut-être chiffré.",
+      "completeTitle": "Présentation prête",
+      "downloadPpt": "Télécharger le fichier PowerPoint"
     }
   },
   "PrivacyPage": {

@@ -47,7 +47,8 @@
     "compare": "PDF vergleichen",
     "htmlToPdf": "HTML zu PDF",
     "markdownToPdf": "Markdown zu PDF",
-    "pdfToExcel": "PDF zu Excel"
+    "pdfToExcel": "PDF zu Excel",
+    "pdfToPpt": "PDF zu PowerPoint"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -171,6 +172,11 @@
       "title": "PDF zu Excel",
       "homeDesc": "Tabellen als .xlsx oder CSV exportieren",
       "pageDesc": "Tabellendaten im PDF erkennen und mit Vorschau und Spaltenanpassung nach Excel oder CSV exportieren"
+    },
+    "pdfToPpt": {
+      "title": "PDF zu PowerPoint",
+      "homeDesc": "PDF-Seiten in bearbeitbare Folien umwandeln",
+      "pageDesc": "PDF-Seiten in eine bearbeitbare PowerPoint-Präsentation mit Hintergrundbildern und Textfeldern konvertieren"
     }
   },
   "History": {
@@ -591,6 +597,22 @@
       "exporting": "Export läuft…",
       "completeTitle": "Export bereit",
       "downloadExport": "Datei herunterladen"
+    },
+    "pdfToPpt": {
+      "infoBody": "Jede ausgewählte Seite wird zu einer Folie. Im Hintergrundbild-Modus bleibt das Seitenraster als Folienhintergrund mit bearbeitbaren Textfeldern darüber.",
+      "pagesSelected": "Seite(n) ausgewählt",
+      "layoutLabel": "Folienformat",
+      "layout169": "16:9 Breitbild",
+      "layout43": "4:3 Standard",
+      "templateLabel": "Layout-Vorlage",
+      "templateBackground": "Hintergrundbild + Text",
+      "templateEditable": "Nur bearbeitbarer Text",
+      "converting": "Präsentation wird erstellt…",
+      "convertingPage": "Folie {current} von {total} wird verarbeitet…",
+      "convertAction": "In PowerPoint konvertieren",
+      "errorConvert": "Konvertierung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
+      "completeTitle": "Präsentation bereit",
+      "downloadPpt": "PowerPoint-Datei herunterladen"
     }
   },
   "PrivacyPage": {
