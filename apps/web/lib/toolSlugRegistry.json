@@ -20,6 +20,7 @@
   "pdf-to-excel": "pdfToExcel",
   "pdf-to-ppt": "pdfToPpt",
   "crop": "crop",
+  "halve": "halve",
   "header-footer": "headerFooter",
   "extract-images": "extractImages",
   "understand-pdf": "understandPdf",

@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF를 PowerPoint로",
     "redact": "PDF 수정",
     "repair": "PDF 복구",
-    "grayscale": "PDF 흑백 변환"
+    "grayscale": "PDF 흑백 변환",
+    "halve": "PDF 반으로 나누기"
   },
   "NavGroups": {
     "convert": "변환",
@@ -195,6 +196,11 @@
       "title": "PDF 흑백 변환",
       "homeDesc": "인쇄용 PDF를 흑백으로 변환",
       "pageDesc": "컬러 페이지를 회색조 또는 고대비 흑백으로 — 클라이언트에서"
+    },
+    "halve": {
+      "title": "PDF 반으로 나누기",
+      "homeDesc": "양면 스프레드 페이지를 반으로 분할",
+      "pageDesc": "각 페이지를 가운데서 분할 — 스캔한 책에 적합"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "흑백 PDF 다운로드",
       "errorConvert": "변환 실패. PDF가 암호화되었거나 읽을 수 없습니다.",
       "savingsLabel": "크기: {before} KB → {after} KB ({percent}% 변화)"
+    },
+    "halve": {
+      "orientationLabel": "분할 방향",
+      "vertical": "세로 (좌우)",
+      "horizontal": "가로 (상하)",
+      "cutLineLabel": "절단선 위치",
+      "cutLineHint": "중심이 어긋난 스캔에 맞게 조정. 각 페이지가 두 페이지가 됩니다.",
+      "halving": "페이지 분할 중…",
+      "halveAction": "PDF 반으로 나누기",
+      "downloadHalved": "분할된 PDF 다운로드"
     }
   },
   "PrivacyPage": {

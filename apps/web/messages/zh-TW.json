@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF 轉 PPT",
     "redact": "PDF 塗黑",
     "repair": "修復 PDF",
-    "grayscale": "PDF 轉灰階"
+    "grayscale": "PDF 轉灰階",
+    "halve": "PDF 對半分割"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -195,6 +196,11 @@
       "title": "PDF 轉灰階",
       "homeDesc": "將 PDF 轉為灰階，便於列印",
       "pageDesc": "將彩色頁面轉為灰階或高對比黑白 — 純用戶端"
+    },
+    "halve": {
+      "title": "PDF 對半分割",
+      "homeDesc": "將跨頁掃描一分為二",
+      "pageDesc": "沿中線分割每一頁 — 適合掃描書籍跨頁"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "下載灰階 PDF",
       "errorConvert": "轉換失敗。PDF 可能已加密或無法讀取。",
       "savingsLabel": "大小：{before} KB → {after} KB（變化 {percent}%）"
+    },
+    "halve": {
+      "orientationLabel": "分割方向",
+      "vertical": "垂直（左右）",
+      "horizontal": "水平（上下）",
+      "cutLineLabel": "切割線位置",
+      "cutLineHint": "針對偏移掃描微調。每一頁變為兩頁。",
+      "halving": "正在分割頁面…",
+      "halveAction": "對半分割 PDF",
+      "downloadHalved": "下載分割後的 PDF"
     }
   },
   "PrivacyPage": {

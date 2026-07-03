@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF to PPT",
     "redact": "Redact PDF",
     "repair": "Repair PDF",
-    "grayscale": "Grayscale PDF"
+    "grayscale": "Grayscale PDF",
+    "halve": "Halve PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -195,6 +196,11 @@
       "title": "Grayscale PDF",
       "homeDesc": "Convert PDF to grayscale for printing",
       "pageDesc": "Turn color pages into gray or high-contrast black & white — client-side"
+    },
+    "halve": {
+      "title": "Halve PDF",
+      "homeDesc": "Split spread pages in half",
+      "pageDesc": "Split each page down the middle — ideal for scanned book spreads"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "Download grayscale PDF",
       "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
       "savingsLabel": "Size: {before} KB → {after} KB ({percent}% change)"
+    },
+    "halve": {
+      "orientationLabel": "Split direction",
+      "vertical": "Vertical (side-by-side)",
+      "horizontal": "Horizontal (top & bottom)",
+      "cutLineLabel": "Cut line position",
+      "cutLineHint": "Adjust for off-center scans. Each page becomes two pages.",
+      "halving": "Halving pages…",
+      "halveAction": "Halve PDF",
+      "downloadHalved": "Download halved PDF"
     }
   },
   "PrivacyPage": {

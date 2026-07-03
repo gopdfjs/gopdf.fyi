@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF zu PowerPoint",
     "redact": "PDF schwärzen",
     "repair": "PDF reparieren",
-    "grayscale": "PDF in Graustufen"
+    "grayscale": "PDF in Graustufen",
+    "halve": "PDF halbieren"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -195,6 +196,11 @@
       "title": "PDF in Graustufen",
       "homeDesc": "PDF für den Druck in Graustufen konvertieren",
       "pageDesc": "Farbseiten in Grau oder kontrastreiches Schwarz-Weiß umwandeln — clientseitig"
+    },
+    "halve": {
+      "title": "PDF halbieren",
+      "homeDesc": "Doppelseiten in der Mitte teilen",
+      "pageDesc": "Jede Seite in der Mitte teilen — ideal für gescannte Buchspreads"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "Graustufen-PDF herunterladen",
       "errorConvert": "Konvertierung fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar.",
       "savingsLabel": "Größe: {before} KB → {after} KB ({percent}% Änderung)"
+    },
+    "halve": {
+      "orientationLabel": "Teilungsrichtung",
+      "vertical": "Vertikal (nebeneinander)",
+      "horizontal": "Horizontal (oben & unten)",
+      "cutLineLabel": "Position der Schnittlinie",
+      "cutLineHint": "Für nicht zentrierte Scans anpassen. Jede Seite wird zu zwei Seiten.",
+      "halving": "Seiten werden geteilt…",
+      "halveAction": "PDF halbieren",
+      "downloadHalved": "Geteiltes PDF herunterladen"
     }
   },
   "PrivacyPage": {

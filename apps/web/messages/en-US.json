@@ -43,6 +43,7 @@
     "protect": "Protect PDF",
     "unlock": "Unlock PDF",
     "crop": "Crop PDF",
+    "halve": "Halve PDF",
     "headerFooter": "Header & Footer",
     "extractImages": "Extract Images",
     "understandPdf": "Understand PDF",
@@ -155,6 +156,11 @@
       "title": "Crop PDF",
       "homeDesc": "Trim page margins",
       "pageDesc": "Trim margins from your PDF pages (visual crop)"
+    },
+    "halve": {
+      "title": "Halve PDF",
+      "homeDesc": "Split spread pages in half",
+      "pageDesc": "Split each page down the middle — ideal for scanned book spreads"
     },
     "headerFooter": {
       "title": "Header & Footer",
@@ -348,6 +354,16 @@
       "cropping": "Cropping…",
       "cropAction": "Crop PDF",
       "downloadCropped": "Download cropped PDF"
+    },
+    "halve": {
+      "orientationLabel": "Split direction",
+      "vertical": "Vertical (side-by-side)",
+      "horizontal": "Horizontal (top & bottom)",
+      "cutLineLabel": "Cut line position",
+      "cutLineHint": "Adjust for off-center scans. Each page becomes two pages.",
+      "halving": "Halving pages…",
+      "halveAction": "Halve PDF",
+      "downloadHalved": "Download halved PDF"
     },
     "headerFooter": {
       "tokensLine": "Use {pageToken} and {totalToken} as tokens",

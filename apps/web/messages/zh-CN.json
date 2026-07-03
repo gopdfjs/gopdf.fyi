@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF 转 PPT",
     "redact": "PDF 涂黑",
     "repair": "修复 PDF",
-    "grayscale": "PDF 转灰度"
+    "grayscale": "PDF 转灰度",
+    "halve": "PDF 对半分割"
   },
   "NavGroups": {
     "convert": "转换",
@@ -195,6 +196,11 @@
       "title": "PDF 转灰度",
       "homeDesc": "将 PDF 转为灰度，便于打印",
       "pageDesc": "将彩色页面转为灰度或高对比度黑白 — 纯客户端"
+    },
+    "halve": {
+      "title": "PDF 对半分割",
+      "homeDesc": "将跨页扫描一分为二",
+      "pageDesc": "沿中线分割每一页 — 适合扫描书籍跨页"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "下载灰度 PDF",
       "errorConvert": "转换失败。PDF 可能已加密或无法读取。",
       "savingsLabel": "大小：{before} KB → {after} KB（变化 {percent}%）"
+    },
+    "halve": {
+      "orientationLabel": "分割方向",
+      "vertical": "垂直（左右）",
+      "horizontal": "水平（上下）",
+      "cutLineLabel": "切割线位置",
+      "cutLineHint": "针对偏移扫描微调。每一页变为两页。",
+      "halving": "正在分割页面…",
+      "halveAction": "对半分割 PDF",
+      "downloadHalved": "下载分割后的 PDF"
     }
   },
   "PrivacyPage": {

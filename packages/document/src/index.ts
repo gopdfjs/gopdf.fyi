@@ -8,6 +8,7 @@ export * from "./watermark";
 export * from "./organize";
 export * from "./jpgToPdf";
 export * from "./crop";
+export * from "./halve";
 export * from "./sign";
 export * from "./headerFooter";
 export * from "./pageNumbers";

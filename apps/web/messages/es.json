@@ -51,7 +51,8 @@
     "pdfToPpt": "PDF a PowerPoint",
     "redact": "Redactar PDF",
     "repair": "Reparar PDF",
-    "grayscale": "PDF en escala de grises"
+    "grayscale": "PDF en escala de grises",
+    "halve": "Dividir PDF por la mitad"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -195,6 +196,11 @@
       "title": "PDF en escala de grises",
       "homeDesc": "Convertir PDF a escala de grises para imprimir",
       "pageDesc": "Convierta páginas a color en gris o blanco y negro de alto contraste — en el cliente"
+    },
+    "halve": {
+      "title": "Dividir PDF por la mitad",
+      "homeDesc": "Dividir páginas dobles por la mitad",
+      "pageDesc": "Divide cada página por la mitad — ideal para libros escaneados"
     }
   },
   "History": {
@@ -701,6 +707,16 @@
       "downloadGrayscale": "Descargar PDF en escala de grises",
       "errorConvert": "Conversión fallida. El PDF puede estar cifrado o ser ilegible.",
       "savingsLabel": "Tamaño: {before} KB → {after} KB ({percent}% cambio)"
+    },
+    "halve": {
+      "orientationLabel": "Dirección de corte",
+      "vertical": "Vertical (lado a lado)",
+      "horizontal": "Horizontal (arriba y abajo)",
+      "cutLineLabel": "Posición de la línea de corte",
+      "cutLineHint": "Ajuste para escaneos descentrados. Cada página pasa a ser dos.",
+      "halving": "Dividiendo páginas…",
+      "halveAction": "Dividir PDF",
+      "downloadHalved": "Descargar PDF dividido"
     }
   },
   "PrivacyPage": {
