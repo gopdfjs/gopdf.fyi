@@ -17,6 +17,11 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("compare")).toBe("compare");
   });
 
+  it("should map author tool slugs", () => {
+    expect(getToolCatalogKey("html-to-pdf")).toBe("htmlToPdf");
+    expect(getToolCatalogKey("markdown-to-pdf")).toBe("markdownToPdf");
+  });
+
   it("should throw if no mapping exists", () => {
     expect(() => getToolCatalogKey("unknown-tool")).toThrow();
   });

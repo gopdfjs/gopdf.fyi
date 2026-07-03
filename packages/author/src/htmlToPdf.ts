@@ -1,4 +1,4 @@
-import DOMPurify from "dompurify";
+import createDOMPurify from "dompurify";
 import html2canvas from "html2canvas";
 import { PDFDocument } from "pdf-lib";
 
@@ -47,8 +47,18 @@ const SANITIZE_CONFIG = {
     USE_PROFILES: { html: true, svg: true },
 };
 
+let purifyInstance: ReturnType<typeof createDOMPurify> | null = null;
+
+function getPurify() {
+    if (typeof window === "undefined") {
+        throw new Error("sanitizeHtml requires a browser DOM");
+    }
+    purifyInstance ??= createDOMPurify(window);
+    return purifyInstance;
+}
+
 export function sanitizeHtml(source: string): string {
-    return DOMPurify.sanitize(source, SANITIZE_CONFIG);
+    return getPurify().sanitize(source, SANITIZE_CONFIG);
 }
 
 export function pageGeometry(options: HtmlToPdfOptions) {

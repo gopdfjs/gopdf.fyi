@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
 set -e
 pnpm check:deps
+pnpm check:i18n
 pnpm lint

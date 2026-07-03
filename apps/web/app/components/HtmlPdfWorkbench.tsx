@@ -129,7 +129,10 @@ export default function HtmlPdfWorkbench({
         <div className="min-h-[300px] max-h-[65vh] overflow-hidden">
           <SourceEditor value={source} onChange={setSource} language={language} placeholder={t("placeholder")} />
         </div>
-        <div className="min-h-[300px] max-h-[65vh] overflow-y-auto rounded-xl border border-gray-200 bg-white p-6">
+        <div
+          data-testid="html-pdf-preview"
+          className="min-h-[300px] max-h-[65vh] overflow-y-auto rounded-xl border border-gray-200 bg-white p-6"
+        >
           {preview ? (
             <div dangerouslySetInnerHTML={{ __html: preview }} />
           ) : (
