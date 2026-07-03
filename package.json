@@ -15,6 +15,10 @@
     "check:i18n": "node scripts/scan-i18n-gaps.mjs",
     "review:changes": "node scripts/review-changes.mjs",
     "test:scripts": "node --test scripts/__tests__/**/*.test.mjs",
+    "release": "node scripts/publish.mjs",
+    "release:patch": "node scripts/publish.mjs patch",
+    "release:minor": "node scripts/publish.mjs minor",
+    "release:major": "node scripts/publish.mjs major",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
     "prepare": "husky"
