@@ -16,8 +16,12 @@ test.describe("Grayscale PDF (RFC 0028)", () => {
       buffer: Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\n", "utf8"),
     });
     await expect(page.getByText(/conversion mode/i)).toBeVisible();
-    await expect(page.getByText(/grayscale \(shades of gray\)/i)).toBeVisible();
-    await expect(page.getByText(/black & white/i)).toBeVisible();
+    await expect(
+      page.getByRole("radio", { name: /grayscale \(shades of gray\)/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("radio", { name: /black & white \(high contrast\)/i }),
+    ).toBeVisible();
     await expect(page.getByRole("button", { name: /convert to grayscale/i })).toBeVisible();
   });
 
