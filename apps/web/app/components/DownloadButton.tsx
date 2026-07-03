@@ -11,7 +11,9 @@ interface Props {
 
 export default function DownloadButton({ data, filename, label, className = "" }: Props) {
   const download = () => {
-    const blob = data instanceof Blob ? data : new Blob([data as BlobPart], { type: "application/pdf" });
+    const blob = data instanceof Blob
+      ? data
+      : new Blob([data as BlobPart], { type: "application/octet-stream" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

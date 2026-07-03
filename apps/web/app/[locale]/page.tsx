@@ -38,6 +38,8 @@ import {
   Eraser,
   Wrench,
   Palette,
+  BookOpen,
+  AlignLeft,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -62,6 +64,9 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
   { slug: "pdf-to-excel", icon: <FileSpreadsheet className="w-6 h-6" /> },
   { slug: "pdf-to-ppt", icon: <Presentation className="w-6 h-6" /> },
+  { slug: "pdf-to-text", icon: <AlignLeft className="w-6 h-6" /> },
+  { slug: "pdf-to-epub", icon: <BookOpen className="w-6 h-6" /> },
+  { slug: "native-text-edit", icon: <Type className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
   { slug: "halve", icon: <Columns2 className="w-6 h-6" /> },
   { slug: "n-up", icon: <LayoutGrid className="w-6 h-6" /> },

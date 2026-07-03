@@ -10,7 +10,7 @@ describe("ToolShell", () => {
       </ToolShell>,
     );
 
-    expect(screen.getByText("Test Title")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Test Title" })).toBeInTheDocument();
     expect(screen.getByText("Test Description")).toBeInTheDocument();
     expect(screen.getByText("Child Content")).toBeInTheDocument();
   });

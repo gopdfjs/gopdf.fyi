@@ -54,7 +54,10 @@
     "grayscale": "PDF 흑백 변환",
     "halve": "PDF 반으로 나누기",
     "nUp": "N-up PDF",
-    "formFiller": "PDF 양식 작성"
+    "formFiller": "PDF 양식 작성",
+    "nativeTextEdit": "PDF 텍스트 편집",
+    "pdfToText": "PDF를 텍스트로",
+    "pdfToEpub": "PDF를 EPUB으로"
   },
   "NavGroups": {
     "convert": "변환",
@@ -213,6 +216,21 @@
       "title": "PDF 양식 작성",
       "homeDesc": "대화형 AcroForm 필드 작성",
       "pageDesc": "브라우저에서 PDF 양식 필드를 감지하고 작성 — 사이드바 및 오버레이"
+    },
+    "nativeTextEdit": {
+      "title": "PDF 텍스트 편집",
+      "homeDesc": "기존 텍스트를 클릭하여 교체",
+      "pageDesc": "pdf.js로 텍스트를 찾고 pdf-lib로 마스킹 및 덮어쓰기"
+    },
+    "pdfToText": {
+      "title": "PDF→텍스트/RTF/HTML",
+      "homeDesc": "PDF 텍스트를 TXT/RTF/HTML로 내보내기",
+      "pageDesc": "pdf.js로 텍스트를 추출해 TXT, RTF 또는 HTML 다운로드"
+    },
+    "pdfToEpub": {
+      "title": "PDF→EPUB",
+      "homeDesc": "PDF 페이지를 리플로우 EPUB 전자책으로 변환",
+      "pageDesc": "메타데이터, 목차, 리더 프리셋이 포함된 EPUB3 챕터 생성"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "양식 데이터 적용 중…",
       "fillAction": "적용 및 다운로드",
       "downloadFilled": "작성된 PDF 다운로드"
+    },
+    "nativeTextEdit": {
+      "scanning": "텍스트 레이어 스캔 중…",
+      "noText": "이 PDF에서 선택 가능한 텍스트를 찾을 수 없습니다.",
+      "loadError": "이 PDF를 읽을 수 없습니다.",
+      "pageIndicator": "{total}페이지 중 {current}페이지",
+      "editorTitle": "선택한 텍스트 편집",
+      "colorLabel": "색상",
+      "saveEdit": "변경 저장",
+      "cancelEdit": "취소",
+      "sidebarTitle": "텍스트 편집",
+      "sidebarHint": "페이지의 텍스트를 클릭하세요. 저장된 편집은 녹색으로 표시됩니다.",
+      "editedCount": "{count}개 편집 준비됨",
+      "downloadAction": "적용 및 다운로드",
+      "downloadEdited": "편집된 PDF 다운로드",
+      "applying": "편집 적용 중…",
+      "applyError": "텍스트 편집을 적용할 수 없습니다.",
+      "reset": "다른 PDF 선택"
+    },
+    "pdfToText": {
+      "infoTitle": "텍스트 추출",
+      "infoBody": "텍스트 기반 PDF에 적합합니다. 스캔 PDF는 OCR이 필요할 수 있습니다.",
+      "formatLabel": "출력 형식",
+      "format": {
+        "txt": "일반 텍스트 (.txt)",
+        "rtf": "서식 있는 텍스트 (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTML에 페이지 이미지 포함",
+      "converting": "텍스트 추출 중…",
+      "convertingPage": "{total}페이지 중 {current}페이지",
+      "convertAction": "추출 및 다운로드",
+      "errorConvert": "텍스트를 추출할 수 없습니다.",
+      "success": "텍스트 내보내기 완료",
+      "downloadAction": "파일 다운로드",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "도서 제목",
+      "authorLabel": "저자",
+      "presetLabel": "리더 프리셋",
+      "preset": {
+        "generic": "일반",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "표지 이미지(선택)",
+      "converting": "EPUB 생성 중…",
+      "convertingPage": "{total}페이지 중 {current}페이지",
+      "convertAction": "EPUB으로 변환",
+      "errorConvert": "EPUB을 생성할 수 없습니다.",
+      "success": "EPUB 생성 완료",
+      "downloadAction": "EPUB 다운로드"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "GoPDF.fyi 이용과 관련된 분쟁은 우선 성실한 협상으로 해결합니다. 해결되지 않으면 현지 법률이 금지하지 않는 한 적용 규칙에 따른 구속력 있는 중재에 부칩니다. 집단 소송 포기: 분쟁은 개별적으로만 해결합니다.",
     "governingLawTitle": "준거법",
     "governingLawDesc": "본 약관은 적용 법률에 따릅니다. 중재 대상이 아닌 소송은 관할 법원에 제기합니다."
+  },
+  "ReportIssue": {
+    "trigger": "문제 신고",
+    "title": "문제 신고",
+    "hint": "로그인 불필요. 설명과 페이지 정보가 GitHub로 전송되어 공개 Issue가 생성됩니다.",
+    "descriptionLabel": "무엇이 문제였나요?",
+    "descriptionPlaceholder": "기대한 결과와 실제로 일어난 일을 설명해 주세요…",
+    "stepsLabel": "재현 단계(선택)",
+    "stepsPlaceholder": "1. 도구 열기\n2. 파일 업로드\n3. 변환 클릭",
+    "contextLabel": "자동 포함 컨텍스트",
+    "openGitHub": "GitHub에서 열기(수동)",
+    "copyReport": "보고서 복사",
+    "copied": "복사됨",
+    "cancel": "취소",
+    "privacyNote": "PDF는 브라우저에만 있습니다. GitHub로 보내는 것은 입력한 텍스트뿐이며 파일은 전송되지 않습니다.",
+    "submitReport": "신고 제출",
+    "submitting": "제출 중…",
+    "submitSuccess": "Issue #{number} 생성됨",
+    "submitError": "제출에 실패했습니다. GitHub에서 열거나 보고서를 복사하세요.",
+    "submitNotConfigured": "이 서버에서는 직접 제출이 설정되지 않았습니다. GitHub에서 열거나 보고서를 복사하세요.",
+    "viewIssue": "GitHub에서 보기",
+    "close": "닫기",
+    "bannerTitle": "문제가 있나요?",
+    "bannerBody": "로그인 없이 피드백을 보내세요."
   }
 }

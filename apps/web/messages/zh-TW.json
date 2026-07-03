@@ -54,7 +54,10 @@
     "grayscale": "PDF 轉灰階",
     "halve": "PDF 對半分割",
     "nUp": "N-up PDF",
-    "formFiller": "填寫 PDF 表單"
+    "formFiller": "填寫 PDF 表單",
+    "nativeTextEdit": "編輯 PDF 文字",
+    "pdfToText": "PDF 轉文字",
+    "pdfToEpub": "PDF 轉 EPUB"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -213,6 +216,21 @@
       "title": "填寫 PDF 表單",
       "homeDesc": "填寫互動式 AcroForm 欄位",
       "pageDesc": "在瀏覽器中偵測並填寫 PDF 表單欄位 — 側邊欄編輯器與頁面疊加輸入"
+    },
+    "nativeTextEdit": {
+      "title": "編輯 PDF 文字",
+      "homeDesc": "點擊現有文字並原位替換",
+      "pageDesc": "以 pdf.js 定位文字層，pdf-lib 遮罩原文字並覆蓋新內容"
+    },
+    "pdfToText": {
+      "title": "PDF 轉文字 / RTF / HTML",
+      "homeDesc": "匯出 PDF 文字為 TXT、RTF 或 HTML",
+      "pageDesc": "使用 pdf.js 擷取文字，下載 TXT、RTF 或安全 HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF 轉 EPUB",
+      "homeDesc": "將 PDF 頁面轉為可重排 EPUB 電子書",
+      "pageDesc": "擷取文字為 EPUB 3 章節，支援中繼資料、目錄與閱讀器預設"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "正在套用表單資料…",
       "fillAction": "套用並下載",
       "downloadFilled": "下載已填寫 PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "正在掃描文字層…",
+      "noText": "此 PDF 中未找到可選文字。",
+      "loadError": "無法讀取此 PDF，請嘗試其他檔案。",
+      "pageIndicator": "第 {current} 頁，共 {total} 頁",
+      "editorTitle": "編輯所選文字",
+      "colorLabel": "顏色",
+      "saveEdit": "儲存修改",
+      "cancelEdit": "取消",
+      "sidebarTitle": "文字修改",
+      "sidebarHint": "點擊頁面上標示的文字。已儲存的修改會顯示為綠色。",
+      "editedCount": "已準備 {count} 處修改",
+      "downloadAction": "套用修改並下載",
+      "downloadEdited": "下載已編輯 PDF",
+      "applying": "正在套用修改…",
+      "applyError": "無法套用文字修改，請重試。",
+      "reset": "選擇其他 PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "文字擷取",
+      "infoBody": "適用於文字型 PDF；掃描件可能需要先 OCR。",
+      "formatLabel": "輸出格式",
+      "format": {
+        "txt": "純文字 (.txt)",
+        "rtf": "富文本 (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTML 中包含頁面圖片",
+      "converting": "正在擷取文字…",
+      "convertingPage": "第 {current} 頁，共 {total} 頁",
+      "convertAction": "擷取並下載",
+      "errorConvert": "無法從此 PDF 擷取文字。",
+      "success": "文字匯出成功",
+      "downloadAction": "下載檔案",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "書名",
+      "authorLabel": "作者",
+      "presetLabel": "閱讀器預設",
+      "preset": {
+        "generic": "通用",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "封面圖片（可選）",
+      "converting": "正在建立 EPUB…",
+      "convertingPage": "第 {current} 頁，共 {total} 頁",
+      "convertAction": "轉換為 EPUB",
+      "errorConvert": "無法從此 PDF 建立 EPUB。",
+      "success": "EPUB 建立成功",
+      "downloadAction": "下載 EPUB"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "因使用 GoPDF.fyi 產生的爭議，應先嘗試以善意協商解決。若無法解決，除您所在地法律禁止外，爭議應依適用規則提交具拘束力之仲裁。集體訴訟之放棄：您同意僅以個人身分解決爭議，不作為集體訴訟之一員。",
     "governingLawTitle": "適用法律",
     "governingLawDesc": "本條款受適用法律管轄並解釋。不受仲裁拘束之訴訟應向有管轄權之法院提起。"
+  },
+  "ReportIssue": {
+    "trigger": "回報問題",
+    "title": "回報問題",
+    "hint": "無需登入。描述與頁面上下文會提交到 GitHub 建立公開 Issue。",
+    "descriptionLabel": "發生什麼問題？",
+    "descriptionPlaceholder": "請描述您預期的結果與實際情況…",
+    "stepsLabel": "重現步驟（選填）",
+    "stepsPlaceholder": "1. 開啟工具\n2. 上傳檔案\n3. 點擊轉換",
+    "contextLabel": "自動附帶的上下文",
+    "openGitHub": "在 GitHub 開啟（手動）",
+    "copyReport": "複製報告",
+    "copied": "已複製",
+    "cancel": "取消",
+    "privacyNote": "PDF 留在瀏覽器內。僅您填寫的文字會送到 GitHub，不會上傳檔案。",
+    "submitReport": "提交回報",
+    "submitting": "提交中…",
+    "submitSuccess": "已建立 Issue #{number}",
+    "submitError": "提交失敗。請嘗試在 GitHub 開啟或複製報告。",
+    "submitNotConfigured": "此環境未設定直接提交。請使用在 GitHub 開啟或複製報告。",
+    "viewIssue": "在 GitHub 查看",
+    "close": "關閉",
+    "bannerTitle": "遇到問題？",
+    "bannerBody": "向我們回報，無需登入。"
   }
 }

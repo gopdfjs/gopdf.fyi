@@ -54,7 +54,10 @@
     "repair": "Repair PDF",
     "grayscale": "Grayscale PDF",
     "nUp": "N-up PDF",
-    "formFiller": "Fill PDF Form"
+    "formFiller": "Fill PDF Form",
+    "nativeTextEdit": "Edit PDF Text",
+    "pdfToText": "PDF to Text",
+    "pdfToEpub": "PDF to EPUB"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -213,6 +216,21 @@
       "title": "Fill PDF Form",
       "homeDesc": "Complete interactive AcroForm fields",
       "pageDesc": "Detect and fill PDF form fields in your browser — sidebar editor and on-page overlays"
+    },
+    "nativeTextEdit": {
+      "title": "Edit PDF Text",
+      "homeDesc": "Click existing text and replace it in-place",
+      "pageDesc": "Locate text runs with pdf.js, mask the original, and overlay your edits with pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF to Text / RTF / HTML",
+      "homeDesc": "Export PDF text to TXT, RTF, or HTML",
+      "pageDesc": "Extract text with pdf.js and download plain text, RTF, or sanitized HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF to EPUB",
+      "homeDesc": "Convert PDF pages into a reflowable EPUB ebook",
+      "pageDesc": "Extract text into EPUB 3 chapters with metadata, TOC, and reader presets"
     }
   },
   "History": {
@@ -223,6 +241,30 @@
   "ToolShell": {
     "backToTools": "Back to Tools",
     "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+  },
+  "ReportIssue": {
+    "trigger": "Report a problem",
+    "title": "Report a problem",
+    "hint": "No login required. Your description and page context are sent to GitHub to open a public issue.",
+    "descriptionLabel": "What went wrong?",
+    "descriptionPlaceholder": "Describe what you expected and what happened instead…",
+    "stepsLabel": "Steps to reproduce (optional)",
+    "stepsPlaceholder": "1. Open tool\n2. Upload file\n3. Click convert",
+    "contextLabel": "Auto-included context",
+    "submitReport": "Submit report",
+    "submitting": "Submitting…",
+    "submitSuccess": "Issue #{number} created",
+    "submitError": "Could not submit the report. Try Open on GitHub or copy the report.",
+    "submitNotConfigured": "Direct submit is not configured on this server. Use Open on GitHub or copy the report.",
+    "viewIssue": "View on GitHub",
+    "openGitHub": "Open on GitHub (manual)",
+    "copyReport": "Copy report",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "close": "Close",
+    "privacyNote": "PDFs stay in your browser. Only the text you write here is sent to GitHub — never your file.",
+    "bannerTitle": "Something not working?",
+    "bannerBody": "Send feedback — no login required."
   },
   "Navigation": {
     "allTools": "All Tools",
@@ -762,6 +804,61 @@
       "filling": "Applying form data…",
       "fillAction": "Apply & download",
       "downloadFilled": "Download filled PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "Scanning text layers…",
+      "noText": "No selectable text was found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "pageIndicator": "Page {current} of {total}",
+      "editorTitle": "Edit selected text",
+      "colorLabel": "Color",
+      "saveEdit": "Save change",
+      "cancelEdit": "Cancel",
+      "sidebarTitle": "Text edits",
+      "sidebarHint": "Click highlighted text on the page. Saved edits appear in green until you download.",
+      "editedCount": "{count} edit(s) ready",
+      "downloadAction": "Apply edits & download",
+      "downloadEdited": "Download edited PDF",
+      "applying": "Applying edits…",
+      "applyError": "Could not apply text edits. Try again.",
+      "reset": "Choose another PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Text extraction",
+      "infoBody": "Best for text-based PDFs. Scanned pages may need OCR first.",
+      "formatLabel": "Output format",
+      "format": {
+        "txt": "Plain text (.txt)",
+        "rtf": "Rich text (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Include page images in HTML",
+      "converting": "Extracting text…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Extract & download",
+      "errorConvert": "Could not extract text from this PDF.",
+      "success": "Text exported successfully",
+      "downloadAction": "Download file",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Book title",
+      "authorLabel": "Author",
+      "presetLabel": "Reader preset",
+      "preset": {
+        "generic": "Generic",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Cover image (optional)",
+      "converting": "Building EPUB…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Convert to EPUB",
+      "errorConvert": "Could not build EPUB from this PDF.",
+      "success": "EPUB created successfully",
+      "downloadAction": "Download EPUB"
     }
   },
   "PrivacyPage": {

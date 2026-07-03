@@ -1,4 +1,5 @@
 import type * as PdfJs from "pdfjs-dist";
+import { mergePdfDocumentInit } from "./documentInit";
 
 let pdfjsInstance: typeof PdfJs | null = null;
 let pdfjsLoad: Promise<typeof PdfJs> | null = null;
@@ -24,7 +25,9 @@ export async function getPdfjs(): Promise<typeof PdfJs> {
 export const pdfjs = {
     getDocument(...args: Parameters<typeof PdfJs.getDocument>) {
         return {
-            promise: getPdfjs().then((mod) => mod.getDocument(...args).promise),
+            promise: getPdfjs().then((mod) =>
+                mod.getDocument(mergePdfDocumentInit(args[0])).promise,
+            ),
         };
     },
     get OPS() {

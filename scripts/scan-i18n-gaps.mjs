@@ -21,6 +21,23 @@ const WORKBENCH_KEYS = [
   "emptyPreview", "truncated", "converting", "convert", "download",
 ];
 
+const SPECS_DIR = path.join(ROOT, ".claude/skills/i18n-sync/specs");
+
+/** Every dot-path declared in i18n spec JSON must exist in all locale files. */
+function collectSpecDotPaths() {
+  const keys = new Set();
+  if (!fs.existsSync(SPECS_DIR)) return keys;
+  for (const file of fs.readdirSync(SPECS_DIR).filter((f) => f.endsWith(".json") && !f.startsWith("_"))) {
+    const spec = JSON.parse(fs.readFileSync(path.join(SPECS_DIR, file), "utf8"));
+    for (const block of Object.values(spec)) {
+      if (block && typeof block === "object" && !Array.isArray(block)) {
+        for (const dotPath of Object.keys(block)) keys.add(dotPath);
+      }
+    }
+  }
+  return keys;
+}
+
 function get(obj, dotPath) {
   return dotPath.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
 }
@@ -37,11 +54,16 @@ for (const tp of ["htmlToPdf", "markdownToPdf"]) {
     required.push(`ToolPages.${tp}.${k}`);
   }
 }
+for (const dotPath of collectSpecDotPaths()) {
+  required.push(dotPath);
+}
+
+const requiredUnique = [...new Set(required)];
 
 const report = {};
 for (const locale of LOCALES) {
   const data = JSON.parse(fs.readFileSync(path.join(MESSAGES_DIR, `${locale}.json`), "utf8"));
-  const miss = required.filter((p) => get(data, p) === undefined);
+  const miss = requiredUnique.filter((p) => get(data, p) === undefined);
   if (miss.length) report[locale] = miss;
 }
 

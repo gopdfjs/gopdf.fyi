@@ -54,7 +54,10 @@
     "grayscale": "PDF in Graustufen",
     "halve": "PDF halbieren",
     "nUp": "N-up PDF",
-    "formFiller": "PDF-Formular ausfüllen"
+    "formFiller": "PDF-Formular ausfüllen",
+    "nativeTextEdit": "PDF-Text bearbeiten",
+    "pdfToText": "PDF zu Text",
+    "pdfToEpub": "PDF zu EPUB"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -213,6 +216,21 @@
       "title": "PDF-Formular ausfüllen",
       "homeDesc": "Interaktive AcroForm-Felder ausfüllen",
       "pageDesc": "PDF-Formularfelder im Browser erkennen und ausfüllen — Seitenleiste und Overlay"
+    },
+    "nativeTextEdit": {
+      "title": "PDF-Text bearbeiten",
+      "homeDesc": "Vorhandenen Text anklicken und ersetzen",
+      "pageDesc": "Text mit pdf.js finden, Original maskieren und mit pdf-lib überlagern"
+    },
+    "pdfToText": {
+      "title": "PDF zu Text / RTF / HTML",
+      "homeDesc": "PDF-Text als TXT, RTF oder HTML exportieren",
+      "pageDesc": "Text mit pdf.js extrahieren und als TXT, RTF oder HTML herunterladen"
+    },
+    "pdfToEpub": {
+      "title": "PDF zu EPUB",
+      "homeDesc": "PDF-Seiten in ein EPUB-E-Book umwandeln",
+      "pageDesc": "Text in EPUB-3-Kapitel mit Metadaten, Inhaltsverzeichnis und Leser-Presets"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "Formulardaten werden angewendet…",
       "fillAction": "Anwenden & herunterladen",
       "downloadFilled": "Ausgefülltes PDF herunterladen"
+    },
+    "nativeTextEdit": {
+      "scanning": "Textebenen werden gescannt…",
+      "noText": "In diesem PDF wurde kein wählbarer Text gefunden.",
+      "loadError": "PDF konnte nicht gelesen werden.",
+      "pageIndicator": "Seite {current} von {total}",
+      "editorTitle": "Ausgewählten Text bearbeiten",
+      "colorLabel": "Farbe",
+      "saveEdit": "Änderung speichern",
+      "cancelEdit": "Abbrechen",
+      "sidebarTitle": "Textänderungen",
+      "sidebarHint": "Markierten Text auf der Seite anklicken. Gespeicherte Änderungen erscheinen grün.",
+      "editedCount": "{count} Änderung(en) bereit",
+      "downloadAction": "Anwenden & herunterladen",
+      "downloadEdited": "Bearbeitetes PDF herunterladen",
+      "applying": "Änderungen werden angewendet…",
+      "applyError": "Textänderungen konnten nicht angewendet werden.",
+      "reset": "Anderes PDF wählen"
+    },
+    "pdfToText": {
+      "infoTitle": "Textextraktion",
+      "infoBody": "Am besten für textbasierte PDFs. Gescannte Seiten benötigen ggf. OCR.",
+      "formatLabel": "Ausgabeformat",
+      "format": {
+        "txt": "Klartext (.txt)",
+        "rtf": "Rich Text (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Seitenbilder in HTML einbetten",
+      "converting": "Text wird extrahiert…",
+      "convertingPage": "Seite {current} von {total}",
+      "convertAction": "Extrahieren & herunterladen",
+      "errorConvert": "Text konnte nicht extrahiert werden.",
+      "success": "Text erfolgreich exportiert",
+      "downloadAction": "Datei herunterladen",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Buchtitel",
+      "authorLabel": "Autor",
+      "presetLabel": "Leser-Preset",
+      "preset": {
+        "generic": "Allgemein",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Coverbild (optional)",
+      "converting": "EPUB wird erstellt…",
+      "convertingPage": "Seite {current} von {total}",
+      "convertAction": "In EPUB konvertieren",
+      "errorConvert": "EPUB konnte nicht erstellt werden.",
+      "success": "EPUB erfolgreich erstellt",
+      "downloadAction": "EPUB herunterladen"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "Streitigkeiten aus der Nutzung von GoPDF.fyi sind zunächst in gutem Glauben zu klären. Bleibt eine Einigung aus, unterliegen Streitigkeiten – sofern nach lokalem Recht zulässig – bindender Schlichtung. Verzicht auf Sammelklagen: Sie stimmen zu, Streitigkeiten nur individuell zu klären.",
     "governingLawTitle": "Anwendbares Recht",
     "governingLawDesc": "Diese Bedingungen unterliegen geltendem Recht. Gerichtsverfahren, die nicht der Schlichtung unterliegen, sind vor den zuständigen Gerichten einzubringen."
+  },
+  "ReportIssue": {
+    "trigger": "Problem melden",
+    "title": "Problem melden",
+    "hint": "Keine Anmeldung nötig. Ihre Beschreibung und Seitenkontext werden an GitHub gesendet, um ein öffentliches Issue zu erstellen.",
+    "descriptionLabel": "Was ist schiefgelaufen?",
+    "descriptionPlaceholder": "Beschreiben Sie Erwartung und tatsächliches Verhalten…",
+    "stepsLabel": "Schritte zur Reproduktion (optional)",
+    "stepsPlaceholder": "1. Tool öffnen\n2. Datei hochladen\n3. Konvertieren klicken",
+    "contextLabel": "Automatisch angehängter Kontext",
+    "openGitHub": "Auf GitHub öffnen (manuell)",
+    "copyReport": "Bericht kopieren",
+    "copied": "Kopiert",
+    "cancel": "Abbrechen",
+    "privacyNote": "PDFs bleiben im Browser. Nur Ihr Text wird an GitHub gesendet — nie Ihre Datei.",
+    "submitReport": "Bericht senden",
+    "submitting": "Wird gesendet…",
+    "submitSuccess": "Issue #{number} erstellt",
+    "submitError": "Senden fehlgeschlagen. Auf GitHub öffnen oder Bericht kopieren.",
+    "submitNotConfigured": "Direktes Senden ist auf diesem Server nicht konfiguriert. Auf GitHub öffnen oder Bericht kopieren.",
+    "viewIssue": "Auf GitHub ansehen",
+    "close": "Schließen",
+    "bannerTitle": "Funktioniert etwas nicht?",
+    "bannerBody": "Feedback senden — keine Anmeldung nötig."
   }
 }

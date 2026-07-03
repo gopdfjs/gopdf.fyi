@@ -4,3 +4,6 @@ export * from "./pdfToWord";
 export * from "./pdfToExcel";
 export * from "./pdfToPpt";
 export * from "./ocr";
+export * from "./textRuns";
+export * from "./pdfToText";
+export * from "./pdfToEpub";

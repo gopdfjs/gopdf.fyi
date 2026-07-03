@@ -14,3 +14,4 @@ export * from "./formFiller";
 export * from "./sign";
 export * from "./headerFooter";
 export * from "./pageNumbers";
+export * from "./nativeTextEdit";

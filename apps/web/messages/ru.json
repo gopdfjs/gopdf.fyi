@@ -54,7 +54,10 @@
     "grayscale": "PDF в оттенках серого",
     "halve": "Разделить PDF пополам",
     "nUp": "N-up PDF",
-    "formFiller": "Заполнить PDF-форму"
+    "formFiller": "Заполнить PDF-форму",
+    "nativeTextEdit": "Редактировать текст PDF",
+    "pdfToText": "PDF в текст",
+    "pdfToEpub": "PDF в EPUB"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -213,6 +216,21 @@
       "title": "Заполнить PDF-форму",
       "homeDesc": "Заполнение интерактивных полей AcroForm",
       "pageDesc": "Обнаружение и заполнение полей PDF-формы в браузере — боковая панель и наложение"
+    },
+    "nativeTextEdit": {
+      "title": "Редактировать текст PDF",
+      "homeDesc": "Нажмите на существующий текст и замените его",
+      "pageDesc": "Найдите текст через pdf.js, замаскируйте оригинал и наложите правки через pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF в текст / RTF / HTML",
+      "homeDesc": "Экспорт текста PDF в TXT, RTF или HTML",
+      "pageDesc": "Извлечение текста через pdf.js и загрузка TXT, RTF или HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF в EPUB",
+      "homeDesc": "Преобразование страниц PDF в EPUB-книгу",
+      "pageDesc": "Текст в главы EPUB 3 с метаданными, оглавлением и пресетами читалок"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "Применение данных формы…",
       "fillAction": "Применить и скачать",
       "downloadFilled": "Скачать заполненный PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "Сканирование текстовых слоёв…",
+      "noText": "В этом PDF не найдено выделяемого текста.",
+      "loadError": "Не удалось прочитать PDF.",
+      "pageIndicator": "Страница {current} из {total}",
+      "editorTitle": "Редактировать выбранный текст",
+      "colorLabel": "Цвет",
+      "saveEdit": "Сохранить",
+      "cancelEdit": "Отмена",
+      "sidebarTitle": "Правки текста",
+      "sidebarHint": "Нажмите на текст на странице. Сохранённые правки отображаются зелёным.",
+      "editedCount": "Готово правок: {count}",
+      "downloadAction": "Применить и скачать",
+      "downloadEdited": "Скачать отредактированный PDF",
+      "applying": "Применение правок…",
+      "applyError": "Не удалось применить правки текста.",
+      "reset": "Выбрать другой PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Извлечение текста",
+      "infoBody": "Подходит для текстовых PDF. Для сканов может понадобиться OCR.",
+      "formatLabel": "Формат вывода",
+      "format": {
+        "txt": "Обычный текст (.txt)",
+        "rtf": "Форматированный текст (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Включить изображения страниц в HTML",
+      "converting": "Извлечение текста…",
+      "convertingPage": "Страница {current} из {total}",
+      "convertAction": "Извлечь и скачать",
+      "errorConvert": "Не удалось извлечь текст.",
+      "success": "Текст успешно экспортирован",
+      "downloadAction": "Скачать файл",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Название книги",
+      "authorLabel": "Автор",
+      "presetLabel": "Пресет читалки",
+      "preset": {
+        "generic": "Универсальный",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Обложка (необязательно)",
+      "converting": "Создание EPUB…",
+      "convertingPage": "Страница {current} из {total}",
+      "convertAction": "Конвертировать в EPUB",
+      "errorConvert": "Не удалось создать EPUB.",
+      "success": "EPUB успешно создан",
+      "downloadAction": "Скачать EPUB"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "Споры, связанные с использованием GoPDF.fyi, сначала решаются путём добросовестных переговоров. При недостижении согласия споры подлежат обязательному арбитражу по применимым правилам, если это не запрещено местным законом. Отказ от коллективных исков: вы соглашаетесь решать споры индивидуально.",
     "governingLawTitle": "Применимое право",
     "governingLawDesc": "Настоящие условия регулируются применимым правом. Судебные иски, не подлежащие арбитражу, подаются в компетентные суды."
+  },
+  "ReportIssue": {
+    "trigger": "Сообщить о проблеме",
+    "title": "Сообщить о проблеме",
+    "hint": "Вход не нужен. Описание и контекст страницы отправляются в GitHub для создания публичного issue.",
+    "descriptionLabel": "Что пошло не так?",
+    "descriptionPlaceholder": "Опишите ожидание и фактический результат…",
+    "stepsLabel": "Шаги воспроизведения (необязательно)",
+    "stepsPlaceholder": "1. Открыть инструмент\n2. Загрузить файл\n3. Нажать «конвертировать»",
+    "contextLabel": "Автоматически добавленный контекст",
+    "openGitHub": "Открыть на GitHub (вручную)",
+    "copyReport": "Копировать отчёт",
+    "copied": "Скопировано",
+    "cancel": "Отмена",
+    "privacyNote": "PDF остаётся в браузере. В GitHub отправляется только ваш текст — не файл.",
+    "submitReport": "Отправить отчёт",
+    "submitting": "Отправка…",
+    "submitSuccess": "Issue #{number} создан",
+    "submitError": "Не удалось отправить. Откройте на GitHub или скопируйте отчёт.",
+    "submitNotConfigured": "Прямая отправка не настроена на этом сервере. Откройте на GitHub или скопируйте отчёт.",
+    "viewIssue": "Открыть на GitHub",
+    "close": "Закрыть",
+    "bannerTitle": "Что-то не работает?",
+    "bannerBody": "Отправьте отзыв — без входа в систему."
   }
 }

@@ -18,6 +18,9 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("grayscale")).toBe("grayscale");
     expect(getToolCatalogKey("n-up")).toBe("nUp");
     expect(getToolCatalogKey("form-filler")).toBe("formFiller");
+    expect(getToolCatalogKey("native-text-edit")).toBe("nativeTextEdit");
+    expect(getToolCatalogKey("pdf-to-text")).toBe("pdfToText");
+    expect(getToolCatalogKey("pdf-to-epub")).toBe("pdfToEpub");
   });
 
   it("should map compare slug", () => {

@@ -28,5 +28,8 @@
   "understand-pdf": "understandPdf",
   "compare": "compare",
   "html-to-pdf": "htmlToPdf",
-  "markdown-to-pdf": "markdownToPdf"
+  "markdown-to-pdf": "markdownToPdf",
+  "native-text-edit": "nativeTextEdit",
+  "pdf-to-text": "pdfToText",
+  "pdf-to-epub": "pdfToEpub"
 }

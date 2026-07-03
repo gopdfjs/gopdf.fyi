@@ -54,7 +54,10 @@
     "grayscale": "PDF en escala de grises",
     "halve": "Dividir PDF por la mitad",
     "nUp": "PDF N-up",
-    "formFiller": "Rellenar formulario PDF"
+    "formFiller": "Rellenar formulario PDF",
+    "nativeTextEdit": "Editar texto PDF",
+    "pdfToText": "PDF a texto",
+    "pdfToEpub": "PDF a EPUB"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -213,6 +216,21 @@
       "title": "Rellenar formulario PDF",
       "homeDesc": "Completar campos AcroForm interactivos",
       "pageDesc": "Detecta y rellena campos de formulario PDF en el navegador — barra lateral y superposición"
+    },
+    "nativeTextEdit": {
+      "title": "Editar texto PDF",
+      "homeDesc": "Haz clic en el texto existente y reemplázalo",
+      "pageDesc": "Localiza texto con pdf.js, enmascara el original y superpone tus cambios con pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF a Texto / RTF / HTML",
+      "homeDesc": "Exportar texto PDF a TXT, RTF o HTML",
+      "pageDesc": "Extrae texto con pdf.js y descarga TXT, RTF o HTML sanitizado"
+    },
+    "pdfToEpub": {
+      "title": "PDF a EPUB",
+      "homeDesc": "Convertir páginas PDF en un ebook EPUB reflowable",
+      "pageDesc": "Extrae texto en capítulos EPUB 3 con metadatos, índice y presets de lectura"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "Aplicando datos del formulario…",
       "fillAction": "Aplicar y descargar",
       "downloadFilled": "Descargar PDF rellenado"
+    },
+    "nativeTextEdit": {
+      "scanning": "Escaneando capas de texto…",
+      "noText": "No se encontró texto seleccionable en este PDF.",
+      "loadError": "No se pudo leer este PDF.",
+      "pageIndicator": "Página {current} de {total}",
+      "editorTitle": "Editar texto seleccionado",
+      "colorLabel": "Color",
+      "saveEdit": "Guardar cambio",
+      "cancelEdit": "Cancelar",
+      "sidebarTitle": "Ediciones de texto",
+      "sidebarHint": "Haz clic en el texto resaltado. Las ediciones guardadas aparecen en verde.",
+      "editedCount": "{count} edición(es) lista(s)",
+      "downloadAction": "Aplicar y descargar",
+      "downloadEdited": "Descargar PDF editado",
+      "applying": "Aplicando ediciones…",
+      "applyError": "No se pudieron aplicar las ediciones de texto.",
+      "reset": "Elegir otro PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Extracción de texto",
+      "infoBody": "Ideal para PDF con texto. Las páginas escaneadas pueden requerir OCR.",
+      "formatLabel": "Formato de salida",
+      "format": {
+        "txt": "Texto plano (.txt)",
+        "rtf": "Texto enriquecido (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Incluir imágenes de página en HTML",
+      "converting": "Extrayendo texto…",
+      "convertingPage": "Página {current} de {total}",
+      "convertAction": "Extraer y descargar",
+      "errorConvert": "No se pudo extraer el texto.",
+      "success": "Texto exportado correctamente",
+      "downloadAction": "Descargar archivo",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Título del libro",
+      "authorLabel": "Autor",
+      "presetLabel": "Preset de lector",
+      "preset": {
+        "generic": "Genérico",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Imagen de portada (opcional)",
+      "converting": "Creando EPUB…",
+      "convertingPage": "Página {current} de {total}",
+      "convertAction": "Convertir a EPUB",
+      "errorConvert": "No se pudo crear el EPUB.",
+      "success": "EPUB creado correctamente",
+      "downloadAction": "Descargar EPUB"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "Cualquier disputa derivada del uso de GoPDF.fyi se intentará resolver primero mediante negociación de buena fe. Si no se resuelve, las disputas se someterán a arbitraje vinculante según las reglas aplicables, salvo que la ley local lo prohíba. Renuncia a acciones colectivas: usted acepta resolver las disputas de forma individual, no como parte de una demanda colectiva.",
     "governingLawTitle": "Ley aplicable",
     "governingLawDesc": "Estos términos se rigen por la ley aplicable. Las acciones judiciales no sujetas a arbitraje se plantearán ante los tribunales competentes."
+  },
+  "ReportIssue": {
+    "trigger": "Informar de un problema",
+    "title": "Informar de un problema",
+    "hint": "Sin inicio de sesión. Tu descripción y el contexto de la página se envían a GitHub para crear un issue público.",
+    "descriptionLabel": "¿Qué salió mal?",
+    "descriptionPlaceholder": "Describe lo esperado y lo que ocurrió…",
+    "stepsLabel": "Pasos para reproducir (opcional)",
+    "stepsPlaceholder": "1. Abrir herramienta\n2. Subir archivo\n3. Clic en convertir",
+    "contextLabel": "Contexto incluido automáticamente",
+    "openGitHub": "Abrir en GitHub (manual)",
+    "copyReport": "Copiar informe",
+    "copied": "Copiado",
+    "cancel": "Cancelar",
+    "privacyNote": "Los PDF permanecen en tu navegador. Solo el texto que escribes se envía a GitHub — nunca tu archivo.",
+    "submitReport": "Enviar informe",
+    "submitting": "Enviando…",
+    "submitSuccess": "Issue #{number} creado",
+    "submitError": "No se pudo enviar. Abre en GitHub o copia el informe.",
+    "submitNotConfigured": "El envío directo no está configurado en este servidor. Abre en GitHub o copia el informe.",
+    "viewIssue": "Ver en GitHub",
+    "close": "Cerrar",
+    "bannerTitle": "¿Algo no funciona?",
+    "bannerBody": "Envía comentarios — sin iniciar sesión."
   }
 }

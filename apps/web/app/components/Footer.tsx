@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@gopdf/i18n";
 import { useTranslations } from "next-intl";
+import ReportIssueButton from "@/app/components/ReportIssueButton";
 
 export default function Footer() {
   const t = useTranslations("HomePage");
@@ -11,13 +12,14 @@ export default function Footer() {
         <p className="text-gray-500 text-sm font-medium tracking-tight text-center">
           {t("footerTagline", { brand: t("footerBrand") })}
         </p>
-        <div className="flex gap-6 text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+        <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-500 font-medium items-center">
           <Link href="/privacy" className="hover:text-brand transition-colors">
             {t("footerPrivacy")}
           </Link>
           <Link href="/terms" className="hover:text-brand transition-colors">
             {t("footerTerms")}
           </Link>
+          <ReportIssueButton variant="link" />
         </div>
       </div>
     </footer>

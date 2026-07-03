@@ -54,7 +54,10 @@
     "grayscale": "PDFをグレースケールに",
     "halve": "PDFを半分に分割",
     "nUp": "N-up PDF",
-    "formFiller": "PDFフォーム入力"
+    "formFiller": "PDFフォーム入力",
+    "nativeTextEdit": "PDFテキスト編集",
+    "pdfToText": "PDFをテキストへ",
+    "pdfToEpub": "PDFをEPUBへ"
   },
   "NavGroups": {
     "convert": "変換",
@@ -213,6 +216,21 @@
       "title": "PDFフォーム入力",
       "homeDesc": "インタラクティブなAcroFormフィールドを入力",
       "pageDesc": "ブラウザでPDFフォームフィールドを検出・入力 — サイドバーとオーバーレイ"
+    },
+    "nativeTextEdit": {
+      "title": "PDFテキスト編集",
+      "homeDesc": "既存テキストをクリックして置き換え",
+      "pageDesc": "pdf.jsでテキストを検出し、pdf-libでマスクと上書きを適用"
+    },
+    "pdfToText": {
+      "title": "PDF→テキスト/RTF/HTML",
+      "homeDesc": "PDFテキストをTXT/RTF/HTMLで出力",
+      "pageDesc": "pdf.jsでテキストを抽出し、TXT/RTF/安全なHTMLをダウンロード"
+    },
+    "pdfToEpub": {
+      "title": "PDF→EPUB",
+      "homeDesc": "PDFページをリフロー可能なEPUB電子書籍に変換",
+      "pageDesc": "メタデータ・目次・リーダープリセット付きEPUB3章として出力"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "フォームデータを適用中…",
       "fillAction": "適用してダウンロード",
       "downloadFilled": "入力済みPDFをダウンロード"
+    },
+    "nativeTextEdit": {
+      "scanning": "テキストレイヤーをスキャン中…",
+      "noText": "このPDFに選択可能なテキストは見つかりませんでした。",
+      "loadError": "このPDFを読み込めませんでした。",
+      "pageIndicator": "{total}ページ中{current}ページ",
+      "editorTitle": "選択テキストを編集",
+      "colorLabel": "色",
+      "saveEdit": "変更を保存",
+      "cancelEdit": "キャンセル",
+      "sidebarTitle": "テキスト編集",
+      "sidebarHint": "ページ上のテキストをクリック。保存済みの編集は緑色で表示されます。",
+      "editedCount": "{count}件の編集を適用待ち",
+      "downloadAction": "適用してダウンロード",
+      "downloadEdited": "編集済みPDFをダウンロード",
+      "applying": "編集を適用中…",
+      "applyError": "テキスト編集を適用できませんでした。",
+      "reset": "別のPDFを選択"
+    },
+    "pdfToText": {
+      "infoTitle": "テキスト抽出",
+      "infoBody": "テキストベースのPDF向け。スキャンPDFはOCRが必要な場合があります。",
+      "formatLabel": "出力形式",
+      "format": {
+        "txt": "プレーンテキスト (.txt)",
+        "rtf": "リッチテキスト (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTMLにページ画像を含める",
+      "converting": "テキストを抽出中…",
+      "convertingPage": "{total}ページ中{current}ページ",
+      "convertAction": "抽出してダウンロード",
+      "errorConvert": "テキストを抽出できませんでした。",
+      "success": "テキストのエクスポートが完了しました",
+      "downloadAction": "ファイルをダウンロード",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "書籍タイトル",
+      "authorLabel": "著者",
+      "presetLabel": "リーダープリセット",
+      "preset": {
+        "generic": "汎用",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "表紙画像（任意）",
+      "converting": "EPUBを作成中…",
+      "convertingPage": "{total}ページ中{current}ページ",
+      "convertAction": "EPUBに変換",
+      "errorConvert": "EPUBを作成できませんでした。",
+      "success": "EPUBの作成が完了しました",
+      "downloadAction": "EPUBをダウンロード"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "GoPDF.fyi の利用に関する紛争は、まず誠意をもって協議により解決を図ります。解決しない場合、現地法で禁止されない限り、適用される規則に基づく拘束力のある仲裁に付託されます。集団訴訟の放棄：紛争は個別に解決するものとし、集団訴訟の一員として提起しません。",
     "governingLawTitle": "準拠法",
     "governingLawDesc": "本規約は適用法に従って解釈されます。仲裁の対象とならない訴訟は、管轄裁判所に提起されます。"
+  },
+  "ReportIssue": {
+    "trigger": "問題を報告",
+    "title": "問題を報告",
+    "hint": "ログイン不要。入力内容とページ情報が GitHub に送信され、公開 Issue が作成されます。",
+    "descriptionLabel": "何が問題でしたか？",
+    "descriptionPlaceholder": "期待した結果と実際に起きたことを記述してください…",
+    "stepsLabel": "再現手順（任意）",
+    "stepsPlaceholder": "1. ツールを開く\n2. ファイルをアップロード\n3. 変換をクリック",
+    "contextLabel": "自動で含まれる情報",
+    "openGitHub": "GitHub で開く（手動）",
+    "copyReport": "報告をコピー",
+    "copied": "コピーしました",
+    "cancel": "キャンセル",
+    "privacyNote": "PDF はブラウザ内に留まります。GitHub に送るのは入力テキストのみで、ファイルは送信されません。",
+    "submitReport": "報告を送信",
+    "submitting": "送信中…",
+    "submitSuccess": "Issue #{number} を作成しました",
+    "submitError": "送信に失敗しました。GitHub で開くか、報告をコピーしてください。",
+    "submitNotConfigured": "このサーバーでは直接送信が設定されていません。GitHub で開くか、報告をコピーしてください。",
+    "viewIssue": "GitHub で表示",
+    "close": "閉じる",
+    "bannerTitle": "うまく動きませんか？",
+    "bannerBody": "ログイン不要でフィードバックを送信できます。"
   }
 }

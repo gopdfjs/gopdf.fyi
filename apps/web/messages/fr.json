@@ -54,7 +54,10 @@
     "grayscale": "PDF en niveaux de gris",
     "halve": "Diviser le PDF en deux",
     "nUp": "PDF N-up",
-    "formFiller": "Remplir formulaire PDF"
+    "formFiller": "Remplir formulaire PDF",
+    "nativeTextEdit": "Modifier le texte PDF",
+    "pdfToText": "PDF en texte",
+    "pdfToEpub": "PDF en EPUB"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -213,6 +216,21 @@
       "title": "Remplir formulaire PDF",
       "homeDesc": "Compléter les champs AcroForm interactifs",
       "pageDesc": "Détectez et remplissez les champs de formulaire PDF dans le navigateur — panneau latéral et superposition"
+    },
+    "nativeTextEdit": {
+      "title": "Modifier le texte PDF",
+      "homeDesc": "Cliquez sur le texte existant pour le remplacer",
+      "pageDesc": "Repérez le texte avec pdf.js, masquez l'original et superposez vos modifications avec pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF en Texte / RTF / HTML",
+      "homeDesc": "Exporter le texte PDF en TXT, RTF ou HTML",
+      "pageDesc": "Extraire le texte avec pdf.js et télécharger TXT, RTF ou HTML sécurisé"
+    },
+    "pdfToEpub": {
+      "title": "PDF en EPUB",
+      "homeDesc": "Convertir des pages PDF en ebook EPUB reflowable",
+      "pageDesc": "Extraire le texte en chapitres EPUB 3 avec métadonnées, sommaire et presets"
     }
   },
   "History": {
@@ -762,6 +780,61 @@
       "filling": "Application des données du formulaire…",
       "fillAction": "Appliquer et télécharger",
       "downloadFilled": "Télécharger le PDF rempli"
+    },
+    "nativeTextEdit": {
+      "scanning": "Analyse des calques de texte…",
+      "noText": "Aucun texte sélectionnable trouvé dans ce PDF.",
+      "loadError": "Impossible de lire ce PDF.",
+      "pageIndicator": "Page {current} sur {total}",
+      "editorTitle": "Modifier le texte sélectionné",
+      "colorLabel": "Couleur",
+      "saveEdit": "Enregistrer",
+      "cancelEdit": "Annuler",
+      "sidebarTitle": "Modifications de texte",
+      "sidebarHint": "Cliquez sur le texte surligné. Les modifications enregistrées apparaissent en vert.",
+      "editedCount": "{count} modification(s) prête(s)",
+      "downloadAction": "Appliquer et télécharger",
+      "downloadEdited": "Télécharger le PDF modifié",
+      "applying": "Application des modifications…",
+      "applyError": "Impossible d'appliquer les modifications de texte.",
+      "reset": "Choisir un autre PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Extraction de texte",
+      "infoBody": "Idéal pour les PDF textuels. Les pages scannées peuvent nécessiter l'OCR.",
+      "formatLabel": "Format de sortie",
+      "format": {
+        "txt": "Texte brut (.txt)",
+        "rtf": "Texte enrichi (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Inclure les images de page dans le HTML",
+      "converting": "Extraction du texte…",
+      "convertingPage": "Page {current} sur {total}",
+      "convertAction": "Extraire et télécharger",
+      "errorConvert": "Impossible d'extraire le texte.",
+      "success": "Texte exporté avec succès",
+      "downloadAction": "Télécharger le fichier",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Titre du livre",
+      "authorLabel": "Auteur",
+      "presetLabel": "Preset lecteur",
+      "preset": {
+        "generic": "Générique",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Couverture (optionnel)",
+      "converting": "Création de l'EPUB…",
+      "convertingPage": "Page {current} sur {total}",
+      "convertAction": "Convertir en EPUB",
+      "errorConvert": "Impossible de créer l'EPUB.",
+      "success": "EPUB créé avec succès",
+      "downloadAction": "Télécharger l'EPUB"
     }
   },
   "PrivacyPage": {
@@ -803,5 +876,29 @@
     "disputeDesc": "Tout litige lié à l'utilisation de GoPDF.fyi doit d'abord faire l'objet d'une négociation de bonne foi. À défaut d'accord, les litiges seront soumis à un arbitrage exécutoire selon les règles applicables, sauf interdiction du droit local. Renonciation aux recours collectifs : vous acceptez de résoudre les litiges individuellement.",
     "governingLawTitle": "Droit applicable",
     "governingLawDesc": "Les présentes conditions sont régies par le droit applicable. Toute action judiciaire non soumise à l'arbitrage sera portée devant les tribunaux compétents."
+  },
+  "ReportIssue": {
+    "trigger": "Signaler un problème",
+    "title": "Signaler un problème",
+    "hint": "Aucune connexion requise. Votre description et le contexte de la page sont envoyés à GitHub pour créer une issue publique.",
+    "descriptionLabel": "Quel est le problème ?",
+    "descriptionPlaceholder": "Décrivez le résultat attendu et ce qui s’est passé…",
+    "stepsLabel": "Étapes pour reproduire (facultatif)",
+    "stepsPlaceholder": "1. Ouvrir l’outil\n2. Téléverser le fichier\n3. Cliquer sur convertir",
+    "contextLabel": "Contexte inclus automatiquement",
+    "openGitHub": "Ouvrir sur GitHub (manuel)",
+    "copyReport": "Copier le rapport",
+    "copied": "Copié",
+    "cancel": "Annuler",
+    "privacyNote": "Les PDF restent dans votre navigateur. Seul le texte saisi est envoyé à GitHub — jamais votre fichier.",
+    "submitReport": "Envoyer le signalement",
+    "submitting": "Envoi…",
+    "submitSuccess": "Issue #{number} créée",
+    "submitError": "Échec de l’envoi. Ouvrez sur GitHub ou copiez le rapport.",
+    "submitNotConfigured": "L’envoi direct n’est pas configuré sur ce serveur. Ouvrez sur GitHub ou copiez le rapport.",
+    "viewIssue": "Voir sur GitHub",
+    "close": "Fermer",
+    "bannerTitle": "Quelque chose ne fonctionne pas ?",
+    "bannerBody": "Envoyez un signalement — sans connexion."
   }
 }
