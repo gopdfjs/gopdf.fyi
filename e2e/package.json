@@ -1,6 +1,6 @@
 {
   "name": "@gopdf/e2e",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "scripts": {
     "test:e2e": "playwright test",

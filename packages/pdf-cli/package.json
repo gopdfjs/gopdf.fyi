@@ -1,6 +1,6 @@
 {
   "name": "@gopdf/pdf-cli",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "CLI diagnostic tool for PDF inspection",
   "type": "module",
