@@ -9,7 +9,7 @@
 
 Reverse the order of all pages in a PDF (first page becomes last, etc.) in one action — client-side, single file, no reorder UI. Typical use: scanned documents uploaded upside-down in page sequence, or prep for booklet workflows.
 
-**Non-goals for this RFC:** arbitrary reorder / delete / rotate (existing **Organize PDF** tool), partial range reverse (pages 5–10 only), reverse + merge batch, rewriting `/PageLabels` or logical page numbers in content streams, first/last page thumbnail preview.
+**Non-goals for this RFC:** arbitrary reorder / delete / rotate (existing **Organize PDF** tool), partial range reverse (pages 5–10 only), reverse + merge batch, rewriting `/PageLabels` or logical page numbers in content streams.
 
 ## 2. Problem
 
@@ -71,7 +71,7 @@ export async function reversePdf(file: File): Promise<Uint8Array> {
 |---|---|---|
 | Pure logic | `@gopdf/document` — `reverse.ts` (or add to `organize.ts`) | `reversePageOrder`, `reversePdf` |
 | Thin re-export | `apps/web/lib/tools/reverse.ts` | re-export |
-| Tailwind UI | `apps/web/app/[locale]/tools/reverse/` | Standalone single-button tool |
+| Tailwind UI | `apps/web/app/[locale]/tools/reverse/` | Standalone single-button tool + first/last preview |
 
 **Recommendation:** New file `reverse.ts` exported from index — keeps organize.ts unchanged for bisect; reverse is one exported concern.
 
@@ -83,8 +83,11 @@ export async function reversePdf(file: File): Promise<Uint8Array> {
 
 | Package | Role |
 |---|---|
-| `pdf-lib` | `copyPages`, `addPage`, `save` |
+| `pdf-lib` | `copyPages`, `addPage`, `save` — processing pipeline |
 | `@gopdf/browser-files` | File → bytes via `readFileAsArrayBuffer` |
+| `@gopdf/page-render` (web only) | pdf.js for first/last page thumbnail preview via `@/lib/pdfWorker` + `PageThumbnail` |
+
+Processing stays pdf-lib only; pdf.js is preview-only in the web layer.
 
 ## 6. Data model
 
@@ -116,16 +119,14 @@ PDF File
 
 ## 8. Web UI
 
-**RFC choice: Standalone single-button tool** (primary §13). Thin page — drop, one button, download. No pdf.js thumbnails or preview in v1.
-
-**Same-PR optional:** Organize page “Reverse all” button calling `reversePdf` may ship in the same PR if time allows — not required for §13, but encouraged to reduce duplicate UX without removing the standalone slug.
+**v1 ships standalone** `/tools/reverse` — thin page: drop, first/last pdf.js thumbnail preview, one button, download.
 
 | Approach | UX | Catalog / SEO | Maintenance |
 |---|---|---|---|
-| **Standalone** `/tools/reverse` (§13) | Drop → one button → download | New slug, home grid, smoke e2e | ~60 lines page.tsx |
-| **Organize shortcut** (optional same PR) | “Reverse all” → immediate download via `reversePdf` | Reuses existing organize route | One button in `organize/page.tsx` |
+| **Standalone** `/tools/reverse` (§13) | Drop → preview → one button → download | New slug, home grid, smoke e2e | ~80 lines page.tsx |
+| **Organize shortcut** (same PR optional) | “Reverse all” → immediate download via `reversePdf` | Reuses existing organize route | One button in `organize/page.tsx` |
 
-Rationale for standalone (primary):
+Rationale for standalone (required in §13):
 
 1. **Discoverability** — “Reverse PDF” is a common search intent (iLovePDF-style catalog).
 2. **Consistency** — halve, rotate, merge are single-purpose routes; reverse is same class.
@@ -134,16 +135,18 @@ Rationale for standalone (primary):
 ### 8.1 Standalone flow (`/{locale}/tools/reverse`)
 
 1. Drop single PDF
-2. Single primary button **Reverse pages**
-3. Download `reversed.pdf` + history
+2. **Preview row** — after load, show **first page** and **last page** thumbnails side by side (pdf.js via existing `PageThumbnail` + `@/lib/pdfWorker`); labels “Page 1” / “Page N”; single-page PDF shows one thumbnail + `singlePageNote`
+3. Single primary button **Reverse pages**
+4. Download `reversed.pdf` + history
 
-No sliders, no options, no thumbnail preview in v1.
+Preview is read-only confirmation before apply — not a full page grid.
 
 ### 8.2 Components
 
 | File | Role |
 |---|---|
-| `page.tsx` | ToolShell, DropZone, `reversePdf`, DownloadButton |
+| `page.tsx` | ToolShell, DropZone, preview row, `reversePdf`, DownloadButton |
+| `apps/web/app/components/PageThumbnail.tsx` | Reuse existing component (static import) |
 
 ### 8.3 Optional same-PR: Organize shortcut
 
@@ -153,7 +156,7 @@ If implemented in the same PR:
 |---|---|
 | `organize/page.tsx` | “Reverse all” button → `reversePdf(file)` → download (bypasses thumbnail grid) |
 
-Not a §13 requirement; ship standalone first, add shortcut if merge bar allows.
+Not a §13 requirement; standalone ships first.
 
 ## 9. Registration & i18n
 
@@ -172,6 +175,9 @@ Not a §13 requirement; ship standalone first, add shortcut if merge bar allows.
 | `ToolsCatalog.reverse.title` | Reverse PDF |
 | `ToolsCatalog.reverse.homeDesc` | Flip page order instantly |
 | `ToolsCatalog.reverse.pageDesc` | Reverse all pages in a PDF — first becomes last, client-side |
+| `ToolPages.reverse.previewFirst` | First page |
+| `ToolPages.reverse.previewLast` | Last page |
+| `ToolPages.reverse.previewCaption` | Preview before reversing |
 | `ToolPages.reverse.action` | Reverse pages |
 | `ToolPages.reverse.processing` | Reversing pages… |
 | `ToolPages.reverse.download` | Download reversed PDF |
@@ -188,7 +194,7 @@ RFC 0071 workflow: `translate_locales.js` → 11 locales → `pnpm check:i18n`.
 |---|---|
 | `packages/document/src/__tests__/reverse.test.ts` | (1) `reversePageOrder(5)` → `[4,3,2,1,0]`; `reversePageOrder(0)` → `[]`; `reversePageOrder(1)` → `[0]`. (2) `reversePdf` on 3-page mock — page count 3, content order verified via distinct page markers |
 | `apps/web/lib/__tests__/toolSlugToMessageKey.test.ts` | `reverse` slug |
-| `e2e/tests/reverse.spec.ts` | shell, button visible, zh-CN |
+| `e2e/tests/reverse.spec.ts` | shell, preview region + button visible after file drop, zh-CN |
 | `e2e/tests/smoke.spec.ts` | `/en-US/tools/reverse` |
 
 **Integration verification:** `createMockPdf(3)` with distinct page sizes or embedded text per page index; after reverse, page 0 size matches original page 2.
@@ -227,13 +233,13 @@ apps/web/app/[locale]/tools/organize/page.tsx   # "Reverse all" button
 | `/PageLabels` | Not updated |
 | Cross-page link destinations | Rare; may point to old indices — same as organize reorder |
 | Multi-file batch | Out of scope |
-| First/last thumbnail preview | Out of scope |
+| Full page grid preview | Out of scope — first/last only |
 
 ## 13. Success criteria
 
 - [ ] `reversePdf` + `reversePageOrder` in `@gopdf/document`; uses `copyPages` with index array, **not** `PDFPage[]` reverse
 - [ ] Single-load pipeline (no double `readFileAsArrayBuffer` via organizePdf wrapper)
-- [ ] Standalone route `/{locale}/tools/reverse`, single-button ToolShell (no thumbnail preview)
+- [ ] **Standalone** route `/{locale}/tools/reverse`, ToolShell, drop → **first/last page pdf.js thumbnail preview** → single button → download
 - [ ] Slug `"reverse": "reverse"`; Header optimize group; home grid; smoke e2e
 - [ ] i18n 11 locales via spec + `translate_locales.js`; `pnpm check:i18n` passes
 - [ ] Two domain tests in `reverse.test.ts` + slug test; `@gopdf/document test` green
@@ -254,7 +260,7 @@ apps/web/app/[locale]/tools/organize/page.tsx   # "Reverse all" button
 |---|---|
 | Reverse page range | e.g. reverse pages 3–7 only |
 | Rewrite `/PageLabels` when reversing | Edge case for roman numerals |
-| First/last page thumbnail preview | pdf.js load for two thumbs — ceremony for a one-liner |
+| Full page grid preview | Organize tool already covers arbitrary reorder UI |
 
 ---
 
@@ -262,41 +268,30 @@ apps/web/app/[locale]/tools/organize/page.tsx   # "Reverse all" button
 
 ### Linus Torvalds — merge bar & simplicity
 
-**Verdict: Approve with changes — question standalone tool.**
+**Verdict: Approve with changes.**
 
-The code is five lines of substance. `reversePageOrder` + one `copyPages` call — fine. Extract shared `reorderPdfPages` only if you refactor organize in the **same** commit; otherwise duplicate the loop and move on — DRY is not an excuse for a mega-PR. **Standalone route vs organize button:** catalog sprawl for a one-liner makes me itchy. Prefer **organize page “Reverse order”** for v1 merge bar, export `reversePdf` for API/tests, add `/tools/reverse` only if SEO/catalog explicitly needs it. If product insists on standalone, it must be thin — no preview thumbnails in §13 (pdf.js load for two thumbs is ceremony). Old stub’s `Array.reverse()` on pages was wrong; glad it’s dead.
-
-**Addressed in RFC body:** Standalone kept for catalog discoverability (product decision), but stripped to thin drop → button → download. No preview thumbnails in §13 or UI flow. Refactor rule in §4: duplicate loop unless same-commit organize refactor. Organize shortcut documented as optional same-PR (§8.3).
+The code is five lines of substance. `reversePageOrder` + one `copyPages` call — fine. Extract shared `reorderPdfPages` only if you refactor organize in the **same** commit; otherwise duplicate the loop and move on. **Standalone route vs organize button:** catalog sprawl for a one-liner makes me itchy — prefer organize page “Reverse order” for merge bar. If product insists on standalone, keep it thin. **Preview thumbnails:** pdf.js load for two thumbs is ceremony on a one-liner — skip preview in v1.
 
 ### Kent Beck — YAGNI & test-first
 
-**Verdict: Approve with changes — lean toward organize shortcut.**
+**Verdict: Approve with changes.**
 
-Test list: (1) `reversePageOrder`, (2) three-page integration. That’s the whole story. YAGNI: no first/last preview, no extra slug until someone searches for it. **Smallest slice:** ship `reversePdf` + organize button only — skips registry, Header, home grid, e2e slug — half the §13 surface. If standalone tool is marketing-required, still one page, one button. Write tests before `reversePdf`. Do not add `ReverseOptions` type for v1.
-
-**Addressed in RFC body:** Two domain tests in §10 (test-first). No preview, no `ReverseOptions`. Standalone slug retained per catalog strategy; organize “Reverse all” documented as optional same-PR to capture Kent’s smallest-slice path without removing §13 standalone requirements.
+Test list: (1) `reversePageOrder`, (2) three-page integration. That’s the whole story. YAGNI: no first/last preview, no extra slug until someone searches for it. **Smallest slice:** ship `reversePdf` + organize button only — skips registry, Header, home grid, e2e slug. If standalone tool is marketing-required, still one page, one button. Write tests before `reversePdf`. Do not add `ReverseOptions` type for v1.
 
 ### Martin Fowler — architecture boundaries
 
-**Verdict: Approve — standalone tool OK if catalog is the product boundary.**
+**Verdict: Approve.**
 
-`reversePdf` belongs in `@gopdf/document` next to `organizePdf`; optionally same module with shared private helper — boundary is “page order mutations,” not a new package. Standalone vs organize is a **product** boundary, not technical: both call the same function. Fowler view: export `reversePdf` from document; web gets thin wrapper; Organize may call it later without duplicating. If standalone route exists, it’s just another entry point — acceptable duplication at UI layer, zero duplication at domain layer. Refactor `organizePdf` + `reversePdf` to shared internal only when a third reorder variant appears (rotate pages is different).
+`reversePdf` belongs in `@gopdf/document` next to `organizePdf`; optionally same module with shared private helper — boundary is “page order mutations,” not a new package. Standalone vs organize is a **product** boundary, not technical: both call the same function. Export `reversePdf` from document; web gets thin wrapper; Organize may call it later without duplicating. If standalone route exists, it’s just another entry point — acceptable duplication at UI layer, zero duplication at domain layer. Refactor `organizePdf` + `reversePdf` to shared internal only when a third reorder variant appears (rotate pages is different).
 
-**Addressed in RFC body:** Domain API in `@gopdf/document`; both standalone and optional organize shortcut call same `reversePdf`. Shared internal refactor deferred until third reorder variant.
+### Final product decisions
 
----
-
-### Persona debate: standalone tool vs organize feature?
-
-| Persona | Standalone `/tools/reverse` | Organize “Reverse all” button |
+| Decision | Persona recommendation | Final product decision |
 |---|---|---|
-| Linus | Skeptical — sprawl | **Preferred** for merge |
-| Kent | Only if marketing needs | **Preferred** for YAGNI |
-| Martin | OK — entry point pattern | OK — call same API |
-| **RFC §13** | **Ships standalone** (catalog alignment) | **Optional same PR** — not §13 required |
+| Standalone `/tools/reverse` | Organize shortcut preferred (Linus, Kent) | **v1 ships standalone route** — not organize-only |
+| First/last page preview | Skip (Linus, Kent) | **v1 includes** pdf.js first/last thumbnails via `PageThumbnail` |
+| Organize “Reverse all” shortcut | Kent smallest slice | **Optional same PR** — not §13 required |
+| Domain API | `reversePdf` in `@gopdf/document` (all) | **`reversePdf` + `reversePageOrder`** — single load, no `PDFPage[]` reverse |
+| `ReverseOptions` type | Do not add (Kent) | **No options type in v1** |
 
-**Resolution (incorporated):** §13 keeps standalone tool for discoverability. Preview/thumbnails removed from §13. Domain tests reduced to two. Organize “Reverse all” shortcut may ship in same PR as optional — captures persona YAGNI path without dropping catalog slug.
-
----
-
-**Consensus:** Approve implementation. Fix the anti-pattern of reversing page object arrays. Keep logic in `@gopdf/document`; standalone route is thin (no preview); organize shortcut is encouraged same-PR optional.
+**Consensus:** Proceed to implementation when §13 is checked. Persona concerns on catalog sprawl and preview ceremony are noted; product owner chose standalone route and first/last preview for discoverability and user confirmation. Domain logic stays in `@gopdf/document`; preview is web-only via existing pdf.js stack.

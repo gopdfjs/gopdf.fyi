@@ -7,9 +7,9 @@
 
 ## 1. Objective
 
-Change the **physical page size** of every page in a PDF (e.g. US Letter → A4, or custom width × height) by scaling page content onto a new MediaBox. Users pick a target paper preset or custom dimensions in millimeters, choose how content maps to the new size (fit / fill / stretch), and download a new PDF — client-side only.
+Change the **physical page size** of every page in a PDF (e.g. US Letter → A4, or custom width × height) by scaling page content onto a new MediaBox. Users pick a target paper preset or custom dimensions in millimeters, choose how content maps to the new size (fit / fill / stretch), choose uniform or per-page target scope for mixed-size documents, and download a new PDF — client-side only.
 
-**Non-goals for this RFC:** interactive per-page crop UI (RFC 0011 / crop tool), N-up tiling (RFC 0030), batch ZIP of multiple files, annotation/hyperlink coordinate remapping (follow-up RFC), password-protected PDF unlock (existing unlock tool first), per-page orientation scope (follow-up RFC 0040d), live before/after preview, progress callbacks.
+**Non-goals for this RFC:** interactive per-page crop UI (RFC 0011 / crop tool), N-up tiling (RFC 0030), batch ZIP of multiple files, annotation/hyperlink coordinate remapping (follow-up RFC), password-protected PDF unlock (existing unlock tool first), live before/after preview, progress callbacks.
 
 ## 2. Problem
 
@@ -19,6 +19,7 @@ Change the **physical page size** of every page in a PDF (e.g. US Letter → A4,
 | Tile pages | N-up | Combines multiple source pages onto one sheet — opposite of resize |
 | Change orientation | Rotate | Rotates in place — does not change page dimensions |
 | Letter → A4 for print | — | No tool |
+| Mixed Letter + Legal scan → consistent preset | — | No per-page target scope |
 
 Users expect “resize to A4” to mean: **new page dimensions + content scaled** (with letterboxing or center-crop), not margin trim.
 
@@ -30,13 +31,13 @@ Same lib pattern as RFC 0029 / 0030 / 0071:
 |---|---|---|
 | Pure logic | `@gopdf/document` — `resize.ts` | Presets, scale math, `resizePdf` pipeline |
 | Thin re-export | `apps/web/lib/tools/resize.ts` | `export * from "@gopdf/document"` (resize exports) |
-| Tailwind UI | `apps/web/app/[locale]/tools/resize/` | Drop zone, preset picker, mode toggle, apply |
+| Tailwind UI | `apps/web/app/[locale]/tools/resize/` | Drop zone, preset picker, scope toggle, mode toggle, apply |
 
 **Why `@gopdf/document`:** Same family as `nUpPdf`, `halvePdf`, `cropPdf` — single-file pdf-lib transforms on page geometry. No pdf.js raster, no new package.
 
 **Why not `@gopdf/shrink` or `@gopdf/page-render`:** Resize is vector embed + drawPage, not image recompression or canvas render.
 
-**Merge scope:** One PR — `resize.ts` + unit tests + thin web shell + i18n. No preview work, no annotation remapping, no shared-units extraction in this merge.
+**Merge scope:** One PR — `resize.ts` + unit tests + thin web shell + i18n. No live preview work, no annotation remapping, no shared-units extraction in this merge.
 
 ## 4. Dependencies
 
@@ -57,6 +58,9 @@ export type PaperPresetId = "a4" | "letter" | "legal" | "tabloid" | "custom";
 
 export type ResizeMode = "fit" | "fill" | "stretch";
 
+/** Uniform: same target box for every page. Per-page: target derived per source page (mixed sizes). */
+export type ResizeScope = "uniform" | "perPage";
+
 export type ResizeTarget =
   | { preset: Exclude<PaperPresetId, "custom"> }
   | { preset: "custom"; widthMm: number; heightMm: number };
@@ -64,12 +68,14 @@ export type ResizeTarget =
 export type ResizePdfOptions = {
   target: ResizeTarget;
   mode: ResizeMode;
+  scope: ResizeScope;
 };
-
-export type PdfRect = { x: number; y: number; width: number; height: number };
 ```
 
-**v1 scope:** uniform target only — every output page uses the **same** target `(tw, th)` from preset/custom. Per-page orientation scope is deferred to RFC 0040d (see §15).
+**v1 scope:**
+
+- **`uniform` (default):** every output page uses the **same** target `(tw, th)` from preset/custom.
+- **`perPage`:** for each source page, `resolveTargetSizeForPage` picks target dimensions from the same preset/custom definition, **swapping width/height when the source page is landscape** (`sw > sh`). Mixed Letter/Legal scans each get a correctly oriented target box before `computeResizeDrawRect` runs.
 
 ### 5.1 Paper presets (v1)
 
@@ -85,7 +91,7 @@ Constants in `resize.ts` — single source of truth:
 
 Export `PAPER_PRESETS: Record<Exclude<PaperPresetId, "custom">, { width: number; height: number; labelKey: string }>` for UI labels (i18n keys reference preset id).
 
-**Out of scope v1:** A0–A10 full series, landscape/portrait swap toggle (user picks custom W×H if needed). Follow-up RFC if product demands full ISO table.
+**Out of scope v1:** A0–A10 full series, explicit landscape/portrait swap toggle beyond per-page auto-orientation (user picks custom W×H if needed). Follow-up RFC if product demands full ISO table.
 
 ### 5.2 Resize modes (semantics)
 
@@ -97,12 +103,18 @@ Given source page size `(sw, sh)` and target MediaBox `(tw, th)`:
 | `fill` | `s = max(tw/sw, th/sh)` | Content scaled by `s`, **center-cropped** to `(tw, th)` | Page fills target; edges may clip |
 | `stretch` | `sx = tw/sw`, `sy = th/sh` | `drawPage` with independent width/height | Fills target exactly; aspect ratio may distort |
 
-Three modes are a **switch** — no `ResizeStrategy` class hierarchy.
+All three modes ship in v1 — radio group, no `ResizeStrategy` class hierarchy.
 
 Pure functions (testable without pdf-lib):
 
 ```typescript
 resolveTargetSize(target: ResizeTarget): { width: number; height: number }
+resolveTargetSizeForPage(
+  target: ResizeTarget,
+  srcW: number,
+  srcH: number,
+  scope: ResizeScope,
+): { width: number; height: number }
 computeResizeDrawRect(mode: ResizeMode, srcW: number, srcH: number, targetW: number, targetH: number): PdfRect
 ```
 
@@ -133,8 +145,9 @@ PDF File
   └─ readFileAsArrayBuffer → PDFDocument.load(src)
        └─ resizePdf(file, options)
             └─ out = PDFDocument.create()
-            └─ (tw, th) = resolveTargetSize(options.target)
             └─ for each srcPage[i]:
+                 ├─ (sw, sh) = srcPage.getSize()
+                 ├─ (tw, th) = resolveTargetSizeForPage(target, sw, sh, scope)
                  ├─ destPage = out.addPage([tw, th])
                  ├─ draw = computeResizeDrawRect(mode, sw, sh, tw, th)
                  ├─ embedded = await out.embedPage(srcPage)
@@ -142,7 +155,7 @@ PDF File
             └─ out.save() → Uint8Array
 ```
 
-**Page count:** unchanged (1:1). **Mixed page sizes:** each page processed independently; uniform target box applies to all pages.
+**Page count:** unchanged (1:1). **Mixed page sizes:** each page processed independently; `uniform` applies one target box to all pages, `perPage` orients target per source page.
 
 ### 7.1 Public API
 
@@ -150,6 +163,12 @@ PDF File
 export const PAPER_PRESETS: ...;
 export function mmToPt(mm: number): number;  // re-export from crop.ts
 export function resolveTargetSize(target: ResizeTarget): { width: number; height: number };
+export function resolveTargetSizeForPage(
+  target: ResizeTarget,
+  srcW: number,
+  srcH: number,
+  scope: ResizeScope,
+): { width: number; height: number };
 export function computeResizeDrawRect(mode: ResizeMode, srcW: number, srcH: number, targetW: number, targetH: number): PdfRect;
 export async function resizePdf(file: File, options: ResizePdfOptions): Promise<Uint8Array>;
 ```
@@ -164,10 +183,11 @@ Route: `/[locale]/tools/resize`
 
 1. **Drop single PDF** → show filename + remove
 2. **Target paper** — preset chips: A4, Letter, Legal, Tabloid; “Custom” reveals width/height mm inputs
-3. **Resize mode** — Fit (letterbox) | Fill (crop center) | Stretch — radio group with one-line hint each
-4. **Apply** → download `resized.pdf` + history entry
+3. **Scope** — Uniform (same size for all pages) | Per-page (orient target per page for mixed sizes) — radio group with one-line hint
+4. **Resize mode** — Fit (letterbox) | Fill (crop center) | Stretch — radio group with one-line hint each
+5. **Apply** → download `resized.pdf` + history entry
 
-No live pdf.js preview, no progress bar, no per-page scope toggle in v1 UI.
+No live pdf.js before/after preview, no progress bar.
 
 ### 8.2 Components
 
@@ -180,6 +200,7 @@ No live pdf.js preview, no progress bar, no per-page scope toggle in v1 UI.
 - Clarify resize **scales content**, unlike crop which **clips**
 - Warn that **links and form fields may break** (§6)
 - Custom mm validation: 10–1000 mm, width/height > 0
+- Per-page scope hint: for scans mixing Letter/Legal or portrait/landscape pages
 
 ## 9. Registration & i18n
 
@@ -208,6 +229,11 @@ Workflow per RFC 0071: spec → `translate_locales.js` → 11 locales → `pnpm 
 | `ToolPages.resize.preset.custom` | Custom size |
 | `ToolPages.resize.customWidthLabel` | Width (mm) |
 | `ToolPages.resize.customHeightLabel` | Height (mm) |
+| `ToolPages.resize.scopeLabel` | Page scope |
+| `ToolPages.resize.scope.uniform` | Same size for all pages |
+| `ToolPages.resize.scope.uniformHint` | Every page uses the target paper size you pick |
+| `ToolPages.resize.scope.perPage` | Per page (mixed sizes) |
+| `ToolPages.resize.scope.perPageHint` | Each page gets the target size in its own orientation — for mixed Letter/Legal scans |
 | `ToolPages.resize.modeLabel` | Scaling mode |
 | `ToolPages.resize.mode.fit` | Fit (letterbox) |
 | `ToolPages.resize.mode.fitHint` | Whole page visible; empty margins if aspect differs |
@@ -228,9 +254,9 @@ Workflow per RFC 0071: spec → `translate_locales.js` → 11 locales → `pnpm 
 
 | File | Coverage |
 |---|---|
-| `packages/document/src/__tests__/resize.test.ts` | **First:** `computeResizeDrawRect` for fit/fill/stretch (e.g. 100×200 → 300×300 known rects). **Then:** `resolveTargetSize` for uniform presets + custom mm. **Finally:** one `resizePdf` integration — page count unchanged, output MediaBox matches A4 for Letter source |
+| `packages/document/src/__tests__/resize.test.ts` | **First:** `computeResizeDrawRect` for fit/fill/stretch (e.g. 100×200 → 300×300 known rects). **Then:** `resolveTargetSize` for presets + custom mm; `resolveTargetSizeForPage` for `uniform` vs `perPage` on landscape vs portrait source. **Finally:** `resizePdf` integration — page count unchanged; uniform A4 output; per-page mixed-size mock preserves distinct output boxes |
 | `apps/web/lib/__tests__/toolSlugToMessageKey.test.ts` | `resize` slug |
-| `e2e/tests/resize.spec.ts` | shell loads, preset/mode controls visible, zh-CN route |
+| `e2e/tests/resize.spec.ts` | shell loads, preset/scope/mode controls visible, zh-CN route |
 | `e2e/tests/smoke.spec.ts` | `/en-US/tools/resize` |
 
 Use `createMockPdf` from `testUtils` (existing). Assert output page 0 `getSize()` within tolerance of preset points.
@@ -265,22 +291,21 @@ e2e/tests/resize.spec.ts
 | Rotated page `/Rotate` | pdf-lib `getSize()` used; drawPage respects page rotation metadata |
 | Batch multi-file ZIP | Out of scope |
 | Live before/after preview | Out of scope — RFC 0040b |
-| Per-page orientation scope | Out of scope — RFC 0040d |
 
 ## 13. Success criteria
 
 - [ ] `resizePdf` in `@gopdf/document` with presets A4, Letter, Legal, Tabloid, custom mm
-- [ ] Modes: fit, fill, stretch — `computeResizeDrawRect` tested **first** (table-driven, no strategy class hierarchy)
-- [ ] Uniform target only — same `(tw, th)` for every page
+- [ ] Modes: **fit, fill, stretch** — `computeResizeDrawRect` tested **first** (table-driven, no strategy class hierarchy)
+- [ ] Scope: **uniform + perPage** — `resolveTargetSizeForPage` tested; per-page orients target per source page for mixed sizes
 - [ ] Pipeline: new doc, embedPage + drawPage per page, 1:1 page count
-- [ ] Route `/{locale}/tools/resize`, ToolShell, preset + mode UI (no preview, no progress, no per-page toggle)
+- [ ] Route `/{locale}/tools/resize`, ToolShell, preset + **scope** + mode UI (no live preview, no progress)
 - [ ] Limitations copy visible (links/forms)
 - [ ] Slug `"resize": "resize"` in registry; Header edit group; home grid; smoke e2e
 - [ ] i18n spec + `translate_locales.js` → 11 locales; `pnpm check:i18n` passes
 - [ ] Unit tests `resize.test.ts` + slug test; `@gopdf/document test` green
 - [ ] `pnpm --filter @gopdf/web build` passes
 - [ ] Client-side only; no §13 claim for annotation remapping or link preservation
-- [ ] One PR: `resize.ts` + tests + thin web shell — no preview or units extraction in this merge
+- [ ] One PR: `resize.ts` + tests + thin web shell — no live preview or units extraction in this merge
 
 ## 14. Related RFCs
 
@@ -298,7 +323,6 @@ e2e/tests/resize.spec.ts
 | 0040a (future) | Annotation / hyperlink remapping after geometry transforms |
 | 0040b (future) | Live pdf.js before/after preview on resize tool |
 | 0040c (future) | Batch resize multiple PDFs → ZIP |
-| 0040d (future) | Per-page orientation scope — API + advanced UI toggle for mixed Letter/Legal scans |
 | 0040e (future) | Shared `scaleToRect(src, dest, mode)` helper extracted from `resize.ts` and `nup.ts` **after** resize ships — not a v1 blocker |
 
 ---
@@ -309,17 +333,13 @@ e2e/tests/resize.spec.ts
 
 **Verdict: Approve with changes.**
 
-Good: stays in `@gopdf/document` beside n-up and halve; pure functions separated from IO; §6 honestly admits embedPage kills links instead of lying in success criteria. Bad: `per-page` scope is the kind of knob that ships unused — default uniform and prove anyone asked for per-page before UI exposes it, or hide behind advanced until then. Do **not** extract `@gopdf/units` for one `mmToPt` — import from `crop.ts` or duplicate the constant once. One PR: `resize.ts` + tests + thin web shell. No preview RFC work in the same merge. Fix the old stub that claimed hyperlink remapping — that would have been a regression against user trust.
-
-**Addressed in RFC body:** Per-page scope deferred to RFC 0040d (not in v1 API, UI, or §13). `mmToPt` imports from `crop.ts`. One-PR merge scope stated in §3 and §13. No preview in §13. §6 and §13 explicitly forbid link/form preservation claims.
+Good: stays in `@gopdf/document` beside n-up and halve; pure functions separated from IO; §6 honestly admits embedPage kills links instead of lying in success criteria. Concern: per-page scope is the kind of knob that ships unused — default uniform and hide per-page behind advanced until proven. Do **not** extract `@gopdf/units` for one `mmToPt` — import from `crop.ts` or duplicate the constant once. One PR: `resize.ts` + tests + thin web shell. No live preview in the same merge.
 
 ### Kent Beck — YAGNI & test-first
 
 **Verdict: Approve with changes.**
 
-Write `computeResizeDrawRect` tests **first** — table-driven fit/fill/stretch on a 100×200 → 300×300 target is enough before touching pdf-lib. YAGNI: defer `onProgress`, defer live preview, defer full A-series presets. Smallest shippable slice: **uniform + A4/Letter + fit + stretch** could ship before Tabloid/custom/per-page if schedule slips — but if you keep full preset list, still one file, no abstraction layers. Integration test: one mock PDF, assert output MediaBox width ≈ 595.28 for A4. Do not add a `ResizeStrategy` class hierarchy — three modes are a switch.
-
-**Addressed in RFC body:** §10 mandates test-first order for `computeResizeDrawRect`. No `onProgress`, no preview, no strategy class hierarchy (§5.2). Per-page deferred. Full preset list retained in one file.
+Write `computeResizeDrawRect` tests **first** — table-driven fit/fill/stretch on a 100×200 → 300×300 target is enough before touching pdf-lib. YAGNI: defer `onProgress`, defer live preview, defer full A-series presets. Smallest shippable slice would be uniform + A4/Letter + fit + stretch only — Tabloid/custom/per-page add surface area. Integration test: one mock PDF, assert output MediaBox width ≈ 595.28 for A4. Do not add a `ResizeStrategy` class hierarchy — three modes are a switch.
 
 ### Martin Fowler — architecture boundaries
 
@@ -327,8 +347,16 @@ Write `computeResizeDrawRect` tests **first** — table-driven fit/fill/stretch 
 
 Correct package: geometry + pdf-lib assembly belongs in `@gopdf/document`, not a new package. Reuse `computeDrawRect` **ideas** from `nup.ts` but do not force-share unless you extract a tiny `scaleToRect(src, dest, mode)` used by both — optional refactor **after** resize ships, not a blocker. Shared `mmToPt` might later move to `packages/document/src/units.ts` if a third consumer appears; until then, coupling to `crop.ts` is fine. Web layer stays thin re-export; Tailwind only in `apps/web`. Boundary clear: document package knows nothing of i18n or ToolShell.
 
-**Addressed in RFC body:** RFC 0040e documents post-ship shared `scaleToRect` extraction with n-up. `mmToPt` stays coupled to `crop.ts` for v1.
+### Final product decisions
 
----
+| Decision | Persona recommendation | Final product decision |
+|---|---|---|
+| Per-page scope for mixed sizes | Defer (Linus, Kent) | **v1 includes** `uniform` + `perPage` scope toggle and `resolveTargetSizeForPage` |
+| Resize modes | fit + stretch minimum (Kent) | **v1 includes fit, fill, and stretch** (all three) |
+| Paper presets | A4/Letter only (Kent smallest slice) | **v1 includes** A4, Letter, Legal, Tabloid, custom mm |
+| Live before/after preview | Defer (all) | **Out of scope** — RFC 0040b |
+| Link/form remapping | Honest defer (all) | **Out of scope** — §6 unchanged; RFC 0040a |
+| `mmToPt` / units package | Import from `crop.ts` (Linus, Martin) | **Import from `crop.ts`** — no `@gopdf/units` extraction in v1 |
+| Merge scope | One PR, no preview (Linus) | **One PR:** logic + tests + thin web shell + i18n |
 
-**Consensus:** Proceed to implementation when §13 is checked. Per-page scope, preview, annotation remapping, and shared scale helper are follow-up RFCs — not this merge.
+**Consensus:** Proceed to implementation when §13 is checked. Persona concerns on per-page scope are noted; product owner chose v1 inclusion for mixed-size scans. Live preview, annotation remapping, and shared scale helper remain follow-up RFCs — not this merge.
