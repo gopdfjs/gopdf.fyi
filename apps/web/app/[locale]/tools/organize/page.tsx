@@ -9,8 +9,10 @@ import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
 import PageThumbnail from "@/app/components/PageThumbnail";
 import { organizePdf } from "@/lib/tools/organize";
+import { reversePdf } from "@/lib/tools/reverse";
 import { 
   ArrowRight, 
+  ArrowDownUp,
   GripVertical, 
   LayoutGrid, 
   Loader2,
@@ -27,6 +29,7 @@ export default function OrganizePage() {
   const [order, setOrder] = useState<number[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [reversing, setReversing] = useState(false);
   const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
 
@@ -76,6 +79,22 @@ export default function OrganizePage() {
   };
 
 
+  const runReverseAll = async () => {
+    if (!file) return;
+    setReversing(true);
+    try {
+      const bytes = await reversePdf(file);
+      setResult(bytes);
+      useHistoryStore.getState().addItem({
+        name: "reversed.pdf",
+        tool: shortTitle,
+        size: bytes.byteLength,
+      });
+    } finally {
+      setReversing(false);
+    }
+  };
+
   const run = async () => {
     if (!file || !order.length) return;
     setProcessing(true);
@@ -111,6 +130,15 @@ export default function OrganizePage() {
                </div>
             </div>
             <div className="flex gap-2">
+               <button
+                 type="button"
+                 onClick={runReverseAll}
+                 disabled={reversing || processing}
+                 className="px-4 py-2 text-[10px] font-bold text-brand hover:text-brand-dark uppercase tracking-widest transition-colors disabled:opacity-50 flex items-center gap-1"
+               >
+                 <ArrowDownUp className="w-3 h-3" />
+                 {t("reverseAll")}
+               </button>
                <button onClick={() => { setFile(null); setPdfBytes(null); setOrder([]); setResult(null); }}
                   className="px-4 py-2 text-[10px] font-bold text-gray-400 hover:text-red-500 uppercase tracking-widest transition-colors">
                   {tc("clear")}

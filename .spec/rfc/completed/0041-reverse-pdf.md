@@ -1,9 +1,10 @@
 # RFC 0041 - Reverse PDF Pages
 
-- **Status**: Proposed
+- **Status**: Completed
 - **Author**: Antigravity / Cursor
 - **Date**: 2026-03-22
 - **Updated**: 2026-07-03
+- **Completed**: 2026-07-03
 
 ## 1. Objective
 
@@ -236,15 +237,15 @@ No optional files — organize shortcut is §13 in the same PR.
 
 ## 13. Success criteria
 
-- [ ] `reversePdf` + `reversePageOrder` in `@gopdf/document`; uses `copyPages` with index array, **not** `PDFPage[]` reverse
-- [ ] Single-load pipeline (no double `readFileAsArrayBuffer` via organizePdf wrapper)
-- [ ] **Standalone** route `/{locale}/tools/reverse`, ToolShell, drop → **first/last page pdf.js thumbnail preview** → single button → download
-- [ ] **Organize** route: “Reverse all” button on `organize/page.tsx` → `reversePdf(file)` → download (same PR)
-- [ ] Slug `"reverse": "reverse"`; Header optimize group; home grid; smoke e2e
-- [ ] i18n 11 locales via spec + `translate_locales.js`; `pnpm check:i18n` passes
-- [ ] Two domain tests in `reverse.test.ts` + slug test; `@gopdf/document test` green
-- [ ] `pnpm --filter @gopdf/web build` passes
-- [ ] Client-side only
+- [x] `reversePdf` + `reversePageOrder` in `@gopdf/document`; uses `copyPages` with index array, **not** `PDFPage[]` reverse
+- [x] Single-load pipeline (no double `readFileAsArrayBuffer` via organizePdf wrapper)
+- [x] **Standalone** route `/{locale}/tools/reverse`, ToolShell, drop → **first/last page pdf.js thumbnail preview** → single button → download
+- [x] **Organize** route: “Reverse all” button on `organize/page.tsx` → `reversePdf(file)` → download (same PR)
+- [x] Slug `"reverse": "reverse"`; Header optimize group; home grid; smoke e2e
+- [x] i18n 11 locales via spec + `translate_locales.js`; `pnpm check:i18n` passes
+- [x] Two domain tests in `reverse.test.ts` + slug test; `@gopdf/document test` green
+- [x] `pnpm --filter @gopdf/web build` passes
+- [x] Client-side only
 
 ## 14. Related RFCs
 
