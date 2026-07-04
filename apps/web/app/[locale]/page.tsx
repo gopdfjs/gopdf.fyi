@@ -40,6 +40,8 @@ import {
   Palette,
   BookOpen,
   AlignLeft,
+  Maximize2,
+  ArrowDownUp,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
@@ -59,6 +61,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "redact", icon: <Eraser className="w-6 h-6" /> },
   { slug: "unlock", icon: <Unlock className="w-6 h-6" /> },
   { slug: "organize", icon: <FileCheck className="w-6 h-6" /> },
+  { slug: "reverse", icon: <ArrowDownUp className="w-6 h-6" /> },
   { slug: "sign", icon: <PenTool className="w-6 h-6" /> },
   { slug: "page-numbers", icon: <Hash className="w-6 h-6" /> },
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
@@ -68,6 +71,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "pdf-to-epub", icon: <BookOpen className="w-6 h-6" /> },
   { slug: "native-text-edit", icon: <Type className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
+  { slug: "resize", icon: <Maximize2 className="w-6 h-6" /> },
   { slug: "halve", icon: <Columns2 className="w-6 h-6" /> },
   { slug: "n-up", icon: <LayoutGrid className="w-6 h-6" /> },
   { slug: "form-filler", icon: <ClipboardList className="w-6 h-6" /> },

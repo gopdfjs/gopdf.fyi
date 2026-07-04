@@ -4,9 +4,9 @@ const toolSlugs = [
     // Convert
     "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word", "pdf-to-excel", "pdf-to-ppt", "pdf-to-text", "pdf-to-epub", "html-to-pdf", "markdown-to-pdf",
     // Optimize
-    "compress", "grayscale", "repair", "understand-pdf", "merge", "split", "organize",
+    "compress", "grayscale", "repair", "understand-pdf", "merge", "split", "organize", "reverse",
     // Edit
-    "edit", "native-text-edit", "rotate", "crop", "halve", "n-up", "form-filler", "watermark", "header-footer", "page-numbers",
+    "edit", "native-text-edit", "rotate", "crop", "resize", "halve", "n-up", "form-filler", "watermark", "header-footer", "page-numbers",
     // Security
     "protect", "unlock", "redact",
     // Sign

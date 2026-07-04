@@ -57,7 +57,9 @@
     "formFiller": "PDF-Formular ausfüllen",
     "nativeTextEdit": "PDF-Text bearbeiten",
     "pdfToText": "PDF zu Text",
-    "pdfToEpub": "PDF zu EPUB"
+    "pdfToEpub": "PDF zu EPUB",
+    "resize": "PDF-Größe ändern",
+    "reverse": "PDF-Seiten umkehren"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -231,6 +233,16 @@
       "title": "PDF zu EPUB",
       "homeDesc": "PDF-Seiten in ein EPUB-E-Book umwandeln",
       "pageDesc": "Text in EPUB-3-Kapitel mit Metadaten, Inhaltsverzeichnis und Leser-Presets"
+    },
+    "resize": {
+      "title": "PDF-Größe ändern",
+      "homeDesc": "Seitengröße auf A4, Letter oder benutzerdefiniert ändern",
+      "pageDesc": "PDF-Seiten auf Standardpapiergrößen skalieren — anpassen, füllen oder strecken"
+    },
+    "reverse": {
+      "title": "PDF-Seiten umkehren",
+      "homeDesc": "Seitenreihenfolge sofort umkehren",
+      "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "Dateiende",
       "applyingChanges": "Änderungen werden angewendet…",
       "saveOrganized": "Geordnetes PDF speichern",
-      "downloadFinal": "Finales PDF herunterladen"
+      "downloadFinal": "Finales PDF herunterladen",
+      "reverseAll": "Alle Seiten umkehren"
     },
     "pageNumbers": {
       "appearance": "Erscheinungsbild",
@@ -835,6 +848,54 @@
       "errorConvert": "EPUB konnte nicht erstellt werden.",
       "success": "EPUB erfolgreich erstellt",
       "downloadAction": "EPUB herunterladen"
+    },
+    "resize": {
+      "presetLabel": "Zielpapiergröße",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Benutzerdefinierte Größe"
+      },
+      "customWidthLabel": "Breite (mm)",
+      "customHeightLabel": "Höhe (mm)",
+      "scopeLabel": "Seitenbereich",
+      "scope": {
+        "uniform": "Gleiche Größe für alle Seiten",
+        "uniformHint": "Jede Seite verwendet die gewählte Zielpapiergröße",
+        "perPage": "Pro Seite (gemischte Größen)",
+        "perPageHint": "Jede Seite erhält die Zielgröße in eigener Ausrichtung — für gemischte Letter/Legal-Scans"
+      },
+      "modeLabel": "Skalierungsmodus",
+      "mode": {
+        "fit": "Anpassen (Letterbox)",
+        "fitHint": "Ganze Seite sichtbar; leere Ränder bei unterschiedlichem Seitenverhältnis",
+        "fill": "Füllen (Mitte zuschneiden)",
+        "fillHint": "Seite füllt Ziel; Ränder können abgeschnitten werden",
+        "stretch": "Strecken",
+        "stretchHint": "Füllt Ziel exakt; Seitenverhältnis kann verzerrt werden"
+      },
+      "limitationsNote": "Links und Formularfelder funktionieren nach der Größenänderung möglicherweise nicht korrekt.",
+      "previewLabel": "Vorschau (Seite 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Geändert",
+      "previewLoading": "Vorschau wird aktualisiert…",
+      "processing": "Seiten werden skaliert…",
+      "action": "PDF-Größe ändern",
+      "download": "Geändertes PDF herunterladen",
+      "errorInvalidSize": "Gültige Breite und Höhe eingeben (10–1000 mm).",
+      "errorApply": "Größenänderung fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "reverse": {
+      "previewFirst": "Erste Seite",
+      "previewLast": "Letzte Seite",
+      "previewCaption": "Vorschau vor dem Umkehren",
+      "action": "Seiten umkehren",
+      "processing": "Seiten werden umgekehrt…",
+      "download": "Umgekehrtes PDF herunterladen",
+      "singlePageNote": "Einseitige PDFs bleiben unverändert.",
+      "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
     }
   },
   "PrivacyPage": {

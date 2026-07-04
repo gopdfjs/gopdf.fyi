@@ -57,7 +57,9 @@
     "formFiller": "Rellenar formulario PDF",
     "nativeTextEdit": "Editar texto PDF",
     "pdfToText": "PDF a texto",
-    "pdfToEpub": "PDF a EPUB"
+    "pdfToEpub": "PDF a EPUB",
+    "resize": "Redimensionar PDF",
+    "reverse": "Invertir PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -231,6 +233,16 @@
       "title": "PDF a EPUB",
       "homeDesc": "Convertir páginas PDF en un ebook EPUB reflowable",
       "pageDesc": "Extrae texto en capítulos EPUB 3 con metadatos, índice y presets de lectura"
+    },
+    "resize": {
+      "title": "Redimensionar PDF",
+      "homeDesc": "Cambiar el tamaño de página a A4, Carta o personalizado",
+      "pageDesc": "Escalar páginas PDF a tamaños de papel estándar — ajustar, rellenar o estirar"
+    },
+    "reverse": {
+      "title": "Invertir PDF",
+      "homeDesc": "Invertir el orden de páginas al instante",
+      "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "Fin del archivo",
       "applyingChanges": "Aplicando cambios…",
       "saveOrganized": "Guardar PDF organizado",
-      "downloadFinal": "Descargar PDF final"
+      "downloadFinal": "Descargar PDF final",
+      "reverseAll": "Invertir todas las páginas"
     },
     "pageNumbers": {
       "appearance": "Apariencia",
@@ -835,6 +848,54 @@
       "errorConvert": "No se pudo crear el EPUB.",
       "success": "EPUB creado correctamente",
       "downloadAction": "Descargar EPUB"
+    },
+    "resize": {
+      "presetLabel": "Tamaño de papel objetivo",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "Carta US",
+        "legal": "Legal US",
+        "tabloid": "Tabloide US",
+        "custom": "Tamaño personalizado"
+      },
+      "customWidthLabel": "Ancho (mm)",
+      "customHeightLabel": "Alto (mm)",
+      "scopeLabel": "Alcance de página",
+      "scope": {
+        "uniform": "Mismo tamaño para todas las páginas",
+        "uniformHint": "Cada página usa el tamaño de papel objetivo que elijas",
+        "perPage": "Por página (tamaños mixtos)",
+        "perPageHint": "Cada página obtiene el tamaño objetivo en su propia orientación — para escaneos mixtos Carta/Legal"
+      },
+      "modeLabel": "Modo de escalado",
+      "mode": {
+        "fit": "Ajustar (letterbox)",
+        "fitHint": "Página completa visible; márgenes vacíos si la proporción difiere",
+        "fill": "Rellenar (recortar centro)",
+        "fillHint": "La página llena el objetivo; los bordes pueden recortarse",
+        "stretch": "Estirar",
+        "stretchHint": "Llena el objetivo exactamente; puede distorsionar la proporción"
+      },
+      "limitationsNote": "Los enlaces y campos de formulario pueden no funcionar correctamente después del redimensionado.",
+      "previewLabel": "Vista previa (página 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Redimensionado",
+      "previewLoading": "Actualizando vista previa…",
+      "processing": "Redimensionando páginas…",
+      "action": "Redimensionar PDF",
+      "download": "Descargar PDF redimensionado",
+      "errorInvalidSize": "Introduce ancho y alto válidos (10–1000 mm).",
+      "errorApply": "Error al redimensionar. El PDF puede estar cifrado o no ser legible."
+    },
+    "reverse": {
+      "previewFirst": "Primera página",
+      "previewLast": "Última página",
+      "previewCaption": "Vista previa antes de invertir",
+      "action": "Invertir páginas",
+      "processing": "Invirtiendo páginas…",
+      "download": "Descargar PDF invertido",
+      "singlePageNote": "Los PDF de una sola página no cambian.",
+      "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
     }
   },
   "PrivacyPage": {

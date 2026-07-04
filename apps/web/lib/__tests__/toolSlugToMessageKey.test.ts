@@ -21,6 +21,8 @@ describe("getToolCatalogKey", () => {
     expect(getToolCatalogKey("native-text-edit")).toBe("nativeTextEdit");
     expect(getToolCatalogKey("pdf-to-text")).toBe("pdfToText");
     expect(getToolCatalogKey("pdf-to-epub")).toBe("pdfToEpub");
+    expect(getToolCatalogKey("resize")).toBe("resize");
+    expect(getToolCatalogKey("reverse")).toBe("reverse");
   });
 
   it("should map compare slug", () => {

@@ -1,9 +1,10 @@
 # RFC 0040 - Resize PDF Pages
 
-- **Status**: Proposed
+- **Status**: Completed
 - **Author**: Antigravity / Cursor
 - **Date**: 2026-03-22
 - **Updated**: 2026-07-03
+- **Completed**: 2026-07-03
 
 ## 1. Objective
 
@@ -319,19 +320,19 @@ e2e/tests/resize.spec.ts
 
 ## 13. Success criteria
 
-- [ ] `resizePdf` in `@gopdf/document` with presets A4, Letter, Legal, Tabloid, custom mm
-- [ ] Modes: **fit, fill, stretch** — `computeResizeDrawRect` tested **first** (table-driven, no strategy class hierarchy)
-- [ ] Scope: **uniform + perPage** — `resolveTargetSizeForPage` tested; per-page orients target per source page for mixed sizes
-- [ ] Pipeline: new doc, embedPage + drawPage per page, 1:1 page count
-- [ ] Route `/{locale}/tools/resize`, ToolShell, preset + **scope** + mode UI
-- [ ] **Live before/after pdf.js preview** on page 1 — side-by-side row; updates when preset/custom mm/scope/mode change; via `@/lib/pdfWorker` + `renderResizePreviewPair`
-- [ ] Limitations copy visible (links/forms)
-- [ ] Slug `"resize": "resize"` in registry; Header edit group; home grid; smoke e2e
-- [ ] i18n spec + `translate_locales.js` → 11 locales; `pnpm check:i18n` passes
-- [ ] Unit tests `resize.test.ts` + slug test; `@gopdf/document test` green
-- [ ] `pnpm --filter @gopdf/web build` passes
-- [ ] Client-side only; no §13 claim for annotation remapping or link preservation
-- [ ] One PR: `resize.ts` + tests + thin web shell + **live preview helper** + i18n — no units extraction in this merge
+- [x] `resizePdf` in `@gopdf/document` with presets A4, Letter, Legal, Tabloid, custom mm
+- [x] Modes: **fit, fill, stretch** — `computeResizeDrawRect` tested **first** (table-driven, no strategy class hierarchy)
+- [x] Scope: **uniform + perPage** — `resolveTargetSizeForPage` tested; per-page orients target per source page for mixed sizes
+- [x] Pipeline: new doc, embedPage + drawPage per page, 1:1 page count
+- [x] Route `/{locale}/tools/resize`, ToolShell, preset + **scope** + mode UI
+- [x] **Live before/after pdf.js preview** on page 1 — side-by-side row; updates when preset/custom mm/scope/mode change; via `@/lib/pdfWorker` + `renderResizePreviewPair`
+- [x] Limitations copy visible (links/forms)
+- [x] Slug `"resize": "resize"` in registry; Header edit group; home grid; smoke e2e
+- [x] i18n spec + `translate_locales.js` → 11 locales; `pnpm check:i18n` passes
+- [x] Unit tests `resize.test.ts` + slug test; `@gopdf/document test` green
+- [x] `pnpm --filter @gopdf/web build` passes
+- [x] Client-side only; no §13 claim for annotation remapping or link preservation
+- [x] One PR: `resize.ts` + tests + thin web shell + **live preview helper** + i18n — no units extraction in this merge
 
 ## 14. Related RFCs
 

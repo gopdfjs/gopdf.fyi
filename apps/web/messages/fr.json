@@ -57,7 +57,9 @@
     "formFiller": "Remplir formulaire PDF",
     "nativeTextEdit": "Modifier le texte PDF",
     "pdfToText": "PDF en texte",
-    "pdfToEpub": "PDF en EPUB"
+    "pdfToEpub": "PDF en EPUB",
+    "resize": "Redimensionner le PDF",
+    "reverse": "Inverser le PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -231,6 +233,16 @@
       "title": "PDF en EPUB",
       "homeDesc": "Convertir des pages PDF en ebook EPUB reflowable",
       "pageDesc": "Extraire le texte en chapitres EPUB 3 avec métadonnées, sommaire et presets"
+    },
+    "resize": {
+      "title": "Redimensionner le PDF",
+      "homeDesc": "Changer la taille de page en A4, Letter ou personnalisée",
+      "pageDesc": "Mettre à l'échelle les pages PDF aux formats papier standard — ajuster, remplir ou étirer"
+    },
+    "reverse": {
+      "title": "Inverser le PDF",
+      "homeDesc": "Inverser l'ordre des pages instantanément",
+      "pageDesc": "Inverser toutes les pages d'un PDF — la première devient la dernière, côté client"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "Fin du fichier",
       "applyingChanges": "Application des modifications…",
       "saveOrganized": "Enregistrer le PDF organisé",
-      "downloadFinal": "Télécharger le PDF final"
+      "downloadFinal": "Télécharger le PDF final",
+      "reverseAll": "Inverser toutes les pages"
     },
     "pageNumbers": {
       "appearance": "Apparence",
@@ -835,6 +848,54 @@
       "errorConvert": "Impossible de créer l'EPUB.",
       "success": "EPUB créé avec succès",
       "downloadAction": "Télécharger l'EPUB"
+    },
+    "resize": {
+      "presetLabel": "Format papier cible",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Taille personnalisée"
+      },
+      "customWidthLabel": "Largeur (mm)",
+      "customHeightLabel": "Hauteur (mm)",
+      "scopeLabel": "Portée des pages",
+      "scope": {
+        "uniform": "Même taille pour toutes les pages",
+        "uniformHint": "Chaque page utilise le format papier cible choisi",
+        "perPage": "Par page (tailles mixtes)",
+        "perPageHint": "Chaque page reçoit la taille cible dans sa propre orientation — pour scans Letter/Legal mixtes"
+      },
+      "modeLabel": "Mode de mise à l'échelle",
+      "mode": {
+        "fit": "Ajuster (letterbox)",
+        "fitHint": "Page entière visible ; marges vides si le ratio diffère",
+        "fill": "Remplir (recadrer au centre)",
+        "fillHint": "La page remplit la cible ; les bords peuvent être rognés",
+        "stretch": "Étirer",
+        "stretchHint": "Remplit exactement la cible ; peut déformer le ratio"
+      },
+      "limitationsNote": "Les liens et champs de formulaire peuvent ne plus fonctionner correctement après redimensionnement.",
+      "previewLabel": "Aperçu (page 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Redimensionné",
+      "previewLoading": "Mise à jour de l'aperçu…",
+      "processing": "Redimensionnement des pages…",
+      "action": "Redimensionner le PDF",
+      "download": "Télécharger le PDF redimensionné",
+      "errorInvalidSize": "Entrez une largeur et une hauteur valides (10–1000 mm).",
+      "errorApply": "Échec du redimensionnement. Le PDF est peut-être chiffré ou illisible."
+    },
+    "reverse": {
+      "previewFirst": "Première page",
+      "previewLast": "Dernière page",
+      "previewCaption": "Aperçu avant inversion",
+      "action": "Inverser les pages",
+      "processing": "Inversion des pages…",
+      "download": "Télécharger le PDF inversé",
+      "singlePageNote": "Les PDF d'une seule page restent inchangés.",
+      "errorApply": "Échec de l'inversion. Le PDF est peut-être chiffré ou illisible."
     }
   },
   "PrivacyPage": {

@@ -31,5 +31,7 @@
   "markdown-to-pdf": "markdownToPdf",
   "native-text-edit": "nativeTextEdit",
   "pdf-to-text": "pdfToText",
-  "pdf-to-epub": "pdfToEpub"
+  "pdf-to-epub": "pdfToEpub",
+  "resize": "resize",
+  "reverse": "reverse"
 }

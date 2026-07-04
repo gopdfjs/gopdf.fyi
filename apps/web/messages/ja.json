@@ -57,7 +57,9 @@
     "formFiller": "PDFフォーム入力",
     "nativeTextEdit": "PDFテキスト編集",
     "pdfToText": "PDFをテキストへ",
-    "pdfToEpub": "PDFをEPUBへ"
+    "pdfToEpub": "PDFをEPUBへ",
+    "resize": "PDFのサイズ変更",
+    "reverse": "PDFのページ順を反転"
   },
   "NavGroups": {
     "convert": "変換",
@@ -231,6 +233,16 @@
       "title": "PDF→EPUB",
       "homeDesc": "PDFページをリフロー可能なEPUB電子書籍に変換",
       "pageDesc": "メタデータ・目次・リーダープリセット付きEPUB3章として出力"
+    },
+    "resize": {
+      "title": "PDFのサイズ変更",
+      "homeDesc": "ページサイズをA4、レター、またはカスタムに変更",
+      "pageDesc": "PDFページを標準用紙サイズにスケール — フィット、フィル、ストレッチ"
+    },
+    "reverse": {
+      "title": "PDFのページ順を反転",
+      "homeDesc": "ページ順をすぐに反転",
+      "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "ファイルの終わり",
       "applyingChanges": "変更を適用中…",
       "saveOrganized": "整理した PDF を保存",
-      "downloadFinal": "最終 PDF をダウンロード"
+      "downloadFinal": "最終 PDF をダウンロード",
+      "reverseAll": "すべてのページを反転"
     },
     "pageNumbers": {
       "appearance": "外観",
@@ -835,6 +848,54 @@
       "errorConvert": "EPUBを作成できませんでした。",
       "success": "EPUBの作成が完了しました",
       "downloadAction": "EPUBをダウンロード"
+    },
+    "resize": {
+      "presetLabel": "目標用紙サイズ",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "USレター",
+        "legal": "USリーガル",
+        "tabloid": "USタブロイド",
+        "custom": "カスタムサイズ"
+      },
+      "customWidthLabel": "幅 (mm)",
+      "customHeightLabel": "高さ (mm)",
+      "scopeLabel": "ページ範囲",
+      "scope": {
+        "uniform": "全ページ同じサイズ",
+        "uniformHint": "すべてのページが選択した目標用紙サイズを使用",
+        "perPage": "ページごと（混合サイズ）",
+        "perPageHint": "各ページが独自の向きで目標サイズを取得 — レター/リーガル混合スキャン向け"
+      },
+      "modeLabel": "スケーリングモード",
+      "mode": {
+        "fit": "フィット（レターボックス）",
+        "fitHint": "ページ全体が表示；アスペクト比が異なる場合は余白あり",
+        "fill": "フィル（中央クロップ）",
+        "fillHint": "ページが目標を埋める；端が切り取られる場合あり",
+        "stretch": "ストレッチ",
+        "stretchHint": "目標を正確に埋める；アスペクト比が歪む場合あり"
+      },
+      "limitationsNote": "サイズ変更後、リンクやフォームフィールドが正しく動作しない場合があります。",
+      "previewLabel": "プレビュー（ページ1）",
+      "previewBefore": "元のページ",
+      "previewAfter": "変更後",
+      "previewLoading": "プレビューを更新中…",
+      "processing": "ページをリサイズ中…",
+      "action": "PDFのサイズ変更",
+      "download": "リサイズしたPDFをダウンロード",
+      "errorInvalidSize": "有効な幅と高さを入力してください（10–1000 mm）。",
+      "errorApply": "リサイズに失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
+    },
+    "reverse": {
+      "previewFirst": "最初のページ",
+      "previewLast": "最後のページ",
+      "previewCaption": "反転前のプレビュー",
+      "action": "ページ順を反転",
+      "processing": "ページを反転中…",
+      "download": "反転したPDFをダウンロード",
+      "singlePageNote": "1ページのPDFは変更されません。",
+      "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
     }
   },
   "PrivacyPage": {

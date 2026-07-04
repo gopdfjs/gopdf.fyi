@@ -57,7 +57,9 @@
     "formFiller": "填写 PDF 表单",
     "nativeTextEdit": "编辑 PDF 文本",
     "pdfToText": "PDF 转文本",
-    "pdfToEpub": "PDF 转 EPUB"
+    "pdfToEpub": "PDF 转 EPUB",
+    "resize": "调整 PDF 页面大小",
+    "reverse": "反转 PDF 页面"
   },
   "NavGroups": {
     "convert": "转换",
@@ -231,6 +233,16 @@
       "title": "PDF 转 EPUB",
       "homeDesc": "将 PDF 页面转换为可重排 EPUB 电子书",
       "pageDesc": "提取文本为 EPUB 3 章节，支持元数据、目录与阅读器预设"
+    },
+    "resize": {
+      "title": "调整 PDF 页面大小",
+      "homeDesc": "将页面改为 A4、Letter 或自定义尺寸",
+      "pageDesc": "将 PDF 页面缩放到标准纸张尺寸 — 适应、填充或拉伸"
+    },
+    "reverse": {
+      "title": "反转 PDF 页面",
+      "homeDesc": "即时翻转页面顺序",
+      "pageDesc": "反转 PDF 中所有页面 — 第一页变最后一页，纯客户端处理"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "文件末尾",
       "applyingChanges": "正在应用更改…",
       "saveOrganized": "保存整理后的 PDF",
-      "downloadFinal": "下载最终 PDF"
+      "downloadFinal": "下载最终 PDF",
+      "reverseAll": "反转所有页面"
     },
     "pageNumbers": {
       "appearance": "外观",
@@ -835,6 +848,54 @@
       "errorConvert": "无法从此 PDF 生成 EPUB。",
       "success": "EPUB 生成成功",
       "downloadAction": "下载 EPUB"
+    },
+    "resize": {
+      "presetLabel": "目标纸张尺寸",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "自定义尺寸"
+      },
+      "customWidthLabel": "宽度 (mm)",
+      "customHeightLabel": "高度 (mm)",
+      "scopeLabel": "页面范围",
+      "scope": {
+        "uniform": "所有页面相同尺寸",
+        "uniformHint": "每一页都使用您选择的目标纸张尺寸",
+        "perPage": "逐页（混合尺寸）",
+        "perPageHint": "每页按自身方向应用目标尺寸 — 适合 Letter/Legal 混合扫描"
+      },
+      "modeLabel": "缩放模式",
+      "mode": {
+        "fit": "适应（留边）",
+        "fitHint": "整页可见；比例不同时会有空白边距",
+        "fill": "填充（居中裁剪）",
+        "fillHint": "页面填满目标；边缘可能被裁剪",
+        "stretch": "拉伸",
+        "stretchHint": "精确填满目标；可能扭曲宽高比"
+      },
+      "limitationsNote": "调整大小后，链接和表单字段可能无法正常工作。",
+      "previewLabel": "预览（第 1 页）",
+      "previewBefore": "原始",
+      "previewAfter": "调整后",
+      "previewLoading": "正在更新预览…",
+      "processing": "正在调整页面大小…",
+      "action": "调整 PDF 页面大小",
+      "download": "下载调整后的 PDF",
+      "errorInvalidSize": "请输入有效的宽度和高度（10–1000 mm）。",
+      "errorApply": "调整大小失败。PDF 可能已加密或无法读取。"
+    },
+    "reverse": {
+      "previewFirst": "第一页",
+      "previewLast": "最后一页",
+      "previewCaption": "反转前预览",
+      "action": "反转页面",
+      "processing": "正在反转页面…",
+      "download": "下载反转后的 PDF",
+      "singlePageNote": "单页 PDF 保持不变。",
+      "errorApply": "反转失败。PDF 可能已加密或无法读取。"
     }
   },
   "PrivacyPage": {

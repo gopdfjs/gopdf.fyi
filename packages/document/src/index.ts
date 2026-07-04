@@ -15,3 +15,5 @@ export * from "./sign";
 export * from "./headerFooter";
 export * from "./pageNumbers";
 export * from "./nativeTextEdit";
+export * from "./resize";
+export * from "./reverse";

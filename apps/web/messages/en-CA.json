@@ -57,7 +57,9 @@
     "formFiller": "Fill PDF Form",
     "nativeTextEdit": "Edit PDF Text",
     "pdfToText": "PDF to Text",
-    "pdfToEpub": "PDF to EPUB"
+    "pdfToEpub": "PDF to EPUB",
+    "resize": "Resize PDF",
+    "reverse": "Reverse PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -231,6 +233,16 @@
       "title": "PDF to EPUB",
       "homeDesc": "Convert PDF pages into a reflowable EPUB ebook",
       "pageDesc": "Extract text into EPUB 3 chapters with metadata, TOC, and reader presets"
+    },
+    "resize": {
+      "title": "Resize PDF",
+      "homeDesc": "Change page size to A4, Letter, or custom",
+      "pageDesc": "Scale PDF pages to standard paper sizes — fit, fill, or stretch"
+    },
+    "reverse": {
+      "title": "Reverse PDF",
+      "homeDesc": "Flip page order instantly",
+      "pageDesc": "Reverse all pages in a PDF — first becomes last, client-side"
     }
   },
   "History": {
@@ -412,7 +424,8 @@
       "endOfFile": "End of file",
       "applyingChanges": "Applying Changes…",
       "saveOrganized": "Save Organized PDF",
-      "downloadFinal": "Download Final PDF"
+      "downloadFinal": "Download Final PDF",
+      "reverseAll": "Reverse all pages"
     },
     "pageNumbers": {
       "appearance": "Appearance",
@@ -835,6 +848,54 @@
       "errorConvert": "Could not build EPUB from this PDF.",
       "success": "EPUB created successfully",
       "downloadAction": "Download EPUB"
+    },
+    "resize": {
+      "presetLabel": "Target paper size",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Custom size"
+      },
+      "customWidthLabel": "Width (mm)",
+      "customHeightLabel": "Height (mm)",
+      "scopeLabel": "Page scope",
+      "scope": {
+        "uniform": "Same size for all pages",
+        "uniformHint": "Every page uses the target paper size you pick",
+        "perPage": "Per page (mixed sizes)",
+        "perPageHint": "Each page gets the target size in its own orientation — for mixed Letter/Legal scans"
+      },
+      "modeLabel": "Scaling mode",
+      "mode": {
+        "fit": "Fit (letterbox)",
+        "fitHint": "Whole page visible; empty margins if aspect differs",
+        "fill": "Fill (crop center)",
+        "fillHint": "Page fills target; edges may be cropped",
+        "stretch": "Stretch",
+        "stretchHint": "Fills target exactly; may distort aspect ratio"
+      },
+      "limitationsNote": "Links and form fields may not work correctly after resize.",
+      "previewLabel": "Preview (page 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Resized",
+      "previewLoading": "Updating preview…",
+      "processing": "Resizing pages…",
+      "action": "Resize PDF",
+      "download": "Download resized PDF",
+      "errorInvalidSize": "Enter valid width and height (10–1000 mm).",
+      "errorApply": "Resize failed. The PDF may be encrypted or unreadable."
+    },
+    "reverse": {
+      "previewFirst": "First page",
+      "previewLast": "Last page",
+      "previewCaption": "Preview before reversing",
+      "action": "Reverse pages",
+      "processing": "Reversing pages…",
+      "download": "Download reversed PDF",
+      "singlePageNote": "Single-page PDFs stay unchanged.",
+      "errorApply": "Reverse failed. The PDF may be encrypted or unreadable."
     }
   },
   "PrivacyPage": {
