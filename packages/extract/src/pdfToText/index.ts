@@ -1,4 +1,4 @@
-import type { TextItem } from "pdfjs-dist/types/src/display/api";
+import type { PDFPageProxy, TextItem } from "pdfjs-dist/types/src/display/api";
 import { pdfjs } from "@gopdf/page-render";
 import { TEXT_RUN_LINE_Y_TOLERANCE_PT } from "../textRuns";
 import {
@@ -59,7 +59,7 @@ function groupItemsIntoLines(items: TextItem[]): string[] {
   }).filter(Boolean);
 }
 
-async function renderPageDataUrl(page: Awaited<ReturnType<Awaited<ReturnType<typeof pdfjs.getDocument>>["getPage"]>>, scale: number): Promise<string> {
+async function renderPageDataUrl(page: PDFPageProxy, scale: number): Promise<string> {
   const viewport = page.getViewport({ scale });
   const canvas = document.createElement("canvas");
   canvas.width = viewport.width;

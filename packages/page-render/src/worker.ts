@@ -24,9 +24,13 @@ export async function getPdfjs(): Promise<typeof PdfJs> {
 /** Lazy facade — existing call sites use `await pdfjs.getDocument(...).promise`. */
 export const pdfjs = {
     getDocument(...args: Parameters<typeof PdfJs.getDocument>) {
+        const src = args[0];
+        if (src === undefined) {
+            throw new Error("getDocument requires a source");
+        }
         return {
             promise: getPdfjs().then((mod) =>
-                mod.getDocument(mergePdfDocumentInit(args[0])).promise,
+                mod.getDocument(mergePdfDocumentInit(src)).promise,
             ),
         };
     },

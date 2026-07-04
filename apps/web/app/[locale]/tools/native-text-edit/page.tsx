@@ -365,7 +365,7 @@ export default function NativeTextEditPage() {
 
             {result && (
               <DownloadButton
-                data={new Blob([result], { type: "application/pdf" })}
+                data={result}
                 filename={file.name.replace(/\.pdf$/i, "-edited.pdf")}
                 label={t("downloadEdited")}
               />

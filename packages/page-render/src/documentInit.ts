@@ -1,4 +1,4 @@
-import type { DocumentInitParameters } from "pdfjs-dist";
+import type { DocumentInitParameters } from "pdfjs-dist/types/src/display/api";
 
 /** pdf.js 5+ needs standard font files for reliable getTextContent(). */
 export function defaultPdfDocumentInit(): Partial<DocumentInitParameters> {

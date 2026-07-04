@@ -142,7 +142,7 @@ export async function pdfToEpub(
   }
 
   const bytes = await zip.generateAsync({ type: "uint8array", mimeType: EPUB_MIMETYPE });
-  return new Blob([bytes], { type: EPUB_MIMETYPE });
+  return new Blob([new Uint8Array(bytes)], { type: EPUB_MIMETYPE });
 }
 
 /** Pack pre-built chapters into an EPUB blob (used in unit tests). */
@@ -178,5 +178,5 @@ export async function packEpubFromChapters(
   }
 
   const bytes = await zip.generateAsync({ type: "uint8array", mimeType: EPUB_MIMETYPE });
-  return new Blob([bytes], { type: EPUB_MIMETYPE });
+  return new Blob([new Uint8Array(bytes)], { type: EPUB_MIMETYPE });
 }
