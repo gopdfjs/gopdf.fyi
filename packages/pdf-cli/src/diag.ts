@@ -93,7 +93,7 @@ async function analyze(filePath: string) {
 
 const args = process.argv.slice(2);
 if (args.length === 0) {
-    console.log("Usage: pdf-diag <path/to/file.pdf>");
+    console.log("Usage: gopdf-pdf diag <path/to/file.pdf>");
     process.exit(0);
 }
 

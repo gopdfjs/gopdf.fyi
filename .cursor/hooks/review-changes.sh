@@ -18,7 +18,7 @@ process.stdin.on('end', () => {
 [ -z "$FILE" ] && exit 0
 
 cd "$ROOT"
-if node scripts/review-changes.mjs --file "$FILE"; then
+if pnpm exec gopdf-pdf review --file "$FILE"; then
   exit 0
 fi
 

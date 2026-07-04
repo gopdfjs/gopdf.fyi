@@ -1,21 +1,23 @@
-#!/usr/bin/env node
-/**
- * Local code-review gate for changed files.
- * Used by: husky pre-push, .cursor/hooks/review-changes.sh
- *
- * Exit 0 = pass. Exit 1 = blocking findings.
- * Bypass (emergency only): SKIP_REVIEW=1
- */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { resolveRepoRoot } from "./resolve-repo-root.js";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
+export type Finding = {
+  severity: string;
+  file: string;
+  line: number;
+  rule: string;
+  message: string;
+};
 
-/** @typedef {{ severity: string, file: string, line: number, rule: string, message: string }} Finding */
+type FileRule = {
+  id: string;
+  test: (file: string) => boolean;
+  message: string;
+};
 
-/** File-path rules (no file read). */
-const FILE_RULES = [
+const FILE_RULES: FileRule[] = [
   {
     id: "e2e-helper-kebab-case",
     test: (file) =>
@@ -24,13 +26,18 @@ const FILE_RULES = [
   },
 ];
 
-function mergeBase() {
-  for (const cmd of [
-    "git merge-base HEAD origin/main",
-    "git merge-base HEAD main",
-  ]) {
+const MERGE_BASE_COMMANDS = [
+  "git merge-base HEAD origin/main",
+  "git merge-base HEAD main",
+] as const;
+
+const PAGE_FILE_PATTERN = /^apps\/web\/app\/.*\/page\.tsx$/;
+const WORKER_FILE = "packages/page-render/src/worker.ts";
+
+function mergeBase(root: string): string {
+  for (const cmd of MERGE_BASE_COMMANDS) {
     try {
-      return execSync(cmd, { cwd: ROOT, encoding: "utf8" }).trim();
+      return execSync(cmd, { cwd: root, encoding: "utf8" }).trim();
     } catch {
       /* try next */
     }
@@ -38,9 +45,9 @@ function mergeBase() {
   return "HEAD~1";
 }
 
-function gitLines(cmd) {
+function gitLines(root: string, cmd: string): string[] {
   try {
-    return execSync(cmd, { cwd: ROOT, encoding: "utf8" })
+    return execSync(cmd, { cwd: root, encoding: "utf8" })
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
@@ -49,32 +56,30 @@ function gitLines(cmd) {
   }
 }
 
-function collectChangedFiles() {
-  const fileArgIdx = process.argv.indexOf("--file");
-  if (fileArgIdx !== -1 && process.argv[fileArgIdx + 1]) {
-    return [process.argv[fileArgIdx + 1].replace(/^\.\//, "")];
+function collectChangedFiles(root: string, argv: string[] = process.argv): string[] {
+  const fileArgIdx = argv.indexOf("--file");
+  if (fileArgIdx !== -1 && argv[fileArgIdx + 1]) {
+    return [argv[fileArgIdx + 1].replace(/^\.\//, "")];
   }
 
-  const base = mergeBase();
+  const base = mergeBase(root);
   return [
     ...new Set([
-      ...gitLines(`git diff --name-only ${base}`),
-      ...gitLines("git diff --name-only --cached"),
-      ...gitLines("git diff --name-only"),
+      ...gitLines(root, `git diff --name-only ${base}`),
+      ...gitLines(root, "git diff --name-only --cached"),
+      ...gitLines(root, "git diff --name-only"),
     ]),
   ];
 }
 
-/** Content rules scanned line-by-line on disk. */
-function scanFileContent(file) {
-  /** @type {Finding[]} */
-  const findings = [];
-  const fullPath = path.join(ROOT, file);
+function scanFileContent(root: string, file: string): Finding[] {
+  const findings: Finding[] = [];
+  const fullPath = path.join(root, file);
   if (!fs.existsSync(fullPath)) return findings;
   if (fs.statSync(fullPath).isDirectory()) return findings;
 
   const lines = fs.readFileSync(fullPath, "utf8").split("\n");
-  const isAppPage = /^apps\/web\/app\/.*\/page\.tsx$/.test(file);
+  const isAppPage = PAGE_FILE_PATTERN.test(file);
 
   lines.forEach((line, i) => {
     const lineNo = i + 1;
@@ -100,7 +105,7 @@ function scanFileContent(file) {
     }
   });
 
-  if (file === "packages/page-render/src/worker.ts") {
+  if (file === WORKER_FILE) {
     const body = lines.join("\n");
     if (/^import \* as pdfjs from ["']pdfjs-dist["']/m.test(body)) {
       findings.push({
@@ -116,10 +121,13 @@ function scanFileContent(file) {
   return findings;
 }
 
-function review() {
-  /** @type {Finding[]} */
-  const findings = [];
-  const files = collectChangedFiles();
+/** Collect review findings for changed files. */
+export function reviewChanges(
+  root: string = resolveRepoRoot(),
+  argv: string[] = process.argv,
+): Finding[] {
+  const findings: Finding[] = [];
+  const files = collectChangedFiles(root, argv);
 
   for (const file of files) {
     if (!file || file.startsWith("node_modules/")) continue;
@@ -136,22 +144,29 @@ function review() {
       }
     }
 
-    findings.push(...scanFileContent(file));
+    findings.push(...scanFileContent(root, file));
   }
 
   return findings;
 }
 
-function main() {
+/**
+ * Local code-review gate for changed files.
+ * @returns exit code (0 = pass, 1 = findings)
+ */
+export function runReview(
+  root: string = resolveRepoRoot(),
+  argv: string[] = process.argv,
+): number {
   if (process.env.SKIP_REVIEW === "1") {
     console.log("review:changes SKIPPED (SKIP_REVIEW=1)");
-    return;
+    return 0;
   }
 
-  const findings = review();
+  const findings = reviewChanges(root, argv);
   if (findings.length === 0) {
     console.log("review:changes OK");
-    return;
+    return 0;
   }
 
   console.error("review:changes FAILED\n");
@@ -162,7 +177,5 @@ function main() {
   console.error(
     `\n${findings.length} blocking finding(s). Fix, or SKIP_REVIEW=1 to bypass (not for main).`,
   );
-  process.exit(1);
+  return 1;
 }
-
-main();

@@ -22,7 +22,7 @@ description: >-
 
 **Package:** `packages/locale-cli` (`@gopdf/locale-cli`). **Binary:** `gopdf-locale`.
 
-Implementation lives in the workspace package so it can be **reused or copied** into another repo (see `packages/locale-cli/lib/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
+Implementation lives in the workspace package so it can be **reused or copied** into another repo (see `packages/locale-cli/src/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
 
 From repo root:
 

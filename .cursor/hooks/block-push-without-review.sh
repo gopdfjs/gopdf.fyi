@@ -4,7 +4,7 @@ set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
-if ! node scripts/review-changes.mjs; then
+if ! pnpm exec gopdf-pdf review; then
   printf '%s\n' '{"permission":"deny","user_message":"review:changes failed — fix findings before push.","agent_message":"Run pnpm review:changes and fix all errors."}'
   exit 2
 fi

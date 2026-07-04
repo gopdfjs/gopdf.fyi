@@ -1,20 +1,34 @@
-import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { defineConfig } from "vite";
+import { resolve } from "node:path";
+
+const NODE_BUILTINS = [
+  "node:child_process",
+  "node:fs",
+  "node:path",
+  "node:url",
+  "child_process",
+  "fs",
+  "path",
+  "process",
+  "url",
+];
 
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'PdfCli',
-      fileName: (format) => `index.${format === 'es' ? 'mjs' : 'cjs'}`,
-      formats: ['es', 'cjs'],
+      entry: {
+        cli: resolve(__dirname, "src/cli.ts"),
+        diag: resolve(__dirname, "src/diag.ts"),
+      },
+      formats: ["es"],
+      fileName: (_format, entryName) => `${entryName}.mjs`,
     },
     rollupOptions: {
-      external: ['fs', 'path', 'pdf-lib', 'url', 'process'],
+      external: [...NODE_BUILTINS, "pdf-lib"],
     },
-    target: 'node18',
-    outDir: 'dist',
+    target: "node18",
+    outDir: "dist",
     minify: false,
-    emptyOutDir: true
-  }
+    emptyOutDir: true,
+  },
 });

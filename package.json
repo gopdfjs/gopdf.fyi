@@ -10,10 +10,12 @@
     "lint": "turbo lint",
     "build:wasm": "pnpm --filter=@gopdf/pdf-wasm build:wasm",
     "build:wasm:dev": "pnpm --filter=@gopdf/pdf-wasm build:dev",
-    "validate": "pnpm check:deps && pnpm check:i18n && pnpm test && pnpm lint && pnpm build",
-    "check:deps": "node scripts/check-package-deps.mjs",
-    "check:i18n": "node scripts/scan-i18n-gaps.mjs",
-    "review:changes": "node scripts/review-changes.mjs",
+    "locale": "gopdf-locale",
+    "pdf": "gopdf-pdf",
+    "validate": "gopdf-pdf validate",
+    "check:deps": "gopdf-pdf check-deps",
+    "check:i18n": "gopdf-locale check",
+    "review:changes": "gopdf-pdf review",
     "test:scripts": "node --test scripts/__tests__/**/*.test.mjs",
     "release": "node scripts/publish.mjs",
     "release:patch": "node scripts/publish.mjs patch",
@@ -24,6 +26,8 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@gopdf/locale-cli": "workspace:*",
+    "@gopdf/pdf-cli": "workspace:*",
     "@systembug/pangu": "^0.0.13",
     "husky": "^9.1.7",
     "turbo": "latest"
