@@ -9,7 +9,7 @@
 
 Change the **physical page size** of every page in a PDF (e.g. US Letter → A4, or custom width × height) by scaling page content onto a new MediaBox. Users pick a target paper preset or custom dimensions in millimeters, choose how content maps to the new size (fit / fill / stretch), choose uniform or per-page target scope for mixed-size documents, and download a new PDF — client-side only.
 
-**Non-goals for this RFC:** interactive per-page crop UI (RFC 0011 / crop tool), N-up tiling (RFC 0030), batch ZIP of multiple files, annotation/hyperlink coordinate remapping (follow-up RFC), password-protected PDF unlock (existing unlock tool first), live before/after preview, progress callbacks.
+**Non-goals for this RFC:** interactive per-page crop UI (RFC 0011 / crop tool), N-up tiling (RFC 0030), batch ZIP of multiple files, annotation/hyperlink coordinate remapping (follow-up RFC), password-protected PDF unlock (existing unlock tool first), progress callbacks.
 
 ## 2. Problem
 
@@ -37,7 +37,7 @@ Same lib pattern as RFC 0029 / 0030 / 0071:
 
 **Why not `@gopdf/shrink` or `@gopdf/page-render`:** Resize is vector embed + drawPage, not image recompression or canvas render.
 
-**Merge scope:** One PR — `resize.ts` + unit tests + thin web shell + i18n. No live preview work, no annotation remapping, no shared-units extraction in this merge.
+**Merge scope:** One PR — `resize.ts` + unit tests + thin web shell + **live before/after pdf.js preview** + i18n. No annotation remapping, no shared-units extraction in this merge.
 
 ## 4. Dependencies
 
@@ -46,7 +46,9 @@ Same lib pattern as RFC 0029 / 0030 / 0071:
 | `pdf-lib` | `PDFDocument.create`, `embedPage`, `drawPage`, `addPage`, `save` |
 | `@gopdf/browser-files` | (transitive via `readFile.ts`) File → bytes |
 
-No pdf.js required for v1 processing.
+| `@gopdf/page-render` (web only) | pdf.js for live before/after preview via `@/lib/pdfWorker` |
+
+Processing stays pdf-lib only; pdf.js is preview-only in the web layer.
 
 ## 5. Data model
 
@@ -185,17 +187,35 @@ Route: `/[locale]/tools/resize`
 2. **Target paper** — preset chips: A4, Letter, Legal, Tabloid; “Custom” reveals width/height mm inputs
 3. **Scope** — Uniform (same size for all pages) | Per-page (orient target per page for mixed sizes) — radio group with one-line hint
 4. **Resize mode** — Fit (letterbox) | Fill (crop center) | Stretch — radio group with one-line hint each
-5. **Apply** → download `resized.pdf` + history entry
+5. **Live preview (page 1)** — side-by-side before/after row (see §8.2); regenerates when preset, custom mm, scope, or mode change
+6. **Apply** → download `resized.pdf` + history entry
 
-No live pdf.js before/after preview, no progress bar.
+No progress bar.
 
-### 8.2 Components
+### 8.2 Live before/after preview (web-only)
+
+After upload, show **page 1** original vs simulated resize side by side — same pattern as RFC 0028 grayscale preview row.
+
+| Column | Source | Implementation |
+|---|---|---|
+| **Before** | Original page 1 | `PageThumbnail` with `pdfBytes` from uploaded file |
+| **After** | Simulated resize of page 1 | pdf.js render via `@/lib/pdfWorker`, then canvas draw using `computeResizeDrawRect` + `resolveTargetSizeForPage` from `@/lib/tools/resize` (re-export of `@gopdf/document` pure functions) |
+
+**Helper:** `apps/web/lib/resizePreview.ts` — `renderResizePreviewPair(file, options, pageIndex = 0) → Promise<{ beforeDataUrl: string; afterDataUrl: string }>`. Renders source page to canvas, applies same scale/center math as pdf-lib pipeline, exports data URLs for `<img>` tags (matches grayscale preview UX).
+
+**React wiring:** `useEffect` on `[file, target, mode, scope]` calls helper; show loading state while regenerating. Import `pdfjs` only from `@/lib/pdfWorker` (static import). Reuse `PageThumbnail` for the “before” column **or** use both columns as `<img>` from data URLs for consistent sizing.
+
+**Scope note:** Preview uses page 1 source dimensions; when `scope === "perPage"`, after-column still simulates page 1 with per-page orientation rules so user sees how mixed-orientation docs behave.
+
+### 8.3 Components
 
 | File | Role |
 |---|---|
-| `page.tsx` | ToolShell, state, `resizePdf`, download |
+| `page.tsx` | ToolShell, state, preview row, `resizePdf`, download |
+| `apps/web/lib/resizePreview.ts` | `renderResizePreviewPair` — pdf.js + `computeResizeDrawRect` canvas sim |
+| `apps/web/app/components/PageThumbnail.tsx` | Reuse for “before” column (static import) |
 
-### 8.3 UX copy constraints
+### 8.4 UX copy constraints
 
 - Clarify resize **scales content**, unlike crop which **clips**
 - Warn that **links and form fields may break** (§6)
@@ -242,6 +262,10 @@ Workflow per RFC 0071: spec → `translate_locales.js` → 11 locales → `pnpm 
 | `ToolPages.resize.mode.stretch` | Stretch |
 | `ToolPages.resize.mode.stretchHint` | Fills target exactly; may distort aspect ratio |
 | `ToolPages.resize.limitationsNote` | Links and form fields may not work correctly after resize. |
+| `ToolPages.resize.previewLabel` | Preview (page 1) |
+| `ToolPages.resize.previewBefore` | Original |
+| `ToolPages.resize.previewAfter` | Resized |
+| `ToolPages.resize.previewLoading` | Updating preview… |
 | `ToolPages.resize.processing` | Resizing pages… |
 | `ToolPages.resize.action` | Resize PDF |
 | `ToolPages.resize.download` | Download resized PDF |
@@ -256,7 +280,7 @@ Workflow per RFC 0071: spec → `translate_locales.js` → 11 locales → `pnpm 
 |---|---|
 | `packages/document/src/__tests__/resize.test.ts` | **First:** `computeResizeDrawRect` for fit/fill/stretch (e.g. 100×200 → 300×300 known rects). **Then:** `resolveTargetSize` for presets + custom mm; `resolveTargetSizeForPage` for `uniform` vs `perPage` on landscape vs portrait source. **Finally:** `resizePdf` integration — page count unchanged; uniform A4 output; per-page mixed-size mock preserves distinct output boxes |
 | `apps/web/lib/__tests__/toolSlugToMessageKey.test.ts` | `resize` slug |
-| `e2e/tests/resize.spec.ts` | shell loads, preset/scope/mode controls visible, zh-CN route |
+| `e2e/tests/resize.spec.ts` | shell loads, preset/scope/mode controls visible, **preview row after file drop**, zh-CN route |
 | `e2e/tests/smoke.spec.ts` | `/en-US/tools/resize` |
 
 Use `createMockPdf` from `testUtils` (existing). Assert output page 0 `getSize()` within tolerance of preset points.
@@ -271,6 +295,7 @@ packages/document/src/
 
 apps/web/
   lib/tools/resize.ts
+  lib/resizePreview.ts          # renderResizePreviewPair (web-only pdf.js preview)
   app/[locale]/tools/resize/page.tsx
   lib/toolSlugRegistry.json   # add slug
   app/components/Header.tsx   # edit group
@@ -290,7 +315,7 @@ e2e/tests/resize.spec.ts
 | Very large page count | Sequential embed — may block UI; acceptable v1 |
 | Rotated page `/Rotate` | pdf-lib `getSize()` used; drawPage respects page rotation metadata |
 | Batch multi-file ZIP | Out of scope |
-| Live before/after preview | Out of scope — RFC 0040b |
+| Preview page selection | Page 1 only in v1 — no page picker |
 
 ## 13. Success criteria
 
@@ -298,14 +323,15 @@ e2e/tests/resize.spec.ts
 - [ ] Modes: **fit, fill, stretch** — `computeResizeDrawRect` tested **first** (table-driven, no strategy class hierarchy)
 - [ ] Scope: **uniform + perPage** — `resolveTargetSizeForPage` tested; per-page orients target per source page for mixed sizes
 - [ ] Pipeline: new doc, embedPage + drawPage per page, 1:1 page count
-- [ ] Route `/{locale}/tools/resize`, ToolShell, preset + **scope** + mode UI (no live preview, no progress)
+- [ ] Route `/{locale}/tools/resize`, ToolShell, preset + **scope** + mode UI
+- [ ] **Live before/after pdf.js preview** on page 1 — side-by-side row; updates when preset/custom mm/scope/mode change; via `@/lib/pdfWorker` + `renderResizePreviewPair`
 - [ ] Limitations copy visible (links/forms)
 - [ ] Slug `"resize": "resize"` in registry; Header edit group; home grid; smoke e2e
 - [ ] i18n spec + `translate_locales.js` → 11 locales; `pnpm check:i18n` passes
 - [ ] Unit tests `resize.test.ts` + slug test; `@gopdf/document test` green
 - [ ] `pnpm --filter @gopdf/web build` passes
 - [ ] Client-side only; no §13 claim for annotation remapping or link preservation
-- [ ] One PR: `resize.ts` + tests + thin web shell — no live preview or units extraction in this merge
+- [ ] One PR: `resize.ts` + tests + thin web shell + **live preview helper** + i18n — no units extraction in this merge
 
 ## 14. Related RFCs
 
@@ -321,9 +347,9 @@ e2e/tests/resize.spec.ts
 | RFC | Topic |
 |---|---|
 | 0040a (future) | Annotation / hyperlink remapping after geometry transforms |
-| 0040b (future) | Live pdf.js before/after preview on resize tool |
 | 0040c (future) | Batch resize multiple PDFs → ZIP |
 | 0040e (future) | Shared `scaleToRect(src, dest, mode)` helper extracted from `resize.ts` and `nup.ts` **after** resize ships — not a v1 blocker |
+| 0040f (future) | Preview page picker (choose which page to preview) |
 
 ---
 
@@ -354,9 +380,9 @@ Correct package: geometry + pdf-lib assembly belongs in `@gopdf/document`, not a
 | Per-page scope for mixed sizes | Defer (Linus, Kent) | **v1 includes** `uniform` + `perPage` scope toggle and `resolveTargetSizeForPage` |
 | Resize modes | fit + stretch minimum (Kent) | **v1 includes fit, fill, and stretch** (all three) |
 | Paper presets | A4/Letter only (Kent smallest slice) | **v1 includes** A4, Letter, Legal, Tabloid, custom mm |
-| Live before/after preview | Defer (all) | **Out of scope** — RFC 0040b |
+| Live before/after preview | Defer (all) | **v1 includes** page-1 side-by-side pdf.js preview via `renderResizePreviewPair` |
 | Link/form remapping | Honest defer (all) | **Out of scope** — §6 unchanged; RFC 0040a |
 | `mmToPt` / units package | Import from `crop.ts` (Linus, Martin) | **Import from `crop.ts`** — no `@gopdf/units` extraction in v1 |
-| Merge scope | One PR, no preview (Linus) | **One PR:** logic + tests + thin web shell + i18n |
+| Merge scope | One PR, no preview (Linus) | **One PR:** logic + tests + thin web shell + **live preview** + i18n |
 
-**Consensus:** Proceed to implementation when §13 is checked. Persona concerns on per-page scope are noted; product owner chose v1 inclusion for mixed-size scans. Live preview, annotation remapping, and shared scale helper remain follow-up RFCs — not this merge.
+**Consensus:** Proceed to implementation when §13 is checked. Persona concerns on per-page scope are noted; product owner chose v1 inclusion for mixed-size scans and live before/after preview for user confidence before apply. Annotation remapping and shared scale helper remain follow-up RFCs — not this merge.
