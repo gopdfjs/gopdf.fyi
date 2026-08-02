@@ -20,9 +20,9 @@ description: >-
 
 ## CLI (monorepo)
 
-**Package:** `packages/locale-cli` (`@gopdf/locale-cli`). **Binary:** `gopdf-locale`.
+**Tool:** `tools/locale-cli` (`@gopdf/locale-cli`). **Binary:** `gopdf-locale`.
 
-Implementation lives in the workspace package so it can be **reused or copied** into another repo (see `packages/locale-cli/src/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
+Implementation lives in the workspace tool so it can be **reused or copied** into another repo (see `tools/locale-cli/src/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
 
 From repo root:
 
@@ -158,6 +158,6 @@ Use the **`i18n-sync`** skill (`.claude/skills/i18n-sync/SKILL.md`): spec file +
 - Slug registry: `apps/web/lib/toolSlugRegistry.json`
 
 - Messages: `apps/web/messages/*.json`
-- CLI package: `packages/locale-cli` (`gopdf-locale` binary)
+- CLI tool: `tools/locale-cli` (`gopdf-locale` binary)
 - Locale list: `packages/i18n/src/locales.ts`
 - Routing: `packages/i18n/src/routing.ts`

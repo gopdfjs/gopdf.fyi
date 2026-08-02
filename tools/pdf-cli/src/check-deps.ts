@@ -18,7 +18,7 @@ const IGNORED_SPECS = new Set([
 
 const DEP_SECTIONS = ["dependencies", "devDependencies", "peerDependencies"] as const;
 
-const PACKAGES_DIR = "packages";
+const WORKSPACE_DIRS = ["packages", "tools"] as const;
 const SRC_DIR = "src";
 
 function listTsFiles(dir: string): string[] {
@@ -76,44 +76,48 @@ function declaredDeps(pkgJson: Record<string, Record<string, string>>): Set<stri
  * @returns exit code (0 = OK, 1 = missing deps)
  */
 export function runCheckDeps(root: string = resolveRepoRoot()): number {
-  const packagesDir = join(root, PACKAGES_DIR);
   let failed = false;
 
-  for (const ent of readdirSync(packagesDir, { withFileTypes: true })) {
-    if (!ent.isDirectory()) continue;
+  for (const workspaceDir of WORKSPACE_DIRS) {
+    const parentDir = join(root, workspaceDir);
+    if (!existsSync(parentDir)) continue;
 
-    const pkgDir = join(packagesDir, ent.name);
-    const pkgJsonPath = join(pkgDir, "package.json");
-    if (!existsSync(pkgJsonPath)) continue;
+    for (const ent of readdirSync(parentDir, { withFileTypes: true })) {
+      if (!ent.isDirectory()) continue;
 
-    const pkgJson = JSON.parse(readFileSync(pkgJsonPath, "utf8")) as Record<
-      string,
-      Record<string, string>
-    >;
-    const pkgName = (pkgJson.name as string | undefined) ?? ent.name;
-    const srcDir = join(pkgDir, SRC_DIR);
-    if (!existsSync(srcDir)) continue;
+      const pkgDir = join(parentDir, ent.name);
+      const pkgJsonPath = join(pkgDir, "package.json");
+      if (!existsSync(pkgJsonPath)) continue;
 
-    const declared = declaredDeps(pkgJson);
-    const used = new Map<string, string>();
+      const pkgJson = JSON.parse(readFileSync(pkgJsonPath, "utf8")) as Record<
+        string,
+        Record<string, string>
+      >;
+      const pkgName = (pkgJson.name as string | undefined) ?? ent.name;
+      const srcDir = join(pkgDir, SRC_DIR);
+      if (!existsSync(srcDir)) continue;
 
-    for (const file of listTsFiles(srcDir)) {
-      const source = readFileSync(file, "utf8");
-      for (const spec of extractImportSpecs(source)) {
-        const pkg = toPackageName(spec);
-        if (!pkg) continue;
-        if (!used.has(pkg)) {
-          used.set(pkg, file.replace(`${root}/`, ""));
+      const declared = declaredDeps(pkgJson);
+      const used = new Map<string, string>();
+
+      for (const file of listTsFiles(srcDir)) {
+        const source = readFileSync(file, "utf8");
+        for (const spec of extractImportSpecs(source)) {
+          const pkg = toPackageName(spec);
+          if (!pkg) continue;
+          if (!used.has(pkg)) {
+            used.set(pkg, file.replace(`${root}/`, ""));
+          }
         }
       }
-    }
 
-    for (const [pkg, fromFile] of used) {
-      if (declared.has(pkg)) continue;
-      console.error(
-        `[check-package-deps] ${pkgName}: missing "${pkg}" (imported in ${fromFile})`,
-      );
-      failed = true;
+      for (const [pkg, fromFile] of used) {
+        if (declared.has(pkg)) continue;
+        console.error(
+          `[check-package-deps] ${pkgName}: missing "${pkg}" (imported in ${fromFile})`,
+        );
+        failed = true;
+      }
     }
   }
 

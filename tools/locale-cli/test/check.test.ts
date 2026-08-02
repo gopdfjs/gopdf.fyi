@@ -7,8 +7,8 @@ import { resolveRepoRoot } from "../src/resolve-repo-root.js";
 
 const ROOT = resolveRepoRoot(import.meta.url);
 const REGISTRY = path.join(ROOT, REGISTRY_REL);
-const CHECK_SRC = path.join(ROOT, "packages/locale-cli/src/check.ts");
-const CONSTANTS_SRC = path.join(ROOT, "packages/locale-cli/src/constants.ts");
+const CHECK_SRC = path.join(ROOT, "tools/locale-cli/src/check.ts");
+const CONSTANTS_SRC = path.join(ROOT, "tools/locale-cli/src/constants.ts");
 
 describe("runCheck registry wiring", () => {
   it("reads toolSlugRegistry.json (includes pdf-to-excel and pdf-to-ppt)", () => {

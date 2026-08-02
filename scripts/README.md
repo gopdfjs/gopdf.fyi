@@ -1,6 +1,6 @@
 # scripts/
 
-Release-only scripts live here. All other monorepo dev tooling has moved to CLI packages.
+Release-only scripts live here. Monorepo dev CLIs live under `tools/` (not `packages/`).
 
 ## Release (`scripts/`)
 
@@ -20,7 +20,7 @@ Binary: **`gopdf-locale`** — root alias: **`pnpm locale`**
 | `gopdf-locale translate <spec.json>` | `pnpm locale translate …` | Apply i18n spec to all 11 locale files |
 | `gopdf-locale check` | `pnpm check:i18n` | Scan for missing registry/spec keys |
 
-Implementation: `packages/locale-cli/src/` (TypeScript, Vite → `dist/cli.mjs`)
+Implementation: `tools/locale-cli/src/` (TypeScript, Vite → `dist/cli.mjs`)
 
 Build: `pnpm --filter @gopdf/locale-cli build` (also runs on `pnpm install` via `prepare`)
 
@@ -35,9 +35,9 @@ Binary: **`gopdf-pdf`** — root alias: **`pnpm pdf`**
 | `gopdf-pdf validate` | `pnpm validate` | deps + i18n + test + lint + build |
 | `gopdf-pdf diag <file.pdf>` | `pnpm pdf diag …` | PDF structural diagnostic |
 
-Legacy alias: **`pdf-diag`** → `packages/pdf-cli/dist/diag.mjs`
+Legacy alias: **`pdf-diag`** → `tools/pdf-cli/dist/diag.mjs`
 
-Implementation: `packages/pdf-cli/src/` (TypeScript, Vite multi-entry → `dist/cli.mjs` + `dist/diag.mjs`)
+Implementation: `tools/pdf-cli/src/` (TypeScript, Vite multi-entry → `dist/cli.mjs` + `dist/diag.mjs`)
 
 Build: `pnpm --filter @gopdf/pdf-cli build` (also runs on `pnpm install` via `prepare`)
 
@@ -45,9 +45,9 @@ Build: `pnpm --filter @gopdf/pdf-cli build` (also runs on `pnpm install` via `pr
 
 Former `scripts/` files and their new homes:
 
-- `scan-i18n-gaps.mjs` → `packages/locale-cli/src/check.ts`
-- `check-package-deps.mjs` → `packages/pdf-cli/src/check-deps.ts`
-- `review-changes.mjs` → `packages/pdf-cli/src/review.ts`
-- `.claude/skills/i18n-sync/scripts/translate_locales.js` → `packages/locale-cli/src/translate.ts` (thin wrapper kept in skills for backward compat)
+- `scan-i18n-gaps.mjs` → `tools/locale-cli/src/check.ts`
+- `check-package-deps.mjs` → `tools/pdf-cli/src/check-deps.ts`
+- `review-changes.mjs` → `tools/pdf-cli/src/review.ts`
+- `.claude/skills/i18n-sync/scripts/translate_locales.js` → `tools/locale-cli/src/translate.ts` (thin wrapper kept in skills for backward compat)
 
 Tests live in each CLI package's `test/` directory (Vitest + TypeScript).

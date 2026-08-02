@@ -74,7 +74,7 @@ Reference implementation: `gopdfjs/apps/demo` (`getBrowserEngine()` + `runToolDe
 
 Deleted from `packages/`: `shrink`, `grayscale`, `annotate`, `author`, `diff`, `extract`, `inspect`, `redact`, `repair`, `page-render`, `browser-files`, `document`.
 
-Keep: `i18n`, `component`, `locale-cli`, `pdf-cli`.
+Keep: `packages/i18n`, `packages/component`; dev CLIs: `tools/locale-cli`, `tools/pdf-cli`.
 
 ## 4. Engine Manager
 

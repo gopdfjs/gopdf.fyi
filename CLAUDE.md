@@ -21,25 +21,25 @@ When linking or navigating, use next-intl helpers from `@gopdf/i18n` — do not 
 
 ## Package architecture
 
-Split by **function** (what the code does), one module per concern — not vague names like `ops`, `tools`, or `core`.
+**PDF runtime:** `@gopdfjs/engine` + `@gopdfjs/adapter-browser` via `apps/web/lib/pdfEngine.ts` — not local algorithm packages.
+
+**Workspace libraries** (`packages/`):
 
 ```
 packages/
-  browser-files/  @gopdf/browser-files  — File → ArrayBuffer in the browser
-  document/       @gopdf/document         — pdf-lib mutations (merge, split, protect, sign, …)
-  page-render/    @gopdf/page-render      — pdf.js worker, load, canvas render, PdfDocument types
-  annotate/       @gopdf/annotate         — Fabric/edit annotations on PDF pages
-  shrink/         @gopdf/shrink           — compress / reduce PDF size
-  extract/        @gopdf/extract          — pdfToJpg, extractImages, pdfToWord, ocr
-  redact/         @gopdf/redact           — secure PDF redaction (raster flatten)
-  inspect/        @gopdf/inspect          — PDF structure analysis (understand)
-  author/         @gopdf/author           — htmlToPdf, markdownToPdf
-  diff/           @gopdf/diff             — visual + text compare (uses page-render)
-  component/      @gopdf/component       — generic React for PDF (no Tailwind); context, hooks, unstyled PDF UI
-  i18n/           @gopdf/i18n
+  component/  @gopdf/component  — generic React for PDF (no Tailwind)
+  i18n/       @gopdf/i18n
 ```
 
-Run `pnpm check:deps` after splitting or moving code — each package must declare every external import (Next resolves per-package, not hoisted like Vitest).
+**Dev tooling** (`tools/` — not product packages):
+
+```
+tools/
+  locale-cli/  @gopdf/locale-cli  — gopdf-locale (sync, prune, translate, check:i18n)
+  pdf-cli/     @gopdf/pdf-cli     — gopdf-pdf (check-deps, review, validate, diag)
+```
+
+Run `pnpm check:deps` after splitting or moving code — each workspace package under `packages/` or `tools/` must declare every external import.
 
 ## Component placement (React)
 
@@ -49,7 +49,7 @@ Two rules — **never mix Tailwind into `@gopdf/component`**.
 
 Generic **React components designed for PDF** live here: context/providers, hooks, unstyled or `style={}` primitives, headless PDF UI that could ship outside this Next app.
 
-- **Allowed:** `@gopdf/i18n`, `@gopdf/page-render`, `@gopdf/browser-files`, other `@gopdf/*` logic packages as needed.
+- **Allowed:** `@gopdf/i18n`, `@gopdfjs/engine` (via `@/lib/pdfEngine` / `@/lib/pdfPageRender` in web), other `@gopdf/*` workspace libraries as needed.
 - **Forbidden:** Tailwind / `className` utility strings, `@source` hacks, importing from `apps/web`.
 
 ### Rule 2 — `apps/web/app/components/`
@@ -65,7 +65,7 @@ Web may **wrap** `@gopdf/component` exports with styled shells:
 export { AuthProvider, useAuth } from "@gopdf/component";
 ```
 
-PDF thumbnails (`PageThumbnail`, `PageSelector`, `FileThumbnail`) use Tailwind + `@/lib/pdfWorker` → **`apps/web/app/components/`**.
+PDF thumbnails (`PageThumbnail`, `PageSelector`, `FileThumbnail`) use Tailwind + `@/lib/pdfPageRender` → **`apps/web/app/components/`**.
 
 ## Import rules (Next.js app)
 
@@ -80,29 +80,27 @@ import { ocrPdf } from "@/lib/tools/ocr";
 
 `apps/web/lib/tools/*.ts` are **thin re-exports** to `@gopdf/*` packages. Pages do **not** import `@gopdf/*` directly.
 
-### 2. pdf.js in the app → `@/lib/pdfWorker` only
+### 2. PDF engine in the app → `@/lib/pdfEngine` only
 
 ```ts
-import { pdfjs } from "@/lib/pdfWorker";
+import { getPdfEngine } from "@/lib/pdfEngine";
 ```
 
-`apps/web/lib/pdfWorker.ts` is the **only** web entry to `@gopdf/page-render`.
+`apps/web/lib/pdfEngine.ts` is the **only** web entry to `@gopdfjs/engine`.
 
 **Forbidden in app code:**
 
 ```ts
-await import("@gopdf/page-render")   // NO
-await import("@/lib/pdfWorker")        // NO — use static import
-import { pdfjs } from "@gopdf/page-render"  // NO in pages/components
+await import("@gopdfjs/…")              // NO — use static import
+import { mergePdfs } from "@gopdfjs/plugin-struct"  // NO — use engine facade
 ```
 
 ### 3. Workspace packages — static imports only
 
-Inside `packages/*`, import siblings and npm deps at the top of the file:
+Inside `packages/*` and `tools/*`, import siblings and npm deps at the top of the file:
 
 ```ts
-import { pdfjs } from "@gopdf/page-render";
-import { readFileAsArrayBuffer } from "@gopdf/browser-files";
+import { routing } from "@gopdf/i18n";
 ```
 
 **Forbidden:** `await import("@gopdf/…")`, `import("@gopdf/…")` — static only.
@@ -111,16 +109,9 @@ import { readFileAsArrayBuffer } from "@gopdf/browser-files";
 
 Use **static** `import` everywhere. The only exception is `apps/web/i18n/request.ts` locale JSON loading (next-intl requirement).
 
-| Tool pages | Package (via `@/lib/tools/*`) |
+| Tool pages | Via `@/lib/tools/*` |
 |---|---|
-| merge, split, rotate, … | `@gopdf/document` |
-| edit, fabric annotations | `@gopdf/annotate` |
-| compress | `@gopdf/shrink` |
-| pdfToJpg, ocr, pdfToWord, … | `@gopdf/extract` |
-| understand | `@gopdf/inspect` |
-| html/markdown to PDF | `@gopdf/author` |
-| compare | `@gopdf/diff` |
-| redact | `@gopdf/redact` |
+| All PDF tools | `getPdfEngine()` → `@gopdfjs/engine` |
 
 ## Golden rules — RFC & features
 
@@ -147,7 +138,7 @@ Match completed tool RFCs + **RFC 0071**:
 | Step | Deliverable |
 |------|-------------|
 | Registry | `apps/web/lib/toolSlugRegistry.json` — single slug map (app + `pnpm check:i18n`) |
-| Logic | `packages/<domain>/` pure functions + Vitest |
+| Logic | `apps/web/lib/tools/<name>.ts` → `getPdfEngine()`; helpers in `apps/web/lib/tools/helpers/` |
 | Web | `apps/web/lib/tools/<name>.ts` re-export; `app/[locale]/tools/<slug>/page.tsx` |
 | Wire | Header group, `HOME_TOOL_SLUGS`, smoke e2e slug list |
 | i18n | `.claude/skills/i18n-sync/specs/<feature>.json` → `node .claude/skills/i18n-sync/scripts/translate_locales.js …` (**11 locales**). `messages:sync` alone is **English only** — not sufficient. |
