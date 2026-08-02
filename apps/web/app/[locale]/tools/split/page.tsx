@@ -1,5 +1,5 @@
 "use client";
-import { pdfjs } from "@/lib/pdfWorker";
+import { getPdfPageCount } from "@/lib/pdfPageRender";
 import { useHistoryStore } from "@/lib/store";
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
@@ -25,8 +25,8 @@ export default function SplitPage() {
       (async () => {
         const buf = await file.arrayBuffer();
         
-        const pdf = await pdfjs.getDocument({ data: buf }).promise;
-        setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
+        const count = await getPdfPageCount(new Uint8Array(buf));
+        setSelectedPages(Array.from({ length: count }, (_, i) => i));
       })();
     } else {
       setSelectedPages([]);

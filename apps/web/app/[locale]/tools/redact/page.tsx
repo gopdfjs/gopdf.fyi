@@ -3,16 +3,15 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Eraser, Loader2, Search, ChevronLeft, ChevronRight } from "lucide-react";
-import { pdfjs } from "@/lib/pdfWorker";
 import { useHistoryStore } from "@/lib/store";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
+import { analyzePdf } from "@/lib/tools/understand";
 import RedactPageCanvas from "./RedactPageCanvas";
 import {
   findPatternRegions,
-  loadPdfFromFile,
   redactPdf,
   type RedactPatternKey,
   type RedactRegion,
@@ -49,8 +48,8 @@ export default function RedactPage() {
       return;
     }
     void (async () => {
-      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-      setPageCount(pdf.numPages);
+      const analysis = await analyzePdf(file);
+      setPageCount(analysis.pages);
       setPageIndex(0);
       setRegions([]);
     })();
@@ -71,9 +70,8 @@ export default function RedactPage() {
     setScanning(true);
     setError("");
     try {
-      const doc = await loadPdfFromFile(file);
       const active = PATTERN_KEYS.filter((k) => patterns[k]);
-      const found = await findPatternRegions(doc, active);
+      const found = await findPatternRegions(file, active);
       setRegions((prev) => [...prev, ...found]);
     } catch {
       setError(t("errorScan"));

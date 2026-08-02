@@ -1,4 +1,9 @@
-import { pdfjs } from "@/lib/pdfWorker";
+import { fileToBytes } from "@/lib/fileBytes";
+import {
+  getPdfPageDimensions,
+  renderPdfPageToCanvas,
+  scaleForWidth,
+} from "@/lib/pdfPageRender";
 import {
   computeResizeDrawRect,
   resolveTargetSizeForPage,
@@ -17,22 +22,16 @@ export async function renderResizePreviewPair(
   options: ResizePdfOptions,
   pageIndex = 0,
 ): Promise<{ beforeDataUrl: string; afterDataUrl: string }> {
-  const buf = await file.arrayBuffer();
-  const pdf = await pdfjs.getDocument({ data: buf }).promise;
-  const page = await pdf.getPage(pageIndex + 1);
+  const bytes = await fileToBytes(file);
+  const dims = await getPdfPageDimensions(bytes);
+  const dim = dims[pageIndex];
+  if (!dim) throw new Error("Page not found");
 
-  const baseViewport = page.getViewport({ scale: 1 });
-  const sw = baseViewport.width;
-  const sh = baseViewport.height;
+  const sw = dim.width;
+  const sh = dim.height;
 
-  const beforeScale = PREVIEW_WIDTH / sw;
-  const beforeCanvas = document.createElement("canvas");
-  const beforeVp = page.getViewport({ scale: beforeScale });
-  beforeCanvas.width = beforeVp.width;
-  beforeCanvas.height = beforeVp.height;
-  const beforeCtx = beforeCanvas.getContext("2d");
-  if (!beforeCtx) throw new Error("Canvas 2D context unavailable");
-  await page.render({ canvasContext: beforeCtx, viewport: beforeVp, canvas: beforeCanvas }).promise;
+  const beforeScale = scaleForWidth(sw, PREVIEW_WIDTH);
+  const beforeCanvas = await renderPdfPageToCanvas(bytes, pageIndex, beforeScale);
 
   const { width: tw, height: th } = resolveTargetSizeForPage(
     options.target,
@@ -51,13 +50,7 @@ export async function renderResizePreviewPair(
   afterCtx.fillStyle = "white";
   afterCtx.fillRect(0, 0, afterCanvas.width, afterCanvas.height);
 
-  const srcCanvas = document.createElement("canvas");
-  const srcVp = page.getViewport({ scale: 1 });
-  srcCanvas.width = srcVp.width;
-  srcCanvas.height = srcVp.height;
-  const srcCtx = srcCanvas.getContext("2d");
-  if (!srcCtx) throw new Error("Canvas 2D context unavailable");
-  await page.render({ canvasContext: srcCtx, viewport: srcVp, canvas: srcCanvas }).promise;
+  const srcCanvas = await renderPdfPageToCanvas(bytes, pageIndex, 1);
 
   const dx = draw.x * afterScale;
   const dy = (th - draw.y - draw.height) * afterScale;

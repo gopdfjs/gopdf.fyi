@@ -1,31 +1,26 @@
-import createNextIntlPlugin from 'next-intl/plugin';
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 
-const withNextIntl = createNextIntlPlugin(
-  './i18n/request.ts'
-);
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+const appDir = path.dirname(fileURLToPath(import.meta.url));
+/** ws/prj — includes linked gopdfjs workspace packages outside ilovepdf repo */
+const wsPrjRoot = path.resolve(appDir, "../../../..");
 
 const nextConfig: NextConfig = {
   transpilePackages: [
     "react-pdf",
-    "pdfjs-dist",
     "@gopdf/component",
-    "@gopdf/annotate",
-    "@gopdf/author",
-    "@gopdf/browser-files",
-    "@gopdf/diff",
-    "@gopdf/document",
-    "@gopdf/extract",
-    "@gopdf/redact",
-    "@gopdf/repair",
-    "@gopdf/grayscale",
-    "@gopdf/inspect",
-    "@gopdf/page-render",
-    "@gopdf/shrink",
+    "@gopdfjs/engine",
+    "@gopdfjs/adapter-browser",
   ],
+  outputFileTracingRoot: wsPrjRoot,
   turbopack: {
+    root: wsPrjRoot,
     resolveAlias: {
-      canvas: "./lib/canvas-stub.ts",
+      canvas: path.join(appDir, "lib/canvas-stub.ts"),
     },
   },
 };

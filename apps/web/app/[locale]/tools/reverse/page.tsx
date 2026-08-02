@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { pdfjs } from "@/lib/pdfWorker";
+import { getPdfPageCount } from "@/lib/pdfPageRender";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -29,8 +29,8 @@ export default function ReversePage() {
     const buf = await f.arrayBuffer();
     const bytes = new Uint8Array(buf);
     setPdfBytes(bytes);
-    const pdf = await pdfjs.getDocument({ data: buf }).promise;
-    setPageCount(pdf.numPages);
+    const count = await getPdfPageCount(bytes);
+    setPageCount(count);
   };
 
   const run = async () => {

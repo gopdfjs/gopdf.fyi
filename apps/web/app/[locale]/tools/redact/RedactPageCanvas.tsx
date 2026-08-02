@@ -1,13 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PageViewport } from "pdfjs-dist";
-import { pdfjs } from "@/lib/pdfWorker";
-import { pdfRegionToCanvasRect, viewportRectToPdfRegion, type RedactRegion } from "@/lib/tools/redact";
+import { fileToBytes } from "@/lib/fileBytes";
+import { getPdfEngine } from "@/lib/pdfEngine";
+import {
+  pdfRegionToCanvasRect,
+  REDACT_RENDER_SCALE,
+  viewportRectToPdfRegion,
+  type RedactRegion,
+} from "@/lib/tools/redact";
 
 const PREVIEW_FILL = "rgba(0, 0, 0, 0.55)";
 const PREVIEW_STROKE = "rgba(220, 38, 38, 0.9)";
-const RENDER_SCALE = 1.25;
 
 type Props = {
   file: File;
@@ -19,11 +23,14 @@ type Props = {
 
 type DragState = { startX: number; startY: number; currentX: number; currentY: number } | null;
 
+type PageInfo = { width: number; height: number };
+
 /** PDF page canvas with drag-to-draw redaction overlays. */
 export default function RedactPageCanvas({ file, pageIndex, regions, onAddRegion, previewMode }: Props) {
   const baseRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
-  const [pageViewport, setPageViewport] = useState<PageViewport | null>(null);
+  const [pageInfo, setPageInfo] = useState<PageInfo | null>(null);
+
   const [drag, setDrag] = useState<DragState>(null);
 
   useEffect(() => {
@@ -32,18 +39,36 @@ export default function RedactPageCanvas({ file, pageIndex, regions, onAddRegion
       const base = baseRef.current;
       const overlay = overlayRef.current;
       if (!base || !overlay) return;
-      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-      const page = await pdf.getPage(pageIndex + 1);
-      const vp = page.getViewport({ scale: RENDER_SCALE });
-      if (cancelled) return;
-      setPageViewport(vp);
-      base.width = vp.width;
-      base.height = vp.height;
-      overlay.width = vp.width;
-      overlay.height = vp.height;
-      const ctx = base.getContext("2d");
-      if (!ctx) return;
-      await page.render({ canvas: base, canvasContext: ctx, viewport: vp }).promise;
+
+      const engine = await getPdfEngine();
+      const bytes = await fileToBytes(file);
+      const analysis = await engine.analyzePdf(bytes);
+      const dim = analysis.pageDetails[pageIndex];
+      if (!dim || cancelled) return;
+
+      const pages = await engine.pdfToJpeg(bytes, { scale: REDACT_RENDER_SCALE });
+      const target = pages.find((p) => p.page === pageIndex + 1);
+      if (!target || cancelled) return;
+
+      const url = URL.createObjectURL(new Blob([new Uint8Array(target.bytes)], { type: "image/jpeg" }));
+      try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = url;
+        });
+        if (cancelled) return;
+
+        base.width = img.naturalWidth;
+        base.height = img.naturalHeight;
+        overlay.width = img.naturalWidth;
+        overlay.height = img.naturalHeight;
+        base.getContext("2d")?.drawImage(img, 0, 0);
+        setPageInfo({ width: dim.width, height: dim.height });
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     })();
     return () => { cancelled = true; };
   }, [file, pageIndex]);
@@ -51,13 +76,13 @@ export default function RedactPageCanvas({ file, pageIndex, regions, onAddRegion
   const paintOverlay = useCallback(
     (activeDrag: DragState) => {
       const overlay = overlayRef.current;
-      if (!overlay || !pageViewport) return;
+      if (!overlay || !pageInfo) return;
       const ctx = overlay.getContext("2d");
       if (!ctx) return;
       ctx.clearRect(0, 0, overlay.width, overlay.height);
 
       for (const r of regions.filter((reg) => reg.pageIndex === pageIndex)) {
-        const rect = pdfRegionToCanvasRect(r, pageViewport);
+        const rect = pdfRegionToCanvasRect(r, pageInfo, REDACT_RENDER_SCALE);
         ctx.fillStyle = previewMode ? PREVIEW_FILL : "#000000";
         ctx.fillRect(rect.left, rect.top, rect.width, rect.height);
         if (previewMode) {
@@ -78,7 +103,7 @@ export default function RedactPageCanvas({ file, pageIndex, regions, onAddRegion
         ctx.strokeRect(left, top, width, height);
       }
     },
-    [pageIndex, pageViewport, previewMode, regions],
+    [pageIndex, pageInfo, previewMode, regions],
   );
 
   useEffect(() => {
@@ -91,13 +116,15 @@ export default function RedactPageCanvas({ file, pageIndex, regions, onAddRegion
   };
 
   const finishDrag = (state: DragState) => {
-    if (!state || !pageViewport) return;
+    if (!state || !pageInfo) return;
     const left = Math.min(state.startX, state.currentX);
     const top = Math.min(state.startY, state.currentY);
     const width = Math.abs(state.currentX - state.startX);
     const height = Math.abs(state.currentY - state.startY);
     if (width < 4 || height < 4) return;
-    onAddRegion(viewportRectToPdfRegion(pageIndex, { left, top, width, height }, pageViewport));
+    onAddRegion(
+      viewportRectToPdfRegion(pageIndex, { left, top, width, height }, pageInfo, REDACT_RENDER_SCALE),
+    );
   };
 
   return (

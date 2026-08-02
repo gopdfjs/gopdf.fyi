@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { readFileAsArrayBuffer } from "@gopdf/browser-files";
 import PageThumbnail from "./PageThumbnail";
 import { THUMB_CARD_ASPECT } from "./thumbnailLayout";
 
@@ -13,7 +12,7 @@ export default function FileThumbnail({ file, onRemove }: Props) {
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
 
   useEffect(() => {
-    readFileAsArrayBuffer(file).then((b) => setBytes(new Uint8Array(b)));
+    file.arrayBuffer().then((b) => setBytes(new Uint8Array(b)));
   }, [file]);
 
   return (

@@ -1,1 +1,1 @@
-export * from "@gopdf/annotate/scaleSerializedFabricObjects";
+export { scaleSerializedFabricObjects } from "@gopdfjs/engine";

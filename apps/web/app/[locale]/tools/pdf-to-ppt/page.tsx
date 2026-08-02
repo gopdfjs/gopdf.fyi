@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Info, Loader2, Presentation } from "lucide-react";
-import { pdfjs } from "@/lib/pdfWorker";
+import { getPdfPageCount } from "@/lib/pdfPageRender";
 import { useHistoryStore } from "@/lib/store";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -31,8 +31,8 @@ export default function PdfToPptPage() {
       return;
     }
     void (async () => {
-      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-      setSelectedPages(Array.from({ length: pdf.numPages }, (_, i) => i));
+      const count = await getPdfPageCount(new Uint8Array(await file.arrayBuffer()));
+      setSelectedPages(Array.from({ length: count }, (_, i) => i));
     })();
   }, [file]);
 

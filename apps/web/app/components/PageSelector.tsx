@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { readFileAsArrayBuffer } from "@gopdf/browser-files";
-import { pdfjs } from "@/lib/pdfWorker";
+import { getPdfPageCount } from "@/lib/pdfPageRender";
 import PageThumbnail from "./PageThumbnail";
 import { THUMB_CARD_ASPECT } from "./thumbnailLayout";
 
@@ -17,13 +16,13 @@ export default function PageSelector({ file, selectedPages, onTogglePage }: Prop
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const buf = await readFileAsArrayBuffer(file);
+    void (async () => {
+      const buf = await file.arrayBuffer();
       const bytes = new Uint8Array(buf);
       if (cancelled) return;
       setPdfBytes(bytes);
-      const pdf = await pdfjs.getDocument({ data: bytes }).promise;
-      if (!cancelled) setNumPages(pdf.numPages);
+      const count = await getPdfPageCount(bytes);
+      if (!cancelled) setNumPages(count);
     })();
     return () => { cancelled = true; };
   }, [file]);

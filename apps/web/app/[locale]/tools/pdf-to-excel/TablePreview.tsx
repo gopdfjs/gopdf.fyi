@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { pdfjs } from "@/lib/pdfWorker";
+import { fileToBytes } from "@/lib/fileBytes";
+import { getPdfPageDimensions, renderPdfPageToCanvas } from "@/lib/pdfPageRender";
 import type { DetectedTable, PdfTableAnalysis } from "@/lib/tools/pdfToExcel";
 
 type TablePreviewProps = {
@@ -43,23 +44,23 @@ export default function TablePreview({
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const data = await file.arrayBuffer();
-      const pdf = await pdfjs.getDocument({ data }).promise;
-      const page = await pdf.getPage(activePage + 1);
-      const baseViewport = page.getViewport({ scale: 1 });
-      setPageHeight(baseViewport.height);
+    void (async () => {
+      const bytes = await fileToBytes(file);
+      const dims = await getPdfPageDimensions(bytes);
+      const dim = dims[activePage];
+      if (!dim || cancelled) return;
+
+      setPageHeight(dim.height);
       const targetWidth = canvasRef.current?.parentElement?.clientWidth ?? 640;
-      const nextScale = targetWidth / baseViewport.width;
+      const nextScale = targetWidth / dim.width;
       setScale(nextScale);
-      const viewport = page.getViewport({ scale: nextScale });
+
+      const rendered = await renderPdfPageToCanvas(bytes, activePage, nextScale);
       const canvas = canvasRef.current;
       if (!canvas || cancelled) return;
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+      canvas.width = rendered.width;
+      canvas.height = rendered.height;
+      canvas.getContext("2d")?.drawImage(rendered, 0, 0);
     })();
     return () => {
       cancelled = true;

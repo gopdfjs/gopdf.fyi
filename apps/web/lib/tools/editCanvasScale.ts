@@ -1,1 +1,1 @@
-export * from "@gopdf/annotate/editCanvasScale";
+export { computeFitDisplayScale, pageDisplaySize } from "@gopdfjs/engine";

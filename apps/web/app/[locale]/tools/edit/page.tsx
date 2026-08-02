@@ -1,5 +1,6 @@
 "use client";
-import { pdfjs } from "@/lib/pdfWorker";
+import { fileToBytes } from "@/lib/fileBytes";
+import { renderPdfPageToCanvas } from "@/lib/pdfPageRender";
 import { useHistoryStore } from "@/lib/store";
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
@@ -14,7 +15,7 @@ import {
     type SerializedFabricObject,
 } from "@/lib/tools/fabricAnnotations";
 import { computeFitDisplayScale, pageDisplaySize } from "@/lib/tools/editCanvasScale";
-import { startPdfPageRender } from "@/lib/tools/renderPdfToCanvas";
+import { analyzePdf } from "@/lib/tools/understand";
 import { scaleSerializedFabricObjects } from "@/lib/tools/scaleSerializedFabricObjects";
 import {
     Type,
@@ -114,15 +115,12 @@ export default function EditPage() {
         history.current = {};
         historyIdx.current = {};
         const buf = await f.arrayBuffer();
-        
-        const pdf = await pdfjs.getDocument({ data: buf }).promise;
-        setNumPages(pdf.numPages);
-        const infos: PdfPageInfo[] = [];
-        for (let i = 1; i <= pdf.numPages; i++) {
-            const page = await pdf.getPage(i);
-            const vp = page.getViewport({ scale: 1 });
-            infos.push({ width: vp.width, height: vp.height });
-        }
+        const analysis = await analyzePdf(f);
+        setNumPages(analysis.pages);
+        const infos: PdfPageInfo[] = analysis.pageDetails.map((d) => ({
+            width: d.width,
+            height: d.height,
+        }));
         setPageInfos(infos);
         setCurrentPage(0);
         setLayoutReady(false);
@@ -171,17 +169,13 @@ export default function EditPage() {
     // ───────────────────────────────────────────────
     const renderPdfPage = useCallback(async () => {
         if (!file || !pdfCanvasRef.current || !pageInfos[currentPage]) return;
-        if (renderTaskRef.current) { renderTaskRef.current.cancel(); renderTaskRef.current = null; }
-        
-        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-        const page = await pdf.getPage(currentPage + 1);
+
+        const bytes = await fileToBytes(file);
+        const rendered = await renderPdfPageToCanvas(bytes, currentPage, displayScale);
         const canvas = pdfCanvasRef.current;
-        const { task } = startPdfPageRender(page, canvas, displayScale);
-        renderTaskRef.current = task;
-        try {
-            await task.promise;
-        } catch { return; }
-        renderTaskRef.current = null;
+        canvas.width = rendered.width;
+        canvas.height = rendered.height;
+        canvas.getContext("2d")?.drawImage(rendered, 0, 0);
     }, [file, currentPage, pageInfos, displayScale]);
 
     // ───────────────────────────────────────────────

@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, ClipboardList, Loader2 } from "lucide-react";
-import { pdfjs } from "@/lib/pdfWorker";
+import { fileToBytes } from "@/lib/fileBytes";
+import { getPdfPageDimensions, renderPdfPageToCanvas } from "@/lib/pdfPageRender";
+import { analyzePdf } from "@/lib/tools/understand";
 import { useHistoryStore } from "@/lib/store";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
@@ -69,16 +71,15 @@ export default function FormFillerPage() {
         return;
       }
 
-      const pdf = await pdfjs.getDocument({ data: buf.slice(0) }).promise;
-      const page = await pdf.getPage(1);
-      const vp = page.getViewport({ scale: 1 });
+      const analysis = await analyzePdf(f);
+      const first = analysis.pageDetails[0];
 
       setFile(f);
       setFields(parsed);
       setValues(initialValuesFromFields(parsed));
-      setPageCount(pdf.numPages);
+      setPageCount(analysis.pages);
       setPageIndex(0);
-      setPageSize({ width: vp.width, height: vp.height });
+      setPageSize({ width: first?.width ?? 0, height: first?.height ?? 0 });
     } catch {
       setError(t("loadError"));
       setFile(null);
@@ -89,33 +90,13 @@ export default function FormFillerPage() {
 
   const renderPage = useCallback(async () => {
     if (!file || !canvasRef.current) return;
-    if (renderTask.current) {
-      renderTask.current.cancel();
-      renderTask.current = null;
-    }
 
-    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-    const page = await pdf.getPage(pageIndex + 1);
-    const viewport = page.getViewport({ scale: RENDER_SCALE });
+    const bytes = await fileToBytes(file);
+    const rendered = await renderPdfPageToCanvas(bytes, pageIndex, RENDER_SCALE);
     const canvas = canvasRef.current;
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const task = page.render({
-      canvasContext: ctx,
-      viewport,
-      canvas: canvas as unknown as HTMLCanvasElement,
-    });
-    renderTask.current = task;
-    try {
-      await task.promise;
-    } catch {
-      return;
-    }
-    renderTask.current = null;
+    canvas.width = rendered.width;
+    canvas.height = rendered.height;
+    canvas.getContext("2d")?.drawImage(rendered, 0, 0);
   }, [file, pageIndex]);
 
   useEffect(() => {

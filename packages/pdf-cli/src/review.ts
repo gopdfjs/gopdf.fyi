@@ -32,7 +32,6 @@ const MERGE_BASE_COMMANDS = [
 ] as const;
 
 const PAGE_FILE_PATTERN = /^apps\/web\/app\/.*\/page\.tsx$/;
-const WORKER_FILE = "packages/page-render/src/worker.ts";
 
 function mergeBase(root: string): string {
   for (const cmd of MERGE_BASE_COMMANDS) {
@@ -90,7 +89,7 @@ function scanFileContent(root: string, file: string): Finding[] {
         line: lineNo,
         rule: "no-await-import-pages",
         message:
-          "No await import() in app pages — fix shared packages (e.g. @gopdf/page-render worker lazy load).",
+          "No await import() in app pages — use static imports only.",
       });
     }
     if (isAppPage && /dynamic\s*\(\s*\(\)\s*=>\s*import/.test(line)) {
@@ -104,19 +103,6 @@ function scanFileContent(root: string, file: string): Finding[] {
       });
     }
   });
-
-  if (file === WORKER_FILE) {
-    const body = lines.join("\n");
-    if (/^import \* as pdfjs from ["']pdfjs-dist["']/m.test(body)) {
-      findings.push({
-        severity: "error",
-        file,
-        line: 1,
-        rule: "no-top-level-pdfjs",
-        message: "Do not top-level import pdfjs-dist; use lazy getPdfjs().",
-      });
-    }
-  }
 
   return findings;
 }

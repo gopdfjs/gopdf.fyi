@@ -1,6 +1,11 @@
 "use client";
+
 import { useEffect, useRef } from "react";
-import { pdfjs } from "@/lib/pdfWorker";
+import {
+  getPdfPageDimensions,
+  renderPdfPageToCanvas,
+  scaleForWidth,
+} from "@/lib/pdfPageRender";
 
 interface Props {
   pdfBytes: Uint8Array;
@@ -13,16 +18,17 @@ export default function PageThumbnail({ pdfBytes, pageIndex, width = 150 }: Prop
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const pdf = await pdfjs.getDocument({ data: pdfBytes }).promise;
-      const page = await pdf.getPage(pageIndex + 1);
-      const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    void (async () => {
+      const dims = await getPdfPageDimensions(pdfBytes);
+      const pageDim = dims[pageIndex];
+      if (!pageDim || cancelled) return;
+      const scale = scaleForWidth(pageDim.width, width);
+      const rendered = await renderPdfPageToCanvas(pdfBytes, pageIndex, scale);
       const canvas = canvasRef.current;
       if (!canvas || cancelled) return;
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      const ctx = canvas.getContext("2d")!;
-      await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+      canvas.width = rendered.width;
+      canvas.height = rendered.height;
+      canvas.getContext("2d")?.drawImage(rendered, 0, 0);
     })();
     return () => { cancelled = true; };
   }, [pdfBytes, pageIndex, width]);
