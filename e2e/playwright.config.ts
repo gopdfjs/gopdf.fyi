@@ -1,6 +1,19 @@
 import { defineConfig, devices } from "@playwright/test";
 import { DEV_BASE_URL } from "../apps/web/config/dev-port";
 
+/** GitHub Actions sets CI=true. Local runs stay on `next dev`. */
+const IS_CI = Boolean(process.env.CI);
+
+const WEB_DEV_COMMAND = "pnpm --filter @gopdf/web dev";
+/** Production server. The workflow builds `@gopdf/web` before this starts. */
+const WEB_START_COMMAND = "pnpm --filter @gopdf/web start";
+
+const LOCAL_SERVER_TIMEOUT_MS = 60_000;
+const CI_SERVER_TIMEOUT_MS = 120_000;
+
+/** Playwright runs this config from `e2e/`; pnpm filters resolve from the repo root. */
+const REPO_ROOT = "..";
+
 export default defineConfig({
     testDir: "./tests",
     fullyParallel: true,
@@ -27,9 +40,10 @@ export default defineConfig({
         },
     ],
     webServer: {
-        command: "pnpm --filter @gopdf/web dev",
+        command: IS_CI ? WEB_START_COMMAND : WEB_DEV_COMMAND,
+        cwd: REPO_ROOT,
         url: DEV_BASE_URL,
-        reuseExistingServer: true,
-        timeout: 60_000,
+        reuseExistingServer: !IS_CI,
+        timeout: IS_CI ? CI_SERVER_TIMEOUT_MS : LOCAL_SERVER_TIMEOUT_MS,
     },
 });
