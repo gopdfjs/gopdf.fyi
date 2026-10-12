@@ -2,6 +2,7 @@
 
 ## Active
 
+- [ ] Implement RFC 0069: Author PDF quality gates (RFC 0069)
 - [ ] Implement RFC 0036: Office to PDF (Word/Excel/PPT) (RFC 0036)
 - [ ] Implement RFC 0037: Scan to PDF (RFC 0037)
 - [ ] Implement RFC 0039: HEIC/WebP to PDF (RFC 0039)
@@ -84,5 +85,4 @@
 - [x] Implement RFC 0063: Monorepo Test Infrastructure (RFC 0063)
 - [x] Implement RFC 0071: Tool slug i18n registry & scan parity (RFC 0071)
 - [x] Implement RFC 0076: GitHub issue report (no GoPDF login) (RFC 0076)
-- [x] Implement RFC 0069: Author PDF quality gates (RFC 0069)
 

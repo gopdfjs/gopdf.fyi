@@ -1,6 +1,6 @@
 # RFC 0069 - Author PDF quality gates
 
-- **Status:** Implemented
+- **Status:** Draft
 - **Author**: Antigravity
 - **Date**: 2026-07-03
 

@@ -31,7 +31,7 @@
 | [0066](rfc/0066-author-pdf-text-layer.md) | Author PDF text layer and links | Draft |
 | [0067](rfc/0067-latex-to-pdf.md) | LaTeX to PDF | Draft |
 | [0068](rfc/0068-markdown-pdf-enrichments.md) | Markdown PDF enrichments | Draft |
-| [0069](rfc/completed/0069-author-pdf-quality-gates.md) | Author PDF quality gates | Implemented |
+| [0069](rfc/0069-author-pdf-quality-gates.md) | Author PDF quality gates | Draft |
 | [0070](rfc/0070-article-mode-html-to-pdf.md) | Article mode HTML to PDF | Draft |
 | [0072](rfc/0072-redact-ocr-scanned-pdf.md) | OCR-Assisted Redact on Scanned PDFs | Draft |
 | [0073](rfc/0073-redact-partial-page-stream.md) | Partial-Page Stream Redaction | Draft |
