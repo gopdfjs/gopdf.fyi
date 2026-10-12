@@ -1,1 +1,1 @@
-export { scaleSerializedFabricObjects } from "@gopdfjs/engine";
+export { scaleSerializedFabricObjects } from "./helpers/scaleSerializedFabricObjects";

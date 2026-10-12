@@ -1,9 +1,9 @@
 import { fileToBytes } from "@/lib/fileBytes";
-import { getPdfEngine } from "@/lib/pdfEngine";
 import {
   computeResizeDrawRect,
   mmToPt,
   PAPER_PRESETS,
+  resizePdf as resizePdfBytes,
   resolveTargetSize,
   resolveTargetSizeForPage,
   type PaperPresetId,
@@ -29,6 +29,5 @@ export {
 };
 
 export async function resizePdf(file: File, options: ResizePdfOptions): Promise<Uint8Array> {
-  const engine = await getPdfEngine();
-  return engine.resizePdf(await fileToBytes(file), options);
+  return resizePdfBytes(await fileToBytes(file), options);
 }

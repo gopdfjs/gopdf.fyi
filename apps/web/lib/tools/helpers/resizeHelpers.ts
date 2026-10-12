@@ -76,3 +76,26 @@ export function computeResizeDrawRect(
     height,
   };
 }
+
+/** Scale each source page onto a new target MediaBox (pdf-lib; npm engine 0.1.0 lacks resizePdf). */
+export async function resizePdf(bytes: Uint8Array, options: ResizePdfOptions): Promise<Uint8Array> {
+  const { PDFDocument } = await import("pdf-lib");
+  const src = await PDFDocument.load(bytes);
+  const out = await PDFDocument.create();
+
+  for (const srcPage of src.getPages()) {
+    const { width: sw, height: sh } = srcPage.getSize();
+    const { width: tw, height: th } = resolveTargetSizeForPage(
+      options.target,
+      sw,
+      sh,
+      options.scope,
+    );
+    const destPage = out.addPage([tw, th]);
+    const draw = computeResizeDrawRect(options.mode, sw, sh, tw, th);
+    const embedded = await out.embedPage(srcPage);
+    destPage.drawPage(embedded, draw);
+  }
+
+  return out.save();
+}
