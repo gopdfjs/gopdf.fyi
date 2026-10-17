@@ -6,8 +6,8 @@ import type { NextConfig } from "next";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const appDir = path.dirname(fileURLToPath(import.meta.url));
-/** ws/prj — includes linked gopdfjs workspace packages outside ilovepdf repo */
-const wsPrjRoot = path.resolve(appDir, "../../../..");
+/** Monorepo root (ilovepdf) — for output file tracing in apps/web */
+const monorepoRoot = path.resolve(appDir, "../..");
 
 const nextConfig: NextConfig = {
   transpilePackages: [
@@ -16,9 +16,8 @@ const nextConfig: NextConfig = {
     "@gopdfjs/engine",
     "@gopdfjs/adapter-browser",
   ],
-  outputFileTracingRoot: wsPrjRoot,
+  outputFileTracingRoot: monorepoRoot,
   turbopack: {
-    root: wsPrjRoot,
     resolveAlias: {
       canvas: path.join(appDir, "lib/canvas-stub.ts"),
     },
