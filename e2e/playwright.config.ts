@@ -18,9 +18,13 @@ export default defineConfig({
     testDir: "./tests",
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
-    retries: process.env.CI ? 2 : 0,
-    workers: process.env.CI ? 1 : undefined,
-    reporter: [["html", { outputFolder: "playwright-report", open: "never" }]],
+    retries: process.env.CI ? 1 : 0,
+    workers: process.env.CI ? 2 : undefined,
+    reporter: [
+        ["list"],
+        ...(IS_CI ? ([["github"]] as const) : []),
+        ["html", { outputFolder: "playwright-report", open: "never" }],
+    ],
     outputDir: "test-results",
     use: {
         baseURL: process.env.BASE_URL ?? DEV_BASE_URL,
