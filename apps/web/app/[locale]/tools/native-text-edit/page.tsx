@@ -256,6 +256,7 @@ export default function NativeTextEditPage() {
               <div className="border rounded-2xl p-4 space-y-3 bg-white shadow-sm">
                 <p className="text-xs font-bold text-gray-500 uppercase">{t("editorTitle")}</p>
                 <textarea
+                  aria-label={t("editorTitle")}
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
                   rows={3}
