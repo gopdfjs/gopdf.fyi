@@ -4,6 +4,10 @@
 - **Author**: Antigravity
 - **Date**: 2026-03-24
 
+## Runtime Integration (RFC 0077)
+
+This RFC defines feature behavior; it does not define the web app’s PDF runtime wiring. Any older package names, paths, or direct pdf.js calls below describe prior design and are superseded by this integration rule. In `apps/web`, use `getPdfEngine()` from `@/lib/pdfEngine` and the published `@gopdfjs/engine` facade for capabilities it exposes. Use engine rendering and text extraction instead of importing `pdfjs-dist` or `pdf.js` directly. If the published engine lacks a required capability, keep a narrow app-owned helper using the existing PDF library dependency and document the gap; do not import private `@gopdfjs/plugin-*` or removed `@gopdf/*` workspace packages.
+
 ## 1. Objective
 Transform the basic "Edit PDF" tool into a professional-grade interactive vector editor. Support common use cases: text correction, visual annotations (shapes), and redaction.
 

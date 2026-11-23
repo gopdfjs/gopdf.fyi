@@ -1,0 +1,965 @@
+{
+  "Metadata": {
+    "title": "GoPDF | Free & Private Online PDF Tools",
+    "description": "Professional PDF tools (Merge, Split, Compress, OCR, Sign) that run entirely in your browser. 100% private at gopdf.fyi."
+  },
+  "HomePage": {
+    "title": "Every PDF Tool Simplified.",
+    "subtitle": "Fast, free, and runs entirely in your browser. No uploads, no servers, 100% private.",
+    "slogan": "Born for Convenience. Perfected for You.",
+    "heroTitlePrimary": "Born for Convenience.",
+    "heroTitleAccent": "Perfected for You.",
+    "heroSubtitleBefore": "Fast, free, and runs entirely in your browser. No uploads, no servers,",
+    "heroPrivacy": "100% private.",
+    "noSignup": "No Signup Required",
+    "browserNative": "Browser Native",
+    "allPdfTools": "All PDF Tools",
+    "footerTagline": "Built for {brand} — Professional, Private, & Free.",
+    "footerBrand": "gopdf.fyi",
+    "footerPrivacy": "Privacy",
+    "footerTerms": "Terms",
+    "features": {
+      "privacy": "Privacy You Trust",
+      "speed": "Lightning Fast",
+      "free": "Always Free"
+    }
+  },
+  "Tools": {
+    "merge": "Merge PDF",
+    "split": "Split PDF",
+    "compress": "Compress PDF",
+    "watermark": "Watermark PDF",
+    "ocr": "OCR PDF",
+    "pageNumbers": "Page Numbers",
+    "edit": "Edit PDF",
+    "pdfToWord": "PDF to Word",
+    "pdfToJpg": "PDF to JPG",
+    "jpgToPdf": "JPG to PDF",
+    "sign": "Sign PDF",
+    "organize": "Organise Pages",
+    "rotate": "Rotate PDF",
+    "protect": "Protect PDF",
+    "unlock": "Unlock PDF",
+    "crop": "Crop PDF",
+    "headerFooter": "Header & Footer",
+    "extractImages": "Extract Images",
+    "understandPdf": "Understand PDF",
+    "compare": "Compare PDF",
+    "htmlToPdf": "HTML to PDF",
+    "markdownToPdf": "Markdown to PDF",
+    "pdfToExcel": "PDF to Excel",
+    "pdfToPpt": "PDF to PPT",
+    "redact": "Redact PDF",
+    "repair": "Repair PDF",
+    "grayscale": "Grayscale PDF",
+    "halve": "Halve PDF",
+    "nUp": "N-up PDF",
+    "formFiller": "Fill PDF Form",
+    "nativeTextEdit": "Edit PDF Text",
+    "pdfToText": "PDF to Text",
+    "pdfToEpub": "PDF to EPUB",
+    "resize": "Resize PDF",
+    "reverse": "Reverse PDF"
+  },
+  "NavGroups": {
+    "convert": "Convert",
+    "optimize": "Optimise",
+    "edit": "Edit",
+    "security": "Security",
+    "sign": "Sign"
+  },
+  "ToolsCatalog": {
+    "ocr": {
+      "title": "OCR PDF",
+      "homeDesc": "Make scanned PDFs searchable",
+      "pageDesc": "Convert scanned PDFs into searchable and selectable text"
+    },
+    "edit": {
+      "title": "Edit PDF",
+      "homeDesc": "Annotate, draw & edit freely",
+      "pageDesc": "Add text, shapes and images to any PDF page with full drag, resize and rotate support"
+    },
+    "merge": {
+      "title": "Merge PDF",
+      "homeDesc": "Combine PDFs into one",
+      "pageDesc": "Combine multiple PDF files into one document in the order you want"
+    },
+    "split": {
+      "title": "Split PDF",
+      "homeDesc": "Separate pages into files",
+      "pageDesc": "Pick pages to extract or split the entire document"
+    },
+    "compress": {
+      "title": "Compress PDF",
+      "homeDesc": "Reduce file size",
+      "pageDesc": "Reduce PDF file size while preserving quality"
+    },
+    "rotate": {
+      "title": "Rotate PDF",
+      "homeDesc": "Rotate pages any angle",
+      "pageDesc": "Rotate all pages in a PDF by 90°, 180°, or 270°"
+    },
+    "pdfToJpg": {
+      "title": "PDF to JPG",
+      "homeDesc": "Convert pages to images",
+      "pageDesc": "Convert each PDF page to a high-quality JPEG image"
+    },
+    "jpgToPdf": {
+      "title": "JPG to PDF",
+      "homeDesc": "Turn images into a PDF",
+      "pageDesc": "Convert images (JPG, PNG) into a single PDF file"
+    },
+    "watermark": {
+      "title": "Watermark PDF",
+      "homeDesc": "Stamp text on every page",
+      "pageDesc": "Add professional text or image watermarks to your PDF"
+    },
+    "protect": {
+      "title": "Protect PDF",
+      "homeDesc": "Add password security",
+      "pageDesc": "Add password protection to your PDF file"
+    },
+    "unlock": {
+      "title": "Unlock PDF",
+      "homeDesc": "Remove password protection",
+      "pageDesc": "Remove password protection from a PDF file"
+    },
+    "organize": {
+      "title": "Organise Pages",
+      "homeDesc": "Reorder or delete pages",
+      "pageDesc": "Effortlessly reorder, rotate or delete pages with a visual grid"
+    },
+    "sign": {
+      "title": "Sign PDF",
+      "homeDesc": "Draw or type your signature",
+      "pageDesc": "Create a digital signature and place it anywhere on your document"
+    },
+    "pageNumbers": {
+      "title": "Page Numbers",
+      "homeDesc": "Add page numbers to PDF",
+      "pageDesc": "Add customizable page numbering to your PDF document"
+    },
+    "pdfToWord": {
+      "title": "PDF to Word",
+      "homeDesc": "Extract text as .docx",
+      "pageDesc": "Transform your PDF into an editable Word document with high precision text extraction"
+    },
+    "crop": {
+      "title": "Crop PDF",
+      "homeDesc": "Trim page margins",
+      "pageDesc": "Trim margins from your PDF pages (visual crop)"
+    },
+    "headerFooter": {
+      "title": "Header & Footer",
+      "homeDesc": "Add text to every page",
+      "pageDesc": "Add custom text to the top and bottom of every page"
+    },
+    "extractImages": {
+      "title": "Extract Images",
+      "homeDesc": "Extract embedded images from PDF",
+      "pageDesc": "Extract all embedded raster images from your PDF pages with one click"
+    },
+    "understandPdf": {
+      "title": "Understand PDF",
+      "homeDesc": "Analyze PDF structure",
+      "pageDesc": "Deeply analyze the internal structure and hidden metadata of PDF"
+    },
+    "compare": {
+      "title": "Compare PDF",
+      "homeDesc": "Diff two PDF versions side-by-side",
+      "pageDesc": "Highlight visual and text differences between two PDF files entirely in your browser"
+    },
+    "htmlToPdf": {
+      "title": "HTML to PDF",
+      "homeDesc": "Convert HTML source to PDF",
+      "pageDesc": "Paste or upload HTML and convert to a PDF entirely in your browser"
+    },
+    "markdownToPdf": {
+      "title": "Markdown to PDF",
+      "homeDesc": "Write Markdown, export PDF",
+      "pageDesc": "Compose Markdown with live preview and download a PDF client-side"
+    },
+    "pdfToExcel": {
+      "title": "PDF to Excel",
+      "homeDesc": "Extract tables to .xlsx or CSV",
+      "pageDesc": "Detect tabular data in your PDF and export to Excel or CSV with preview and column refinement"
+    },
+    "pdfToPpt": {
+      "title": "PDF to PowerPoint",
+      "homeDesc": "Turn PDF pages into editable slides",
+      "pageDesc": "Convert PDF pages to an editable PowerPoint deck with background images and text boxes"
+    },
+    "redact": {
+      "title": "Redact PDF",
+      "homeDesc": "Permanently remove sensitive content",
+      "pageDesc": "Draw redaction boxes or find SSN, cards, and emails — client-side secure flatten"
+    },
+    "repair": {
+      "title": "Repair PDF",
+      "homeDesc": "Fix corrupted or broken PDF files",
+      "pageDesc": "Recover damaged xref tables and trailers — client-side rebuild"
+    },
+    "grayscale": {
+      "title": "Grayscale PDF",
+      "homeDesc": "Convert PDF to grayscale for printing",
+      "pageDesc": "Turn color pages into gray or high-contrast black & white — client-side"
+    },
+    "halve": {
+      "title": "Halve PDF",
+      "homeDesc": "Split spread pages in half",
+      "pageDesc": "Split each page down the middle — ideal for scanned book spreads"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Multiple pages per sheet",
+      "pageDesc": "Tile PDF pages onto fewer sheets — 2-up, 4-up, and more for compact printing"
+    },
+    "formFiller": {
+      "title": "Fill PDF Form",
+      "homeDesc": "Complete interactive AcroForm fields",
+      "pageDesc": "Detect and fill PDF form fields in your browser — sidebar editor and on-page overlays"
+    },
+    "nativeTextEdit": {
+      "title": "Edit PDF Text",
+      "homeDesc": "Click existing text and replace it in-place",
+      "pageDesc": "Locate text runs with pdf.js, mask the original, and overlay your edits with pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF to Text / RTF / HTML",
+      "homeDesc": "Export PDF text to TXT, RTF, or HTML",
+      "pageDesc": "Extract text with pdf.js and download plain text, RTF, or sanitized HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF to EPUB",
+      "homeDesc": "Convert PDF pages into a reflowable EPUB ebook",
+      "pageDesc": "Extract text into EPUB 3 chapters with metadata, TOC, and reader presets"
+    },
+    "resize": {
+      "title": "Resize PDF",
+      "homeDesc": "Change page size to A4, Letter, or custom",
+      "pageDesc": "Scale PDF pages to standard paper sizes — fit, fill, or stretch"
+    },
+    "reverse": {
+      "title": "Reverse PDF",
+      "homeDesc": "Flip page order instantly",
+      "pageDesc": "Reverse all pages in a PDF — first becomes last, client-side"
+    }
+  },
+  "History": {
+    "title": "Recent Activity",
+    "empty": "No recent activity found. Start by using one of the tools above!",
+    "clearAll": "Clear All"
+  },
+  "ToolShell": {
+    "backToTools": "Back to Tools",
+    "privacyFooter": "100% Client-Side Processing · Your privacy is our priority"
+  },
+  "Navigation": {
+    "allTools": "All Tools",
+    "pricing": "Pricing",
+    "login": "Login",
+    "signup": "Sign Up",
+    "signout": "Sign Out"
+  },
+  "AuthLogin": {
+    "welcomeBack": "Welcome back",
+    "subtitle": "Sign in to your account",
+    "continueGoogle": "Continue with Google",
+    "or": "or",
+    "email": "Email",
+    "password": "Password",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "••••••••",
+    "signIn": "Sign in",
+    "noAccount": "No account?",
+    "signUpFree": "Sign up free",
+    "errorRequired": "Please fill in all fields."
+  },
+  "AuthRegister": {
+    "title": "Create account",
+    "subtitle": "Free forever — no credit card needed",
+    "google": "Sign up with Google",
+    "or": "or",
+    "namePlaceholder": "Full name",
+    "emailPlaceholder": "Email",
+    "passwordPlaceholder": "Password",
+    "confirmPlaceholder": "Confirm password",
+    "submit": "Create account",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "errorRequired": "Please fill in all fields.",
+    "errorPasswordMatch": "Passwords do not match."
+  },
+  "PricingPage": {
+    "heroTitle": "Simple, transparent pricing",
+    "heroSubtitle": "Start free. Upgrade when you need more.",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "annualDiscount": "−20%",
+    "planFree": "Free",
+    "planFreeDesc": "For occasional use",
+    "planPremium": "Premium",
+    "planPremiumDesc": "For power users",
+    "planTeams": "Teams",
+    "planTeamsDesc": "For organisations",
+    "perForever": "/forever",
+    "perMo": "/mo",
+    "perUserMo": "/user/mo",
+    "billedYear": "Billed {amount}/year",
+    "minUsers": "Min. 5 users",
+    "mostPopular": "Most Popular",
+    "ctaFree": "Get started free",
+    "ctaTrial": "Start free trial",
+    "compareTitle": "Compare plans",
+    "tableFeature": "Feature",
+    "featAllTools": "All PDF tools",
+    "featFileLimit": "File size limit",
+    "featAds": "Ads",
+    "featBatch": "Batch processing",
+    "featApi": "API access",
+    "featPriority": "Priority support",
+    "featTeamMgmt": "Team management",
+    "featAdmin": "Admin dashboard",
+    "unlimited": "Unlimited",
+    "mb25": "25 MB",
+    "premiumList1": "Everything in Free",
+    "premiumList2": "Unlimited file size",
+    "premiumList3": "No ads",
+    "premiumList4": "Batch processing",
+    "premiumList5": "API access",
+    "premiumList6": "Priority support",
+    "freeList1": "All PDF tools",
+    "freeList2": "Up to 25 MB per file",
+    "freeList3": "Ads shown",
+    "teamsList1": "Everything in Premium",
+    "teamsList2": "Team management",
+    "teamsList3": "Admin dashboard",
+    "teamsList4": "SSO / SAML",
+    "teamsList5": "Dedicated support"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "homeCta": "Go home",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
+  },
+  "ToolCommon": {
+    "remove": "Remove",
+    "clear": "Clear",
+    "download": "Download",
+    "quality": "Quality",
+    "processing": "Processing…",
+    "pageDiagram": "Page",
+    "mm": "mm",
+    "DropZone": {
+      "clickToSelect": "Click to select",
+      "orDragDrop": "or drag & drop",
+      "pdfOnly": "PDF files only"
+    }
+  },
+  "ToolPages": {
+    "merge": {
+      "dropLabel": "Drop multiple PDF files",
+      "mergingCount": "Merging {count} PDFs…",
+      "mergeCount": "Merge {count} PDFs",
+      "downloadMerged": "Download merged PDF"
+    },
+    "compress": {
+      "levelHighTitle": "Extreme Compression",
+      "levelHighDesc": "Less quality, high compression",
+      "levelMedTitle": "Recommended",
+      "levelMedDesc": "Good quality, good compression",
+      "levelLowTitle": "Less Compression",
+      "levelLowDesc": "High quality, less compression",
+      "compressing": "Compressing…",
+      "compressAction": "Compress PDF",
+      "reducedBy": "Reduced by {percent}%",
+      "optimized": "Optimised!",
+      "downloadCompressed": "Download compressed PDF"
+    },
+    "split": {
+      "modeAll": "Extract every page",
+      "modeRanges": "Extract specific pages",
+      "downloadSeparatePdfs": "Download {count} separate PDFs",
+      "extractPagesOnePdf": "Extract {count} pages to one PDF",
+      "successReady": "Success! Your files are ready."
+    },
+    "crop": {
+      "marginHint": "Enter margin to remove from each side (in mm)",
+      "top": "Top",
+      "left": "Left",
+      "right": "Right",
+      "bottom": "Bottom",
+      "cropBoxNote": "This is a visual crop (CropBox). The hidden content can be recovered by removing the crop.",
+      "cropping": "Cropping…",
+      "cropAction": "Crop PDF",
+      "downloadCropped": "Download cropped PDF"
+    },
+    "headerFooter": {
+      "tokensLine": "Use {pageToken} and {totalToken} as tokens",
+      "headerLabel": "Header text",
+      "footerLabel": "Footer text",
+      "headerPlaceholder": "e.g. My Document",
+      "footerPlaceholder": "e.g. Page {pageToken} of {totalToken}",
+      "fontSize": "Font size",
+      "color": "Colour",
+      "marginPt": "Margin (pt)",
+      "adding": "Adding…",
+      "applyAction": "Apply header & footer",
+      "downloadPdf": "Download PDF",
+      "defaultFooterForPdf": "Page {pageToken} of {totalToken}"
+    },
+    "jpgToPdf": {
+      "dropLabel": "JPG or PNG images",
+      "converting": "Converting…",
+      "createPdfImages": "{count, plural, one {Create PDF from # image} other {Create PDF from # images}}",
+      "downloadPdf": "Download PDF"
+    },
+    "organize": {
+      "pagesRemaining": "{count} Pages remaining",
+      "dragReorder": "Drag tiles to reorder pages",
+      "pageTile": "Page {n}",
+      "endOfFile": "End of file",
+      "applyingChanges": "Applying Changes…",
+      "saveOrganized": "Save organised PDF",
+      "downloadFinal": "Download Final PDF",
+      "reverseAll": "Reverse all pages"
+    },
+    "pageNumbers": {
+      "appearance": "Appearance",
+      "prefix": "Prefix",
+      "startNumber": "Start #",
+      "suffix": "Suffix",
+      "prefixPlaceholder": "Page ",
+      "color": "Colour",
+      "livePreview": "Live Preview",
+      "placement": "Placement",
+      "addingNumbers": "Adding numbers…",
+      "addNumbers": "Add Page Numbers",
+      "downloadNumbered": "Download numbered PDF",
+      "fontSizeValue": "Font Size: {size}"
+    },
+    "pdfToJpg": {
+      "converting": "Converting…",
+      "convertJpg": "Convert to JPG",
+      "downloadAllImages": "Download all {count} images",
+      "pageAlt": "Page {page}"
+    },
+    "pdfToWord": {
+      "infoTitle": "Text-Based Extraction",
+      "infoBody": "This tool focuses on extracting text content while maintaining basic alignment and page flow. Complex formatting, images, and non-selectable text may not be preserved in the Word output.",
+      "converting": "Converting to Word…",
+      "convertAction": "Convert to Word",
+      "errorConvert": "Failed to convert. The PDF may be encrypted or image-only.",
+      "completeTitle": "Conversion Complete!",
+      "completeSubtitle": "Your .docx is ready for download",
+      "downloadWord": "Download Word File",
+      "convertingPage": "Processing page {current} of {total}..."
+    },
+    "protect": {
+      "passPlaceholder": "Enter password",
+      "confirmPassPlaceholder": "Confirm password",
+      "mismatch": "Passwords do not match",
+      "protecting": "Protecting…",
+      "protectAction": "Protect PDF",
+      "downloadProtected": "Download protected PDF"
+    },
+    "rotate": {
+      "rotating": "Rotating…",
+      "rotateDegrees": "Rotate {degrees}°",
+      "downloadRotated": "Download rotated PDF"
+    },
+    "unlock": {
+      "passPlaceholder": "Enter PDF password",
+      "errorWrong": "Wrong password or file is not encrypted.",
+      "unlocking": "Unlocking…",
+      "removePasswordAction": "Remove password",
+      "downloadUnlocked": "Download unlocked PDF"
+    },
+    "watermark": {
+      "tabText": "Text",
+      "tabImage": "Image",
+      "labelWatermarkText": "Watermark Text",
+      "labelWatermarkImage": "Watermark Image",
+      "uploadPngJpg": "Upload PNG or JPG",
+      "fontSizeValue": "Font Size: {size}",
+      "opacityValue": "Opacity: {percent}%",
+      "rotationValue": "Rotation: {degrees}°",
+      "color": "Colour",
+      "position": "Position",
+      "tileAcross": "Tile watermark across page",
+      "adding": "Adding watermark…",
+      "addWatermark": "Add Watermark",
+      "downloadWatermarked": "Download watermarked PDF"
+    },
+    "sign": {
+      "drawSig": "Draw Signature",
+      "typeSig": "Type Signature",
+      "namePlaceholder": "Type your name here…",
+      "hintDraw": "Draw your signature above",
+      "hintType": "Digital script font will be applied automatically",
+      "back": "Back",
+      "confirmSig": "Confirm Signature",
+      "pageOf": "PAGE {current} OF {total}",
+      "redraw": "Redraw signature",
+      "dragPosition": "Drag the signature to position it correctly",
+      "applyingSig": "Applying Signature…",
+      "finalizeSave": "Finalize & Save",
+      "downloadNow": "Download Now"
+    },
+    "edit": {
+      "tabText": "Text",
+      "tabImage": "Image",
+      "sizeLabel": "Size",
+      "pageOf": "Page {current} of {total}",
+      "discard": "Discard",
+      "clickInsertText": "Click anywhere to insert text",
+      "clickAttachImage": "Click anywhere to attach image",
+      "typeTextPlaceholder": "Type text…",
+      "elementsOnPage": "Elements on this page",
+      "imageEntry": "Image: {name}",
+      "savingChanges": "Saving Changes…",
+      "saveEdited": "Save Edited PDF",
+      "downloadNow": "Download Now",
+      "selectAndMove": "Select and move elements",
+      "clickOrDragToInsert": "Click or drag to insert"
+    },
+    "ocr": {
+      "howTitle": "How it works",
+      "howBody": "We'll use Optical Character Recognition (OCR) to detect text in your scanned document. The process runs entirely in your browser using Tesseract.js. Nothing is uploaded to any server.",
+      "ocrFailed": "OCR failed. Make sure the file is a valid PDF.",
+      "processingPercent": "Processing {progress}%",
+      "startOcr": "Start OCR",
+      "extractedText": "Extracted Text",
+      "copy": "Copy",
+      "copied": "Copied",
+      "downloadTxt": "Download .txt"
+    },
+    "extractImages": {
+      "extracting": "Extracting Images...",
+      "extractAction": "Extract Images",
+      "downloadAll": "Download All Images ({count})",
+      "imageAlt": "Extracted Image {index} from Page {page}",
+      "noImages": "No images found in this PDF."
+    },
+    "understand": {
+      "reportTitle": "Analysis Report",
+      "analyzeAnother": "Analyze Another Document",
+      "encryptedTitle": "Document is Encrypted",
+      "encryptedDesc": "We detected an encrypted document. Structural analysis is disabled since contents cannot be read.",
+      "basicInfo": "Basic Information",
+      "fileName": "File Name",
+      "fileSize": "File Size",
+      "pages": "Pages",
+      "page1Dimensions": "Page 1 Dimensions",
+      "metadata": "Metadata",
+      "metaTitle": "Title",
+      "metaAuthor": "Author",
+      "metaCreator": "Creator",
+      "metaProducer": "Producer",
+      "metaCreatedAt": "Created At",
+      "fontDeclarations": "Font Declarations",
+      "title": "Understand PDF",
+      "description": "Scan and diagnose your PDF, extracting invisible structural details, image sizes, form hierarchy, and metadata.",
+      "action": "Analyze File",
+      "analyzing": "Analysing structure...",
+      "tabs": {
+        "overview": "Overview",
+        "metadata": "Metadata",
+        "content": "Content",
+        "security": "Security"
+      },
+      "metrics": {
+        "version": "PDF Version",
+        "linearized": "Linearised (Fast Web View)",
+        "yes": "Yes",
+        "no": "No",
+        "embeddedFiles": "Embedded Files",
+        "xobjects": "XObjects"
+      },
+      "permissions": {
+        "title": "Document Permissions",
+        "printing": "Printing",
+        "modifying": "Modifying",
+        "copying": "Content Copying",
+        "annotating": "Commenting/Annotating",
+        "allowed": "Allowed",
+        "notAllowed": "Not Allowed"
+      },
+      "contentBreakdown": {
+        "pages": "Pages Details",
+        "fonts": "Fonts Inventory",
+        "noFonts": "No embedded fonts found."
+      }
+    },
+    "compare": {
+      "dropLabel": "Drop exactly 2 PDF files to compare",
+      "needTwoPdfs": "Please select exactly 2 PDF files.",
+      "loadFailed": "Could not load one or both PDFs.",
+      "modeVisual": "Visual Diff",
+      "modeText": "Text Diff",
+      "swap": "Swap A / B",
+      "discard": "Discard",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Paste HTML here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Write Markdown here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Tables are detected from text alignment — borders are not required. Adjust column boundaries with the +/- controls before export.",
+      "tablesDetected": "table(s) detected",
+      "scanning": "Scanning PDF…",
+      "scanningPage": "Scanning page {current} of {total}…",
+      "errorAnalyze": "Failed to read PDF. It may be encrypted or image-only.",
+      "errorExport": "Export failed. Try adjusting detection or include at least one table.",
+      "refineTitle": "Table refinement",
+      "columnTolerance": "Column snap tolerance",
+      "noTables": "No aligned tables found on this document.",
+      "tableLabel": "Page {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Sheets",
+      "sheetSingle": "Single sheet",
+      "sheetPerPage": "Sheet per page",
+      "exportAction": "Export",
+      "exporting": "Exporting…",
+      "completeTitle": "Export ready",
+      "downloadExport": "Download file"
+    },
+    "pdfToPpt": {
+      "infoBody": "Each selected page becomes one slide. Background-image mode keeps the page raster as a slide background with editable text boxes on top.",
+      "pagesSelected": "page(s) selected",
+      "layoutLabel": "Slide size",
+      "layout169": "16:9 widescreen",
+      "layout43": "4:3 standard",
+      "templateLabel": "Layout template",
+      "templateBackground": "Background image + text",
+      "templateEditable": "Editable text only",
+      "converting": "Building presentation…",
+      "convertingPage": "Processing slide {current} of {total}…",
+      "convertAction": "Convert to PowerPoint",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "completeTitle": "Presentation ready",
+      "downloadPpt": "Download PowerPoint file"
+    },
+    "redact": {
+      "infoBody": "Drag boxes over sensitive areas. Affected pages are rasterized so text cannot be recovered.",
+      "drawHint": "Click and drag on the page to add a redaction area",
+      "previewLabel": "Preview redaction (ghost overlay)",
+      "patternLabel": "Auto-detect patterns",
+      "pattern_ssn": "Social Security numbers",
+      "pattern_creditCard": "Credit card numbers",
+      "pattern_email": "Email addresses",
+      "findPatternsAction": "Find on all pages",
+      "pageLabel": "Page {current} of {total}",
+      "regionsCount": "{count} redaction area(s)",
+      "regionItem": "Page {page}",
+      "removeRegion": "Remove",
+      "removeFile": "Remove file",
+      "scrubMetadataLabel": "Clear document metadata",
+      "scrubMetadataHint": "Removes title, author, subject, and keywords from the output",
+      "applyAction": "Apply redaction",
+      "applying": "Applying redaction…",
+      "applyingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Redaction complete",
+      "downloadRedacted": "Download redacted PDF",
+      "errorApply": "Redaction failed. The PDF may be encrypted or unreadable.",
+      "errorScan": "Pattern scan failed."
+    },
+    "repair": {
+      "infoBody": "Upload one or more PDFs that fail to open or were corrupted during download. Optional password for encrypted files. We rebuild structure, validate, then offer download or ZIP.",
+      "repairAction": "Repair PDF",
+      "repairing": "Repairing…",
+      "repairingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Repair complete",
+      "downloadRepaired": "Download repaired PDF",
+      "errorRepair": "Repair failed. The file may not be a PDF or is too damaged to recover.",
+      "reportTitle": "Recovery report",
+      "strategyLabel": "Strategy",
+      "strategy_pdfLibRebuild": "Structure rebuild (vectors preserved)",
+      "strategy_pdfjsRasterRebuild": "Visual rebuild (pages rasterized)",
+      "objectsFound": "PDF objects found",
+      "objectsWithEndobj": "Objects with endobj",
+      "orphanObjects": "Orphan objects",
+      "inputPages": "Input pages",
+      "outputPages": "Output pages",
+      "validatedYes": "Output validated — safe to open",
+      "validatedNo": "Validation failed",
+      "warningsTitle": "Warnings",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Upload a PDF to convert every page to grayscale. Preview page 1, then download a print-friendly file.",
+      "modeLabel": "Conversion mode",
+      "modeGrayscale": "Grayscale (shades of gray)",
+      "modeBw": "Black & White (high contrast)",
+      "previewLabel": "Preview (page 1)",
+      "previewColor": "Original",
+      "previewGray": "Converted",
+      "convertAction": "Convert to grayscale",
+      "converting": "Converting…",
+      "convertingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Conversion complete",
+      "downloadGrayscale": "Download grayscale PDF",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "savingsLabel": "Size: {before} KB → {after} KB ({percent}% change)"
+    },
+    "halve": {
+      "orientationLabel": "Split direction",
+      "vertical": "Vertical (side-by-side)",
+      "horizontal": "Horizontal (top & bottom)",
+      "cutLineLabel": "Cut line position",
+      "cutLineHint": "Adjust for off-center scans. Each page becomes two pages.",
+      "halving": "Halving pages…",
+      "halveAction": "Halve PDF",
+      "downloadHalved": "Download halved PDF"
+    },
+    "nUp": {
+      "layoutLabel": "Pages per sheet",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Page order",
+      "sortZ": "Z-order (left→right)",
+      "sortN": "N-order (top→bottom)",
+      "marginLabel": "Gap between pages",
+      "marginHint": "Spacing in PDF points between tiled pages.",
+      "processing": "Building N-up layout…",
+      "action": "Create N-up PDF",
+      "download": "Download N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "Scanning form fields…",
+      "noFields": "No interactive form fields were found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "fieldsTitle": "Form fields ({count})",
+      "readOnly": "read-only",
+      "selectOption": "Select…",
+      "pageIndicator": "Page {current} of {total}",
+      "flattenLabel": "Flatten form (non-editable output)",
+      "requiredError": "Please fill required fields: {fields}",
+      "applyError": "Could not apply form values. Try again.",
+      "filling": "Applying form data…",
+      "fillAction": "Apply & download",
+      "downloadFilled": "Download filled PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "Scanning text layers…",
+      "noText": "No selectable text was found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "pageIndicator": "Page {current} of {total}",
+      "editorTitle": "Edit selected text",
+      "colorLabel": "Color",
+      "saveEdit": "Save change",
+      "cancelEdit": "Cancel",
+      "sidebarTitle": "Text edits",
+      "sidebarHint": "Click highlighted text on the page. Saved edits appear in green until you download.",
+      "editedCount": "{count} edit(s) ready",
+      "downloadAction": "Apply edits & download",
+      "downloadEdited": "Download edited PDF",
+      "applying": "Applying edits…",
+      "applyError": "Could not apply text edits. Try again.",
+      "reset": "Choose another PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Text extraction",
+      "infoBody": "Best for text-based PDFs. Scanned pages may need OCR first.",
+      "formatLabel": "Output format",
+      "format": {
+        "txt": "Plain text (.txt)",
+        "rtf": "Rich text (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Include page images in HTML",
+      "converting": "Extracting text…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Extract & download",
+      "errorConvert": "Could not extract text from this PDF.",
+      "success": "Text exported successfully",
+      "downloadAction": "Download file",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Book title",
+      "authorLabel": "Author",
+      "presetLabel": "Reader preset",
+      "preset": {
+        "generic": "Generic",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Cover image (optional)",
+      "converting": "Building EPUB…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Convert to EPUB",
+      "errorConvert": "Could not build EPUB from this PDF.",
+      "success": "EPUB created successfully",
+      "downloadAction": "Download EPUB"
+    },
+    "resize": {
+      "presetLabel": "Target paper size",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Custom size"
+      },
+      "customWidthLabel": "Width (mm)",
+      "customHeightLabel": "Height (mm)",
+      "scopeLabel": "Page scope",
+      "scope": {
+        "uniform": "Same size for all pages",
+        "uniformHint": "Every page uses the target paper size you pick",
+        "perPage": "Per page (mixed sizes)",
+        "perPageHint": "Each page gets the target size in its own orientation — for mixed Letter/Legal scans"
+      },
+      "modeLabel": "Scaling mode",
+      "mode": {
+        "fit": "Fit (letterbox)",
+        "fitHint": "Whole page visible; empty margins if aspect differs",
+        "fill": "Fill (crop center)",
+        "fillHint": "Page fills target; edges may be cropped",
+        "stretch": "Stretch",
+        "stretchHint": "Fills target exactly; may distort aspect ratio"
+      },
+      "limitationsNote": "Links and form fields may not work correctly after resize.",
+      "previewLabel": "Preview (page 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Resized",
+      "previewLoading": "Updating preview…",
+      "processing": "Resizing pages…",
+      "action": "Resize PDF",
+      "download": "Download resized PDF",
+      "errorInvalidSize": "Enter valid width and height (10–1000 mm).",
+      "errorApply": "Resize failed. The PDF may be encrypted or unreadable."
+    },
+    "reverse": {
+      "previewFirst": "First page",
+      "previewLast": "Last page",
+      "previewCaption": "Preview before reversing",
+      "action": "Reverse pages",
+      "processing": "Reversing pages…",
+      "download": "Download reversed PDF",
+      "singlePageNote": "Single-page PDFs stay unchanged.",
+      "errorApply": "Reverse failed. The PDF may be encrypted or unreadable."
+    }
+  },
+  "PrivacyPage": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last Updated: March 2026",
+    "intro": "At GoPDF.fyi, we take your privacy seriously. This document explains how we handle your data.",
+    "browserNativeTitle": "100% Browser-Native Processing",
+    "browserNativeDesc": "Unlike other PDF tools, GoPDF.fyi does NOT upload your files to any server. All processing (merging, splitting, OCR, analysis) happens directly in your browser's memory using technologies like WebAssembly and Tesseract.js. Your files never leave your computer.",
+    "noDataCollectionTitle": "No Data Collection",
+    "noDataCollectionDesc": "We do not store your PDF files, their contents, or your personal information on our infrastructure. Your recent activity history is stored only in your browser's local storage (localStorage).",
+    "analyticsTitle": "Anonymous Analytics",
+    "analyticsDesc": "We may use anonymous analytics to improve our service, but these never include information about your files or their content.",
+    "cookiesTitle": "Cookies & Storage",
+    "cookiesDesc": "We use local storage to save your tool history and preferences for your convenience. You can clear this at any time in the 'History' section or by clearing your browser data.",
+    "ageTitle": "Age Requirement",
+    "ageDesc": "GoPDF.fyi is intended for users aged 13 and over. We do not knowingly collect any information from children under 13. If you believe a child under 13 has used this service, please contact us.",
+    "dataRightsTitle": "Your Data Rights",
+    "dataRightsDesc": "Because we do not collect or store your personal data on our servers, there is no personal data for us to retrieve, export, or delete on your behalf. To remove your local history, use the 'History' section in the app or clear your browser's localStorage.",
+    "governingLawTitle": "Governing Law",
+    "governingLawDesc": "This Privacy Policy is governed by the laws of the jurisdiction in which GoPDF.fyi operates. If you have privacy concerns or questions, please contact us at gopdf.fyi@gmail.com."
+  },
+  "TermsPage": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last Updated: March 2026",
+    "acceptance": "By using GoPDF.fyi, you agree to these terms.",
+    "noWarrantyTitle": "Disclaimer of Warranties",
+    "noWarrantyDesc": "GoPDF.fyi is provided 'AS IS' and 'AS AVAILABLE' without any warranties, express or implied. We do not guarantee that the tools will produce perfect results for every PDF file.",
+    "limitationLiabilityTitle": "Limitation of Liability",
+    "limitationLiabilityDesc": "GoPDF.fyi and its creators shall not be liable for any direct, indirect, or consequential damages arising from the use of our tools. This includes, but is not limited to, data loss or document corruption during processing.",
+    "usageTitle": "Acceptable Use",
+    "usageDesc": "You are responsible for the documents you process. Ensure you have the legal right to modify or analyze the files you use with our service.",
+    "changesTitle": "Changes to Terms",
+    "changesDesc": "We reserve the right to modify these terms at any time. Continued use of the service constitutes acceptance of the new terms.",
+    "intellectualPropertyTitle": "Intellectual Property",
+    "intellectualPropertyDesc": "GoPDF.fyi respects intellectual property rights. You represent that you own or have the necessary rights to any documents you process through our service. We claim no ownership over your files. All GoPDF.fyi trademarks, logos, and service marks are the property of their respective owners.",
+    "terminationTitle": "Termination",
+    "terminationDesc": "We reserve the right to restrict or terminate access to GoPDF.fyi at our discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties.",
+    "disputeTitle": "Dispute Resolution",
+    "disputeDesc": "Any dispute arising from your use of GoPDF.fyi shall first be attempted to be resolved through good-faith negotiation. If unresolved, disputes shall be submitted to binding arbitration under applicable rules, unless prohibited by your local law. Class action waiver: you agree to resolve disputes individually, not as part of a class action.",
+    "governingLawTitle": "Governing Law",
+    "governingLawDesc": "These Terms are governed by and construed in accordance with applicable law. Any legal action not subject to arbitration shall be brought in the courts of competent jurisdiction."
+  },
+  "ReportIssue": {
+    "trigger": "Report a problem",
+    "title": "Report a problem",
+    "hint": "No login required. Your description and page context are sent to GitHub to open a public issue.",
+    "descriptionLabel": "What went wrong?",
+    "descriptionPlaceholder": "Describe what you expected and what happened instead…",
+    "stepsLabel": "Steps to reproduce (optional)",
+    "stepsPlaceholder": "1. Open tool\n2. Upload file\n3. Click convert",
+    "contextLabel": "Auto-included context",
+    "openGitHub": "Open on GitHub (manual)",
+    "copyReport": "Copy report",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "privacyNote": "PDFs stay in your browser. Only the text you write here is sent to GitHub — never your file.",
+    "submitReport": "Submit report",
+    "submitting": "Submitting…",
+    "submitSuccess": "Issue #{number} created",
+    "submitError": "Could not submit the report. Try Open on GitHub or copy the report.",
+    "submitNotConfigured": "Direct submit is not configured on this server. Use Open on GitHub or copy the report.",
+    "viewIssue": "View on GitHub",
+    "close": "Close",
+    "bannerTitle": "Something not working?",
+    "bannerBody": "Send feedback — no login required."
+  }
+}
