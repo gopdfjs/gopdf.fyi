@@ -15,7 +15,7 @@ test.describe("PDF to Excel (RFC 0024)", () => {
 
   test("upload scans PDF and shows refinement panel", async ({ page }) => {
     await page.locator('input[type="file"]').first().setInputFiles(PDF_FIXTURE);
-    await expect(page.getByText(/table\(s\) detected|refinement/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/\d+ table\(s\) detected/i)).toBeVisible({ timeout: 30_000 });
     await expect(page.getByLabel(/format/i)).toBeVisible();
     await expect(page.getByLabel(/sheets/i)).toBeVisible();
   });

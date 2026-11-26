@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import path from "node:path";
+
+const PDF_FIXTURE = path.resolve(__dirname, "../fixtures/sample.pdf");
 
 test.describe("Form Filler (RFC 0031)", () => {
   test("loads workbench with drop zone", async ({ page }) => {
@@ -10,11 +13,7 @@ test.describe("Form Filler (RFC 0031)", () => {
 
   test("pdf without fields shows error", async ({ page }) => {
     await page.goto("/en-US/tools/form-filler");
-    await page.locator('input[type="file"]').first().setInputFiles({
-      name: "empty.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\n", "utf8"),
-    });
+    await page.locator('input[type="file"]').first().setInputFiles(PDF_FIXTURE);
     await expect(page.getByText(/no interactive form fields/i)).toBeVisible({ timeout: 15_000 });
   });
 

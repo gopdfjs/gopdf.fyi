@@ -1,3 +1,5 @@
+import { PDFDocument } from "pdf-lib";
+
 /** Millimeters to PDF points. */
 export function mmToPt(mm: number): number {
   return mm * 2.8346;
@@ -79,7 +81,6 @@ export function computeResizeDrawRect(
 
 /** Scale each source page onto a new target MediaBox (pdf-lib; npm engine 0.1.0 lacks resizePdf). */
 export async function resizePdf(bytes: Uint8Array, options: ResizePdfOptions): Promise<Uint8Array> {
-  const { PDFDocument } = await import("pdf-lib");
   const src = await PDFDocument.load(bytes);
   const out = await PDFDocument.create();
 

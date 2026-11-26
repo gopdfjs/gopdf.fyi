@@ -68,7 +68,9 @@ test.describe("PDF to Text (RFC 0033)", () => {
     await page.locator('input[type="file"]').first().setInputFiles(IMAGE_ONLY_PDF);
     await page.getByRole("button", { name: /extract & download/i }).click();
 
-    await expect(page.getByText(/no text was found in this pdf/i)).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("No text was found in this PDF.", { exact: true }).first()).toBeVisible({
+      timeout: 30_000,
+    });
     await expect(page.getByText(/text exported successfully/i)).not.toBeVisible();
     await expect(page.getByTestId("pdf-to-text-preview")).not.toBeVisible();
   });

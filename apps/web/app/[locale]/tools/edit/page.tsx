@@ -44,6 +44,7 @@ import {
 
 type PdfPageInfo = { width: number; height: number };
 type Tool = "select" | "text" | "image" | "rect" | "ellipse" | "line";
+const IS_E2E = process.env.NEXT_PUBLIC_E2E === "true";
 
 // How many display pixels per PDF point (see fabricAnnotations.ts)
 
@@ -199,7 +200,7 @@ export default function EditPage() {
         fcRef.current = fc;
 
         // E2E / dev hook — read object geometry without DOM hacks
-        if (process.env.NODE_ENV !== "production") {
+        if (process.env.NODE_ENV !== "production" || IS_E2E) {
             (window as Window & { __fc?: Canvas }).__fc = fc;
         }
 
@@ -239,7 +240,7 @@ export default function EditPage() {
         console.log("[EditPage] Editor ready");
         return () => {
             window.removeEventListener("keydown", onKey);
-            if (process.env.NODE_ENV !== "production") {
+            if (process.env.NODE_ENV !== "production" || IS_E2E) {
                 delete (window as Window & { __fc?: Canvas }).__fc;
             }
             fc.dispose();
