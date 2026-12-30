@@ -1,0 +1,34 @@
+{
+  "de": {
+    "ToolPages.edit.selectAndMove": "Elemente auswählen und verschieben",
+    "ToolPages.edit.clickOrDragToInsert": "Klicken oder ziehen zum Einfügen"
+  },
+  "es": {
+    "ToolPages.edit.selectAndMove": "Seleccionar y mover elementos",
+    "ToolPages.edit.clickOrDragToInsert": "Haz clic o arrastra para insertar"
+  },
+  "fr": {
+    "ToolPages.edit.selectAndMove": "Sélectionner et déplacer des éléments",
+    "ToolPages.edit.clickOrDragToInsert": "Cliquer ou glisser pour insérer"
+  },
+  "ja": {
+    "ToolPages.edit.selectAndMove": "要素を選択して移動",
+    "ToolPages.edit.clickOrDragToInsert": "クリックまたはドラッグして挿入"
+  },
+  "ko": {
+    "ToolPages.edit.selectAndMove": "요소 선택 및 이동",
+    "ToolPages.edit.clickOrDragToInsert": "클릭하거나 드래그하여 삽입"
+  },
+  "ru": {
+    "ToolPages.edit.selectAndMove": "Выберите и переместите элементы",
+    "ToolPages.edit.clickOrDragToInsert": "Нажмите или перетащите для вставки"
+  },
+  "zh-CN": {
+    "ToolPages.edit.selectAndMove": "选择并移动元素",
+    "ToolPages.edit.clickOrDragToInsert": "点击或拖拽以插入"
+  },
+  "zh-TW": {
+    "ToolPages.edit.selectAndMove": "選取並移動元素",
+    "ToolPages.edit.clickOrDragToInsert": "點擊或拖曳以插入"
+  }
+}

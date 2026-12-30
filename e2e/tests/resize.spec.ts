@@ -15,7 +15,7 @@ test.describe("Resize PDF (RFC 0040)", () => {
       mimeType: "application/pdf",
       buffer: Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\n", "utf8"),
     });
-    await expect(page.getByText(/target paper size/i)).toBeVisible();
+    await expect(page.getByText("Target paper size", { exact: true })).toBeVisible();
     await expect(page.getByText(/page scope/i)).toBeVisible();
     await expect(page.getByText(/scaling mode/i)).toBeVisible();
     await expect(page.getByText(/preview \(page 1\)/i)).toBeVisible();
