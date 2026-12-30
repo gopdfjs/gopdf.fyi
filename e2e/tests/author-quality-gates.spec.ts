@@ -10,11 +10,17 @@ import {
 const ROW_COUNT = 800;
 const MIN_PERFORMANCE_PAGES = 20;
 const MAX_LONG_TASK_MS = 1_000;
+const MIN_ROW_COLOR_RUN_PIXELS = 100;
+const ROW_COLOR = {
+  red: { base: 0, step: 24, tolerance: 7, max: 8 },
+  green: { base: 112, step: 15, tolerance: 7, max: 9 },
+  blue: { base: 32, step: 24, tolerance: 7, max: 8 },
+} as const;
 
 function articleRows(): string[] {
   return Array.from({ length: ROW_COUNT }, (_, index) => {
     const id = index + 1;
-    return `<p style="height:28px;line-height:28px;margin:0;background:#${rowColor(id)};break-inside:avoid;page-break-inside:avoid"><span style="display:inline-block;width:14px;height:12px;background:#${rowColor(id)}"></span> Reference row ${id} stays on one line.</p>`;
+    return `<p style="height:28px;line-height:28px;margin:0 0 8px;background:#fff;break-inside:avoid;page-break-inside:avoid"><span style="display:inline-block;vertical-align:top;width:200px;height:28px;background:#${rowColor(id)}"></span> Reference row ${id} stays on one line.</p>`;
   });
 }
 
@@ -28,9 +34,9 @@ function markdownArticle(rows: string[]): string {
 
 function rowColor(id: number): string {
   const index = id - 1;
-  const red = 40 + Math.floor(index / 90) * 24;
-  const green = 40 + Math.floor(index / 9) % 10 * 20;
-  const blue = 40 + index % 9 * 24;
+  const red = ROW_COLOR.red.base + Math.floor(index / 90) * ROW_COLOR.red.step;
+  const green = ROW_COLOR.green.base + Math.floor(index / 9) % 10 * ROW_COLOR.green.step;
+  const blue = ROW_COLOR.blue.base + index % 9 * ROW_COLOR.blue.step;
   return [red, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("");
 }
 
@@ -52,19 +58,30 @@ async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
 
       const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
       const rowIds = new Set<number>();
-      for (let pixel = 0; pixel < width * height; pixel += 1) {
-        const offset = pixel * 4;
-        const red = Math.round((data[offset] - 40) / 24);
-        const green = Math.round((data[offset + 1] - 40) / 20);
-        const blue = Math.round((data[offset + 2] - 40) / 24);
-        if (red < 0 || red > 8 || green < 0 || green > 9 || blue < 0 || blue > 8) continue;
-        if (
-          Math.abs(data[offset] - (40 + red * 24)) > 7 ||
-          Math.abs(data[offset + 1] - (40 + green * 20)) > 7 ||
-          Math.abs(data[offset + 2] - (40 + blue * 24)) > 7
-        ) continue;
-        const rowId = red * 90 + green * 9 + blue + 1;
-        if (rowId <= ROW_COUNT) rowIds.add(rowId);
+      for (let y = 0; y < height; y += 1) {
+        let runId = 0;
+        let runLength = 0;
+        for (let x = 0; x < width; x += 1) {
+          const offset = (y * width + x) * 4;
+          const red = Math.round((data[offset] - ROW_COLOR.red.base) / ROW_COLOR.red.step);
+          const green = Math.round((data[offset + 1] - ROW_COLOR.green.base) / ROW_COLOR.green.step);
+          const blue = Math.round((data[offset + 2] - ROW_COLOR.blue.base) / ROW_COLOR.blue.step);
+          const matches = red >= 0 && red <= ROW_COLOR.red.max &&
+            green >= 0 && green <= ROW_COLOR.green.max &&
+            blue >= 0 && blue <= ROW_COLOR.blue.max &&
+            Math.abs(data[offset] - (ROW_COLOR.red.base + red * ROW_COLOR.red.step)) <= ROW_COLOR.red.tolerance &&
+            Math.abs(data[offset + 1] - (ROW_COLOR.green.base + green * ROW_COLOR.green.step)) <= ROW_COLOR.green.tolerance &&
+            Math.abs(data[offset + 2] - (ROW_COLOR.blue.base + blue * ROW_COLOR.blue.step)) <= ROW_COLOR.blue.tolerance;
+          const rowId = matches ? red * 90 + green * 9 + blue + 1 : 0;
+          if (rowId === runId && rowId > 0) {
+            runLength += 1;
+          } else {
+            if (runId > 0 && runLength >= MIN_ROW_COLOR_RUN_PIXELS && runId <= ROW_COUNT) rowIds.add(runId);
+            runId = rowId;
+            runLength = rowId > 0 ? 1 : 0;
+          }
+        }
+        if (runId > 0 && runLength >= MIN_ROW_COLOR_RUN_PIXELS && runId <= ROW_COUNT) rowIds.add(runId);
       }
       pages.push(rowIds);
     }
