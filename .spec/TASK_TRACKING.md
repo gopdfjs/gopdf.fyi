@@ -85,4 +85,3 @@
 - [x] Implement RFC 0063: Monorepo Test Infrastructure (RFC 0063)
 - [x] Implement RFC 0071: Tool slug i18n registry & scan parity (RFC 0071)
 - [x] Implement RFC 0076: GitHub issue report (no GoPDF login) (RFC 0076)
-

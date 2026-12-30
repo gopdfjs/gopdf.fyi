@@ -11,11 +11,10 @@ const ROW_COUNT = 800;
 const MIN_PERFORMANCE_PAGES = 20;
 const MAX_LONG_TASK_MS = 1_000;
 const MIN_ROW_COLOR_RUN_PIXELS = 100;
-const ROW_COLOR = {
-  red: { base: 0, step: 24, tolerance: 7, max: 8 },
-  green: { base: 112, step: 15, tolerance: 7, max: 9 },
-  blue: { base: 32, step: 24, tolerance: 7, max: 8 },
-} as const;
+// Keep red at zero so edges blended with white cannot mimic another row.
+// 29 x 28 green/blue levels give 812 distinct markers with JPEG tolerance.
+const BLUE_LEVELS = 28;
+const COLOR_STEP = 9;
 
 function articleRows(): string[] {
   return Array.from({ length: ROW_COUNT }, (_, index) => {
@@ -34,10 +33,9 @@ function markdownArticle(rows: string[]): string {
 
 function rowColor(id: number): string {
   const index = id - 1;
-  const red = ROW_COLOR.red.base + Math.floor(index / 90) * ROW_COLOR.red.step;
-  const green = ROW_COLOR.green.base + Math.floor(index / 9) % 10 * ROW_COLOR.green.step;
-  const blue = ROW_COLOR.blue.base + index % 9 * ROW_COLOR.blue.step;
-  return [red, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("");
+  const green = Math.floor(index / BLUE_LEVELS) * COLOR_STEP;
+  const blue = (index % BLUE_LEVELS + 1) * COLOR_STEP;
+  return [0, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("");
 }
 
 async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
@@ -58,31 +56,40 @@ async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
 
       const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
       const rowIds = new Set<number>();
+      // JPEG and scaling can turn an edge scanline into another valid color.
+      // Decode each uninterrupted marker band by its most frequent color.
+      // Flush at page edges too, so a split marker counts on both pages.
+      const band = new Map<number, number>();
+      function finishBand() {
+        if (!band.size) return;
+        const [id] = [...band].sort((a, b) => b[1] - a[1])[0];
+        rowIds.add(id);
+        band.clear();
+      }
       for (let y = 0; y < height; y += 1) {
         let runId = 0;
         let runLength = 0;
         for (let x = 0; x < width; x += 1) {
           const offset = (y * width + x) * 4;
-          const red = Math.round((data[offset] - ROW_COLOR.red.base) / ROW_COLOR.red.step);
-          const green = Math.round((data[offset + 1] - ROW_COLOR.green.base) / ROW_COLOR.green.step);
-          const blue = Math.round((data[offset + 2] - ROW_COLOR.blue.base) / ROW_COLOR.blue.step);
-          const matches = red >= 0 && red <= ROW_COLOR.red.max &&
-            green >= 0 && green <= ROW_COLOR.green.max &&
-            blue >= 0 && blue <= ROW_COLOR.blue.max &&
-            Math.abs(data[offset] - (ROW_COLOR.red.base + red * ROW_COLOR.red.step)) <= ROW_COLOR.red.tolerance &&
-            Math.abs(data[offset + 1] - (ROW_COLOR.green.base + green * ROW_COLOR.green.step)) <= ROW_COLOR.green.tolerance &&
-            Math.abs(data[offset + 2] - (ROW_COLOR.blue.base + blue * ROW_COLOR.blue.step)) <= ROW_COLOR.blue.tolerance;
-          const rowId = matches ? red * 90 + green * 9 + blue + 1 : 0;
+          const green = Math.round(data[offset + 1] / COLOR_STEP);
+          const blue = Math.round(data[offset + 2] / COLOR_STEP);
+          const rowId = data[offset] <= 4 && blue > 0 && blue <= BLUE_LEVELS
+            ? green * BLUE_LEVELS + blue : 0;
           if (rowId === runId && rowId > 0) {
             runLength += 1;
           } else {
-            if (runId > 0 && runLength >= MIN_ROW_COLOR_RUN_PIXELS && runId <= ROW_COUNT) rowIds.add(runId);
             runId = rowId;
             runLength = rowId > 0 ? 1 : 0;
           }
+          if (runLength >= MIN_ROW_COLOR_RUN_PIXELS) break;
         }
-        if (runId > 0 && runLength >= MIN_ROW_COLOR_RUN_PIXELS && runId <= ROW_COUNT) rowIds.add(runId);
+        if (runLength >= MIN_ROW_COLOR_RUN_PIXELS) {
+          band.set(runId, (band.get(runId) ?? 0) + 1);
+        } else {
+          finishBand();
+        }
       }
+      finishBand();
       pages.push(rowIds);
     }
     return pages;
@@ -97,13 +104,14 @@ async function observeLongTasks(page: Page) {
       __authorPdfLongTasks?: Array<{ startTime: number; duration: number }>;
       __authorPdfObserver?: PerformanceObserver;
     };
+    if (!PerformanceObserver.supportedEntryTypes.includes("longtask")) throw new Error("Long Task API unavailable");
     target.__authorPdfLongTasks = [];
     target.__authorPdfObserver = new PerformanceObserver((list) => {
       target.__authorPdfLongTasks?.push(
         ...list.getEntries().map(({ startTime, duration }) => ({ startTime, duration })),
       );
     });
-    target.__authorPdfObserver.observe({ type: "longtask", buffered: true });
+    target.__authorPdfObserver.observe({ type: "longtask" });
     performance.mark("author-pdf-conversion-start");
   });
 }
@@ -147,6 +155,7 @@ for (const tool of ["html-to-pdf", "markdown-to-pdf"] as const) {
     await page.goto(`/en-US/tools/${tool}`);
     const rows = articleRows();
     await replaceEditorSource(page, tool === "html-to-pdf" ? htmlArticle(rows) : markdownArticle(rows));
+    await expect(page.getByTestId("html-pdf-preview")).toContainText(`Reference row ${ROW_COUNT} stays`);
     await observeLongTasks(page);
 
     const bytes = await convertAndDownloadPdf(page);
@@ -155,11 +164,11 @@ for (const tool of ["html-to-pdf", "markdown-to-pdf"] as const) {
       MIN_PERFORMANCE_PAGES,
     );
 
+    const report = await readLongTaskReport(page, pageCount);
     const visualPageCount = await assertRowsStayTogether(bytes);
     expect(visualPageCount).toBe(pageCount);
 
-    const report = await readLongTaskReport(page, pageCount);
-    console.info(`[author-pdf-quality] ${tool} ${JSON.stringify({ pageCount, ...report })}`);
+    console.info(`[author-pdf-quality] ${tool} ${JSON.stringify({ pageCount, visualPageCount, rowsOnExactlyOnePage: ROW_COUNT, ...report })}`);
     expect(report.longTasks.filter((duration) => duration > MAX_LONG_TASK_MS)).toEqual([]);
     expect(report.perPageMs.every((duration) => duration <= MAX_LONG_TASK_MS)).toBe(true);
   });
