@@ -156,6 +156,9 @@ importers:
 
   e2e:
     devDependencies:
+      '@napi-rs/canvas':
+        specifier: ^0.1.97
+        version: 0.1.97
       '@playwright/test':
         specifier: ^1.51.1
         version: 1.58.2
@@ -165,6 +168,9 @@ importers:
       pdf-lib:
         specifier: ^1.17.1
         version: 1.17.1
+      pdfjs-dist:
+        specifier: 5.4.296
+        version: 5.4.296
 
   packages/component:
     dependencies:
