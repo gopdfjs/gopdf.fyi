@@ -10,7 +10,11 @@ concurrency:
 
 jobs:
   playwright:
-    name: Playwright
+    name: ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [Playwright, Author PDF]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -37,14 +41,20 @@ jobs:
       - name: Install Playwright browsers
         run: pnpm --filter @gopdf/e2e exec playwright install --with-deps chromium firefox
 
-      - name: Run e2e
-        run: pnpm turbo run test:e2e --filter=@gopdf/e2e
+      # Run the measured conversions alone, without another browser competing for CPU.
+      - name: Measure author PDF quality
+        if: matrix.suite == 'Author PDF'
+        run: pnpm --filter @gopdf/e2e exec playwright test tests/author-quality-gates.spec.ts --project=chromium --workers=1 --retries=0
+
+      - name: Run remaining e2e tests
+        if: matrix.suite == 'Playwright'
+        run: pnpm turbo run test:e2e --filter=@gopdf/e2e -- --grep-invert 'author-quality-gates.spec.ts'
 
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.suite }}
           path: |
             e2e/playwright-report
             e2e/test-results

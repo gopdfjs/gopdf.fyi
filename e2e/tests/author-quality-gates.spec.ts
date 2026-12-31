@@ -1,8 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
+import { PDFDocument, rgb } from "pdf-lib";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { createCanvas, DOMMatrix, ImageData, Path2D } from "@napi-rs/canvas";
 import {
-  convertAndDownloadPdf,
+  convertPdf,
+  downloadPdf,
   pdfPageCount,
   replaceEditorSource,
 } from "./helpers/author-pdf";
@@ -19,7 +21,8 @@ const COLOR_STEP = 9;
 function articleRows(): string[] {
   return Array.from({ length: ROW_COUNT }, (_, index) => {
     const id = index + 1;
-    return `<p style="height:28px;line-height:28px;margin:0 0 8px;background:#fff;break-inside:avoid;page-break-inside:avoid"><span style="display:inline-block;vertical-align:top;width:200px;height:28px;background:#${rowColor(id)}"></span> Reference row ${id} stays on one line.</p>`;
+    // A single block paints the marker and its adjacent text in the same line box.
+    return `<p style="width:200px;text-indent:212px;white-space:nowrap;line-height:24px;margin:0 0 6px;background:#${rowColor(id)}">Reference row ${id} stays on one line.</p>`;
   });
 }
 
@@ -38,11 +41,11 @@ function rowColor(id: number): string {
   return [0, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("");
 }
 
-async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
+async function renderedRowIds(bytes: Uint8Array): Promise<number[][]> {
   Object.assign(globalThis, { DOMMatrix, ImageData, Path2D });
   const document = await getDocument({ data: bytes, verbosity: 0 }).promise;
   try {
-    const pages: Set<number>[] = [];
+    const pages: number[][] = [];
     for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
       const viewport = page.getViewport({ scale: 1 });
@@ -55,7 +58,7 @@ async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
       }).promise;
 
       const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
-      const rowIds = new Set<number>();
+      const rowIds: number[] = [];
       // JPEG and scaling can turn an edge scanline into another valid color.
       // Decode each uninterrupted marker band by its most frequent color.
       // Flush at page edges too, so a split marker counts on both pages.
@@ -63,14 +66,17 @@ async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
       function finishBand() {
         if (!band.size) return;
         const [id] = [...band].sort((a, b) => b[1] - a[1])[0];
-        rowIds.add(id);
+        rowIds.push(id);
         band.clear();
       }
       for (let y = 0; y < height; y += 1) {
         let runId = 0;
+        let darkRun = 0;
         let runLength = 0;
         for (let x = 0; x < width; x += 1) {
           const offset = (y * width + x) * 4;
+          // Count even a single blended scanline that no longer decodes to an ID.
+          darkRun = data[offset] < 220 ? darkRun + 1 : 0;
           const green = Math.round(data[offset + 1] / COLOR_STEP);
           const blue = Math.round(data[offset + 2] / COLOR_STEP);
           const rowId = data[offset] <= 4 && blue > 0 && blue <= BLUE_LEVELS
@@ -81,10 +87,11 @@ async function renderedRowIds(bytes: Uint8Array): Promise<Set<number>[]> {
             runId = rowId;
             runLength = rowId > 0 ? 1 : 0;
           }
-          if (runLength >= MIN_ROW_COLOR_RUN_PIXELS) break;
+          if (darkRun >= MIN_ROW_COLOR_RUN_PIXELS) break;
         }
-        if (runLength >= MIN_ROW_COLOR_RUN_PIXELS) {
-          band.set(runId, (band.get(runId) ?? 0) + 1);
+        if (darkRun >= MIN_ROW_COLOR_RUN_PIXELS) {
+          const id = runLength >= 50 ? runId : 0;
+          band.set(id, (band.get(id) ?? 0) + 1);
         } else {
           finishBand();
         }
@@ -116,60 +123,87 @@ async function observeLongTasks(page: Page) {
   });
 }
 
-async function readLongTaskReport(page: Page, pageCount: number) {
-  return page.evaluate((count) => {
+async function readLongTaskReport(page: Page) {
+  return page.evaluate(() => {
     const target = window as typeof window & {
       __authorPdfLongTasks?: Array<{ startTime: number; duration: number }>;
+      __authorPdfObserver: PerformanceObserver;
     };
     const start = performance.getEntriesByName("author-pdf-conversion-start").at(-1)?.startTime ?? 0;
     const conversionMs = performance.now() - start;
-    const tasks = target.__authorPdfLongTasks ?? [];
-    const perPageMs = Array.from({ length: count }, () => 0);
-    for (const task of tasks) {
-      const pageIndex = Math.min(count - 1, Math.floor(((task.startTime - start) / conversionMs) * count));
-      if (pageIndex >= 0) perPageMs[pageIndex] = Math.max(perPageMs[pageIndex], task.duration);
-    }
-    return { conversionMs, longTasks: tasks.map((task) => task.duration), perPageMs };
-  }, pageCount);
+    const tasks = [...(target.__authorPdfLongTasks ?? []), ...target.__authorPdfObserver.takeRecords()];
+    target.__authorPdfObserver.disconnect();
+    return { conversionMs, tasks: tasks.map(({ startTime, duration }) => ({ offset: startTime - start, duration })) };
+  });
 }
 
-async function assertRowsStayTogether(bytes: Uint8Array) {
-  const pages = await renderedRowIds(bytes);
-  const pageForRow = new Map<number, number[]>();
-  for (let pageIndex = 0; pageIndex < pages.length; pageIndex += 1) {
-    for (const rowId of pages[pageIndex]) {
-      pageForRow.set(rowId, [...(pageForRow.get(rowId) ?? []), pageIndex]);
-    }
-  }
-
-  for (let index = 1; index <= ROW_COUNT; index += 1) {
-    const rowPages = pageForRow.get(index) ?? [];
-    expect(rowPages, `visual row marker ${index} should appear on exactly one page`).toHaveLength(1);
-  }
-  return pages.length;
+function assertRowsStayTogether(pages: number[][], expected = ROW_COUNT) {
+  const ids = pages.flat();
+  if (ids.length !== expected) throw new Error(`Expected ${expected} marker bands, found ${ids.length}`);
+  expect(ids, "each marker must occur once in article order").toEqual(
+    Array.from({ length: expected }, (_, i) => i + 1),
+  );
 }
+
+test("rejects a split marker including a thin blended fragment", async ({ browserName }) => {
+  test.skip(browserName !== "chromium");
+  for (const height of [8, 0.5]) {
+    const pdf = await PDFDocument.create();
+    for (const [y, h] of [[0, 18 - height], [30 - height, height]]) {
+      pdf.addPage([200, 30]).drawRectangle({ x: 0, y, width: 150, height: h, color: rgb(0, 0, 9 / 255) });
+    }
+    const pages = await renderedRowIds(await pdf.save());
+    expect(pages[0]).toEqual([1]);
+    expect(() => assertRowsStayTogether(pages, 1)).toThrow("Expected 1 marker bands, found 2");
+  }
+});
 
 for (const tool of ["html-to-pdf", "markdown-to-pdf"] as const) {
   test(`${tool}: article rows stay together and conversion stays responsive`, async ({ page, browserName }) => {
-    test.skip(browserName !== "chromium", "The browser Long Task API is currently supported in Chromium only.");
-    await page.goto(`/en-US/tools/${tool}`);
-    const rows = articleRows();
-    await replaceEditorSource(page, tool === "html-to-pdf" ? htmlArticle(rows) : markdownArticle(rows));
-    await expect(page.getByTestId("html-pdf-preview")).toContainText(`Reference row ${ROW_COUNT} stays`);
+    test.skip(browserName !== "chromium", "Requires the Long Task API.");
+    test.setTimeout(300_000);
+    page.on("pageerror", error => console.error(tool, error.message));
+    const stages: Record<string, number> = {};
+    async function stage<T>(name: string, timeout: number, action: () => Promise<T>) {
+      const start = Date.now();
+      try {
+        return await test.step(name, action, { timeout });
+      } finally {
+        stages[name] = Date.now() - start;
+        console.info(`[author-pdf-stage] ${tool} ${name} ${stages[name]}ms`);
+      }
+    }
+
+    await stage("preview", 45_000, async () => {
+      await page.goto(`/en-US/tools/${tool}`);
+      const rows = articleRows();
+      await replaceEditorSource(page, tool === "html-to-pdf" ? htmlArticle(rows) : markdownArticle(rows));
+      await expect(page.getByTestId("html-pdf-preview")).toContainText(`Reference row ${ROW_COUNT} stays`, { timeout: 20_000 });
+    });
     await observeLongTasks(page);
-
-    const bytes = await convertAndDownloadPdf(page);
+    let report;
+    try {
+      await stage("conversion", 130_000, () => convertPdf(page));
+    } finally {
+      report = await readLongTaskReport(page);
+      console.info(`[author-pdf-timing] ${tool} ${JSON.stringify(report)}`);
+    }
+    const bytes = await stage("download", 30_000, () => downloadPdf(page));
     const pageCount = await pdfPageCount(bytes);
-    expect(pageCount, "performance fixture should exercise at least 20 pages").toBeGreaterThanOrEqual(
-      MIN_PERFORMANCE_PAGES,
-    );
-
-    const report = await readLongTaskReport(page, pageCount);
-    const visualPageCount = await assertRowsStayTogether(bytes);
-    expect(visualPageCount).toBe(pageCount);
-
-    console.info(`[author-pdf-quality] ${tool} ${JSON.stringify({ pageCount, visualPageCount, rowsOnExactlyOnePage: ROW_COUNT, ...report })}`);
-    expect(report.longTasks.filter((duration) => duration > MAX_LONG_TASK_MS)).toEqual([]);
-    expect(report.perPageMs.every((duration) => duration <= MAX_LONG_TASK_MS)).toBe(true);
+    const estimatedWindowMs = Array<number>(pageCount).fill(0);
+    const longTasks = report.tasks.map(({ offset, duration }) => {
+      const index = Math.min(pageCount - 1, Math.floor(offset * pageCount / report.conversionMs));
+      estimatedWindowMs[index] = Math.max(estimatedWindowMs[index], duration);
+      return duration;
+    });
+    expect(pageCount).toBeGreaterThanOrEqual(MIN_PERFORMANCE_PAGES);
+    const pages = await stage("inspection", 80_000, () => renderedRowIds(bytes));
+    expect(pages).toHaveLength(pageCount);
+    assertRowsStayTogether(pages);
+    console.info(`[author-pdf-quality] ${tool} ${JSON.stringify({
+      pageCount, visualPageCount: pages.length, rowsOnExactlyOnePage: ROW_COUNT,
+      conversionMs: report.conversionMs, longTasks, estimatedWindowMs, stages,
+    })}`);
+    expect(Math.max(0, ...longTasks)).toBeLessThanOrEqual(MAX_LONG_TASK_MS);
   });
 }

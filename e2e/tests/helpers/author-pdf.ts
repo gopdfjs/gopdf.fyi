@@ -29,11 +29,19 @@ export async function loadFixtureIntoEditor(
   await expect(previewPane(page)).toContainText(waitFor, { timeout: 10_000 });
 }
 
-export async function convertAndDownloadPdf(page: Page): Promise<Uint8Array> {
+export async function convertPdf(page: Page) {
   await page.getByRole("button", { name: /convert to pdf/i }).click();
   await expect(page.getByRole("button", { name: /download pdf/i })).toBeVisible({
     timeout: 120_000,
   });
+}
+
+export async function convertAndDownloadPdf(page: Page): Promise<Uint8Array> {
+  await convertPdf(page);
+  return downloadPdf(page);
+}
+
+export async function downloadPdf(page: Page): Promise<Uint8Array> {
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: /download pdf/i }).click(),
