@@ -38,7 +38,7 @@ describe("createGitHubIssueFromReport", () => {
   it("posts to GitHub REST API and returns issue url", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ number: 42, html_url: "https://github.com/systembugtj/ilovepdf/issues/42" }),
+      json: async () => ({ number: 42, html_url: "https://github.com/gopdfjs/gopdf.fyi/issues/42" }),
     });
     vi.stubGlobal("fetch", fetchMock);
 
@@ -56,7 +56,7 @@ describe("createGitHubIssueFromReport", () => {
     expect(issue.number).toBe(42);
     expect(issue.htmlUrl).toContain("/issues/42");
     expect(fetchMock).toHaveBeenCalledWith(
-      "https://api.github.com/repos/systembugtj/ilovepdf/issues",
+      "https://api.github.com/repos/gopdfjs/gopdf.fyi/issues",
       expect.objectContaining({
         method: "POST",
         headers: expect.objectContaining({

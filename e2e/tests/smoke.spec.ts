@@ -22,7 +22,8 @@ test.describe("Smoke Test — All Tool Pages", () => {
             await expect(page.locator("body")).toBeVisible();
             
             // 2. Headings should be visible (Title from ToolShell)
-            await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 10_000 });
+            // html-to-pdf/markdown-to-pdf previews render the sample's own <h1>.
+            await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible({ timeout: 10_000 });
             
             // 3. DropZone or initial action should be visible
             // Most tools start with a DropZone

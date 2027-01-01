@@ -25,14 +25,14 @@
         "@gopdfjs/adapter-browser": "^0.1.0",
         "@types/react-signature-canvas": "^1.0.7",
         "@uiw/react-codemirror": "^4.25.10",
-        "dompurify": "^3.4.11",
+        "dompurify": "^3.5.0",
         "exceljs": "^4.4.0",
         "fabric": "^7.4.0",
         "html2canvas": "^1.4.1",
         "jszip": "^3.10.1",
         "lucide-react": "^0.577.0",
         "marked": "^18.0.5",
-        "next": "16.2.6",
+        "next": "16.4.5",
         "next-intl": "^4.9.2",
         "pdf-lib": "^1.17.1",
         "react": "19.2.4",
@@ -53,9 +53,10 @@
         "@vitejs/plugin-react": "^4.3.4",
         "eslint": "^9",
         "eslint-config-next": "16.2.1",
-        "jsdom": "^26.0.0",
+        "jsdom": "^31.3.0",
         "tailwindcss": "^4",
         "typescript": "^5",
-        "vitest": "^4.1.11"
+        "vitest": "^4.1.12",
+        "vite": "^7.3.8"
     }
 }
