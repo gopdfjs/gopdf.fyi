@@ -77,3 +77,9 @@ blob-report/
 .nuwa/
 !.nuwa/persona/
 FEEDBACK.md
+
+# Root holds only these docs; agent scratch notes must not be committed.
+/*.md
+!/AGENTS.md
+!/CLAUDE.md
+!/README.md
