@@ -59,7 +59,8 @@
     "pdfToText": "PDF a texto",
     "pdfToEpub": "PDF a EPUB",
     "resize": "Redimensionar PDF",
-    "reverse": "Invertir PDF"
+    "reverse": "Invertir PDF",
+    "webOptimize": "Optimizar para web"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Invertir PDF",
       "homeDesc": "Invertir el orden de páginas al instante",
       "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
+    },
+    "webOptimize": {
+      "title": "Optimizar para vista rápida en la web",
+      "homeDesc": "Muestra la página 1 antes de descargar todo el archivo",
+      "pageDesc": "Linealiza un PDF para que los visores web muestren antes la primera página, todo en tu navegador"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "Descargar PDF invertido",
       "singlePageNote": "Los PDF de una sola página no cambian.",
       "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
+    },
+    "webOptimize": {
+      "action": "Optimizar PDF",
+      "processing": "Optimizando…",
+      "download": "Descargar PDF optimizado",
+      "ready": "Listo para vista rápida en la web",
+      "firstPage": "La página 1 necesita los primeros {first} de {total}.",
+      "errorPassword": "Este PDF requiere contraseña para abrirse. Quítala primero con Desbloquear PDF.",
+      "errorFailed": "No se pudo optimizar. Puede que el PDF esté dañado."
     }
   },
   "PrivacyPage": {

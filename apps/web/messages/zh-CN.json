@@ -59,7 +59,8 @@
     "pdfToText": "PDF 转文本",
     "pdfToEpub": "PDF 转 EPUB",
     "resize": "调整 PDF 页面大小",
-    "reverse": "反转 PDF 页面"
+    "reverse": "反转 PDF 页面",
+    "webOptimize": "网页优化"
   },
   "NavGroups": {
     "convert": "转换",
@@ -243,6 +244,11 @@
       "title": "反转 PDF 页面",
       "homeDesc": "即时翻转页面顺序",
       "pageDesc": "反转 PDF 中所有页面 — 第一页变最后一页，纯客户端处理"
+    },
+    "webOptimize": {
+      "title": "优化为快速网页视图",
+      "homeDesc": "整个文件下载完之前即可显示第 1 页",
+      "pageDesc": "将 PDF 线性化，让网页阅读器更早显示首页，全程在浏览器中完成"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "下载反转后的 PDF",
       "singlePageNote": "单页 PDF 保持不变。",
       "errorApply": "反转失败。PDF 可能已加密或无法读取。"
+    },
+    "webOptimize": {
+      "action": "优化 PDF",
+      "processing": "正在优化…",
+      "download": "下载优化后的 PDF",
+      "ready": "已支持快速网页视图",
+      "firstPage": "显示第 1 页只需前 {first}（共 {total}）。",
+      "errorPassword": "打开此 PDF 需要密码。请先用“解锁 PDF”移除密码。",
+      "errorFailed": "优化失败。该 PDF 可能已损坏。"
     }
   },
   "PrivacyPage": {

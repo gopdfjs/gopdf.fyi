@@ -59,7 +59,8 @@
     "pdfToText": "PDF en texte",
     "pdfToEpub": "PDF en EPUB",
     "resize": "Redimensionner le PDF",
-    "reverse": "Inverser le PDF"
+    "reverse": "Inverser le PDF",
+    "webOptimize": "Optimiser pour le Web"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Inverser le PDF",
       "homeDesc": "Inverser l'ordre des pages instantanément",
       "pageDesc": "Inverser toutes les pages d'un PDF — la première devient la dernière, côté client"
+    },
+    "webOptimize": {
+      "title": "Optimiser pour l’affichage Web rapide",
+      "homeDesc": "Afficher la page 1 avant la fin du téléchargement",
+      "pageDesc": "Linéarisez un PDF pour que les lecteurs Web affichent vite la première page, le tout dans votre navigateur"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "Télécharger le PDF inversé",
       "singlePageNote": "Les PDF d'une seule page restent inchangés.",
       "errorApply": "Échec de l'inversion. Le PDF est peut-être chiffré ou illisible."
+    },
+    "webOptimize": {
+      "action": "Optimiser le PDF",
+      "processing": "Optimisation…",
+      "download": "Télécharger le PDF optimisé",
+      "ready": "Prêt pour l’affichage Web rapide",
+      "firstPage": "La page 1 nécessite les premiers {first} sur {total}.",
+      "errorPassword": "Ce PDF exige un mot de passe pour s’ouvrir. Retirez-le d’abord avec Déverrouiller PDF.",
+      "errorFailed": "Échec de l’optimisation. Le PDF est peut-être endommagé."
     }
   },
   "PrivacyPage": {

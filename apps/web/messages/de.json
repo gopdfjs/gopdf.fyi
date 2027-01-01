@@ -59,7 +59,8 @@
     "pdfToText": "PDF zu Text",
     "pdfToEpub": "PDF zu EPUB",
     "resize": "PDF-Größe ändern",
-    "reverse": "PDF-Seiten umkehren"
+    "reverse": "PDF-Seiten umkehren",
+    "webOptimize": "Für das Web optimieren"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -243,6 +244,11 @@
       "title": "PDF-Seiten umkehren",
       "homeDesc": "Seitenreihenfolge sofort umkehren",
       "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
+    },
+    "webOptimize": {
+      "title": "Für schnelle Webanzeige optimieren",
+      "homeDesc": "Seite 1 anzeigen, bevor die ganze Datei geladen ist",
+      "pageDesc": "PDF linearisieren, damit Web-Betrachter die erste Seite früh anzeigen, komplett im Browser"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "Umgekehrtes PDF herunterladen",
       "singlePageNote": "Einseitige PDFs bleiben unverändert.",
       "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "webOptimize": {
+      "action": "PDF optimieren",
+      "processing": "Wird optimiert…",
+      "download": "Optimiertes PDF herunterladen",
+      "ready": "Bereit für schnelle Webanzeige",
+      "firstPage": "Für Seite 1 genügen die ersten {first} von {total}.",
+      "errorPassword": "Dieses PDF benötigt ein Kennwort zum Öffnen. Entfernen Sie es zuerst mit „PDF entsperren“.",
+      "errorFailed": "Optimierung fehlgeschlagen. Das PDF ist möglicherweise beschädigt."
     }
   },
   "PrivacyPage": {

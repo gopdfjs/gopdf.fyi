@@ -59,7 +59,8 @@
     "pdfToText": "PDF를 텍스트로",
     "pdfToEpub": "PDF를 EPUB으로",
     "resize": "PDF 크기 조정",
-    "reverse": "PDF 페이지 순서 뒤집기"
+    "reverse": "PDF 페이지 순서 뒤집기",
+    "webOptimize": "웹용 최적화"
   },
   "NavGroups": {
     "convert": "변환",
@@ -243,6 +244,11 @@
       "title": "PDF 페이지 순서 뒤집기",
       "homeDesc": "페이지 순서를 즉시 뒤집기",
       "pageDesc": "PDF의 모든 페이지 순서 뒤집기 — 첫 페이지가 마지막이 됨, 클라이언트 측"
+    },
+    "webOptimize": {
+      "title": "빠른 웹 보기용 최적화",
+      "homeDesc": "전체를 내려받기 전에 1페이지 표시",
+      "pageDesc": "PDF를 선형화해 웹 뷰어가 첫 페이지를 먼저 보여주도록 합니다. 모두 브라우저에서 처리됩니다"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "뒤집은 PDF 다운로드",
       "singlePageNote": "한 페이지 PDF는 변경되지 않습니다.",
       "errorApply": "뒤집기에 실패했습니다. PDF가 암호화되었거나 읽을 수 없을 수 있습니다."
+    },
+    "webOptimize": {
+      "action": "PDF 최적화",
+      "processing": "최적화 중…",
+      "download": "최적화한 PDF 다운로드",
+      "ready": "빠른 웹 보기 준비 완료",
+      "firstPage": "1페이지에는 {total} 중 처음 {first}만 필요합니다.",
+      "errorPassword": "이 PDF는 열려면 암호가 필요합니다. 먼저 PDF 잠금 해제에서 암호를 제거하세요.",
+      "errorFailed": "최적화에 실패했습니다. PDF가 손상되었을 수 있습니다."
     }
   },
   "PrivacyPage": {

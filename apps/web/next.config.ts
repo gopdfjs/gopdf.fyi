@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       "@gopdfjs/adapter-browser": "./node_modules/@gopdfjs/adapter-browser/dist/index.js",
       // unzipper (via exceljs) requires this only inside Open.s3_v3, which we never call.
       "@aws-sdk/client-s3": "./lib/canvas-stub.ts",
+      // The qpdf-wasm Emscripten glue requires these in its Node-only branch.
+      fs: { browser: "./lib/canvas-stub.ts" },
+      path: { browser: "./lib/canvas-stub.ts" },
     },
   },
 };

@@ -59,7 +59,8 @@
     "pdfToText": "PDF 轉文字",
     "pdfToEpub": "PDF 轉 EPUB",
     "resize": "調整 PDF 頁面大小",
-    "reverse": "反轉 PDF 頁面"
+    "reverse": "反轉 PDF 頁面",
+    "webOptimize": "網頁最佳化"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -243,6 +244,11 @@
       "title": "反轉 PDF 頁面",
       "homeDesc": "即時翻轉頁面順序",
       "pageDesc": "反轉 PDF 中所有頁面 — 第一頁變最後一頁，純用戶端處理"
+    },
+    "webOptimize": {
+      "title": "最佳化為快速網頁檢視",
+      "homeDesc": "整個檔案下載完之前即可顯示第 1 頁",
+      "pageDesc": "將 PDF 線性化，讓網頁閱讀器更早顯示首頁，全程在瀏覽器中完成"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "下載反轉後的 PDF",
       "singlePageNote": "單頁 PDF 保持不變。",
       "errorApply": "反轉失敗。PDF 可能已加密或無法讀取。"
+    },
+    "webOptimize": {
+      "action": "最佳化 PDF",
+      "processing": "正在最佳化…",
+      "download": "下載最佳化後的 PDF",
+      "ready": "已支援快速網頁檢視",
+      "firstPage": "顯示第 1 頁只需前 {first}（共 {total}）。",
+      "errorPassword": "開啟此 PDF 需要密碼。請先用「解鎖 PDF」移除密碼。",
+      "errorFailed": "最佳化失敗。此 PDF 可能已損毀。"
     }
   },
   "PrivacyPage": {

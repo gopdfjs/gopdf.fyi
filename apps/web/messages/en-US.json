@@ -59,7 +59,8 @@
     "pdfToText": "PDF to Text",
     "pdfToEpub": "PDF to EPUB",
     "resize": "Resize PDF",
-    "reverse": "Reverse PDF"
+    "reverse": "Reverse PDF",
+    "webOptimize": "Optimize for Web"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -243,6 +244,11 @@
       "title": "Reverse PDF",
       "homeDesc": "Flip page order instantly",
       "pageDesc": "Reverse all pages in a PDF — first becomes last, client-side"
+    },
+    "webOptimize": {
+      "title": "Optimize for Fast Web View",
+      "homeDesc": "Show page 1 before the whole file downloads",
+      "pageDesc": "Linearize a PDF so web viewers can show the first page early, entirely in your browser"
     }
   },
   "History": {
@@ -920,6 +926,15 @@
       "download": "Download reversed PDF",
       "singlePageNote": "Single-page PDFs stay unchanged.",
       "errorApply": "Reverse failed. The PDF may be encrypted or unreadable."
+    },
+    "webOptimize": {
+      "action": "Optimize PDF",
+      "processing": "Optimizing…",
+      "download": "Download optimized PDF",
+      "ready": "Fast Web View ready",
+      "firstPage": "Page 1 needs the first {first} of {total}.",
+      "errorPassword": "This PDF needs a password to open. Remove it with Unlock PDF first.",
+      "errorFailed": "Optimization failed. The PDF may be damaged."
     }
   },
   "PrivacyPage": {

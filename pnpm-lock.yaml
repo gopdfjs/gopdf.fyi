@@ -70,6 +70,9 @@ importers:
       '@gopdfjs/engine':
         specifier: ^0.1.0
         version: 0.1.0
+      '@neslinesli93/qpdf-wasm':
+        specifier: 0.3.1
+        version: 0.3.1
       '@types/react-signature-canvas':
         specifier: ^1.0.7
         version: 1.0.7
@@ -158,6 +161,9 @@ importers:
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
+      pdfjs-dist:
+        specifier: 5.4.296
+        version: 5.4.296
       tailwindcss:
         specifier: ^4
         version: 4.2.2
@@ -1214,6 +1220,9 @@ packages:
 
   '@napi-rs/wasm-runtime@0.2.12':
     resolution: {integrity: sha512-ZVWUcfwY4E/yPitQJl481FjFo3K22D6qF0DuFH6Y/nbnE11GY5uguDxZMGXPQ8WQ0128MXQD7TnfHyK4oWoIJQ==}
+
+  '@neslinesli93/qpdf-wasm@0.3.1':
+    resolution: {integrity: sha512-pN6wK7JSq66dtmFpncxPAvuOrILm+sdrm1SI8ZKMCl3TSKKHQeCXoes4p8gXNez8dpEhZ0st+qeN4tLbeCm3kw==}
 
   '@next/env@16.4.5':
     resolution: {integrity: sha512-JwSPwpdkZL5VMl2jA/q+JI8MZdweAL3xmw5/tb9y/TLtmS0YXZnmYDzSihwk8xTj1OL+WM53gTqaj96yuLp6Xw==}
@@ -5248,6 +5257,8 @@ snapshots:
       '@emnapi/runtime': 1.11.3
       '@tybys/wasm-util': 0.10.1
     optional: true
+
+  '@neslinesli93/qpdf-wasm@0.3.1': {}
 
   '@next/env@16.4.5': {}
 
