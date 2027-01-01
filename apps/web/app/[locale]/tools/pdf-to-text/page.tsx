@@ -56,7 +56,8 @@ export default function PdfToTextPage() {
         (current, total) => setProgress({ current, total }),
       );
 
-      if (!output.previewText.trim()) {
+      const extractedText = output.previewText.replace(/^--- Page \d+ ---\s*$/gm, "").trim();
+      if (!extractedText) {
         setError(t("previewEmpty"));
         return;
       }

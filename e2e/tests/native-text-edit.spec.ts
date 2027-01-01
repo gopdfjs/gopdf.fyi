@@ -32,7 +32,7 @@ test.describe("Native Text Edit (RFC 0032)", () => {
     await expect(overlay).toBeVisible();
     await overlay.click();
 
-    const editor = page.locator("textarea");
+    const editor = page.getByRole("textbox", { name: /edit selected text/i });
     await expect(editor).toBeVisible();
     await editor.fill("E2E edited line");
 

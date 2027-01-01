@@ -225,7 +225,6 @@ test.describe("Edit PDF — Fabric.js Editor", () => {
         await uploadPdf(page);
         await waitForEditorReady(page);
 
-        await page.getByRole("button", { name: /image/i }).click();
         await page.locator('input[accept="image/*"]').setInputFiles(IMAGE_FIXTURE);
         await expect.poll(() => getObjectCount(page)).toBe(1);
         await expect(page.getByRole("button", { name: /save edited pdf/i })).toBeEnabled({ timeout: 10_000 });
