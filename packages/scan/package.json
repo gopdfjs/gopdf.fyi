@@ -1,0 +1,10 @@
+{
+  "name": "@gopdf/scan",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "pdf-lib": "^1.17.1" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5", "vitest": "^4.1.12" }
+}
