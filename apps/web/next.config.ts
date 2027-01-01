@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       canvas: path.join(appDir, "lib/canvas-stub.ts"),
+      // Upstream @gopdfjs/*@0.1.0 ship dist/ only while declaring exports["."].development -> ./src/index.ts.
+      "@gopdfjs/engine": "./node_modules/@gopdfjs/engine/dist/index.js",
+      "@gopdfjs/adapter-browser": "./node_modules/@gopdfjs/adapter-browser/dist/index.js",
     },
   },
 };
