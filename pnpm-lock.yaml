@@ -64,6 +64,9 @@ importers:
       '@gopdf/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@gopdf/scan':
+        specifier: workspace:*
+        version: link:../../packages/scan
       '@gopdfjs/adapter-browser':
         specifier: ^0.1.0
         version: 0.1.0

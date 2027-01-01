@@ -59,7 +59,8 @@
     "pdfToText": "PDF 轉文字",
     "pdfToEpub": "PDF 轉 EPUB",
     "resize": "調整 PDF 頁面大小",
-    "reverse": "反轉 PDF 頁面"
+    "reverse": "反轉 PDF 頁面",
+    "scanToPdf": "掃描成 PDF"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -243,6 +244,11 @@
       "title": "反轉 PDF 頁面",
       "homeDesc": "即時翻轉頁面順序",
       "pageDesc": "反轉 PDF 中所有頁面 — 第一頁變最後一頁，純用戶端處理"
+    },
+    "scanToPdf": {
+      "title": "掃描成 PDF",
+      "homeDesc": "用相機掃描紙本文件",
+      "pageDesc": "用相機拍攝文件並儲存為 PDF，全程在瀏覽器內完成"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "下載反轉後的 PDF",
       "singlePageNote": "單頁 PDF 保持不變。",
       "errorApply": "反轉失敗。PDF 可能已加密或無法讀取。"
+    },
+    "scanToPdf": {
+      "intro": "逐頁拍攝文件。影像只保留在你的裝置上，不會上傳。",
+      "startCamera": "開啟相機",
+      "starting": "正在開啟相機…",
+      "viewfinder": "相機畫面",
+      "capture": "拍攝頁面",
+      "switchCamera": "切換相機",
+      "stopCamera": "關閉相機",
+      "insecure": "使用相機需要安全連線（HTTPS）。",
+      "unsupported": "此瀏覽器不支援相機拍攝。",
+      "denied": "相機權限遭拒。請在瀏覽器設定中允許存取，然後再試一次。",
+      "noDevice": "此裝置上找不到相機。",
+      "cameraFailed": "無法開啟相機。請關閉正在使用相機的其他應用程式後再試一次。",
+      "captureFailed": "無法拍攝頁面，請再試一次。",
+      "exportFailed": "無法建立 PDF。已拍攝的頁面仍然保留。",
+      "pageLabel": "第 {page} 頁",
+      "cropLabel": "裁切：拖曳四角或使用方向鍵",
+      "captureAlt": "已拍攝頁面",
+      "previewLabel": "預覽",
+      "previewAlt": "頁面預覽",
+      "useDetected": "使用偵測到的邊緣",
+      "resetCrop": "還原完整畫面",
+      "topLeft": "左上角",
+      "topRight": "右上角",
+      "bottomRight": "右下角",
+      "bottomLeft": "左下角",
+      "cornerPosition": "{corner}：{x}, {y}",
+      "filterLabel": "濾鏡",
+      "photo": "原圖",
+      "grayscale": "灰階",
+      "blackAndWhite": "黑白",
+      "moveEarlier": "前移",
+      "moveLater": "後移",
+      "retake": "重拍",
+      "deletePage": "刪除頁面",
+      "addPage": "新增頁面",
+      "createPdf": "建立 PDF",
+      "exporting": "正在處理第 {current} 頁，共 {total} 頁…",
+      "download": "下載 PDF"
     }
   },
   "PrivacyPage": {

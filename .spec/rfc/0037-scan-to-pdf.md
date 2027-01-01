@@ -76,7 +76,7 @@ secure browser context + camera permission
 
 ### 5.2 Edge candidates and crop
 
-Downsample frames to a maximum analysis dimension of 640 pixels. Compute luminance, threshold local contrast, and identify candidate quadrilaterals from connected boundary runs. Scale candidates back to source-image coordinates. A candidate is advisory only: show its outline and require confirmation. Reject non-convex, self-crossing, too-small, or out-of-bounds quadrilaterals. Provide four draggable handles and reset-to-full-frame. If detection finds no candidate, capture remains available with the full-frame crop.
+Downsample frames to a maximum analysis dimension of 640 pixels. Split luminance with an Otsu threshold, take the largest connected region whose tone differs from the frame border, and use its extreme points as the four corners. Scale the candidate back to source-image coordinates. A candidate is advisory only: show its outline and require confirmation. Reject non-convex, self-crossing, too-small, or out-of-bounds quadrilaterals. Provide four draggable handles and reset-to-full-frame. If detection finds no candidate, capture remains available with the full-frame crop.
 
 ### 5.3 Perspective and filters
 
@@ -131,8 +131,9 @@ Use existing app conventions for `ToolShell`, `DownloadButton`, and history only
 | Case | Behavior |
 |---|---|
 | Low contrast, patterned, or shadowed background | Candidate may be absent or wrong; user can adjust corners or use full frame |
+| Page rotated close to 45 degrees | Extreme-point corners degrade; user can adjust corners |
 | Camera unavailable or permission denied | Explain the cause; keep the tool usable for no captures and allow retry |
-| Browser without `OffscreenCanvas` | Use regular canvas on the main thread |
+| Image processing thread | Regular canvas on the main thread; `OffscreenCanvas` is not used |
 | Very large capture queue | Sequential processing with progress; memory can still constrain the browser |
 | OCR quality | No OCR is performed; output preserves captured pixels only |
 | Small text or motion blur | Quality depends on source camera, focus, lighting, and capture resolution |
@@ -146,7 +147,7 @@ Use existing app conventions for `ToolShell`, `DownloadButton`, and history only
 | `packages/scan/src/__tests__/detectDocumentQuad.test.ts` | Synthetic high-contrast document, no-document image, and bounded analysis dimensions |
 | `packages/scan/src/__tests__/processScanPage.test.ts` | Perspective output dimensions, grayscale and threshold pixels, quality/dimension limits |
 | `packages/scan/src/__tests__/buildScannedPdf.test.ts` | Page count/order, aspect ratios, progress sequence, empty input rejection |
-| `apps/web` component tests | Permission denial, no-device state, stream cleanup, capture queue retention, keyboard crop controls |
+| `apps/web/app/components/__tests__/ScanToPdf.test.tsx` | Permission denial, no-device state, stream cleanup, capture queue retention, keyboard crop controls |
 | `e2e/tests/scan-to-pdf.spec.ts` | Route and localized shell; mocked media capture through multi-page export flow |
 | Existing registry/i18n checks | Slug mapping, all locales, smoke route |
 

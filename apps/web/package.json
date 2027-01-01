@@ -20,6 +20,7 @@
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
         "@gopdf/i18n": "workspace:*",
+        "@gopdf/scan": "workspace:*",
         "@gopdf/component": "workspace:*",
         "@gopdfjs/engine": "^0.1.0",
         "@gopdfjs/adapter-browser": "^0.1.0",

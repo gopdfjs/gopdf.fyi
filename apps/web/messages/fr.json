@@ -59,7 +59,8 @@
     "pdfToText": "PDF en texte",
     "pdfToEpub": "PDF en EPUB",
     "resize": "Redimensionner le PDF",
-    "reverse": "Inverser le PDF"
+    "reverse": "Inverser le PDF",
+    "scanToPdf": "Scanner en PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Inverser le PDF",
       "homeDesc": "Inverser l'ordre des pages instantanément",
       "pageDesc": "Inverser toutes les pages d'un PDF — la première devient la dernière, côté client"
+    },
+    "scanToPdf": {
+      "title": "Scanner en PDF",
+      "homeDesc": "Scannez vos papiers avec la caméra",
+      "pageDesc": "Capturez des documents avec votre caméra et enregistrez-les en PDF, entièrement dans le navigateur"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "Télécharger le PDF inversé",
       "singlePageNote": "Les PDF d'une seule page restent inchangés.",
       "errorApply": "Échec de l'inversion. Le PDF est peut-être chiffré ou illisible."
+    },
+    "scanToPdf": {
+      "intro": "Photographiez vos pages une par une. Les images restent sur votre appareil et ne sont jamais envoyées.",
+      "startCamera": "Démarrer la caméra",
+      "starting": "Démarrage de la caméra…",
+      "viewfinder": "Aperçu de la caméra",
+      "capture": "Capturer la page",
+      "switchCamera": "Changer de caméra",
+      "stopCamera": "Arrêter la caméra",
+      "insecure": "L’accès à la caméra nécessite une connexion sécurisée (HTTPS).",
+      "unsupported": "Ce navigateur ne prend pas en charge la capture par caméra.",
+      "denied": "L’accès à la caméra a été refusé. Autorisez-le dans les réglages du navigateur, puis réessayez.",
+      "noDevice": "Aucune caméra n’a été trouvée sur cet appareil.",
+      "cameraFailed": "Impossible de démarrer la caméra. Fermez les autres applications qui l’utilisent et réessayez.",
+      "captureFailed": "Impossible de capturer la page. Réessayez.",
+      "exportFailed": "Impossible de créer le PDF. Vos pages sont toujours là.",
+      "pageLabel": "Page {page}",
+      "cropLabel": "Recadrage : faites glisser les coins ou utilisez les flèches",
+      "captureAlt": "Page capturée",
+      "previewLabel": "Aperçu",
+      "previewAlt": "Aperçu de la page",
+      "useDetected": "Utiliser les bords détectés",
+      "resetCrop": "Revenir à l’image entière",
+      "topLeft": "Coin supérieur gauche",
+      "topRight": "Coin supérieur droit",
+      "bottomRight": "Coin inférieur droit",
+      "bottomLeft": "Coin inférieur gauche",
+      "cornerPosition": "{corner} : {x}, {y}",
+      "filterLabel": "Filtre",
+      "photo": "Photo",
+      "grayscale": "Niveaux de gris",
+      "blackAndWhite": "Noir et blanc",
+      "moveEarlier": "Avancer",
+      "moveLater": "Reculer",
+      "retake": "Reprendre",
+      "deletePage": "Supprimer la page",
+      "addPage": "Ajouter une page",
+      "createPdf": "Créer le PDF",
+      "exporting": "Traitement de la page {current} sur {total}…",
+      "download": "Télécharger le PDF"
     }
   },
   "PrivacyPage": {

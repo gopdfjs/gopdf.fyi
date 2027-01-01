@@ -59,7 +59,8 @@
     "pdfToText": "PDF 转文本",
     "pdfToEpub": "PDF 转 EPUB",
     "resize": "调整 PDF 页面大小",
-    "reverse": "反转 PDF 页面"
+    "reverse": "反转 PDF 页面",
+    "scanToPdf": "扫描为 PDF"
   },
   "NavGroups": {
     "convert": "转换",
@@ -243,6 +244,11 @@
       "title": "反转 PDF 页面",
       "homeDesc": "即时翻转页面顺序",
       "pageDesc": "反转 PDF 中所有页面 — 第一页变最后一页，纯客户端处理"
+    },
+    "scanToPdf": {
+      "title": "扫描为 PDF",
+      "homeDesc": "用摄像头扫描纸质文件",
+      "pageDesc": "用摄像头拍摄文档并保存为 PDF，全程在浏览器内完成"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "下载反转后的 PDF",
       "singlePageNote": "单页 PDF 保持不变。",
       "errorApply": "反转失败。PDF 可能已加密或无法读取。"
+    },
+    "scanToPdf": {
+      "intro": "逐页拍摄文档。图像只保留在你的设备上，不会上传。",
+      "startCamera": "开启摄像头",
+      "starting": "正在开启摄像头…",
+      "viewfinder": "摄像头画面",
+      "capture": "拍摄页面",
+      "switchCamera": "切换摄像头",
+      "stopCamera": "关闭摄像头",
+      "insecure": "使用摄像头需要安全连接（HTTPS）。",
+      "unsupported": "此浏览器不支持摄像头拍摄。",
+      "denied": "摄像头权限被拒绝。请在浏览器设置中允许访问，然后重试。",
+      "noDevice": "此设备上未找到摄像头。",
+      "cameraFailed": "无法开启摄像头。请关闭正在使用摄像头的其他应用后重试。",
+      "captureFailed": "无法拍摄页面，请重试。",
+      "exportFailed": "无法创建 PDF。已拍摄的页面仍然保留。",
+      "pageLabel": "第 {page} 页",
+      "cropLabel": "裁剪：拖动四角或使用方向键",
+      "captureAlt": "已拍摄页面",
+      "previewLabel": "预览",
+      "previewAlt": "页面预览",
+      "useDetected": "使用检测到的边缘",
+      "resetCrop": "恢复完整画面",
+      "topLeft": "左上角",
+      "topRight": "右上角",
+      "bottomRight": "右下角",
+      "bottomLeft": "左下角",
+      "cornerPosition": "{corner}：{x}, {y}",
+      "filterLabel": "滤镜",
+      "photo": "原图",
+      "grayscale": "灰度",
+      "blackAndWhite": "黑白",
+      "moveEarlier": "前移",
+      "moveLater": "后移",
+      "retake": "重拍",
+      "deletePage": "删除页面",
+      "addPage": "添加页面",
+      "createPdf": "创建 PDF",
+      "exporting": "正在处理第 {current} 页，共 {total} 页…",
+      "download": "下载 PDF"
     }
   },
   "PrivacyPage": {
