@@ -59,7 +59,8 @@
     "pdfToText": "PDF a texto",
     "pdfToEpub": "PDF a EPUB",
     "resize": "Redimensionar PDF",
-    "reverse": "Invertir PDF"
+    "reverse": "Invertir PDF",
+    "scanToPdf": "Escanear a PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Invertir PDF",
       "homeDesc": "Invertir el orden de páginas al instante",
       "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
+    },
+    "scanToPdf": {
+      "title": "Escanear a PDF",
+      "homeDesc": "Escanea papel con tu cámara",
+      "pageDesc": "Captura documentos con la cámara y guárdalos como PDF, todo en tu navegador"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "Descargar PDF invertido",
       "singlePageNote": "Los PDF de una sola página no cambian.",
       "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
+    },
+    "scanToPdf": {
+      "intro": "Fotografía tus páginas una a una. Las imágenes permanecen en tu dispositivo y nunca se suben.",
+      "startCamera": "Iniciar cámara",
+      "starting": "Iniciando cámara…",
+      "viewfinder": "Vista de la cámara",
+      "capture": "Capturar página",
+      "switchCamera": "Cambiar de cámara",
+      "stopCamera": "Detener cámara",
+      "insecure": "El acceso a la cámara requiere una conexión segura (HTTPS).",
+      "unsupported": "Este navegador no admite la captura con cámara.",
+      "denied": "Se denegó el permiso de la cámara. Permítelo en los ajustes del navegador e inténtalo de nuevo.",
+      "noDevice": "No se encontró ninguna cámara en este dispositivo.",
+      "cameraFailed": "No se pudo iniciar la cámara. Cierra otras aplicaciones que la usen e inténtalo de nuevo.",
+      "captureFailed": "No se pudo capturar la página. Inténtalo de nuevo.",
+      "exportFailed": "No se pudo crear el PDF. Tus páginas siguen aquí.",
+      "pageLabel": "Página {page}",
+      "cropLabel": "Recorte: arrastra las esquinas o usa las flechas",
+      "captureAlt": "Página capturada",
+      "previewLabel": "Vista previa",
+      "previewAlt": "Vista previa de la página",
+      "useDetected": "Usar bordes detectados",
+      "resetCrop": "Restablecer a imagen completa",
+      "topLeft": "Esquina superior izquierda",
+      "topRight": "Esquina superior derecha",
+      "bottomRight": "Esquina inferior derecha",
+      "bottomLeft": "Esquina inferior izquierda",
+      "cornerPosition": "{corner}: {x}, {y}",
+      "filterLabel": "Filtro",
+      "photo": "Foto",
+      "grayscale": "Escala de grises",
+      "blackAndWhite": "Blanco y negro",
+      "moveEarlier": "Mover antes",
+      "moveLater": "Mover después",
+      "retake": "Repetir foto",
+      "deletePage": "Eliminar página",
+      "addPage": "Añadir página",
+      "createPdf": "Crear PDF",
+      "exporting": "Procesando página {current} de {total}…",
+      "download": "Descargar PDF"
     }
   },
   "PrivacyPage": {

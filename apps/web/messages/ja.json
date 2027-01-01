@@ -59,7 +59,8 @@
     "pdfToText": "PDFをテキストへ",
     "pdfToEpub": "PDFをEPUBへ",
     "resize": "PDFのサイズ変更",
-    "reverse": "PDFのページ順を反転"
+    "reverse": "PDFのページ順を反転",
+    "scanToPdf": "スキャンしてPDF"
   },
   "NavGroups": {
     "convert": "変換",
@@ -243,6 +244,11 @@
       "title": "PDFのページ順を反転",
       "homeDesc": "ページ順をすぐに反転",
       "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
+    },
+    "scanToPdf": {
+      "title": "スキャンしてPDF",
+      "homeDesc": "カメラで紙をスキャン",
+      "pageDesc": "カメラで書類を撮影し、ブラウザ内だけでPDFとして保存します"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "反転したPDFをダウンロード",
       "singlePageNote": "1ページのPDFは変更されません。",
       "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
+    },
+    "scanToPdf": {
+      "intro": "ページを1枚ずつ撮影してください。画像は端末内に保持され、アップロードされることはありません。",
+      "startCamera": "カメラを起動",
+      "starting": "カメラを起動しています…",
+      "viewfinder": "カメラのプレビュー",
+      "capture": "ページを撮影",
+      "switchCamera": "カメラを切り替え",
+      "stopCamera": "カメラを停止",
+      "insecure": "カメラを使うには安全な接続（HTTPS）が必要です。",
+      "unsupported": "このブラウザはカメラ撮影に対応していません。",
+      "denied": "カメラの使用が拒否されました。ブラウザの設定で許可してから、もう一度お試しください。",
+      "noDevice": "この端末にカメラが見つかりません。",
+      "cameraFailed": "カメラを起動できませんでした。カメラを使用中の他のアプリを閉じて、もう一度お試しください。",
+      "captureFailed": "ページを撮影できませんでした。もう一度お試しください。",
+      "exportFailed": "PDFを作成できませんでした。撮影したページは残っています。",
+      "pageLabel": "{page}ページ",
+      "cropLabel": "切り抜き：角をドラッグするか矢印キーを使います",
+      "captureAlt": "撮影したページ",
+      "previewLabel": "プレビュー",
+      "previewAlt": "ページのプレビュー",
+      "useDetected": "検出した枠を使う",
+      "resetCrop": "全体表示に戻す",
+      "topLeft": "左上の角",
+      "topRight": "右上の角",
+      "bottomRight": "右下の角",
+      "bottomLeft": "左下の角",
+      "cornerPosition": "{corner}：{x}, {y}",
+      "filterLabel": "フィルター",
+      "photo": "写真",
+      "grayscale": "グレースケール",
+      "blackAndWhite": "白黒",
+      "moveEarlier": "前へ移動",
+      "moveLater": "後ろへ移動",
+      "retake": "撮り直す",
+      "deletePage": "ページを削除",
+      "addPage": "ページを追加",
+      "createPdf": "PDFを作成",
+      "exporting": "{total}ページ中{current}ページを処理中…",
+      "download": "PDFをダウンロード"
     }
   },
   "PrivacyPage": {

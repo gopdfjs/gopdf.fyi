@@ -33,5 +33,6 @@
   "pdf-to-text": "pdfToText",
   "pdf-to-epub": "pdfToEpub",
   "resize": "resize",
-  "reverse": "reverse"
+  "reverse": "reverse",
+  "scan-to-pdf": "scanToPdf"
 }

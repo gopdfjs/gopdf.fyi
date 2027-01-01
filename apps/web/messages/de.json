@@ -59,7 +59,8 @@
     "pdfToText": "PDF zu Text",
     "pdfToEpub": "PDF zu EPUB",
     "resize": "PDF-Größe ändern",
-    "reverse": "PDF-Seiten umkehren"
+    "reverse": "PDF-Seiten umkehren",
+    "scanToPdf": "Scan zu PDF"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -243,6 +244,11 @@
       "title": "PDF-Seiten umkehren",
       "homeDesc": "Seitenreihenfolge sofort umkehren",
       "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
+    },
+    "scanToPdf": {
+      "title": "Scan zu PDF",
+      "homeDesc": "Papier mit der Kamera scannen",
+      "pageDesc": "Dokumente mit der Kamera erfassen und als PDF speichern, vollständig im Browser"
     }
   },
   "History": {
@@ -896,6 +902,46 @@
       "download": "Umgekehrtes PDF herunterladen",
       "singlePageNote": "Einseitige PDFs bleiben unverändert.",
       "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "scanToPdf": {
+      "intro": "Fotografieren Sie Ihre Seiten nacheinander. Die Bilder bleiben auf Ihrem Gerät und werden nie hochgeladen.",
+      "startCamera": "Kamera starten",
+      "starting": "Kamera wird gestartet…",
+      "viewfinder": "Kameravorschau",
+      "capture": "Seite aufnehmen",
+      "switchCamera": "Kamera wechseln",
+      "stopCamera": "Kamera stoppen",
+      "insecure": "Der Kamerazugriff erfordert eine sichere Verbindung (HTTPS).",
+      "unsupported": "Dieser Browser unterstützt keine Kameraaufnahme.",
+      "denied": "Der Kamerazugriff wurde verweigert. Erlauben Sie ihn in den Browsereinstellungen und versuchen Sie es erneut.",
+      "noDevice": "Auf diesem Gerät wurde keine Kamera gefunden.",
+      "cameraFailed": "Die Kamera konnte nicht gestartet werden. Schließen Sie andere Apps, die sie verwenden, und versuchen Sie es erneut.",
+      "captureFailed": "Die Seite konnte nicht aufgenommen werden. Versuchen Sie es erneut.",
+      "exportFailed": "Das PDF konnte nicht erstellt werden. Ihre Seiten sind noch vorhanden.",
+      "pageLabel": "Seite {page}",
+      "cropLabel": "Zuschnitt: Ecken ziehen oder Pfeiltasten verwenden",
+      "captureAlt": "Aufgenommene Seite",
+      "previewLabel": "Vorschau",
+      "previewAlt": "Seitenvorschau",
+      "useDetected": "Erkannte Kanten verwenden",
+      "resetCrop": "Auf ganzes Bild zurücksetzen",
+      "topLeft": "Ecke oben links",
+      "topRight": "Ecke oben rechts",
+      "bottomRight": "Ecke unten rechts",
+      "bottomLeft": "Ecke unten links",
+      "cornerPosition": "{corner}: {x}, {y}",
+      "filterLabel": "Filter",
+      "photo": "Foto",
+      "grayscale": "Graustufen",
+      "blackAndWhite": "Schwarzweiß",
+      "moveEarlier": "Nach vorne",
+      "moveLater": "Nach hinten",
+      "retake": "Neu aufnehmen",
+      "deletePage": "Seite löschen",
+      "addPage": "Seite hinzufügen",
+      "createPdf": "PDF erstellen",
+      "exporting": "Seite {current} von {total} wird verarbeitet…",
+      "download": "PDF herunterladen"
     }
   },
   "PrivacyPage": {

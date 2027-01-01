@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "react-pdf",
     "@gopdf/component",
+    "@gopdf/scan",
     "@gopdfjs/engine",
     "@gopdfjs/adapter-browser",
   ],
