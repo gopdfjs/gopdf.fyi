@@ -5,12 +5,12 @@ export const REPORT_ISSUE_MIN_DESCRIPTION_LEN = 8;
 export const REPORT_ISSUE_MAX_DESCRIPTION_LEN = 4000;
 export const REPORT_ISSUE_MAX_STEPS_LEN = 1500;
 
-export const GITHUB_REPO_OWNER = "systembugtj" as const;
-export const GITHUB_REPO_NAME = "ilovepdf" as const;
+export const GITHUB_REPO_OWNER = "gopdfjs" as const;
+export const GITHUB_REPO_NAME = "gopdf.fyi" as const;
 
 const DEFAULT_GITHUB_ISSUES_NEW_URL = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/issues/new`;
 
-/** Override for forks; defaults to systembugtj/ilovepdf. */
+/** Override for forks; defaults to gopdfjs/gopdf.fyi. */
 export const GITHUB_ISSUES_NEW_URL =
   typeof process !== "undefined" && process.env.NEXT_PUBLIC_GITHUB_ISSUES_NEW_URL
     ? process.env.NEXT_PUBLIC_GITHUB_ISSUES_NEW_URL
