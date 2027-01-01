@@ -25,7 +25,7 @@ describe("githubIssueReport", () => {
       context: baseContext,
     });
 
-    expect(url).toContain("github.com/systembugtj/ilovepdf/issues/new?");
+    expect(url).toContain("github.com/gopdfjs/gopdf.fyi/issues/new?");
     expect(url).toContain("title=");
     expect(url).toContain("body=");
     const parsed = new URL(url);

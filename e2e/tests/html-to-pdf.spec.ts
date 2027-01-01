@@ -15,7 +15,7 @@ test.describe("HTML to PDF (RFC 0023)", () => {
   });
 
   test("loads workbench with live preview from sample HTML", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     await expect(previewPane(page).getByText("Hello, PDF")).toBeVisible({ timeout: 5_000 });
   });
 
