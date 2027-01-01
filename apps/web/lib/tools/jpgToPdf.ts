@@ -1,4 +1,3 @@
-import { fileToBytes } from "@/lib/fileBytes";
 import { getPdfEngine } from "@/lib/pdfEngine";
 
 const supportedMimeTypes = new Set([
