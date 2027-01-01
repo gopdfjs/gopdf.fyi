@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       canvas: path.join(appDir, "lib/canvas-stub.ts"),
+      // unzipper (via exceljs) requires this only inside Open.s3_v3, which we never call.
+      "@aws-sdk/client-s3": "./lib/canvas-stub.ts",
     },
   },
 };
