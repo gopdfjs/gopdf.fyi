@@ -1,0 +1,35 @@
+{
+  "name": "gopdf-monorepo",
+  "version": "0.2.2",
+  "private": true,
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "dev": "pangu",
+    "dev:turbo": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "build:wasm": "pnpm --filter=@gopdf/pdf-wasm build:wasm",
+    "build:wasm:dev": "pnpm --filter=@gopdf/pdf-wasm build:dev",
+    "locale": "gopdf-locale",
+    "pdf": "gopdf-pdf",
+    "validate": "gopdf-pdf validate",
+    "check:deps": "gopdf-pdf check-deps",
+    "check:i18n": "gopdf-locale check",
+    "review:changes": "gopdf-pdf review",
+    "test:scripts": "node --test scripts/__tests__/**/*.test.mjs",
+    "release": "node scripts/publish.mjs",
+    "release:patch": "node scripts/publish.mjs patch",
+    "release:minor": "node scripts/publish.mjs minor",
+    "release:major": "node scripts/publish.mjs major",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@gopdf/locale-cli": "workspace:*",
+    "@gopdf/pdf-cli": "workspace:*",
+    "@systembug/pangu": "^0.0.13",
+    "husky": "^9.1.7",
+    "turbo": "latest"
+  }
+}

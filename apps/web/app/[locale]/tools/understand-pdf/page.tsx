@@ -1,4 +1,5 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
@@ -29,7 +30,7 @@ export default function UnderstandPdfPage() {
     try {
       const res = await analyzePdf(file);
       setResult(res);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         tool: "understand-pdf",
         name: file.name,

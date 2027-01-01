@@ -43,7 +43,23 @@
     "crop": "PDF 자르기",
     "headerFooter": "머리글·바닥글",
     "extractImages": "이미지 추출",
-    "understandPdf": "PDF 분석"
+    "understandPdf": "PDF 분석",
+    "compare": "PDF 비교",
+    "htmlToPdf": "HTML을 PDF로",
+    "markdownToPdf": "Markdown을 PDF로",
+    "pdfToExcel": "PDF를 Excel로",
+    "pdfToPpt": "PDF를 PowerPoint로",
+    "redact": "PDF 수정",
+    "repair": "PDF 복구",
+    "grayscale": "PDF 흑백 변환",
+    "halve": "PDF 반으로 나누기",
+    "nUp": "N-up PDF",
+    "formFiller": "PDF 양식 작성",
+    "nativeTextEdit": "PDF 텍스트 편집",
+    "pdfToText": "PDF를 텍스트로",
+    "pdfToEpub": "PDF를 EPUB으로",
+    "resize": "PDF 크기 조정",
+    "reverse": "PDF 페이지 순서 뒤집기"
   },
   "NavGroups": {
     "convert": "변환",
@@ -147,6 +163,86 @@
       "title": "PDF 분석",
       "homeDesc": "PDF 구조 분석",
       "pageDesc": "PDF의 심층적인 구조 지표와 숨겨진 메타데이터를 확인합니다."
+    },
+    "compare": {
+      "title": "PDF 비교",
+      "homeDesc": "두 PDF 버전을 나란히 비교",
+      "pageDesc": "브라우저에서 두 PDF의 시각·텍스트 차이를 강조"
+    },
+    "htmlToPdf": {
+      "title": "HTML을 PDF로",
+      "homeDesc": "HTML 소스를 PDF로 변환",
+      "pageDesc": "HTML을 붙여넣거나 업로드하여 브라우저에서 PDF로 변환"
+    },
+    "markdownToPdf": {
+      "title": "Markdown을 PDF로",
+      "homeDesc": "Markdown 작성 후 PDF 내보내기",
+      "pageDesc": "실시간 미리보기와 함께 Markdown을 작성하고 클라이언트에서 PDF 다운로드"
+    },
+    "pdfToExcel": {
+      "title": "PDF를 Excel로",
+      "homeDesc": "표를 .xlsx 또는 CSV로 추출",
+      "pageDesc": "PDF의 표 데이터를 감지하고 미리보기와 열 조정으로 Excel 또는 CSV로 내보내기"
+    },
+    "pdfToPpt": {
+      "title": "PDF를 PowerPoint로",
+      "homeDesc": "PDF 페이지를 편집 가능한 슬라이드로",
+      "pageDesc": "PDF 페이지를 배경 이미지와 텍스트 상자가 있는 편집 가능한 PowerPoint로 변환"
+    },
+    "redact": {
+      "title": "PDF 수정",
+      "homeDesc": "민감한 내용 영구 삭제",
+      "pageDesc": "수정 영역 그리기 또는 SSN, 카드, 이메일 찾기 — 클라이언트 보안 평탄화"
+    },
+    "repair": {
+      "title": "PDF 복구",
+      "homeDesc": "손상된 PDF 파일 복구",
+      "pageDesc": "손상된 xref 및 트레일러 복구 — 클라이언트 재구축"
+    },
+    "grayscale": {
+      "title": "PDF 흑백 변환",
+      "homeDesc": "인쇄용 PDF를 흑백으로 변환",
+      "pageDesc": "컬러 페이지를 회색조 또는 고대비 흑백으로 — 클라이언트에서"
+    },
+    "halve": {
+      "title": "PDF 반으로 나누기",
+      "homeDesc": "양면 스프레드 페이지를 반으로 분할",
+      "pageDesc": "각 페이지를 가운데서 분할 — 스캔한 책에 적합"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "한 장에 여러 페이지",
+      "pageDesc": "PDF 페이지를 더 적은 장수로 배치 — 2-up, 4-up 등 컴팩트 인쇄용"
+    },
+    "formFiller": {
+      "title": "PDF 양식 작성",
+      "homeDesc": "대화형 AcroForm 필드 작성",
+      "pageDesc": "브라우저에서 PDF 양식 필드를 감지하고 작성 — 사이드바 및 오버레이"
+    },
+    "nativeTextEdit": {
+      "title": "PDF 텍스트 편집",
+      "homeDesc": "기존 텍스트를 클릭하여 교체",
+      "pageDesc": "pdf.js로 텍스트를 찾고 pdf-lib로 마스킹 및 덮어쓰기"
+    },
+    "pdfToText": {
+      "title": "PDF→텍스트/RTF/HTML",
+      "homeDesc": "PDF 텍스트를 TXT/RTF/HTML로 내보내기",
+      "pageDesc": "pdf.js로 텍스트를 추출해 TXT, RTF 또는 HTML 다운로드"
+    },
+    "pdfToEpub": {
+      "title": "PDF→EPUB",
+      "homeDesc": "PDF 페이지를 리플로우 EPUB 전자책으로 변환",
+      "pageDesc": "메타데이터, 목차, 리더 프리셋이 포함된 EPUB3 챕터 생성"
+    },
+    "resize": {
+      "title": "PDF 크기 조정",
+      "homeDesc": "페이지 크기를 A4, 레터 또는 사용자 지정으로 변경",
+      "pageDesc": "PDF 페이지를 표준 용지 크기로 조정 — 맞춤, 채우기 또는 늘리기"
+    },
+    "reverse": {
+      "title": "PDF 페이지 순서 뒤집기",
+      "homeDesc": "페이지 순서를 즉시 뒤집기",
+      "pageDesc": "PDF의 모든 페이지 순서 뒤집기 — 첫 페이지가 마지막이 됨, 클라이언트 측"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "페이지를 찾을 수 없습니다",
-    "homeCta": "홈으로"
+    "homeCta": "홈으로",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "제거",
@@ -324,7 +424,8 @@
       "endOfFile": "파일 끝",
       "applyingChanges": "변경 적용 중…",
       "saveOrganized": "정리된 PDF 저장",
-      "downloadFinal": "최종 PDF 다운로드"
+      "downloadFinal": "최종 PDF 다운로드",
+      "reverseAll": "모든 페이지 뒤집기"
     },
     "pageNumbers": {
       "appearance": "모양",
@@ -492,6 +593,309 @@
         "fonts": "글꼴 목록",
         "noFonts": "임베디드 글꼴이 없습니다."
       }
+    },
+    "compare": {
+      "dropLabel": "비교할 PDF 2개를 드롭하세요",
+      "needTwoPdfs": "PDF 파일 2개를 선택하세요.",
+      "loadFailed": "PDF를 불러오지 못했습니다.",
+      "modeVisual": "시각적 비교",
+      "modeText": "텍스트 비교",
+      "swap": "A / B 바꾸기",
+      "discard": "취소",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "파일 불러오기",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "인쇄…",
+      "placeholder": "HTML을 여기에 붙여넣기…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "변환 중… {percent}%",
+      "convert": "PDF로 변환",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "파일 불러오기",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "인쇄…",
+      "placeholder": "Markdown을 여기에 작성…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "변환 중… {percent}%",
+      "convert": "PDF로 변환",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "표는 텍스트 정렬로 감지됩니다 — 테두리가 필요하지 않습니다. 내보내기 전 +/-로 열 경계를 조정하세요.",
+      "tablesDetected": "개 표 감지됨",
+      "scanning": "PDF 스캔 중…",
+      "scanningPage": "총 {total}페이지 중 {current}페이지 스캔 중…",
+      "errorAnalyze": "PDF를 읽지 못했습니다. 암호화되었거나 이미지만 있을 수 있습니다.",
+      "errorExport": "내보내기 실패. 감지 설정을 조정하거나 표를 하나 이상 선택하세요.",
+      "refineTitle": "표 조정",
+      "columnTolerance": "열 스냅 허용 오차",
+      "noTables": "이 문서에서 정렬된 표를 찾지 못했습니다.",
+      "tableLabel": "페이지 {page} — {rows}×{cols}",
+      "formatLabel": "형식",
+      "sheetModeLabel": "시트",
+      "sheetSingle": "단일 시트",
+      "sheetPerPage": "페이지별 시트",
+      "exportAction": "내보내기",
+      "exporting": "내보내는 중…",
+      "completeTitle": "내보내기 준비 완료",
+      "downloadExport": "파일 다운로드"
+    },
+    "pdfToPpt": {
+      "infoBody": "선택한 각 페이지가 하나의 슬라이드가 됩니다. 배경 이미지 모드는 페이지 래스터를 배경으로 유지하고 편집 가능한 텍스트 상자를 겹칩니다.",
+      "pagesSelected": "페이지 선택됨",
+      "layoutLabel": "슬라이드 크기",
+      "layout169": "16:9 와이드",
+      "layout43": "4:3 표준",
+      "templateLabel": "레이아웃 템플릿",
+      "templateBackground": "배경 이미지 + 텍스트",
+      "templateEditable": "편집 가능한 텍스트만",
+      "converting": "프레젠테이션 생성 중…",
+      "convertingPage": "슬라이드 {current}/{total} 처리 중…",
+      "convertAction": "PowerPoint로 변환",
+      "errorConvert": "변환 실패. PDF가 암호화되었을 수 있습니다.",
+      "completeTitle": "프레젠테이션 준비 완료",
+      "downloadPpt": "PowerPoint 파일 다운로드"
+    },
+    "redact": {
+      "infoBody": "민감 영역에 상자를 그립니다. 해당 페이지는 래스터화되어 텍스트를 복구할 수 없습니다.",
+      "drawHint": "페이지에서 클릭 후 드래그하여 수정 영역 추가",
+      "previewLabel": "수정 미리보기",
+      "patternLabel": "패턴 자동 감지",
+      "pattern_ssn": "사회보장번호",
+      "pattern_creditCard": "신용카드 번호",
+      "pattern_email": "이메일 주소",
+      "findPatternsAction": "모든 페이지에서 찾기",
+      "pageLabel": "{total}페이지 중 {current}페이지",
+      "regionsCount": "수정 영역 {count}개",
+      "regionItem": "{page}페이지",
+      "removeRegion": "제거",
+      "removeFile": "파일 제거",
+      "scrubMetadataLabel": "문서 메타데이터 지우기",
+      "scrubMetadataHint": "출력에서 제목, 작성자, 주제, 키워드 제거",
+      "applyAction": "수정 적용",
+      "applying": "수정 적용 중…",
+      "applyingPage": "{total}페이지 중 {current}페이지 처리 중…",
+      "completeTitle": "수정 완료",
+      "downloadRedacted": "수정된 PDF 다운로드",
+      "errorApply": "수정 실패. PDF가 암호화되었을 수 있습니다.",
+      "errorScan": "패턴 검색 실패."
+    },
+    "repair": {
+      "infoBody": "열리지 않거나 다운로드 중 손상된 PDF를 업로드하세요. 구조를 재구축하고 다운로드 전 결과를 검증합니다.",
+      "repairAction": "PDF 복구",
+      "repairing": "복구 중…",
+      "repairingPage": "{total}페이지 중 {current}페이지 처리 중…",
+      "completeTitle": "복구 완료",
+      "downloadRepaired": "복구된 PDF 다운로드",
+      "errorRepair": "복구 실패. PDF가 아니거나 손상이 심각할 수 있습니다.",
+      "reportTitle": "복구 보고서",
+      "strategyLabel": "전략",
+      "strategy_pdfLibRebuild": "구조 재구축 (벡터 유지)",
+      "strategy_pdfjsRasterRebuild": "시각적 재구축 (페이지 래스터화)",
+      "objectsFound": "발견된 PDF 객체",
+      "objectsWithEndobj": "endobj 있는 객체",
+      "orphanObjects": "고아 객체",
+      "inputPages": "입력 페이지",
+      "outputPages": "출력 페이지",
+      "validatedYes": "출력 검증됨 — 안전하게 열 수 있음",
+      "validatedNo": "검증 실패",
+      "warningsTitle": "경고",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "PDF를 업로드하여 모든 페이지를 흑백으로 변환합니다. 1페이지 미리보기 후 다운로드.",
+      "modeLabel": "변환 모드",
+      "modeGrayscale": "그레이스케일",
+      "modeBw": "흑백 (고대비)",
+      "previewLabel": "미리보기 (1페이지)",
+      "previewColor": "원본",
+      "previewGray": "변환됨",
+      "convertAction": "흑백으로 변환",
+      "converting": "변환 중…",
+      "convertingPage": "페이지 {current}/{total} 처리 중…",
+      "completeTitle": "변환 완료",
+      "downloadGrayscale": "흑백 PDF 다운로드",
+      "errorConvert": "변환 실패. PDF가 암호화되었거나 읽을 수 없습니다.",
+      "savingsLabel": "크기: {before} KB → {after} KB ({percent}% 변화)"
+    },
+    "halve": {
+      "orientationLabel": "분할 방향",
+      "vertical": "세로 (좌우)",
+      "horizontal": "가로 (상하)",
+      "cutLineLabel": "절단선 위치",
+      "cutLineHint": "중심이 어긋난 스캔에 맞게 조정. 각 페이지가 두 페이지가 됩니다.",
+      "halving": "페이지 분할 중…",
+      "halveAction": "PDF 반으로 나누기",
+      "downloadHalved": "분할된 PDF 다운로드"
+    },
+    "nUp": {
+      "layoutLabel": "한 장당 페이지 수",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "페이지 순서",
+      "sortZ": "Z 순서 (왼쪽→오른쪽)",
+      "sortN": "N 순서 (위→아래)",
+      "marginLabel": "페이지 간격",
+      "marginHint": "배치된 페이지 사이 간격(PDF 포인트).",
+      "processing": "N-up 레이아웃 생성 중…",
+      "action": "N-up PDF 만들기",
+      "download": "N-up PDF 다운로드"
+    },
+    "formFiller": {
+      "scanning": "양식 필드 스캔 중…",
+      "noFields": "이 PDF에서 대화형 양식 필드를 찾을 수 없습니다.",
+      "loadError": "이 PDF를 읽을 수 없습니다. 다른 파일을 시도하세요.",
+      "fieldsTitle": "양식 필드 ({count}개)",
+      "readOnly": "읽기 전용",
+      "selectOption": "선택…",
+      "pageIndicator": "{total}페이지 중 {current}페이지",
+      "flattenLabel": "양식 평탄화 (편집 불가 출력)",
+      "requiredError": "필수 필드를 입력하세요: {fields}",
+      "applyError": "양식 값을 적용할 수 없습니다.",
+      "filling": "양식 데이터 적용 중…",
+      "fillAction": "적용 및 다운로드",
+      "downloadFilled": "작성된 PDF 다운로드"
+    },
+    "nativeTextEdit": {
+      "scanning": "텍스트 레이어 스캔 중…",
+      "noText": "이 PDF에서 선택 가능한 텍스트를 찾을 수 없습니다.",
+      "loadError": "이 PDF를 읽을 수 없습니다.",
+      "pageIndicator": "{total}페이지 중 {current}페이지",
+      "editorTitle": "선택한 텍스트 편집",
+      "colorLabel": "색상",
+      "saveEdit": "변경 저장",
+      "cancelEdit": "취소",
+      "sidebarTitle": "텍스트 편집",
+      "sidebarHint": "페이지의 텍스트를 클릭하세요. 저장된 편집은 녹색으로 표시됩니다.",
+      "editedCount": "{count}개 편집 준비됨",
+      "downloadAction": "적용 및 다운로드",
+      "downloadEdited": "편집된 PDF 다운로드",
+      "applying": "편집 적용 중…",
+      "applyError": "텍스트 편집을 적용할 수 없습니다.",
+      "reset": "다른 PDF 선택"
+    },
+    "pdfToText": {
+      "infoTitle": "텍스트 추출",
+      "infoBody": "텍스트 기반 PDF에 적합합니다. 스캔 PDF는 OCR이 필요할 수 있습니다.",
+      "formatLabel": "출력 형식",
+      "format": {
+        "txt": "일반 텍스트 (.txt)",
+        "rtf": "서식 있는 텍스트 (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTML에 페이지 이미지 포함",
+      "converting": "텍스트 추출 중…",
+      "convertingPage": "{total}페이지 중 {current}페이지",
+      "convertAction": "추출 및 다운로드",
+      "errorConvert": "텍스트를 추출할 수 없습니다.",
+      "success": "텍스트 내보내기 완료",
+      "downloadAction": "파일 다운로드",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "도서 제목",
+      "authorLabel": "저자",
+      "presetLabel": "리더 프리셋",
+      "preset": {
+        "generic": "일반",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "표지 이미지(선택)",
+      "converting": "EPUB 생성 중…",
+      "convertingPage": "{total}페이지 중 {current}페이지",
+      "convertAction": "EPUB으로 변환",
+      "errorConvert": "EPUB을 생성할 수 없습니다.",
+      "success": "EPUB 생성 완료",
+      "downloadAction": "EPUB 다운로드"
+    },
+    "resize": {
+      "presetLabel": "대상 용지 크기",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US 레터",
+        "legal": "US 리걸",
+        "tabloid": "US 타블로이드",
+        "custom": "사용자 지정 크기"
+      },
+      "customWidthLabel": "너비 (mm)",
+      "customHeightLabel": "높이 (mm)",
+      "scopeLabel": "페이지 범위",
+      "scope": {
+        "uniform": "모든 페이지 동일 크기",
+        "uniformHint": "모든 페이지가 선택한 대상 용지 크기를 사용",
+        "perPage": "페이지별 (혼합 크기)",
+        "perPageHint": "각 페이지가 자체 방향으로 대상 크기 적용 — 레터/리걸 혼합 스캔용"
+      },
+      "modeLabel": "스케일링 모드",
+      "mode": {
+        "fit": "맞춤 (레터박스)",
+        "fitHint": "전체 페이지 표시; 비율이 다르면 여백 발생",
+        "fill": "채우기 (중앙 자르기)",
+        "fillHint": "페이지가 대상을 채움; 가장자리가 잘릴 수 있음",
+        "stretch": "늘리기",
+        "stretchHint": "대상을 정확히 채움; 비율이 왜곡될 수 있음"
+      },
+      "limitationsNote": "크기 조정 후 링크와 양식 필드가 올바르게 작동하지 않을 수 있습니다.",
+      "previewLabel": "미리보기 (1페이지)",
+      "previewBefore": "원본",
+      "previewAfter": "조정 후",
+      "previewLoading": "미리보기 업데이트 중…",
+      "processing": "페이지 크기 조정 중…",
+      "action": "PDF 크기 조정",
+      "download": "조정된 PDF 다운로드",
+      "errorInvalidSize": "유효한 너비와 높이를 입력하세요 (10–1000 mm).",
+      "errorApply": "크기 조정에 실패했습니다. PDF가 암호화되었거나 읽을 수 없을 수 있습니다."
+    },
+    "reverse": {
+      "previewFirst": "첫 페이지",
+      "previewLast": "마지막 페이지",
+      "previewCaption": "뒤집기 전 미리보기",
+      "action": "페이지 순서 뒤집기",
+      "processing": "페이지 뒤집는 중…",
+      "download": "뒤집은 PDF 다운로드",
+      "singlePageNote": "한 페이지 PDF는 변경되지 않습니다.",
+      "errorApply": "뒤집기에 실패했습니다. PDF가 암호화되었거나 읽을 수 없을 수 있습니다."
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "GoPDF.fyi 이용과 관련된 분쟁은 우선 성실한 협상으로 해결합니다. 해결되지 않으면 현지 법률이 금지하지 않는 한 적용 규칙에 따른 구속력 있는 중재에 부칩니다. 집단 소송 포기: 분쟁은 개별적으로만 해결합니다.",
     "governingLawTitle": "준거법",
     "governingLawDesc": "본 약관은 적용 법률에 따릅니다. 중재 대상이 아닌 소송은 관할 법원에 제기합니다."
+  },
+  "ReportIssue": {
+    "trigger": "문제 신고",
+    "title": "문제 신고",
+    "hint": "로그인 불필요. 설명과 페이지 정보가 GitHub로 전송되어 공개 Issue가 생성됩니다.",
+    "descriptionLabel": "무엇이 문제였나요?",
+    "descriptionPlaceholder": "기대한 결과와 실제로 일어난 일을 설명해 주세요…",
+    "stepsLabel": "재현 단계(선택)",
+    "stepsPlaceholder": "1. 도구 열기\n2. 파일 업로드\n3. 변환 클릭",
+    "contextLabel": "자동 포함 컨텍스트",
+    "openGitHub": "GitHub에서 열기(수동)",
+    "copyReport": "보고서 복사",
+    "copied": "복사됨",
+    "cancel": "취소",
+    "privacyNote": "PDF는 브라우저에만 있습니다. GitHub로 보내는 것은 입력한 텍스트뿐이며 파일은 전송되지 않습니다.",
+    "submitReport": "신고 제출",
+    "submitting": "제출 중…",
+    "submitSuccess": "Issue #{number} 생성됨",
+    "submitError": "제출에 실패했습니다. GitHub에서 열거나 보고서를 복사하세요.",
+    "submitNotConfigured": "이 서버에서는 직접 제출이 설정되지 않았습니다. GitHub에서 열거나 보고서를 복사하세요.",
+    "viewIssue": "GitHub에서 보기",
+    "close": "닫기",
+    "bannerTitle": "문제가 있나요?",
+    "bannerBody": "로그인 없이 피드백을 보내세요."
   }
 }

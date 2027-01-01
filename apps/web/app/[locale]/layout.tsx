@@ -6,7 +6,9 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import Script from "next/script";
 import { routing } from "@gopdf/i18n";
 import "../globals.css";
-import { AuthProvider, Header, Footer } from "@gopdf/ui";
+import { AuthProvider } from "@/app/components/AuthProvider";
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({

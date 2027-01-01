@@ -1,4 +1,5 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
@@ -38,7 +39,7 @@ export default function CompressPage() {
         setProgressStep(s);
       });
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "compressed.pdf",
         tool: shortTitle,

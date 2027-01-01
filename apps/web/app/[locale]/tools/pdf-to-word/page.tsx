@@ -1,4 +1,5 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
@@ -26,7 +27,7 @@ export default function PdfToWordPage() {
     try {
       const blob = await pdfToWord(file, (current, total) => setProgress({ current, total }));
       setResult(blob);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: file.name.replace(/\.pdf$/i, ".docx"),
         tool: shortTitle,
