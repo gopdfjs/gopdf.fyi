@@ -43,7 +43,23 @@
     "crop": "PDF トリミング",
     "headerFooter": "ヘッダーとフッター",
     "extractImages": "画像を抽出",
-    "understandPdf": "PDFを分析"
+    "understandPdf": "PDFを分析",
+    "compare": "PDF比較",
+    "htmlToPdf": "HTMLをPDFに",
+    "markdownToPdf": "MarkdownをPDFに",
+    "pdfToExcel": "PDFをExcelに",
+    "pdfToPpt": "PDFをPowerPointに",
+    "redact": "PDF墨消し",
+    "repair": "PDF修復",
+    "grayscale": "PDFをグレースケールに",
+    "halve": "PDFを半分に分割",
+    "nUp": "N-up PDF",
+    "formFiller": "PDFフォーム入力",
+    "nativeTextEdit": "PDFテキスト編集",
+    "pdfToText": "PDFをテキストへ",
+    "pdfToEpub": "PDFをEPUBへ",
+    "resize": "PDFのサイズ変更",
+    "reverse": "PDFのページ順を反転"
   },
   "NavGroups": {
     "convert": "変換",
@@ -147,6 +163,86 @@
       "title": "PDFを分析",
       "homeDesc": "PDFの構造を分析",
       "pageDesc": "PDFの深い構造指標と隠されたメタデータを明らかにします"
+    },
+    "compare": {
+      "title": "PDF比較",
+      "homeDesc": "2つのPDF版を並べて比較",
+      "pageDesc": "ブラウザ内で2つのPDFの視覚・テキスト差分をハイライト"
+    },
+    "htmlToPdf": {
+      "title": "HTMLをPDFに",
+      "homeDesc": "HTMLソースをPDFに変換",
+      "pageDesc": "HTMLを貼り付けまたはアップロードし、ブラウザ内でPDFに変換"
+    },
+    "markdownToPdf": {
+      "title": "MarkdownをPDFに",
+      "homeDesc": "Markdownを書いてPDF出力",
+      "pageDesc": "ライブプレビュー付きMarkdownをクライアント側でPDFに"
+    },
+    "pdfToExcel": {
+      "title": "PDFをExcelに",
+      "homeDesc": "表を.xlsxまたはCSVで抽出",
+      "pageDesc": "PDF内の表データを検出し、プレビューと列調整でExcelまたはCSVにエクスポート"
+    },
+    "pdfToPpt": {
+      "title": "PDFをPowerPointに",
+      "homeDesc": "PDFページを編集可能なスライドに",
+      "pageDesc": "PDFページを背景画像とテキストボックス付きの編集可能なPowerPointに変換"
+    },
+    "redact": {
+      "title": "PDF墨消し",
+      "homeDesc": "機密情報を完全に削除",
+      "pageDesc": "墨消し範囲を描画、またはSSN・カード・メールを検出 — クライアント側で安全に平坦化"
+    },
+    "repair": {
+      "title": "PDF修復",
+      "homeDesc": "破損したPDFを修復",
+      "pageDesc": "破損したxrefとトレーラーを回復 — クライアント側で再構築"
+    },
+    "grayscale": {
+      "title": "PDFをグレースケールに",
+      "homeDesc": "印刷向けにPDFをグレースケールに変換",
+      "pageDesc": "カラーページをグレーまたは高コントラストの白黒に — クライアント側"
+    },
+    "halve": {
+      "title": "PDFを半分に分割",
+      "homeDesc": "見開きページを半分に分割",
+      "pageDesc": "各ページを中央で分割 — スキャンした書籍に最適"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "1枚に複数ページ",
+      "pageDesc": "PDFページを少ない枚数に配置 — 2-up、4-upなどコンパクト印刷向け"
+    },
+    "formFiller": {
+      "title": "PDFフォーム入力",
+      "homeDesc": "インタラクティブなAcroFormフィールドを入力",
+      "pageDesc": "ブラウザでPDFフォームフィールドを検出・入力 — サイドバーとオーバーレイ"
+    },
+    "nativeTextEdit": {
+      "title": "PDFテキスト編集",
+      "homeDesc": "既存テキストをクリックして置き換え",
+      "pageDesc": "pdf.jsでテキストを検出し、pdf-libでマスクと上書きを適用"
+    },
+    "pdfToText": {
+      "title": "PDF→テキスト/RTF/HTML",
+      "homeDesc": "PDFテキストをTXT/RTF/HTMLで出力",
+      "pageDesc": "pdf.jsでテキストを抽出し、TXT/RTF/安全なHTMLをダウンロード"
+    },
+    "pdfToEpub": {
+      "title": "PDF→EPUB",
+      "homeDesc": "PDFページをリフロー可能なEPUB電子書籍に変換",
+      "pageDesc": "メタデータ・目次・リーダープリセット付きEPUB3章として出力"
+    },
+    "resize": {
+      "title": "PDFのサイズ変更",
+      "homeDesc": "ページサイズをA4、レター、またはカスタムに変更",
+      "pageDesc": "PDFページを標準用紙サイズにスケール — フィット、フィル、ストレッチ"
+    },
+    "reverse": {
+      "title": "PDFのページ順を反転",
+      "homeDesc": "ページ順をすぐに反転",
+      "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "ページが見つかりません",
-    "homeCta": "ホームへ"
+    "homeCta": "ホームへ",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "削除",
@@ -324,7 +424,8 @@
       "endOfFile": "ファイルの終わり",
       "applyingChanges": "変更を適用中…",
       "saveOrganized": "整理した PDF を保存",
-      "downloadFinal": "最終 PDF をダウンロード"
+      "downloadFinal": "最終 PDF をダウンロード",
+      "reverseAll": "すべてのページを反転"
     },
     "pageNumbers": {
       "appearance": "外観",
@@ -492,6 +593,309 @@
         "fonts": "フォント一覧",
         "noFonts": "埋め込みフォントが見つかりません。"
       }
+    },
+    "compare": {
+      "dropLabel": "比較するPDFを2つドロップ",
+      "needTwoPdfs": "PDFファイルを2つ選択してください。",
+      "loadFailed": "PDFの読み込みに失敗しました。",
+      "modeVisual": "視覚差分",
+      "modeText": "テキスト差分",
+      "swap": "A / B を入れ替え",
+      "discard": "破棄",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "ファイルを読み込む",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "印刷…",
+      "placeholder": "HTMLをここに貼り付け…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "変換中… {percent}%",
+      "convert": "PDFに変換",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "ファイルを読み込む",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "印刷…",
+      "placeholder": "Markdownをここに入力…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "変換中… {percent}%",
+      "convert": "PDFに変換",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "表は文字の配置から検出します — 罫線は不要です。エクスポート前に+/-で列境界を調整してください。",
+      "tablesDetected": "件の表を検出",
+      "scanning": "PDFをスキャン中…",
+      "scanningPage": "{total}ページ中{current}ページ目をスキャン中…",
+      "errorAnalyze": "PDFを読み取れませんでした。暗号化されているか、画像のみの可能性があります。",
+      "errorExport": "エクスポートに失敗しました。検出設定を調整するか、表を1つ以上選択してください。",
+      "refineTitle": "表の調整",
+      "columnTolerance": "列スナップ許容値",
+      "noTables": "この文書に整列した表は見つかりませんでした。",
+      "tableLabel": "ページ {page} — {rows}×{cols}",
+      "formatLabel": "形式",
+      "sheetModeLabel": "シート",
+      "sheetSingle": "単一シート",
+      "sheetPerPage": "ページごとにシート",
+      "exportAction": "エクスポート",
+      "exporting": "エクスポート中…",
+      "completeTitle": "エクスポート完了",
+      "downloadExport": "ファイルをダウンロード"
+    },
+    "pdfToPpt": {
+      "infoBody": "選択した各ページが1スライドになります。背景画像モードではページのラスターを背景にし、編集可能なテキストボックスを重ねます。",
+      "pagesSelected": "ページ選択中",
+      "layoutLabel": "スライドサイズ",
+      "layout169": "16:9 ワイド",
+      "layout43": "4:3 標準",
+      "templateLabel": "レイアウトテンプレート",
+      "templateBackground": "背景画像 + テキスト",
+      "templateEditable": "テキストのみ",
+      "converting": "プレゼンを作成中…",
+      "convertingPage": "スライド {current}/{total} を処理中…",
+      "convertAction": "PowerPointに変換",
+      "errorConvert": "変換に失敗しました。PDFが暗号化されている可能性があります。",
+      "completeTitle": "プレゼン完成",
+      "downloadPpt": "PowerPointファイルをダウンロード"
+    },
+    "redact": {
+      "infoBody": "機密部分に枠を描画します。対象ページはラスター化され、テキストは復元できません。",
+      "drawHint": "ページ上をドラッグして墨消し範囲を追加",
+      "previewLabel": "墨消しプレビュー",
+      "patternLabel": "パターン自動検出",
+      "pattern_ssn": "社会保障番号",
+      "pattern_creditCard": "クレジットカード番号",
+      "pattern_email": "メールアドレス",
+      "findPatternsAction": "全ページで検索",
+      "pageLabel": "{total}ページ中{current}ページ",
+      "regionsCount": "墨消し範囲 {count} 件",
+      "regionItem": "{page}ページ",
+      "removeRegion": "削除",
+      "removeFile": "ファイルを削除",
+      "scrubMetadataLabel": "メタデータをクリア",
+      "scrubMetadataHint": "出力からタイトル、作成者、件名、キーワードを削除",
+      "applyAction": "墨消しを適用",
+      "applying": "墨消しを適用中…",
+      "applyingPage": "{total}ページ中{current}ページを処理中…",
+      "completeTitle": "墨消し完了",
+      "downloadRedacted": "墨消しPDFをダウンロード",
+      "errorApply": "墨消しに失敗しました。PDFが暗号化されている可能性があります。",
+      "errorScan": "パターン検索に失敗しました。"
+    },
+    "repair": {
+      "infoBody": "開けない、またはダウンロード中に破損したPDFをアップロードしてください。構造を再構築し、ダウンロード前に結果を検証します。",
+      "repairAction": "PDFを修復",
+      "repairing": "修復中…",
+      "repairingPage": "{total}ページ中{current}ページを処理中…",
+      "completeTitle": "修復完了",
+      "downloadRepaired": "修復済みPDFをダウンロード",
+      "errorRepair": "修復に失敗しました。PDFではないか、損傷が深刻すぎる可能性があります。",
+      "reportTitle": "回復レポート",
+      "strategyLabel": "戦略",
+      "strategy_pdfLibRebuild": "構造再構築（ベクター保持）",
+      "strategy_pdfjsRasterRebuild": "視覚的再構築（ページをラスター化）",
+      "objectsFound": "検出されたPDFオブジェクト",
+      "objectsWithEndobj": "endobj付きオブジェクト",
+      "orphanObjects": "孤立オブジェクト",
+      "inputPages": "入力ページ数",
+      "outputPages": "出力ページ数",
+      "validatedYes": "出力を検証済み — 安全に開けます",
+      "validatedNo": "検証失敗",
+      "warningsTitle": "警告",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "PDFをアップロードして全ページをグレースケールに変換。1ページ目をプレビューしてからダウンロード。",
+      "modeLabel": "変換モード",
+      "modeGrayscale": "グレースケール",
+      "modeBw": "白黒（高コントラスト）",
+      "previewLabel": "プレビュー（1ページ目）",
+      "previewColor": "元",
+      "previewGray": "変換後",
+      "convertAction": "グレースケールに変換",
+      "converting": "変換中…",
+      "convertingPage": "ページ {current} / {total} を処理中…",
+      "completeTitle": "変換完了",
+      "downloadGrayscale": "グレースケールPDFをダウンロード",
+      "errorConvert": "変換に失敗しました。PDFが暗号化されているか読み取れません。",
+      "savingsLabel": "サイズ: {before} KB → {after} KB（{percent}% 変化）"
+    },
+    "halve": {
+      "orientationLabel": "分割方向",
+      "vertical": "縦（左右）",
+      "horizontal": "横（上下）",
+      "cutLineLabel": "切り取り線の位置",
+      "cutLineHint": "ずれたスキャン用に調整。各ページが2ページになります。",
+      "halving": "ページを分割中…",
+      "halveAction": "PDFを半分に分割",
+      "downloadHalved": "分割したPDFをダウンロード"
+    },
+    "nUp": {
+      "layoutLabel": "1枚あたりのページ数",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "ページ順",
+      "sortZ": "Z順（左→右）",
+      "sortN": "N順（上→下）",
+      "marginLabel": "ページ間の余白",
+      "marginHint": "配置ページ間のPDFポイント単位の間隔。",
+      "processing": "N-upレイアウトを作成中…",
+      "action": "N-up PDFを作成",
+      "download": "N-up PDFをダウンロード"
+    },
+    "formFiller": {
+      "scanning": "フォームフィールドをスキャン中…",
+      "noFields": "このPDFにインタラクティブなフォームフィールドは見つかりませんでした。",
+      "loadError": "このPDFを読み込めませんでした。別のファイルをお試しください。",
+      "fieldsTitle": "フォームフィールド（{count}）",
+      "readOnly": "読み取り専用",
+      "selectOption": "選択…",
+      "pageIndicator": "{total}ページ中{current}ページ",
+      "flattenLabel": "フォームをフラット化（編集不可の出力）",
+      "requiredError": "必須フィールドを入力してください: {fields}",
+      "applyError": "フォーム値を適用できませんでした。",
+      "filling": "フォームデータを適用中…",
+      "fillAction": "適用してダウンロード",
+      "downloadFilled": "入力済みPDFをダウンロード"
+    },
+    "nativeTextEdit": {
+      "scanning": "テキストレイヤーをスキャン中…",
+      "noText": "このPDFに選択可能なテキストは見つかりませんでした。",
+      "loadError": "このPDFを読み込めませんでした。",
+      "pageIndicator": "{total}ページ中{current}ページ",
+      "editorTitle": "選択テキストを編集",
+      "colorLabel": "色",
+      "saveEdit": "変更を保存",
+      "cancelEdit": "キャンセル",
+      "sidebarTitle": "テキスト編集",
+      "sidebarHint": "ページ上のテキストをクリック。保存済みの編集は緑色で表示されます。",
+      "editedCount": "{count}件の編集を適用待ち",
+      "downloadAction": "適用してダウンロード",
+      "downloadEdited": "編集済みPDFをダウンロード",
+      "applying": "編集を適用中…",
+      "applyError": "テキスト編集を適用できませんでした。",
+      "reset": "別のPDFを選択"
+    },
+    "pdfToText": {
+      "infoTitle": "テキスト抽出",
+      "infoBody": "テキストベースのPDF向け。スキャンPDFはOCRが必要な場合があります。",
+      "formatLabel": "出力形式",
+      "format": {
+        "txt": "プレーンテキスト (.txt)",
+        "rtf": "リッチテキスト (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTMLにページ画像を含める",
+      "converting": "テキストを抽出中…",
+      "convertingPage": "{total}ページ中{current}ページ",
+      "convertAction": "抽出してダウンロード",
+      "errorConvert": "テキストを抽出できませんでした。",
+      "success": "テキストのエクスポートが完了しました",
+      "downloadAction": "ファイルをダウンロード",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "書籍タイトル",
+      "authorLabel": "著者",
+      "presetLabel": "リーダープリセット",
+      "preset": {
+        "generic": "汎用",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "表紙画像（任意）",
+      "converting": "EPUBを作成中…",
+      "convertingPage": "{total}ページ中{current}ページ",
+      "convertAction": "EPUBに変換",
+      "errorConvert": "EPUBを作成できませんでした。",
+      "success": "EPUBの作成が完了しました",
+      "downloadAction": "EPUBをダウンロード"
+    },
+    "resize": {
+      "presetLabel": "目標用紙サイズ",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "USレター",
+        "legal": "USリーガル",
+        "tabloid": "USタブロイド",
+        "custom": "カスタムサイズ"
+      },
+      "customWidthLabel": "幅 (mm)",
+      "customHeightLabel": "高さ (mm)",
+      "scopeLabel": "ページ範囲",
+      "scope": {
+        "uniform": "全ページ同じサイズ",
+        "uniformHint": "すべてのページが選択した目標用紙サイズを使用",
+        "perPage": "ページごと（混合サイズ）",
+        "perPageHint": "各ページが独自の向きで目標サイズを取得 — レター/リーガル混合スキャン向け"
+      },
+      "modeLabel": "スケーリングモード",
+      "mode": {
+        "fit": "フィット（レターボックス）",
+        "fitHint": "ページ全体が表示；アスペクト比が異なる場合は余白あり",
+        "fill": "フィル（中央クロップ）",
+        "fillHint": "ページが目標を埋める；端が切り取られる場合あり",
+        "stretch": "ストレッチ",
+        "stretchHint": "目標を正確に埋める；アスペクト比が歪む場合あり"
+      },
+      "limitationsNote": "サイズ変更後、リンクやフォームフィールドが正しく動作しない場合があります。",
+      "previewLabel": "プレビュー（ページ1）",
+      "previewBefore": "元のページ",
+      "previewAfter": "変更後",
+      "previewLoading": "プレビューを更新中…",
+      "processing": "ページをリサイズ中…",
+      "action": "PDFのサイズ変更",
+      "download": "リサイズしたPDFをダウンロード",
+      "errorInvalidSize": "有効な幅と高さを入力してください（10–1000 mm）。",
+      "errorApply": "リサイズに失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
+    },
+    "reverse": {
+      "previewFirst": "最初のページ",
+      "previewLast": "最後のページ",
+      "previewCaption": "反転前のプレビュー",
+      "action": "ページ順を反転",
+      "processing": "ページを反転中…",
+      "download": "反転したPDFをダウンロード",
+      "singlePageNote": "1ページのPDFは変更されません。",
+      "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "GoPDF.fyi の利用に関する紛争は、まず誠意をもって協議により解決を図ります。解決しない場合、現地法で禁止されない限り、適用される規則に基づく拘束力のある仲裁に付託されます。集団訴訟の放棄：紛争は個別に解決するものとし、集団訴訟の一員として提起しません。",
     "governingLawTitle": "準拠法",
     "governingLawDesc": "本規約は適用法に従って解釈されます。仲裁の対象とならない訴訟は、管轄裁判所に提起されます。"
+  },
+  "ReportIssue": {
+    "trigger": "問題を報告",
+    "title": "問題を報告",
+    "hint": "ログイン不要。入力内容とページ情報が GitHub に送信され、公開 Issue が作成されます。",
+    "descriptionLabel": "何が問題でしたか？",
+    "descriptionPlaceholder": "期待した結果と実際に起きたことを記述してください…",
+    "stepsLabel": "再現手順（任意）",
+    "stepsPlaceholder": "1. ツールを開く\n2. ファイルをアップロード\n3. 変換をクリック",
+    "contextLabel": "自動で含まれる情報",
+    "openGitHub": "GitHub で開く（手動）",
+    "copyReport": "報告をコピー",
+    "copied": "コピーしました",
+    "cancel": "キャンセル",
+    "privacyNote": "PDF はブラウザ内に留まります。GitHub に送るのは入力テキストのみで、ファイルは送信されません。",
+    "submitReport": "報告を送信",
+    "submitting": "送信中…",
+    "submitSuccess": "Issue #{number} を作成しました",
+    "submitError": "送信に失敗しました。GitHub で開くか、報告をコピーしてください。",
+    "submitNotConfigured": "このサーバーでは直接送信が設定されていません。GitHub で開くか、報告をコピーしてください。",
+    "viewIssue": "GitHub で表示",
+    "close": "閉じる",
+    "bannerTitle": "うまく動きませんか？",
+    "bannerBody": "ログイン不要でフィードバックを送信できます。"
   }
 }

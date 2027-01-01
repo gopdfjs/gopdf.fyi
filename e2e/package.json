@@ -1,6 +1,6 @@
 {
   "name": "@gopdf/e2e",
-  "version": "0.0.1",
+  "version": "0.2.2",
   "private": true,
   "scripts": {
     "test:e2e": "playwright test",
@@ -8,7 +8,10 @@
     "test:e2e:report": "playwright show-report"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^0.1.97",
     "@playwright/test": "^1.51.1",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "5.4.296"
   }
 }

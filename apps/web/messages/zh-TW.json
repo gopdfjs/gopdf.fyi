@@ -43,7 +43,23 @@
     "crop": "裁剪 PDF",
     "headerFooter": "頁首與頁尾",
     "extractImages": "提取圖片",
-    "understandPdf": "分析 PDF"
+    "understandPdf": "分析 PDF",
+    "compare": "比較 PDF",
+    "htmlToPdf": "HTML 轉 PDF",
+    "markdownToPdf": "Markdown 轉 PDF",
+    "pdfToExcel": "PDF 轉 Excel",
+    "pdfToPpt": "PDF 轉 PPT",
+    "redact": "PDF 塗黑",
+    "repair": "修復 PDF",
+    "grayscale": "PDF 轉灰階",
+    "halve": "PDF 對半分割",
+    "nUp": "N-up PDF",
+    "formFiller": "填寫 PDF 表單",
+    "nativeTextEdit": "編輯 PDF 文字",
+    "pdfToText": "PDF 轉文字",
+    "pdfToEpub": "PDF 轉 EPUB",
+    "resize": "調整 PDF 頁面大小",
+    "reverse": "反轉 PDF 頁面"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -147,6 +163,86 @@
       "title": "分析 PDF",
       "homeDesc": "分析 PDF 結構",
       "pageDesc": "深入解析 PDF 的內部結構與隱藏中繼資料"
+    },
+    "compare": {
+      "title": "比較 PDF",
+      "homeDesc": "並排比較兩個 PDF 版本",
+      "pageDesc": "在瀏覽器中高亮兩個 PDF 的視覺與文字差異"
+    },
+    "htmlToPdf": {
+      "title": "HTML 轉 PDF",
+      "homeDesc": "將 HTML 原始碼轉為 PDF",
+      "pageDesc": "貼上或上傳 HTML，在瀏覽器中轉換為 PDF"
+    },
+    "markdownToPdf": {
+      "title": "Markdown 轉 PDF",
+      "homeDesc": "撰寫 Markdown，匯出 PDF",
+      "pageDesc": "即時預覽 Markdown，在客戶端下載 PDF"
+    },
+    "pdfToExcel": {
+      "title": "PDF 轉 Excel",
+      "homeDesc": "擷取表格為 .xlsx 或 CSV",
+      "pageDesc": "偵測 PDF 中的表格資料，預覽並調整欄位後匯出為 Excel 或 CSV"
+    },
+    "pdfToPpt": {
+      "title": "PDF 轉 PowerPoint",
+      "homeDesc": "將 PDF 頁面轉為可編輯投影片",
+      "pageDesc": "將 PDF 頁面轉換為含背景圖與文字方塊的可編輯 PowerPoint 簡報"
+    },
+    "redact": {
+      "title": "PDF 塗黑",
+      "homeDesc": "永久移除敏感內容",
+      "pageDesc": "繪製塗黑區域或查找 SSN、金融卡與 email — 用戶端安全扁平化"
+    },
+    "repair": {
+      "title": "修復 PDF",
+      "homeDesc": "修復損壞的 PDF 檔案",
+      "pageDesc": "恢復損壞的 xref 表與 trailer — 用戶端重建"
+    },
+    "grayscale": {
+      "title": "PDF 轉灰階",
+      "homeDesc": "將 PDF 轉為灰階，便於列印",
+      "pageDesc": "將彩色頁面轉為灰階或高對比黑白 — 純用戶端"
+    },
+    "halve": {
+      "title": "PDF 對半分割",
+      "homeDesc": "將跨頁掃描一分為二",
+      "pageDesc": "沿中線分割每一頁 — 適合掃描書籍跨頁"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "多頁合一",
+      "pageDesc": "將 PDF 頁面拼到更少張紙上 — 2-up、4-up 等，適合省紙列印"
+    },
+    "formFiller": {
+      "title": "填寫 PDF 表單",
+      "homeDesc": "填寫互動式 AcroForm 欄位",
+      "pageDesc": "在瀏覽器中偵測並填寫 PDF 表單欄位 — 側邊欄編輯器與頁面疊加輸入"
+    },
+    "nativeTextEdit": {
+      "title": "編輯 PDF 文字",
+      "homeDesc": "點擊現有文字並原位替換",
+      "pageDesc": "以 pdf.js 定位文字層，pdf-lib 遮罩原文字並覆蓋新內容"
+    },
+    "pdfToText": {
+      "title": "PDF 轉文字 / RTF / HTML",
+      "homeDesc": "匯出 PDF 文字為 TXT、RTF 或 HTML",
+      "pageDesc": "使用 pdf.js 擷取文字，下載 TXT、RTF 或安全 HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF 轉 EPUB",
+      "homeDesc": "將 PDF 頁面轉為可重排 EPUB 電子書",
+      "pageDesc": "擷取文字為 EPUB 3 章節，支援中繼資料、目錄與閱讀器預設"
+    },
+    "resize": {
+      "title": "調整 PDF 頁面大小",
+      "homeDesc": "將頁面改為 A4、Letter 或自訂尺寸",
+      "pageDesc": "將 PDF 頁面縮放到標準紙張尺寸 — 適應、填充或拉伸"
+    },
+    "reverse": {
+      "title": "反轉 PDF 頁面",
+      "homeDesc": "即時翻轉頁面順序",
+      "pageDesc": "反轉 PDF 中所有頁面 — 第一頁變最後一頁，純用戶端處理"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "找不到頁面",
-    "homeCta": "返回首頁"
+    "homeCta": "返回首頁",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "移除",
@@ -324,7 +424,8 @@
       "endOfFile": "檔案結尾",
       "applyingChanges": "正在套用變更…",
       "saveOrganized": "儲存整理後的 PDF",
-      "downloadFinal": "下載最終 PDF"
+      "downloadFinal": "下載最終 PDF",
+      "reverseAll": "反轉所有頁面"
     },
     "pageNumbers": {
       "appearance": "外觀",
@@ -492,6 +593,309 @@
         "fonts": "字型清單",
         "noFonts": "未發現嵌入字型。"
       }
+    },
+    "compare": {
+      "dropLabel": "拖放恰好 2 個 PDF 進行比較",
+      "needTwoPdfs": "請選擇恰好 2 個 PDF 檔案。",
+      "loadFailed": "無法載入一或兩個 PDF。",
+      "modeVisual": "視覺比對",
+      "modeText": "文字比對",
+      "swap": "交換 A / B",
+      "discard": "捨棄",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "載入檔案",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "列印…",
+      "placeholder": "在此貼上 HTML…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "轉換中… {percent}%",
+      "convert": "轉換為 PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "載入檔案",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "列印…",
+      "placeholder": "在此撰寫 Markdown…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "轉換中… {percent}%",
+      "convert": "轉換為 PDF",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "透過文字對齊偵測表格，無需框線。匯出前可用 +/- 調整欄位邊界。",
+      "tablesDetected": "個表格已偵測",
+      "scanning": "正在掃描 PDF…",
+      "scanningPage": "正在掃描第 {current} 頁，共 {total} 頁…",
+      "errorAnalyze": "無法讀取 PDF，可能已加密或僅為掃描圖。",
+      "errorExport": "匯出失敗。請調整偵測參數或至少選擇一個表格。",
+      "refineTitle": "表格調整",
+      "columnTolerance": "欄位對齊容差",
+      "noTables": "未在此文件中找到對齊的表格。",
+      "tableLabel": "第 {page} 頁 — {rows}×{cols}",
+      "formatLabel": "格式",
+      "sheetModeLabel": "工作表",
+      "sheetSingle": "單一工作表",
+      "sheetPerPage": "每頁一表",
+      "exportAction": "匯出",
+      "exporting": "正在匯出…",
+      "completeTitle": "匯出完成",
+      "downloadExport": "下載檔案"
+    },
+    "pdfToPpt": {
+      "infoBody": "每個選取的頁面會產生一張投影片。背景圖模式保留頁面點陣作為背景，並在上層疊加可編輯文字方塊。",
+      "pagesSelected": "頁已選",
+      "layoutLabel": "投影片尺寸",
+      "layout169": "16:9 寬螢幕",
+      "layout43": "4:3 標準",
+      "templateLabel": "版面範本",
+      "templateBackground": "背景圖 + 文字",
+      "templateEditable": "僅可編輯文字",
+      "converting": "正在建立簡報…",
+      "convertingPage": "正在處理第 {current} 張，共 {total} 張…",
+      "convertAction": "轉換為 PowerPoint",
+      "errorConvert": "轉換失敗，PDF 可能已加密或無法讀取。",
+      "completeTitle": "簡報已就緒",
+      "downloadPpt": "下載 PowerPoint 檔案"
+    },
+    "redact": {
+      "infoBody": "在敏感區域拖曳框選。受影響頁面將被點陣化，文字無法復原。",
+      "drawHint": "在頁面上點擊並拖曳以新增塗黑區域",
+      "previewLabel": "塗黑預覽（半透明）",
+      "patternLabel": "自動偵測模式",
+      "pattern_ssn": "社會安全號碼",
+      "pattern_creditCard": "信用卡號",
+      "pattern_email": "電子郵件地址",
+      "findPatternsAction": "在所有頁面查找",
+      "pageLabel": "第 {current} 頁，共 {total} 頁",
+      "regionsCount": "{count} 個塗黑區域",
+      "regionItem": "第 {page} 頁",
+      "removeRegion": "移除",
+      "removeFile": "移除檔案",
+      "scrubMetadataLabel": "清除文件中繼資料",
+      "scrubMetadataHint": "從輸出移除標題、作者、主旨與關鍵字",
+      "applyAction": "套用塗黑",
+      "applying": "正在套用塗黑…",
+      "applyingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "塗黑完成",
+      "downloadRedacted": "下載塗黑後的 PDF",
+      "errorApply": "塗黑失敗，PDF 可能已加密或無法讀取。",
+      "errorScan": "模式掃描失敗。"
+    },
+    "repair": {
+      "infoBody": "上傳一個或多個無法開啟或下載損壞的 PDF。加密檔可填密碼。重建結構、驗證後單獨下載或 ZIP。",
+      "repairAction": "修復 PDF",
+      "repairing": "正在修復…",
+      "repairingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "修復完成",
+      "downloadRepaired": "下載修復後的 PDF",
+      "errorRepair": "修復失敗。檔案可能不是 PDF 或損壞過於嚴重。",
+      "reportTitle": "恢復報告",
+      "strategyLabel": "策略",
+      "strategy_pdfLibRebuild": "結構重建（保留向量）",
+      "strategy_pdfjsRasterRebuild": "視覺重建（頁面點陣化）",
+      "objectsFound": "發現的 PDF 物件",
+      "objectsWithEndobj": "含 endobj 的物件",
+      "orphanObjects": "孤立物件",
+      "inputPages": "輸入頁數",
+      "outputPages": "輸出頁數",
+      "validatedYes": "輸出已驗證 — 可安全開啟",
+      "validatedNo": "驗證失敗",
+      "warningsTitle": "警告",
+      "repairAllAction": "修復全部 PDF",
+      "repairingFile": "正在修復第 {current} 個，共 {total} 個：{name}",
+      "passPlaceholder": "PDF 密碼（如已加密）",
+      "batchHint": "已選 {count} 個檔案 — 可單獨下載或 ZIP",
+      "clearFiles": "清除全部檔案",
+      "batchCompleteTitle": "批量修復完成 — {success}/{total} 成功",
+      "downloadZip": "下載 ZIP 包",
+      "fileFailed": "修復失敗",
+      "strategy_xrefSurgeryRebuild": "Xref 手術 + 結構重建"
+    },
+    "grayscale": {
+      "infoBody": "上傳 PDF，將每一頁轉為灰階。預覽第 1 頁後下載適合列印的檔案。",
+      "modeLabel": "轉換模式",
+      "modeGrayscale": "灰階（各級灰色）",
+      "modeBw": "黑白（高對比）",
+      "previewLabel": "預覽（第 1 頁）",
+      "previewColor": "原圖",
+      "previewGray": "轉換後",
+      "convertAction": "轉為灰階",
+      "converting": "正在轉換…",
+      "convertingPage": "正在處理第 {current} 頁，共 {total} 頁…",
+      "completeTitle": "轉換完成",
+      "downloadGrayscale": "下載灰階 PDF",
+      "errorConvert": "轉換失敗。PDF 可能已加密或無法讀取。",
+      "savingsLabel": "大小：{before} KB → {after} KB（變化 {percent}%）"
+    },
+    "halve": {
+      "orientationLabel": "分割方向",
+      "vertical": "垂直（左右）",
+      "horizontal": "水平（上下）",
+      "cutLineLabel": "切割線位置",
+      "cutLineHint": "針對偏移掃描微調。每一頁變為兩頁。",
+      "halving": "正在分割頁面…",
+      "halveAction": "對半分割 PDF",
+      "downloadHalved": "下載分割後的 PDF"
+    },
+    "nUp": {
+      "layoutLabel": "每頁版數",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "頁面順序",
+      "sortZ": "Z 序（由左至右）",
+      "sortN": "N 序（由上至下）",
+      "marginLabel": "頁面間距",
+      "marginHint": "拼頁之間的間距（PDF 點）。",
+      "processing": "正在產生 N-up 版面…",
+      "action": "產生 N-up PDF",
+      "download": "下載 N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "正在掃描表單欄位…",
+      "noFields": "此 PDF 中未找到互動式表單欄位。",
+      "loadError": "無法讀取此 PDF，請嘗試其他檔案。",
+      "fieldsTitle": "表單欄位（{count}）",
+      "readOnly": "唯讀",
+      "selectOption": "請選擇…",
+      "pageIndicator": "第 {current} 頁，共 {total} 頁",
+      "flattenLabel": "扁平化表單（輸出不可再編輯）",
+      "requiredError": "請填寫必填欄位：{fields}",
+      "applyError": "無法套用表單值，請重試。",
+      "filling": "正在套用表單資料…",
+      "fillAction": "套用並下載",
+      "downloadFilled": "下載已填寫 PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "正在掃描文字層…",
+      "noText": "此 PDF 中未找到可選文字。",
+      "loadError": "無法讀取此 PDF，請嘗試其他檔案。",
+      "pageIndicator": "第 {current} 頁，共 {total} 頁",
+      "editorTitle": "編輯所選文字",
+      "colorLabel": "顏色",
+      "saveEdit": "儲存修改",
+      "cancelEdit": "取消",
+      "sidebarTitle": "文字修改",
+      "sidebarHint": "點擊頁面上標示的文字。已儲存的修改會顯示為綠色。",
+      "editedCount": "已準備 {count} 處修改",
+      "downloadAction": "套用修改並下載",
+      "downloadEdited": "下載已編輯 PDF",
+      "applying": "正在套用修改…",
+      "applyError": "無法套用文字修改，請重試。",
+      "reset": "選擇其他 PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "文字擷取",
+      "infoBody": "適用於文字型 PDF；掃描件可能需要先 OCR。",
+      "formatLabel": "輸出格式",
+      "format": {
+        "txt": "純文字 (.txt)",
+        "rtf": "富文本 (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "HTML 中包含頁面圖片",
+      "converting": "正在擷取文字…",
+      "convertingPage": "第 {current} 頁，共 {total} 頁",
+      "convertAction": "擷取並下載",
+      "errorConvert": "無法從此 PDF 擷取文字。",
+      "success": "文字匯出成功",
+      "downloadAction": "下載檔案",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "書名",
+      "authorLabel": "作者",
+      "presetLabel": "閱讀器預設",
+      "preset": {
+        "generic": "通用",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "封面圖片（可選）",
+      "converting": "正在建立 EPUB…",
+      "convertingPage": "第 {current} 頁，共 {total} 頁",
+      "convertAction": "轉換為 EPUB",
+      "errorConvert": "無法從此 PDF 建立 EPUB。",
+      "success": "EPUB 建立成功",
+      "downloadAction": "下載 EPUB"
+    },
+    "resize": {
+      "presetLabel": "目標紙張尺寸",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "自訂尺寸"
+      },
+      "customWidthLabel": "寬度 (mm)",
+      "customHeightLabel": "高度 (mm)",
+      "scopeLabel": "頁面範圍",
+      "scope": {
+        "uniform": "所有頁面相同尺寸",
+        "uniformHint": "每一頁都使用您選擇的目標紙張尺寸",
+        "perPage": "逐頁（混合尺寸）",
+        "perPageHint": "每頁按自身方向套用目標尺寸 — 適合 Letter/Legal 混合掃描"
+      },
+      "modeLabel": "縮放模式",
+      "mode": {
+        "fit": "適應（留邊）",
+        "fitHint": "整頁可見；比例不同時會有空白邊距",
+        "fill": "填充（置中裁剪）",
+        "fillHint": "頁面填滿目標；邊緣可能被裁剪",
+        "stretch": "拉伸",
+        "stretchHint": "精確填滿目標；可能扭曲寬高比"
+      },
+      "limitationsNote": "調整大小後，連結和表單欄位可能無法正常運作。",
+      "previewLabel": "預覽（第 1 頁）",
+      "previewBefore": "原始",
+      "previewAfter": "調整後",
+      "previewLoading": "正在更新預覽…",
+      "processing": "正在調整頁面大小…",
+      "action": "調整 PDF 頁面大小",
+      "download": "下載調整後的 PDF",
+      "errorInvalidSize": "請輸入有效的寬度和高度（10–1000 mm）。",
+      "errorApply": "調整大小失敗。PDF 可能已加密或無法讀取。"
+    },
+    "reverse": {
+      "previewFirst": "第一頁",
+      "previewLast": "最後一頁",
+      "previewCaption": "反轉前預覽",
+      "action": "反轉頁面",
+      "processing": "正在反轉頁面…",
+      "download": "下載反轉後的 PDF",
+      "singlePageNote": "單頁 PDF 保持不變。",
+      "errorApply": "反轉失敗。PDF 可能已加密或無法讀取。"
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "因使用 GoPDF.fyi 產生的爭議，應先嘗試以善意協商解決。若無法解決，除您所在地法律禁止外，爭議應依適用規則提交具拘束力之仲裁。集體訴訟之放棄：您同意僅以個人身分解決爭議，不作為集體訴訟之一員。",
     "governingLawTitle": "適用法律",
     "governingLawDesc": "本條款受適用法律管轄並解釋。不受仲裁拘束之訴訟應向有管轄權之法院提起。"
+  },
+  "ReportIssue": {
+    "trigger": "回報問題",
+    "title": "回報問題",
+    "hint": "無需登入。描述與頁面上下文會提交到 GitHub 建立公開 Issue。",
+    "descriptionLabel": "發生什麼問題？",
+    "descriptionPlaceholder": "請描述您預期的結果與實際情況…",
+    "stepsLabel": "重現步驟（選填）",
+    "stepsPlaceholder": "1. 開啟工具\n2. 上傳檔案\n3. 點擊轉換",
+    "contextLabel": "自動附帶的上下文",
+    "openGitHub": "在 GitHub 開啟（手動）",
+    "copyReport": "複製報告",
+    "copied": "已複製",
+    "cancel": "取消",
+    "privacyNote": "PDF 留在瀏覽器內。僅您填寫的文字會送到 GitHub，不會上傳檔案。",
+    "submitReport": "提交回報",
+    "submitting": "提交中…",
+    "submitSuccess": "已建立 Issue #{number}",
+    "submitError": "提交失敗。請嘗試在 GitHub 開啟或複製報告。",
+    "submitNotConfigured": "此環境未設定直接提交。請使用在 GitHub 開啟或複製報告。",
+    "viewIssue": "在 GitHub 查看",
+    "close": "關閉",
+    "bannerTitle": "遇到問題？",
+    "bannerBody": "向我們回報，無需登入。"
   }
 }

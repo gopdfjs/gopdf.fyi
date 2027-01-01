@@ -20,35 +20,66 @@ import {
   PenTool,
   Hash,
   FileText,
+  Columns2,
   Crop,
+  LayoutGrid,
   Layout,
+  ClipboardList,
   Trash2,
   Clock,
   Search,
+  GitCompare,
   Activity,
   ImagePlus,
+  Code,
+  FileCode,
+  Presentation,
+  FileSpreadsheet,
+  Eraser,
+  Wrench,
+  Palette,
+  BookOpen,
+  AlignLeft,
+  Maximize2,
+  ArrowDownUp,
 } from "lucide-react";
 
 const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "ocr", icon: <Search className="w-6 h-6" /> },
   { slug: "edit", icon: <FileEdit className="w-6 h-6" /> },
   { slug: "merge", icon: <Combine className="w-6 h-6" /> },
+  { slug: "compare", icon: <GitCompare className="w-6 h-6" /> },
   { slug: "split", icon: <Scissors className="w-6 h-6" /> },
   { slug: "compress", icon: <Minimize2 className="w-6 h-6" /> },
+  { slug: "repair", icon: <Wrench className="w-6 h-6" /> },
+  { slug: "grayscale", icon: <Palette className="w-6 h-6" /> },
   { slug: "rotate", icon: <RotateCw className="w-6 h-6" /> },
   { slug: "pdf-to-jpg", icon: <ImageIcon className="w-6 h-6" /> },
   { slug: "jpg-to-pdf", icon: <FileImage className="w-6 h-6" /> },
   { slug: "watermark", icon: <Type className="w-6 h-6" /> },
   { slug: "protect", icon: <Lock className="w-6 h-6" /> },
+  { slug: "redact", icon: <Eraser className="w-6 h-6" /> },
   { slug: "unlock", icon: <Unlock className="w-6 h-6" /> },
   { slug: "organize", icon: <FileCheck className="w-6 h-6" /> },
+  { slug: "reverse", icon: <ArrowDownUp className="w-6 h-6" /> },
   { slug: "sign", icon: <PenTool className="w-6 h-6" /> },
   { slug: "page-numbers", icon: <Hash className="w-6 h-6" /> },
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
+  { slug: "pdf-to-excel", icon: <FileSpreadsheet className="w-6 h-6" /> },
+  { slug: "pdf-to-ppt", icon: <Presentation className="w-6 h-6" /> },
+  { slug: "pdf-to-text", icon: <AlignLeft className="w-6 h-6" /> },
+  { slug: "pdf-to-epub", icon: <BookOpen className="w-6 h-6" /> },
+  { slug: "native-text-edit", icon: <Type className="w-6 h-6" /> },
   { slug: "crop", icon: <Crop className="w-6 h-6" /> },
+  { slug: "resize", icon: <Maximize2 className="w-6 h-6" /> },
+  { slug: "halve", icon: <Columns2 className="w-6 h-6" /> },
+  { slug: "n-up", icon: <LayoutGrid className="w-6 h-6" /> },
+  { slug: "form-filler", icon: <ClipboardList className="w-6 h-6" /> },
   { slug: "header-footer", icon: <Layout className="w-6 h-6" /> },
   { slug: "extract-images", icon: <ImagePlus className="w-6 h-6" /> },
   { slug: "understand-pdf", icon: <Activity className="w-6 h-6" /> },
+  { slug: "html-to-pdf", icon: <Code className="w-6 h-6" /> },
+  { slug: "markdown-to-pdf", icon: <FileCode className="w-6 h-6" /> },
 ];
 
 export default function Home() {
@@ -142,7 +173,7 @@ export default function Home() {
             <h2 className="text-xl font-bold text-gray-900">{t("allPdfTools")}</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-            {HOME_TOOL_SLUGS.map(({ slug, icon }) => {
+            {HOME_TOOL_SLUGS.filter(({ slug }) => slug in TOOL_SLUG_TO_MESSAGE_KEY).map(({ slug, icon }) => {
               const key = TOOL_SLUG_TO_MESSAGE_KEY[slug];
               return (
                 <Link
