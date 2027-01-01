@@ -59,7 +59,8 @@
     "pdfToText": "PDFをテキストへ",
     "pdfToEpub": "PDFをEPUBへ",
     "resize": "PDFのサイズ変更",
-    "reverse": "PDFのページ順を反転"
+    "reverse": "PDFのページ順を反転",
+    "webOptimize": "Web向けに最適化"
   },
   "NavGroups": {
     "convert": "変換",
@@ -243,6 +244,11 @@
       "title": "PDFのページ順を反転",
       "homeDesc": "ページ順をすぐに反転",
       "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
+    },
+    "webOptimize": {
+      "title": "Web表示用に最適化",
+      "homeDesc": "全体のダウンロード前に1ページ目を表示",
+      "pageDesc": "PDFを線形化し、Webビューアで最初のページを早く表示できるようにします。処理はすべてブラウザ内です"
     }
   },
   "History": {
@@ -896,6 +902,15 @@
       "download": "反転したPDFをダウンロード",
       "singlePageNote": "1ページのPDFは変更されません。",
       "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
+    },
+    "webOptimize": {
+      "action": "PDFを最適化",
+      "processing": "最適化中…",
+      "download": "最適化したPDFをダウンロード",
+      "ready": "高速Web表示に対応しました",
+      "firstPage": "1ページ目の表示に必要なのは {total} のうち最初の {first} です。",
+      "errorPassword": "このPDFを開くにはパスワードが必要です。先に「PDFのロック解除」で解除してください。",
+      "errorFailed": "最適化に失敗しました。PDFが破損している可能性があります。"
     }
   },
   "PrivacyPage": {
