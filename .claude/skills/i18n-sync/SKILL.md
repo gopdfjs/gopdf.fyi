@@ -1,82 +1,139 @@
 ---
-name: I18n Locale Parity & Synchronization
-description: Strict workflow for ensuring every new UI string is universally translated across all supported languages.
+name: i18n-sync
+description: >-
+  Mandatory workflow when adding or changing @gopdf/web tool UI strings. Covers
+  toolSlugRegistry.json, spec files, translate_locales.js, all 11 locales, and
+  check:i18n. Use for new tools, ToolPages/ToolsCatalog/Tools keys, messages/*.json,
+  MISSING_MESSAGE errors, or any next-intl copy change.
 ---
 
-# Critical Requirement
+# i18n-sync — new tool & locale workflow
 
-When adding any frontend copy that uses `next-intl` (e.g. `useTranslations`), you are **STRICTLY FORBIDDEN** from only updating one or two locale files. A single missing key throws a fatal `MISSING_MESSAGE` SSR crash for any foreign user.
+**Never edit only `en-US.json` or a single locale.** A missing key crashes SSR for foreign users (`MISSING_MESSAGE`).
 
-The app is localized into exactly **11 locales** in `/Volumes/ORICO/ws/prj/systembug/ilovepdf/apps/web/messages/`:
+## Single sources of truth
 
-| File | Language |
-|---|---|
-| `de.json` | German |
-| `en-CA.json` | English – Canada |
-| `en-GB.json` | English – UK |
-| `en-US.json` | English – US |
-| `es.json` | Spanish |
-| `fr.json` | French |
-| `ja.json` | Japanese |
-| `ko.json` | Korean |
-| `ru.json` | Russian |
-| `zh-CN.json` | Simplified Chinese |
-| `zh-TW.json` | Traditional Chinese |
+| File | Role |
+|------|------|
+| `apps/web/lib/toolSlugRegistry.json` | URL slug → camelCase message key (used by app **and** `pnpm check:i18n`) |
+| `apps/web/messages/en-US.json` | English message tree shape |
+| `.claude/skills/i18n-sync/specs/<feature>.json` | Translations injected into all 11 locales |
 
----
+## New tool checklist (do all steps)
 
-# Workflow: Adding New Keys
+### 1 — Register slug
 
-## Step 1 — Write a spec file
+Add `"my-tool-slug": "myToolKey"` to **`apps/web/lib/toolSlugRegistry.json`**.
 
-Create a JSON spec file under `.agents/skills/i18n-sync/specs/<feature-name>.json`.
+Also wire the tool in app code (Header, home grid, `toolSlugToMessageKey` tests, smoke e2e). No duplicate map elsewhere — registry JSON is canonical.
 
-**Format:** Each top-level key is a locale code (or `"*"` for all locales). Values are objects with **dot-separated key paths** as keys and translated strings as values.
+### 2 — English keys in `en-US.json`
 
-- `"*"` entries are applied to ALL locales as the default/fallback.
-- Locale-specific entries override the `"*"` default for that locale.
-- Key paths may use any depth, e.g. `"ToolPages.pdfToWord.convertingPage"`.
+Minimum for every tool with message key `myToolKey`:
 
-**Example:**
+```
+Tools.myToolKey
+ToolsCatalog.myToolKey.title
+ToolsCatalog.myToolKey.homeDesc
+ToolsCatalog.myToolKey.pageDesc
+ToolPages.myToolKey.*   (every key used in page.tsx)
+```
+
+### 3 — Write translation spec
+
+Create `.claude/skills/i18n-sync/specs/<feature>.json`:
+
 ```json
 {
   "*": {
-    "ToolPages.myTool.actionLabel": "Process File"
+    "Tools.myToolKey": "English nav label",
+    "ToolsCatalog.myToolKey.title": "English title",
+    "ToolsCatalog.myToolKey.homeDesc": "English home blurb",
+    "ToolsCatalog.myToolKey.pageDesc": "English page meta",
+    "ToolPages.myToolKey.actionLabel": "English action"
   },
-  "de": {
-    "ToolPages.myTool.actionLabel": "Datei verarbeiten"
-  },
-  "zh-CN": {
-    "ToolPages.myTool.actionLabel": "处理文件"
-  }
+  "de": { "Tools.myToolKey": "…", "ToolsCatalog.myToolKey.title": "…" },
+  "zh-CN": { "Tools.myToolKey": "…", "ToolsCatalog.myToolKey.title": "…" }
 }
 ```
 
-## Step 2 — Run the injection script
+Rules:
+- `"*"` = English fallback for **all** 11 locales
+- Locale blocks (`de`, `zh-CN`, …) **override** `"*"` for that locale only
+- Dot paths, deeply merged — `ToolPages.myTool.pageDesc` not nested JSON in spec
+- Preserve ICU placeholders exactly: `{current}`, `{total}`, `{page}`, etc.
+
+Locales: `de`, `en-CA`, `en-GB`, `en-US`, `es`, `fr`, `ja`, `ko`, `ru`, `zh-CN`, `zh-TW`
+
+### 4 — Inject translations (required)
 
 ```bash
-# // turbo
-node .agents/skills/i18n-sync/scripts/translate_locales.js \
-  .agents/skills/i18n-sync/specs/<feature-name>.json
+node .claude/skills/i18n-sync/scripts/translate_locales.js \
+  .claude/skills/i18n-sync/specs/<feature>.json
 ```
 
-The script will deeply merge the spec into all 11 locale files and print a summary.
+Expect: `Updated 11/11 locale files`. **Committing without this step leaves English-only or missing keys.**
 
-## Step 3 — Verify
+Optional structural sync after English-only edits:
 
 ```bash
-pnpm tsc --noEmit
+pnpm --filter @gopdf/web messages:sync   # fill missing keys from en-US (English)
+pnpm --filter @gopdf/web messages:prune  # remove orphans after key deletion
 ```
 
-Confirm zero type errors. Optionally test by navigating to a non-English locale in the browser.
+`sync` does **not** translate — use the spec + `translate_locales.js` for real translations.
 
----
+### 5 — Verify (all must pass)
 
-# Script Reference
+```bash
+pnpm check:i18n                    # ToolsCatalog + Tools for every registered slug
+pnpm --filter @gopdf/i18n test     # full leaf parity vs en-US, ICU placeholders
+pnpm --filter @gopdf/web build
+```
 
-**`scripts/translate_locales.js`** — General-purpose injection CLI.
-- Args: path to a spec JSON file (see format above)
-- Reads all 11 locale files, deeply merges key paths, writes back atomically
+Spot-check: open `/zh-CN` home and tool page — no console `MISSING_MESSAGE`.
 
-**`scripts/sync_locales.js`** — English-only structural parity tool.
-- Use this when you only need English fallbacks to pass a build check
+## Changing existing copy
+
+1. Edit `en-US.json` (or spec `"*"` entry)
+2. Update spec locale blocks for non-English strings
+3. Re-run `translate_locales.js` on the spec
+4. If keys removed from en-US: `pnpm --filter @gopdf/web messages:prune`
+5. Run step 5 verify commands
+
+## Anti-patterns
+
+| Don't | Why |
+|-------|-----|
+| Add slug only to `toolSlugToMessageKey.ts` | Scan uses `toolSlugRegistry.json`; pre-commit will miss keys |
+| Run only `messages:sync` | Fills English, not zh-CN/de/… translations |
+| Skip spec for "small" tools | Same 4 namespaces required; home page needs ToolsCatalog |
+| Trust `check:i18n` alone for ToolPages | It checks catalog keys; `@gopdf/i18n` parity catches ToolPages gaps |
+
+## Scripts
+
+| Script | Purpose |
+|--------|---------|
+| `.claude/skills/i18n-sync/scripts/translate_locales.js <spec>` | Merge spec into all 11 locale JSON files |
+| `pnpm check:i18n` | `scripts/scan-i18n-gaps.mjs` — registry slugs × Tools/ToolsCatalog |
+| `pnpm --filter @gopdf/web messages:sync\|prune` | Structural parity via `@gopdf/locale-cli` |
+
+## Related skill
+
+`gopdf-web-locale-messages` — ICU rules, sync/prune details, placeholder conventions.
+
+## RFC tool workflow
+
+Every **tool RFC** (see completed `0024`, `0025`, `0071`) must ship in one pass:
+
+| Step | Deliverable |
+|------|-------------|
+| RFC | `.spec/rfc/completed/00XX-<slug>.md` with `[x]` success criteria |
+| Registry | `apps/web/lib/toolSlugRegistry.json` |
+| Logic | `packages/*/src/...` + `apps/web/lib/tools/*.ts` re-export |
+| UI | `apps/web/app/[locale]/tools/<slug>/page.tsx`, Header, home, smoke e2e |
+| i18n spec | `.claude/skills/i18n-sync/specs/<feature>.json` → `translate_locales.js` (11 locales) |
+| Tests | package unit tests + e2e spec |
+| Verify | `pnpm check:i18n`, `@gopdf/i18n test`, web build |
+
+**Never** mark an RFC complete without step 5 (translated spec injection). `messages:sync` ≠ translation.

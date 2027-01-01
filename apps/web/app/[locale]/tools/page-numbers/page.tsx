@@ -1,11 +1,12 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { addPageNumbers, PageNumberPosition } from "@gopdf/ops";
+import { addPageNumbers, PageNumberPosition } from "@/lib/tools/pageNumbers";
 import { Hash, Grid3X3, ArrowRight, Settings2 } from "lucide-react";
 
 const positions: PageNumberPosition[] = [
@@ -32,7 +33,7 @@ export default function PageNumbersPage() {
     try {
       const bytes = await addPageNumbers(file, { position, startNumber, fontSize, prefix, suffix, color });
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "numbered.pdf",
         tool: shortTitle,

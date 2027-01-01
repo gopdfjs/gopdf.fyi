@@ -1,5 +1,5 @@
 "use client";
-import BuyMeCoffeeButton from "@gopdf/ui/BuyMeCoffeeButton";
+import BuyMeCoffeeButton from "@/app/components/BuyMeCoffeeButton";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 

@@ -13,15 +13,16 @@ description: >-
 
 ## Scope
 
+- **Slug registry**: `apps/web/lib/toolSlugRegistry.json` — add every new `/tools/[slug]` here first (`pnpm check:i18n` reads this file).
 - **Source of truth**: `apps/web/messages/en-US.json` — add, rename, or remove keys here first.
 - **Supported locales** (must have a matching `*.json`): defined in `packages/i18n/src/locales.ts` (`zh-CN`, `zh-TW`, `ja`, `ko`, `en-US`, `en-GB`, `en-CA`, `fr`, `es`, `de`, `ru`).
 - **App**: `apps/web` (`@gopdf/web`), Next.js App Router + `next-intl`.
 
 ## CLI (monorepo)
 
-**Package:** `packages/locale-cli` (`@gopdf/locale-cli`). **Binary:** `gopdf-locale`.
+**Tool:** `tools/locale-cli` (`@gopdf/locale-cli`). **Binary:** `gopdf-locale`.
 
-Implementation lives in the workspace package so it can be **reused or copied** into another repo (see `packages/locale-cli/lib/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
+Implementation lives in the workspace tool so it can be **reused or copied** into another repo (see `tools/locale-cli/src/`). `@gopdf/web` depends on it and exposes npm scripts with `cwd` = `apps/web` (default messages dir = `./messages`).
 
 From repo root:
 
@@ -146,10 +147,17 @@ pnpm --filter @gopdf/web build
 - Running **prune** expecting it to **add** keys — use **sync** for that; **prune** only removes orphans.
 - Skipping **prune** after deleting keys from `en-US.json` — leaves stale keys in `de.json`, `fr.json`, etc.
 - Editing only `fr.json` with new keys but not updating `en-US.json` — breaks single-source-of-truth.
+- Adding a tool slug without updating `toolSlugRegistry.json` — `check:i18n` will not scan the new tool.
+
+## New tool translations
+
+Use the **`i18n-sync`** skill (`.claude/skills/i18n-sync/SKILL.md`): spec file + `translate_locales.js` for all 11 locales. `messages:sync` alone only copies English.
 
 ## Related paths
 
+- Slug registry: `apps/web/lib/toolSlugRegistry.json`
+
 - Messages: `apps/web/messages/*.json`
-- CLI package: `packages/locale-cli` (`gopdf-locale` binary)
+- CLI tool: `tools/locale-cli` (`gopdf-locale` binary)
 - Locale list: `packages/i18n/src/locales.ts`
 - Routing: `packages/i18n/src/routing.ts`

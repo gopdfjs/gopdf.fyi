@@ -2,13 +2,13 @@ import { test, expect } from "@playwright/test";
 
 const toolSlugs = [
     // Convert
-    "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word",
+    "pdf-to-jpg", "jpg-to-pdf", "extract-images", "pdf-to-word", "pdf-to-excel", "pdf-to-ppt", "pdf-to-text", "pdf-to-epub", "html-to-pdf", "markdown-to-pdf",
     // Optimize
-    "compress", "understand-pdf", "merge", "split", "organize",
+    "compress", "grayscale", "repair", "understand-pdf", "merge", "split", "organize", "reverse",
     // Edit
-    "edit", "rotate", "crop", "watermark", "header-footer", "page-numbers",
+    "edit", "native-text-edit", "rotate", "crop", "resize", "halve", "n-up", "form-filler", "watermark", "header-footer", "page-numbers",
     // Security
-    "protect", "unlock",
+    "protect", "unlock", "redact",
     // Sign
     "sign"
 ];
