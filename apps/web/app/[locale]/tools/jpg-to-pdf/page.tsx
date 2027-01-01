@@ -14,22 +14,29 @@ export default function JpgToPdfPage() {
   const [files, setFiles] = useState<File[]>([]);
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const addFiles = (newFiles: File[]) => {
-    setFiles((prev) => [...prev, ...newFiles.filter(f => f.type.startsWith("image/"))]);
+    setFiles((prev) => [...prev, ...newFiles.filter(f => f.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))]);
     setResult(null);
+    setError(null);
   };
 
   const run = async () => {
     if (!files.length) return;
     setProcessing(true);
-    try { setResult(await jpgToPdf(files)); }
+    try {
+      setError(null);
+      setResult(await jpgToPdf(files));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Image conversion failed. Please check the selected files and try again.");
+    }
     finally { setProcessing(false); }
   };
 
   return (
     <ToolShell title={title} description={pageDesc}>
-      <DropZone onFiles={addFiles} accept="image/jpeg,image/png,image/jpg" multiple label={t("dropLabel")} />
+      <DropZone onFiles={addFiles} accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple label={t("dropLabel")} />
       {files.length > 0 && (
         <>
           <div className="mt-4 grid grid-cols-4 gap-3">
@@ -57,6 +64,7 @@ export default function JpgToPdfPage() {
           </button>
         </>
       )}
+      {error && <p role="alert" className="mt-3 text-sm text-red-600">{error}</p>}
       {result && (
         <div className="mt-4">
           <DownloadButton data={result} filename="images.pdf" label={t("downloadPdf")} />
