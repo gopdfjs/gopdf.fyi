@@ -1,11 +1,12 @@
 "use client";
+import { useHistoryStore } from "@/lib/store";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { mergePdfs } from "@gopdf/ops";
+import { mergePdfs } from "@/lib/tools/merge";
 import FileThumbnail from "@/app/components/FileThumbnail";
 import {
   DndContext,
@@ -104,7 +105,7 @@ export default function MergePage() {
     try {
       const bytes = await mergePdfs(files.map((f) => f.file));
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "merged.pdf",
         tool: shortTitle,

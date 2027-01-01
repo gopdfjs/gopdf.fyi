@@ -43,7 +43,23 @@
     "crop": "Обрезать PDF",
     "headerFooter": "Колонтитулы",
     "extractImages": "Извлечь изображения",
-    "understandPdf": "Анализ PDF"
+    "understandPdf": "Анализ PDF",
+    "compare": "Сравнить PDF",
+    "htmlToPdf": "HTML в PDF",
+    "markdownToPdf": "Markdown в PDF",
+    "pdfToExcel": "PDF в Excel",
+    "pdfToPpt": "PDF в PowerPoint",
+    "redact": "Закрасить PDF",
+    "repair": "Восстановить PDF",
+    "grayscale": "PDF в оттенках серого",
+    "halve": "Разделить PDF пополам",
+    "nUp": "N-up PDF",
+    "formFiller": "Заполнить PDF-форму",
+    "nativeTextEdit": "Редактировать текст PDF",
+    "pdfToText": "PDF в текст",
+    "pdfToEpub": "PDF в EPUB",
+    "resize": "Изменить размер PDF",
+    "reverse": "Обратить порядок PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -147,6 +163,86 @@
       "title": "Анализ PDF",
       "homeDesc": "Анализ структуры PDF",
       "pageDesc": "Раскрывает глубокие структурные метрики и скрытые метаданные вашего PDF"
+    },
+    "compare": {
+      "title": "Сравнить PDF",
+      "homeDesc": "Сравнить две версии PDF рядом",
+      "pageDesc": "Подсветить визуальные и текстовые различия между двумя PDF в браузере"
+    },
+    "htmlToPdf": {
+      "title": "HTML в PDF",
+      "homeDesc": "Конвертировать HTML в PDF",
+      "pageDesc": "Вставьте или загрузите HTML и конвертируйте в PDF в браузере"
+    },
+    "markdownToPdf": {
+      "title": "Markdown в PDF",
+      "homeDesc": "Пишите Markdown, экспортируйте PDF",
+      "pageDesc": "Пишите Markdown с предпросмотром и скачивайте PDF на клиенте"
+    },
+    "pdfToExcel": {
+      "title": "PDF в Excel",
+      "homeDesc": "Извлечь таблицы в .xlsx или CSV",
+      "pageDesc": "Обнаружение табличных данных в PDF и экспорт в Excel или CSV с предпросмотром и настройкой столбцов"
+    },
+    "pdfToPpt": {
+      "title": "PDF в PowerPoint",
+      "homeDesc": "Превратить страницы PDF в редактируемые слайды",
+      "pageDesc": "Конвертация страниц PDF в редактируемую презентацию PowerPoint с фоновыми изображениями и текстовыми блоками"
+    },
+    "redact": {
+      "title": "Закрасить PDF",
+      "homeDesc": "Навсегда удалить конфиденциальное",
+      "pageDesc": "Области закраски или поиск SSN, карт и email — безопасное сглаживание в браузере"
+    },
+    "repair": {
+      "title": "Восстановить PDF",
+      "homeDesc": "Исправить повреждённые PDF",
+      "pageDesc": "Восстановление xref и trailer — пересборка в браузере"
+    },
+    "grayscale": {
+      "title": "PDF в оттенках серого",
+      "homeDesc": "Конвертация PDF в серый для печати",
+      "pageDesc": "Цветные страницы в серый или контрастный ч/б — на клиенте"
+    },
+    "halve": {
+      "title": "Разделить PDF пополам",
+      "homeDesc": "Разделить развороты пополам",
+      "pageDesc": "Разделите каждую страницу посередине — для отсканированных книг"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Несколько страниц на лист",
+      "pageDesc": "Разместите страницы PDF на меньшем числе листов — 2-up, 4-up и др. для компактной печати"
+    },
+    "formFiller": {
+      "title": "Заполнить PDF-форму",
+      "homeDesc": "Заполнение интерактивных полей AcroForm",
+      "pageDesc": "Обнаружение и заполнение полей PDF-формы в браузере — боковая панель и наложение"
+    },
+    "nativeTextEdit": {
+      "title": "Редактировать текст PDF",
+      "homeDesc": "Нажмите на существующий текст и замените его",
+      "pageDesc": "Найдите текст через pdf.js, замаскируйте оригинал и наложите правки через pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF в текст / RTF / HTML",
+      "homeDesc": "Экспорт текста PDF в TXT, RTF или HTML",
+      "pageDesc": "Извлечение текста через pdf.js и загрузка TXT, RTF или HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF в EPUB",
+      "homeDesc": "Преобразование страниц PDF в EPUB-книгу",
+      "pageDesc": "Текст в главы EPUB 3 с метаданными, оглавлением и пресетами читалок"
+    },
+    "resize": {
+      "title": "Изменить размер PDF",
+      "homeDesc": "Изменить размер страниц на A4, Letter или произвольный",
+      "pageDesc": "Масштабировать страницы PDF до стандартных форматов — вписать, заполнить или растянуть"
+    },
+    "reverse": {
+      "title": "Обратить порядок PDF",
+      "homeDesc": "Мгновенно изменить порядок страниц",
+      "pageDesc": "Обратить порядок всех страниц PDF — первая становится последней, на клиенте"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "Страница не найдена",
-    "homeCta": "На главную"
+    "homeCta": "На главную",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "Удалить",
@@ -324,7 +424,8 @@
       "endOfFile": "Конец файла",
       "applyingChanges": "Применение изменений…",
       "saveOrganized": "Сохранить упорядоченный PDF",
-      "downloadFinal": "Скачать итоговый PDF"
+      "downloadFinal": "Скачать итоговый PDF",
+      "reverseAll": "Обратить все страницы"
     },
     "pageNumbers": {
       "appearance": "Внешний вид",
@@ -492,6 +593,309 @@
         "fonts": "Список шрифтов",
         "noFonts": "Встроенные шрифты не найдены."
       }
+    },
+    "compare": {
+      "dropLabel": "Перетащите ровно 2 PDF для сравнения",
+      "needTwoPdfs": "Выберите ровно 2 PDF-файла.",
+      "loadFailed": "Не удалось загрузить один или оба PDF.",
+      "modeVisual": "Визуальное сравнение",
+      "modeText": "Сравнение текста",
+      "swap": "Поменять A / B",
+      "discard": "Сбросить",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Загрузить файл",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Печать…",
+      "placeholder": "Вставьте HTML сюда…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Конвертация… {percent}%",
+      "convert": "Конвертировать в PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Загрузить файл",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Печать…",
+      "placeholder": "Введите Markdown здесь…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Конвертация… {percent}%",
+      "convert": "Конвертировать в PDF",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Таблицы определяются по выравниванию текста — границы не обязательны. Настройте столбцы кнопками +/- перед экспортом.",
+      "tablesDetected": "таблиц(ы) обнаружено",
+      "scanning": "Сканирование PDF…",
+      "scanningPage": "Сканирование страницы {current} из {total}…",
+      "errorAnalyze": "Не удалось прочитать PDF. Возможно, он зашифрован или содержит только изображения.",
+      "errorExport": "Ошибка экспорта. Настройте обнаружение или выберите хотя бы одну таблицу.",
+      "refineTitle": "Уточнение таблицы",
+      "columnTolerance": "Допуск привязки столбцов",
+      "noTables": "В этом документе не найдено выровненных таблиц.",
+      "tableLabel": "Стр. {page} — {rows}×{cols}",
+      "formatLabel": "Формат",
+      "sheetModeLabel": "Листы",
+      "sheetSingle": "Один лист",
+      "sheetPerPage": "Лист на страницу",
+      "exportAction": "Экспорт",
+      "exporting": "Экспорт…",
+      "completeTitle": "Экспорт готов",
+      "downloadExport": "Скачать файл"
+    },
+    "pdfToPpt": {
+      "infoBody": "Каждая выбранная страница становится слайдом. В режиме фонового изображения растр страницы остаётся фоном с редактируемыми текстовыми блоками сверху.",
+      "pagesSelected": "стр. выбрано",
+      "layoutLabel": "Размер слайда",
+      "layout169": "16:9 широкий",
+      "layout43": "4:3 стандарт",
+      "templateLabel": "Шаблон макета",
+      "templateBackground": "Фон + текст",
+      "templateEditable": "Только редактируемый текст",
+      "converting": "Создание презентации…",
+      "convertingPage": "Обработка слайда {current} из {total}…",
+      "convertAction": "Конвертировать в PowerPoint",
+      "errorConvert": "Ошибка конвертации. PDF может быть зашифрован.",
+      "completeTitle": "Презентация готова",
+      "downloadPpt": "Скачать файл PowerPoint"
+    },
+    "redact": {
+      "infoBody": "Обведите чувствительные области. Затронутые страницы растеризуются — текст нельзя восстановить.",
+      "drawHint": "Щёлкните и перетащите на странице, чтобы добавить область",
+      "previewLabel": "Предпросмотр закраски",
+      "patternLabel": "Автопоиск шаблонов",
+      "pattern_ssn": "Номера SSN",
+      "pattern_creditCard": "Номера банковских карт",
+      "pattern_email": "Адреса email",
+      "findPatternsAction": "Искать на всех страницах",
+      "pageLabel": "Страница {current} из {total}",
+      "regionsCount": "Областей: {count}",
+      "regionItem": "Стр. {page}",
+      "removeRegion": "Удалить",
+      "removeFile": "Убрать файл",
+      "scrubMetadataLabel": "Очистить метаданные",
+      "scrubMetadataHint": "Удаляет заголовок, автора, тему и ключевые слова",
+      "applyAction": "Применить закраску",
+      "applying": "Применение закраски…",
+      "applyingPage": "Обработка {current} из {total}…",
+      "completeTitle": "Закраска завершена",
+      "downloadRedacted": "Скачать PDF",
+      "errorApply": "Ошибка закраски. PDF может быть зашифрован.",
+      "errorScan": "Ошибка поиска шаблонов."
+    },
+    "repair": {
+      "infoBody": "Загрузите PDF, который не открывается или повреждён при скачивании. Мы пересоберём структуру и проверим результат перед загрузкой.",
+      "repairAction": "Восстановить PDF",
+      "repairing": "Восстановление…",
+      "repairingPage": "Обработка {current} из {total}…",
+      "completeTitle": "Восстановление завершено",
+      "downloadRepaired": "Скачать восстановленный PDF",
+      "errorRepair": "Не удалось восстановить. Файл может не быть PDF или слишком повреждён.",
+      "reportTitle": "Отчёт о восстановлении",
+      "strategyLabel": "Стратегия",
+      "strategy_pdfLibRebuild": "Пересборка структуры (векторы сохранены)",
+      "strategy_pdfjsRasterRebuild": "Визуальная пересборка (страницы растеризованы)",
+      "objectsFound": "Найдено PDF-объектов",
+      "objectsWithEndobj": "Объекты с endobj",
+      "orphanObjects": "Сиротские объекты",
+      "inputPages": "Входные страницы",
+      "outputPages": "Выходные страницы",
+      "validatedYes": "Выход проверен — безопасно открывать",
+      "validatedNo": "Проверка не пройдена",
+      "warningsTitle": "Предупреждения",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Загрузите PDF для конвертации всех страниц в серый. Предпросмотр страницы 1, затем скачивание.",
+      "modeLabel": "Режим конвертации",
+      "modeGrayscale": "Оттенки серого",
+      "modeBw": "Ч/б (высокий контраст)",
+      "previewLabel": "Предпросмотр (стр. 1)",
+      "previewColor": "Оригинал",
+      "previewGray": "Конвертировано",
+      "convertAction": "Конвертировать в серый",
+      "converting": "Конвертация…",
+      "convertingPage": "Страница {current} из {total}…",
+      "completeTitle": "Конвертация завершена",
+      "downloadGrayscale": "Скачать PDF в сером",
+      "errorConvert": "Ошибка конвертации. PDF может быть зашифрован или нечитаем.",
+      "savingsLabel": "Размер: {before} КБ → {after} КБ ({percent}% изменение)"
+    },
+    "halve": {
+      "orientationLabel": "Направление разреза",
+      "vertical": "Вертикально (рядом)",
+      "horizontal": "Горизонтально (верх и низ)",
+      "cutLineLabel": "Положение линии разреза",
+      "cutLineHint": "Настройте для смещённых сканов. Каждая страница станет двумя.",
+      "halving": "Разделение страниц…",
+      "halveAction": "Разделить PDF",
+      "downloadHalved": "Скачать разделённый PDF"
+    },
+    "nUp": {
+      "layoutLabel": "Страниц на лист",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Порядок страниц",
+      "sortZ": "Z-порядок (слева→направо)",
+      "sortN": "N-порядок (сверху→вниз)",
+      "marginLabel": "Зазор между страницами",
+      "marginHint": "Расстояние в PDF-пунктах между размещёнными страницами.",
+      "processing": "Создание N-up макета…",
+      "action": "Создать N-up PDF",
+      "download": "Скачать N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "Сканирование полей формы…",
+      "noFields": "В этом PDF не найдено интерактивных полей формы.",
+      "loadError": "Не удалось прочитать PDF. Попробуйте другой файл.",
+      "fieldsTitle": "Поля формы ({count})",
+      "readOnly": "только чтение",
+      "selectOption": "Выбрать…",
+      "pageIndicator": "Страница {current} из {total}",
+      "flattenLabel": "Свести форму (нередактируемый результат)",
+      "requiredError": "Заполните обязательные поля: {fields}",
+      "applyError": "Не удалось применить значения формы.",
+      "filling": "Применение данных формы…",
+      "fillAction": "Применить и скачать",
+      "downloadFilled": "Скачать заполненный PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "Сканирование текстовых слоёв…",
+      "noText": "В этом PDF не найдено выделяемого текста.",
+      "loadError": "Не удалось прочитать PDF.",
+      "pageIndicator": "Страница {current} из {total}",
+      "editorTitle": "Редактировать выбранный текст",
+      "colorLabel": "Цвет",
+      "saveEdit": "Сохранить",
+      "cancelEdit": "Отмена",
+      "sidebarTitle": "Правки текста",
+      "sidebarHint": "Нажмите на текст на странице. Сохранённые правки отображаются зелёным.",
+      "editedCount": "Готово правок: {count}",
+      "downloadAction": "Применить и скачать",
+      "downloadEdited": "Скачать отредактированный PDF",
+      "applying": "Применение правок…",
+      "applyError": "Не удалось применить правки текста.",
+      "reset": "Выбрать другой PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Извлечение текста",
+      "infoBody": "Подходит для текстовых PDF. Для сканов может понадобиться OCR.",
+      "formatLabel": "Формат вывода",
+      "format": {
+        "txt": "Обычный текст (.txt)",
+        "rtf": "Форматированный текст (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Включить изображения страниц в HTML",
+      "converting": "Извлечение текста…",
+      "convertingPage": "Страница {current} из {total}",
+      "convertAction": "Извлечь и скачать",
+      "errorConvert": "Не удалось извлечь текст.",
+      "success": "Текст успешно экспортирован",
+      "downloadAction": "Скачать файл",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Название книги",
+      "authorLabel": "Автор",
+      "presetLabel": "Пресет читалки",
+      "preset": {
+        "generic": "Универсальный",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Обложка (необязательно)",
+      "converting": "Создание EPUB…",
+      "convertingPage": "Страница {current} из {total}",
+      "convertAction": "Конвертировать в EPUB",
+      "errorConvert": "Не удалось создать EPUB.",
+      "success": "EPUB успешно создан",
+      "downloadAction": "Скачать EPUB"
+    },
+    "resize": {
+      "presetLabel": "Целевой размер бумаги",
+      "preset": {
+        "a4": "A4 (210 × 297 мм)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Произвольный размер"
+      },
+      "customWidthLabel": "Ширина (мм)",
+      "customHeightLabel": "Высота (мм)",
+      "scopeLabel": "Область страниц",
+      "scope": {
+        "uniform": "Одинаковый размер для всех страниц",
+        "uniformHint": "Каждая страница использует выбранный целевой формат",
+        "perPage": "По странице (смешанные размеры)",
+        "perPageHint": "Каждая страница получает целевой размер в своей ориентации — для смешанных Letter/Legal сканов"
+      },
+      "modeLabel": "Режим масштабирования",
+      "mode": {
+        "fit": "Вписать (letterbox)",
+        "fitHint": "Вся страница видна; пустые поля при другом соотношении сторон",
+        "fill": "Заполнить (обрезка по центру)",
+        "fillHint": "Страница заполняет цель; края могут обрезаться",
+        "stretch": "Растянуть",
+        "stretchHint": "Точно заполняет цель; может исказить пропорции"
+      },
+      "limitationsNote": "Ссылки и поля форм могут не работать корректно после изменения размера.",
+      "previewLabel": "Предпросмотр (страница 1)",
+      "previewBefore": "Оригинал",
+      "previewAfter": "Изменённый",
+      "previewLoading": "Обновление предпросмотра…",
+      "processing": "Изменение размера страниц…",
+      "action": "Изменить размер PDF",
+      "download": "Скачать изменённый PDF",
+      "errorInvalidSize": "Введите допустимую ширину и высоту (10–1000 мм).",
+      "errorApply": "Не удалось изменить размер. PDF может быть зашифрован или нечитаем."
+    },
+    "reverse": {
+      "previewFirst": "Первая страница",
+      "previewLast": "Последняя страница",
+      "previewCaption": "Предпросмотр перед обращением",
+      "action": "Обратить страницы",
+      "processing": "Обращение страниц…",
+      "download": "Скачать обращённый PDF",
+      "singlePageNote": "Одностраничные PDF остаются без изменений.",
+      "errorApply": "Не удалось обратить порядок. PDF может быть зашифрован или нечитаем."
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "Споры, связанные с использованием GoPDF.fyi, сначала решаются путём добросовестных переговоров. При недостижении согласия споры подлежат обязательному арбитражу по применимым правилам, если это не запрещено местным законом. Отказ от коллективных исков: вы соглашаетесь решать споры индивидуально.",
     "governingLawTitle": "Применимое право",
     "governingLawDesc": "Настоящие условия регулируются применимым правом. Судебные иски, не подлежащие арбитражу, подаются в компетентные суды."
+  },
+  "ReportIssue": {
+    "trigger": "Сообщить о проблеме",
+    "title": "Сообщить о проблеме",
+    "hint": "Вход не нужен. Описание и контекст страницы отправляются в GitHub для создания публичного issue.",
+    "descriptionLabel": "Что пошло не так?",
+    "descriptionPlaceholder": "Опишите ожидание и фактический результат…",
+    "stepsLabel": "Шаги воспроизведения (необязательно)",
+    "stepsPlaceholder": "1. Открыть инструмент\n2. Загрузить файл\n3. Нажать «конвертировать»",
+    "contextLabel": "Автоматически добавленный контекст",
+    "openGitHub": "Открыть на GitHub (вручную)",
+    "copyReport": "Копировать отчёт",
+    "copied": "Скопировано",
+    "cancel": "Отмена",
+    "privacyNote": "PDF остаётся в браузере. В GitHub отправляется только ваш текст — не файл.",
+    "submitReport": "Отправить отчёт",
+    "submitting": "Отправка…",
+    "submitSuccess": "Issue #{number} создан",
+    "submitError": "Не удалось отправить. Откройте на GitHub или скопируйте отчёт.",
+    "submitNotConfigured": "Прямая отправка не настроена на этом сервере. Откройте на GitHub или скопируйте отчёт.",
+    "viewIssue": "Открыть на GitHub",
+    "close": "Закрыть",
+    "bannerTitle": "Что-то не работает?",
+    "bannerBody": "Отправьте отзыв — без входа в систему."
   }
 }

@@ -1,11 +1,15 @@
 "use client";
+import { fileToBytes } from "@/lib/fileBytes";
+import { getPdfPageDimensions, renderPdfPageToCanvas } from "@/lib/pdfPageRender";
+import { analyzePdf } from "@/lib/tools/understand";
+import { useHistoryStore } from "@/lib/store";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { signPdf } from "@gopdf/ops";
+import { signPdf } from "@/lib/tools/sign";
 import SignatureCanvas from "react-signature-canvas";
 import { 
   PenTool, 
@@ -44,14 +48,10 @@ export default function SignPage() {
 
   const loadFile = async (f: File) => {
     setFile(f); setResult(null); setPlacement(null); setSigDataUrl(null);
-    const buf = await f.arrayBuffer();
-
-    const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: buf }).promise;
-    setNumPages(pdf.numPages);
-    const page = await pdf.getPage(1);
-    const vp = page.getViewport({ scale: 1 });
-    setPageSize({ width: vp.width, height: vp.height });
+    const analysis = await analyzePdf(f);
+    setNumPages(analysis.pages);
+    const first = analysis.pageDetails[0];
+    setPageSize({ width: first?.width ?? 0, height: first?.height ?? 0 });
     setStep("sign");
   };
 
@@ -76,30 +76,24 @@ export default function SignPage() {
 
   const renderPdfWithSig = useCallback(async (url: string, pos: { x: number; y: number }) => {
     if (!file || !pdfCanvasRef.current) return;
-    if (renderTask.current) { renderTask.current.cancel(); renderTask.current = null; }
-    const { pdfjs } = await import("@/lib/pdfWorker");
-    const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-    const page = await pdf.getPage(currentPage + 1);
-    const viewport = page.getViewport({ scale: SCALE });
+
+    const bytes = await fileToBytes(file);
+    const dims = await getPdfPageDimensions(bytes);
+    const dim = dims[currentPage];
+    if (!dim) return;
+
+    const rendered = await renderPdfPageToCanvas(bytes, currentPage, SCALE);
     const canvas = pdfCanvasRef.current;
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
+    canvas.width = rendered.width;
+    canvas.height = rendered.height;
     const ctx = canvas.getContext("2d")!;
-    const task = page.render({
-      canvasContext: ctx,
-      viewport,
-      canvas: canvas as unknown as HTMLCanvasElement,
-    });
-    renderTask.current = task;
-    try { await task.promise; } catch { return; }
-    renderTask.current = null;
+    ctx.drawImage(rendered, 0, 0);
 
     if (url) {
       const sigW = 150, sigH = 50;
       const scaleX = canvas.width / pageSize.width;
       const scaleY = canvas.height / pageSize.height;
       const cx = pos.x * scaleX;
-      // pdf-lib uses Y from bottom, canvas uses Y from top
       const cy = (pageSize.height - pos.y - sigH) * scaleY;
       const img = new Image();
       img.onload = () => ctx.drawImage(img, cx, cy, sigW * scaleX, sigH * scaleY);
@@ -142,7 +136,7 @@ export default function SignPage() {
         width: placement.w, height: placement.h,
       });
       setResult(bytes);
-      const { useHistoryStore } = await import("@/lib/store");
+      
       useHistoryStore.getState().addItem({
         name: "signed.pdf",
         tool: shortTitle,
