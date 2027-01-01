@@ -43,7 +43,23 @@
     "crop": "PDF zuschneiden",
     "headerFooter": "Kopf- & Fußzeile",
     "extractImages": "Bilder extrahieren",
-    "understandPdf": "PDF analysieren"
+    "understandPdf": "PDF analysieren",
+    "compare": "PDF vergleichen",
+    "htmlToPdf": "HTML zu PDF",
+    "markdownToPdf": "Markdown zu PDF",
+    "pdfToExcel": "PDF zu Excel",
+    "pdfToPpt": "PDF zu PowerPoint",
+    "redact": "PDF schwärzen",
+    "repair": "PDF reparieren",
+    "grayscale": "PDF in Graustufen",
+    "halve": "PDF halbieren",
+    "nUp": "N-up PDF",
+    "formFiller": "PDF-Formular ausfüllen",
+    "nativeTextEdit": "PDF-Text bearbeiten",
+    "pdfToText": "PDF zu Text",
+    "pdfToEpub": "PDF zu EPUB",
+    "resize": "PDF-Größe ändern",
+    "reverse": "PDF-Seiten umkehren"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -147,6 +163,86 @@
       "title": "PDF analysieren",
       "homeDesc": "PDF-Struktur analysieren",
       "pageDesc": "Detaillierte Strukturmetriken und versteckte Metadaten Ihres PDFs enthüllen"
+    },
+    "compare": {
+      "title": "PDF vergleichen",
+      "homeDesc": "Zwei PDF-Versionen nebeneinander vergleichen",
+      "pageDesc": "Visuelle und Textunterschiede zwischen zwei PDF-Dateien vollständig im Browser hervorheben"
+    },
+    "htmlToPdf": {
+      "title": "HTML zu PDF",
+      "homeDesc": "HTML-Quelltext in PDF umwandeln",
+      "pageDesc": "HTML einfügen oder hochladen und vollständig im Browser in PDF konvertieren"
+    },
+    "markdownToPdf": {
+      "title": "Markdown zu PDF",
+      "homeDesc": "Markdown schreiben, PDF exportieren",
+      "pageDesc": "Markdown mit Live-Vorschau verfassen und clientseitig als PDF herunterladen"
+    },
+    "pdfToExcel": {
+      "title": "PDF zu Excel",
+      "homeDesc": "Tabellen als .xlsx oder CSV exportieren",
+      "pageDesc": "Tabellendaten im PDF erkennen und mit Vorschau und Spaltenanpassung nach Excel oder CSV exportieren"
+    },
+    "pdfToPpt": {
+      "title": "PDF zu PowerPoint",
+      "homeDesc": "PDF-Seiten in bearbeitbare Folien umwandeln",
+      "pageDesc": "PDF-Seiten in eine bearbeitbare PowerPoint-Präsentation mit Hintergrundbildern und Textfeldern konvertieren"
+    },
+    "redact": {
+      "title": "PDF schwärzen",
+      "homeDesc": "Sensible Inhalte dauerhaft entfernen",
+      "pageDesc": "Schwärzungsbereiche zeichnen oder SSN, Karten und E-Mails finden — sichere Client-Flatten"
+    },
+    "repair": {
+      "title": "PDF reparieren",
+      "homeDesc": "Beschädigte PDF-Dateien reparieren",
+      "pageDesc": "Beschädigte xref-Tabellen und Trailer wiederherstellen — Client-Rebuild"
+    },
+    "grayscale": {
+      "title": "PDF in Graustufen",
+      "homeDesc": "PDF für den Druck in Graustufen konvertieren",
+      "pageDesc": "Farbseiten in Grau oder kontrastreiches Schwarz-Weiß umwandeln — clientseitig"
+    },
+    "halve": {
+      "title": "PDF halbieren",
+      "homeDesc": "Doppelseiten in der Mitte teilen",
+      "pageDesc": "Jede Seite in der Mitte teilen — ideal für gescannte Buchspreads"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Mehrere Seiten pro Blatt",
+      "pageDesc": "PDF-Seiten auf weniger Blätter kacheln — 2-up, 4-up und mehr für kompaktes Drucken"
+    },
+    "formFiller": {
+      "title": "PDF-Formular ausfüllen",
+      "homeDesc": "Interaktive AcroForm-Felder ausfüllen",
+      "pageDesc": "PDF-Formularfelder im Browser erkennen und ausfüllen — Seitenleiste und Overlay"
+    },
+    "nativeTextEdit": {
+      "title": "PDF-Text bearbeiten",
+      "homeDesc": "Vorhandenen Text anklicken und ersetzen",
+      "pageDesc": "Text mit pdf.js finden, Original maskieren und mit pdf-lib überlagern"
+    },
+    "pdfToText": {
+      "title": "PDF zu Text / RTF / HTML",
+      "homeDesc": "PDF-Text als TXT, RTF oder HTML exportieren",
+      "pageDesc": "Text mit pdf.js extrahieren und als TXT, RTF oder HTML herunterladen"
+    },
+    "pdfToEpub": {
+      "title": "PDF zu EPUB",
+      "homeDesc": "PDF-Seiten in ein EPUB-E-Book umwandeln",
+      "pageDesc": "Text in EPUB-3-Kapitel mit Metadaten, Inhaltsverzeichnis und Leser-Presets"
+    },
+    "resize": {
+      "title": "PDF-Größe ändern",
+      "homeDesc": "Seitengröße auf A4, Letter oder benutzerdefiniert ändern",
+      "pageDesc": "PDF-Seiten auf Standardpapiergrößen skalieren — anpassen, füllen oder strecken"
+    },
+    "reverse": {
+      "title": "PDF-Seiten umkehren",
+      "homeDesc": "Seitenreihenfolge sofort umkehren",
+      "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "Seite nicht gefunden",
-    "homeCta": "Zur Startseite"
+    "homeCta": "Zur Startseite",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "Entfernen",
@@ -324,7 +424,8 @@
       "endOfFile": "Dateiende",
       "applyingChanges": "Änderungen werden angewendet…",
       "saveOrganized": "Geordnetes PDF speichern",
-      "downloadFinal": "Finales PDF herunterladen"
+      "downloadFinal": "Finales PDF herunterladen",
+      "reverseAll": "Alle Seiten umkehren"
     },
     "pageNumbers": {
       "appearance": "Erscheinungsbild",
@@ -492,6 +593,309 @@
         "fonts": "Schriftartenbestand",
         "noFonts": "Keine eingebetteten Schriftarten gefunden."
       }
+    },
+    "compare": {
+      "dropLabel": "Genau 2 PDF-Dateien zum Vergleich ablegen",
+      "needTwoPdfs": "Bitte wählen Sie genau 2 PDF-Dateien aus.",
+      "loadFailed": "Eine oder beide PDFs konnten nicht geladen werden.",
+      "modeVisual": "Visueller Vergleich",
+      "modeText": "Textvergleich",
+      "swap": "A / B tauschen",
+      "discard": "Verwerfen",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Datei laden",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Drucken…",
+      "placeholder": "HTML hier einfügen…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Konvertierung… {percent}%",
+      "convert": "In PDF konvertieren",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Datei laden",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Drucken…",
+      "placeholder": "Markdown hier schreiben…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Konvertierung… {percent}%",
+      "convert": "In PDF konvertieren",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Tabellen werden anhand der Textausrichtung erkannt — Rahmenlinien sind nicht nötig. Spaltenränder vor dem Export mit +/- anpassen.",
+      "tablesDetected": "Tabelle(n) erkannt",
+      "scanning": "PDF wird gescannt…",
+      "scanningPage": "Seite {current} von {total} wird gescannt…",
+      "errorAnalyze": "PDF konnte nicht gelesen werden. Möglicherweise verschlüsselt oder nur Bild.",
+      "errorExport": "Export fehlgeschlagen. Erkennung anpassen oder mindestens eine Tabelle auswählen.",
+      "refineTitle": "Tabellen verfeinern",
+      "columnTolerance": "Spalten-Snap-Toleranz",
+      "noTables": "Keine ausgerichteten Tabellen in diesem Dokument gefunden.",
+      "tableLabel": "Seite {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Blätter",
+      "sheetSingle": "Ein Blatt",
+      "sheetPerPage": "Blatt pro Seite",
+      "exportAction": "Exportieren",
+      "exporting": "Export läuft…",
+      "completeTitle": "Export bereit",
+      "downloadExport": "Datei herunterladen"
+    },
+    "pdfToPpt": {
+      "infoBody": "Jede ausgewählte Seite wird zu einer Folie. Im Hintergrundbild-Modus bleibt das Seitenraster als Folienhintergrund mit bearbeitbaren Textfeldern darüber.",
+      "pagesSelected": "Seite(n) ausgewählt",
+      "layoutLabel": "Folienformat",
+      "layout169": "16:9 Breitbild",
+      "layout43": "4:3 Standard",
+      "templateLabel": "Layout-Vorlage",
+      "templateBackground": "Hintergrundbild + Text",
+      "templateEditable": "Nur bearbeitbarer Text",
+      "converting": "Präsentation wird erstellt…",
+      "convertingPage": "Folie {current} von {total} wird verarbeitet…",
+      "convertAction": "In PowerPoint konvertieren",
+      "errorConvert": "Konvertierung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
+      "completeTitle": "Präsentation bereit",
+      "downloadPpt": "PowerPoint-Datei herunterladen"
+    },
+    "redact": {
+      "infoBody": "Ziehen Sie Kästen über sensible Bereiche. Betroffene Seiten werden rasterisiert, Text ist nicht wiederherstellbar.",
+      "drawHint": "Klicken und ziehen, um einen Schwärzungsbereich hinzuzufügen",
+      "previewLabel": "Schwärzung in der Vorschau",
+      "patternLabel": "Muster automatisch erkennen",
+      "pattern_ssn": "Sozialversicherungsnummern",
+      "pattern_creditCard": "Kreditkartennummern",
+      "pattern_email": "E-Mail-Adressen",
+      "findPatternsAction": "Auf allen Seiten suchen",
+      "pageLabel": "Seite {current} von {total}",
+      "regionsCount": "{count} Schwärzungsbereich(e)",
+      "regionItem": "Seite {page}",
+      "removeRegion": "Entfernen",
+      "removeFile": "Datei entfernen",
+      "scrubMetadataLabel": "Metadaten löschen",
+      "scrubMetadataHint": "Entfernt Titel, Autor, Betreff und Stichwörter aus der Ausgabe",
+      "applyAction": "Schwärzung anwenden",
+      "applying": "Schwärzung wird angewendet…",
+      "applyingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Schwärzung abgeschlossen",
+      "downloadRedacted": "Geschwärztes PDF herunterladen",
+      "errorApply": "Schwärzung fehlgeschlagen. PDF möglicherweise verschlüsselt.",
+      "errorScan": "Mustersuche fehlgeschlagen."
+    },
+    "repair": {
+      "infoBody": "Laden Sie eine PDF hoch, die sich nicht öffnen lässt oder beim Download beschädigt wurde. Wir bauen die Struktur neu auf und validieren das Ergebnis vor dem Download.",
+      "repairAction": "PDF reparieren",
+      "repairing": "Reparatur läuft…",
+      "repairingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Reparatur abgeschlossen",
+      "downloadRepaired": "Repariertes PDF herunterladen",
+      "errorRepair": "Reparatur fehlgeschlagen. Die Datei ist möglicherweise keine PDF oder zu stark beschädigt.",
+      "reportTitle": "Wiederherstellungsbericht",
+      "strategyLabel": "Strategie",
+      "strategy_pdfLibRebuild": "Struktur-Rebuild (Vektoren erhalten)",
+      "strategy_pdfjsRasterRebuild": "Visueller Rebuild (Seiten rasterisiert)",
+      "objectsFound": "Gefundene PDF-Objekte",
+      "objectsWithEndobj": "Objekte mit endobj",
+      "orphanObjects": "Verwaiste Objekte",
+      "inputPages": "Eingabeseiten",
+      "outputPages": "Ausgabeseiten",
+      "validatedYes": "Ausgabe validiert — sicher öffenbar",
+      "validatedNo": "Validierung fehlgeschlagen",
+      "warningsTitle": "Warnungen",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Laden Sie ein PDF hoch, um jede Seite in Graustufen zu konvertieren. Vorschau von Seite 1, dann Download.",
+      "modeLabel": "Konvertierungsmodus",
+      "modeGrayscale": "Graustufen",
+      "modeBw": "Schwarz-Weiß (hoher Kontrast)",
+      "previewLabel": "Vorschau (Seite 1)",
+      "previewColor": "Original",
+      "previewGray": "Konvertiert",
+      "convertAction": "In Graustufen konvertieren",
+      "converting": "Konvertierung läuft…",
+      "convertingPage": "Seite {current} von {total} wird verarbeitet…",
+      "completeTitle": "Konvertierung abgeschlossen",
+      "downloadGrayscale": "Graustufen-PDF herunterladen",
+      "errorConvert": "Konvertierung fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar.",
+      "savingsLabel": "Größe: {before} KB → {after} KB ({percent}% Änderung)"
+    },
+    "halve": {
+      "orientationLabel": "Teilungsrichtung",
+      "vertical": "Vertikal (nebeneinander)",
+      "horizontal": "Horizontal (oben & unten)",
+      "cutLineLabel": "Position der Schnittlinie",
+      "cutLineHint": "Für nicht zentrierte Scans anpassen. Jede Seite wird zu zwei Seiten.",
+      "halving": "Seiten werden geteilt…",
+      "halveAction": "PDF halbieren",
+      "downloadHalved": "Geteiltes PDF herunterladen"
+    },
+    "nUp": {
+      "layoutLabel": "Seiten pro Blatt",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Seitenreihenfolge",
+      "sortZ": "Z-Reihenfolge (links→rechts)",
+      "sortN": "N-Reihenfolge (oben→unten)",
+      "marginLabel": "Abstand zwischen Seiten",
+      "marginHint": "Abstand in PDF-Punkten zwischen den gekachelten Seiten.",
+      "processing": "N-up-Layout wird erstellt…",
+      "action": "N-up-PDF erstellen",
+      "download": "N-up-PDF herunterladen"
+    },
+    "formFiller": {
+      "scanning": "Formularfelder werden gescannt…",
+      "noFields": "In diesem PDF wurden keine interaktiven Formularfelder gefunden.",
+      "loadError": "PDF konnte nicht gelesen werden. Versuchen Sie eine andere Datei.",
+      "fieldsTitle": "Formularfelder ({count})",
+      "readOnly": "schreibgeschützt",
+      "selectOption": "Auswählen…",
+      "pageIndicator": "Seite {current} von {total}",
+      "flattenLabel": "Formular flatten (nicht bearbeitbar)",
+      "requiredError": "Bitte Pflichtfelder ausfüllen: {fields}",
+      "applyError": "Formularwerte konnten nicht angewendet werden.",
+      "filling": "Formulardaten werden angewendet…",
+      "fillAction": "Anwenden & herunterladen",
+      "downloadFilled": "Ausgefülltes PDF herunterladen"
+    },
+    "nativeTextEdit": {
+      "scanning": "Textebenen werden gescannt…",
+      "noText": "In diesem PDF wurde kein wählbarer Text gefunden.",
+      "loadError": "PDF konnte nicht gelesen werden.",
+      "pageIndicator": "Seite {current} von {total}",
+      "editorTitle": "Ausgewählten Text bearbeiten",
+      "colorLabel": "Farbe",
+      "saveEdit": "Änderung speichern",
+      "cancelEdit": "Abbrechen",
+      "sidebarTitle": "Textänderungen",
+      "sidebarHint": "Markierten Text auf der Seite anklicken. Gespeicherte Änderungen erscheinen grün.",
+      "editedCount": "{count} Änderung(en) bereit",
+      "downloadAction": "Anwenden & herunterladen",
+      "downloadEdited": "Bearbeitetes PDF herunterladen",
+      "applying": "Änderungen werden angewendet…",
+      "applyError": "Textänderungen konnten nicht angewendet werden.",
+      "reset": "Anderes PDF wählen"
+    },
+    "pdfToText": {
+      "infoTitle": "Textextraktion",
+      "infoBody": "Am besten für textbasierte PDFs. Gescannte Seiten benötigen ggf. OCR.",
+      "formatLabel": "Ausgabeformat",
+      "format": {
+        "txt": "Klartext (.txt)",
+        "rtf": "Rich Text (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Seitenbilder in HTML einbetten",
+      "converting": "Text wird extrahiert…",
+      "convertingPage": "Seite {current} von {total}",
+      "convertAction": "Extrahieren & herunterladen",
+      "errorConvert": "Text konnte nicht extrahiert werden.",
+      "success": "Text erfolgreich exportiert",
+      "downloadAction": "Datei herunterladen",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Buchtitel",
+      "authorLabel": "Autor",
+      "presetLabel": "Leser-Preset",
+      "preset": {
+        "generic": "Allgemein",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Coverbild (optional)",
+      "converting": "EPUB wird erstellt…",
+      "convertingPage": "Seite {current} von {total}",
+      "convertAction": "In EPUB konvertieren",
+      "errorConvert": "EPUB konnte nicht erstellt werden.",
+      "success": "EPUB erfolgreich erstellt",
+      "downloadAction": "EPUB herunterladen"
+    },
+    "resize": {
+      "presetLabel": "Zielpapiergröße",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Benutzerdefinierte Größe"
+      },
+      "customWidthLabel": "Breite (mm)",
+      "customHeightLabel": "Höhe (mm)",
+      "scopeLabel": "Seitenbereich",
+      "scope": {
+        "uniform": "Gleiche Größe für alle Seiten",
+        "uniformHint": "Jede Seite verwendet die gewählte Zielpapiergröße",
+        "perPage": "Pro Seite (gemischte Größen)",
+        "perPageHint": "Jede Seite erhält die Zielgröße in eigener Ausrichtung — für gemischte Letter/Legal-Scans"
+      },
+      "modeLabel": "Skalierungsmodus",
+      "mode": {
+        "fit": "Anpassen (Letterbox)",
+        "fitHint": "Ganze Seite sichtbar; leere Ränder bei unterschiedlichem Seitenverhältnis",
+        "fill": "Füllen (Mitte zuschneiden)",
+        "fillHint": "Seite füllt Ziel; Ränder können abgeschnitten werden",
+        "stretch": "Strecken",
+        "stretchHint": "Füllt Ziel exakt; Seitenverhältnis kann verzerrt werden"
+      },
+      "limitationsNote": "Links und Formularfelder funktionieren nach der Größenänderung möglicherweise nicht korrekt.",
+      "previewLabel": "Vorschau (Seite 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Geändert",
+      "previewLoading": "Vorschau wird aktualisiert…",
+      "processing": "Seiten werden skaliert…",
+      "action": "PDF-Größe ändern",
+      "download": "Geändertes PDF herunterladen",
+      "errorInvalidSize": "Gültige Breite und Höhe eingeben (10–1000 mm).",
+      "errorApply": "Größenänderung fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "reverse": {
+      "previewFirst": "Erste Seite",
+      "previewLast": "Letzte Seite",
+      "previewCaption": "Vorschau vor dem Umkehren",
+      "action": "Seiten umkehren",
+      "processing": "Seiten werden umgekehrt…",
+      "download": "Umgekehrtes PDF herunterladen",
+      "singlePageNote": "Einseitige PDFs bleiben unverändert.",
+      "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "Streitigkeiten aus der Nutzung von GoPDF.fyi sind zunächst in gutem Glauben zu klären. Bleibt eine Einigung aus, unterliegen Streitigkeiten – sofern nach lokalem Recht zulässig – bindender Schlichtung. Verzicht auf Sammelklagen: Sie stimmen zu, Streitigkeiten nur individuell zu klären.",
     "governingLawTitle": "Anwendbares Recht",
     "governingLawDesc": "Diese Bedingungen unterliegen geltendem Recht. Gerichtsverfahren, die nicht der Schlichtung unterliegen, sind vor den zuständigen Gerichten einzubringen."
+  },
+  "ReportIssue": {
+    "trigger": "Problem melden",
+    "title": "Problem melden",
+    "hint": "Keine Anmeldung nötig. Ihre Beschreibung und Seitenkontext werden an GitHub gesendet, um ein öffentliches Issue zu erstellen.",
+    "descriptionLabel": "Was ist schiefgelaufen?",
+    "descriptionPlaceholder": "Beschreiben Sie Erwartung und tatsächliches Verhalten…",
+    "stepsLabel": "Schritte zur Reproduktion (optional)",
+    "stepsPlaceholder": "1. Tool öffnen\n2. Datei hochladen\n3. Konvertieren klicken",
+    "contextLabel": "Automatisch angehängter Kontext",
+    "openGitHub": "Auf GitHub öffnen (manuell)",
+    "copyReport": "Bericht kopieren",
+    "copied": "Kopiert",
+    "cancel": "Abbrechen",
+    "privacyNote": "PDFs bleiben im Browser. Nur Ihr Text wird an GitHub gesendet — nie Ihre Datei.",
+    "submitReport": "Bericht senden",
+    "submitting": "Wird gesendet…",
+    "submitSuccess": "Issue #{number} erstellt",
+    "submitError": "Senden fehlgeschlagen. Auf GitHub öffnen oder Bericht kopieren.",
+    "submitNotConfigured": "Direktes Senden ist auf diesem Server nicht konfiguriert. Auf GitHub öffnen oder Bericht kopieren.",
+    "viewIssue": "Auf GitHub ansehen",
+    "close": "Schließen",
+    "bannerTitle": "Funktioniert etwas nicht?",
+    "bannerBody": "Feedback senden — keine Anmeldung nötig."
   }
 }

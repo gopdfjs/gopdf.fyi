@@ -1,11 +1,22 @@
 "use client";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { fileToBytes } from "@/lib/fileBytes";
+import { renderPdfPageToCanvas } from "@/lib/pdfPageRender";
+import { useHistoryStore } from "@/lib/store";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useToolCatalog } from "@/lib/useToolCatalog";
 import ToolShell from "@/app/components/ToolShell";
 import DropZone from "@/app/components/DropZone";
 import DownloadButton from "@/app/components/DownloadButton";
-import { applyEdits, type Annotation } from "@/lib/tools/edit";
+import { applyEdits } from "@/lib/tools/edit";
+import {
+    FABRIC_SERIALIZE_FIELDS,
+    fabricObjectsToAnnotations,
+    type SerializedFabricObject,
+} from "@/lib/tools/fabricAnnotations";
+import { computeFitDisplayScale, pageDisplaySize } from "@/lib/tools/editCanvasScale";
+import { analyzePdf } from "@/lib/tools/understand";
+import { scaleSerializedFabricObjects } from "@/lib/tools/scaleSerializedFabricObjects";
 import {
     Type,
     ImageIcon,
@@ -20,39 +31,30 @@ import {
     Undo2,
     Redo2,
 } from "lucide-react";
-import type { Canvas, FabricObject } from "fabric";
+import {
+    Canvas,
+    util,
+    Rect,
+    Ellipse,
+    Line,
+    IText,
+    FabricImage,
+    type FabricObject,
+} from "fabric";
 
 type PdfPageInfo = { width: number; height: number };
 type Tool = "select" | "text" | "image" | "rect" | "ellipse" | "line";
+const IS_E2E = process.env.NEXT_PUBLIC_E2E === "true";
 
-// How many display pixels per PDF point
-const DISPLAY_SCALE = 1.5;
+// How many display pixels per PDF point (see fabricAnnotations.ts)
 
 function uid() {
     return Math.random().toString(36).slice(2, 10);
 }
 
-interface SerializedFabricObject {
-    id: string;
-    annotationType: Tool;
-    type?: string;
-    left?: number;
-    top?: number;
-    width?: number;
-    height?: number;
-    scaleX?: number;
-    scaleY?: number;
-    fontSize?: number;
-    fill?: string;
-    stroke?: string;
-    strokeWidth?: number;
-    text?: string;
-    rx?: number;
-    ry?: number;
-    x1?: number;
-    y1?: number;
-    x2?: number;
-    y2?: number;
+function serializeFabricObject(o: FabricObject): SerializedFabricObject {
+    return (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject })
+        .toObject([...FABRIC_SERIALIZE_FIELDS]);
 }
 
 export default function EditPage() {
@@ -72,10 +74,14 @@ export default function EditPage() {
     const [canUndo, setCanUndo] = useState(false);
     const [canRedo, setCanRedo] = useState(false);
     const [isReady, setIsReady] = useState(false);
+    const [displayScale, setDisplayScale] = useState(1);
+    const [layoutReady, setLayoutReady] = useState(false);
 
     // Per-page Fabric canvas + history
     const pdfCanvasRef = useRef<HTMLCanvasElement>(null);
     const fabricCanvasRef = useRef<HTMLCanvasElement>(null);
+    /** Full-width editor column — stable width for PDF scale (stage grows with page). */
+    const layoutRef = useRef<HTMLDivElement>(null);
     const fcRef = useRef<Canvas | null>(null); // fabric.Canvas instance
     const imageInputRef = useRef<HTMLInputElement>(null);
     const renderTaskRef = useRef<{ cancel: () => void } | null>(null);
@@ -88,6 +94,16 @@ export default function EditPage() {
     const historyIdx = useRef<Record<number, number>>({});
 
     const pageInfo = pageInfos[currentPage];
+    const pageSize = pageInfo && layoutReady ? pageDisplaySize(pageInfo.width, pageInfo.height, displayScale) : null;
+    const canvasStackKey = pageSize ? `${currentPage}-${displayScale.toFixed(4)}` : null;
+
+    /** Sync React UI from Fabric object list. Stable ref — must not retrigger initFabric. */
+    const syncState = useCallback((fc: Canvas) => {
+        const count = fc.getObjects().length;
+        console.log(`[EditPage] Syncing state: ${count} objects`);
+        setHasObjects(count > 0);
+        setResult(null);
+    }, []);
 
     // ───────────────────────────────────────────────
     // Load PDF file
@@ -100,37 +116,68 @@ export default function EditPage() {
         history.current = {};
         historyIdx.current = {};
         const buf = await f.arrayBuffer();
-        const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: buf }).promise;
-        setNumPages(pdf.numPages);
-        const infos: PdfPageInfo[] = [];
-        for (let i = 1; i <= pdf.numPages; i++) {
-            const page = await pdf.getPage(i);
-            const vp = page.getViewport({ scale: 1 });
-            infos.push({ width: vp.width, height: vp.height });
-        }
+        const analysis = await analyzePdf(f);
+        setNumPages(analysis.pages);
+        const infos: PdfPageInfo[] = analysis.pageDetails.map((d) => ({
+            width: d.width,
+            height: d.height,
+        }));
         setPageInfos(infos);
         setCurrentPage(0);
+        setLayoutReady(false);
+        setDisplayScale(1);
     };
+
+    /** Measure fit scale before paint so PDF + Fabric share one size. */
+    useLayoutEffect(() => {
+        const layout = layoutRef.current;
+        if (!layout || !pageInfo) {
+            setLayoutReady(false);
+            return;
+        }
+
+        const updateScale = () => {
+            const width = layout.clientWidth;
+            if (width < 120) return;
+
+            const next = computeFitDisplayScale(pageInfo.width, width);
+            setDisplayScale((prev) => {
+                if (Math.abs(prev - next) < 0.01) return prev;
+
+                if (fcRef.current) {
+                    pageObjects.current[currentPage] = fcRef.current
+                        .getObjects()
+                        .map(serializeFabricObject);
+                    pageObjects.current[currentPage] = scaleSerializedFabricObjects(
+                        pageObjects.current[currentPage],
+                        next / prev,
+                    );
+                }
+
+                return next;
+            });
+            setLayoutReady(true);
+        };
+
+        updateScale();
+        const observer = new ResizeObserver(updateScale);
+        observer.observe(layout);
+        return () => observer.disconnect();
+    }, [pageInfo, file, currentPage]);
 
     // ───────────────────────────────────────────────
     // Render PDF page to background canvas
     // ───────────────────────────────────────────────
     const renderPdfPage = useCallback(async () => {
         if (!file || !pdfCanvasRef.current || !pageInfos[currentPage]) return;
-        if (renderTaskRef.current) { renderTaskRef.current.cancel(); renderTaskRef.current = null; }
-        const { pdfjs } = await import("@/lib/pdfWorker");
-        const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-        const page = await pdf.getPage(currentPage + 1);
-        const viewport = page.getViewport({ scale: DISPLAY_SCALE });
+
+        const bytes = await fileToBytes(file);
+        const rendered = await renderPdfPageToCanvas(bytes, currentPage, displayScale);
         const canvas = pdfCanvasRef.current;
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        const task = page.render({ canvasContext: canvas.getContext("2d")!, viewport, canvas: canvas as unknown as HTMLCanvasElement });
-        renderTaskRef.current = task;
-        try { await task.promise; } catch { return; }
-        renderTaskRef.current = null;
-    }, [file, currentPage, pageInfos]);
+        canvas.width = rendered.width;
+        canvas.height = rendered.height;
+        canvas.getContext("2d")?.drawImage(rendered, 0, 0);
+    }, [file, currentPage, pageInfos, displayScale]);
 
     // ───────────────────────────────────────────────
     // Init / re-init Fabric.js canvas on page change
@@ -138,16 +185,11 @@ export default function EditPage() {
     const initFabric = useCallback(async () => {
         if (!pageInfo || !fabricCanvasRef.current) return;
 
-        const w = pageInfo.width * DISPLAY_SCALE;
-        const h = pageInfo.height * DISPLAY_SCALE;
+        const w = pageInfo.width * displayScale;
+        const h = pageInfo.height * displayScale;
 
-        // Save current page objects before switching
-        if (fcRef.current) {
-            pageObjects.current[currentPage] = fcRef.current.getObjects().map((o) => (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject }).toObject(["id", "annotationType"]));
-            fcRef.current.dispose();
-        }
-
-        const { Canvas } = await import("fabric");
+        fcRef.current?.dispose();
+        fcRef.current = null;
 
         const fc = new Canvas(fabricCanvasRef.current, {
             width: w,
@@ -157,9 +199,13 @@ export default function EditPage() {
         });
         fcRef.current = fc;
 
+        // E2E / dev hook — read object geometry without DOM hacks
+        if (process.env.NODE_ENV !== "production" || IS_E2E) {
+            (window as Window & { __fc?: Canvas }).__fc = fc;
+        }
+
         // Restore saved objects for this page
         if (pageObjects.current[currentPage]?.length) {
-            const { util } = await import("fabric");
             await Promise.all(
                 pageObjects.current[currentPage].map(async (obj: SerializedFabricObject) => {
                     const fabricObj = await util.enlivenObjects([obj as unknown as object]);
@@ -194,22 +240,36 @@ export default function EditPage() {
         console.log("[EditPage] Editor ready");
         return () => {
             window.removeEventListener("keydown", onKey);
+            if (process.env.NODE_ENV !== "production" || IS_E2E) {
+                delete (window as Window & { __fc?: Canvas }).__fc;
+            }
             fc.dispose();
         };
-    }, [pageInfo, currentPage, syncState]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [pageInfo, currentPage, syncState, displayScale]);
 
     useEffect(() => {
+        if (!layoutReady || !canvasStackKey) return;
+
+        const pageIdx = currentPage;
         let cleanup: (() => void) | undefined;
         setIsReady(false);
         renderPdfPage().then(() => initFabric().then((c) => { cleanup = c; }));
-        return () => { cleanup?.(); };
-    }, [renderPdfPage, initFabric]);
+        return () => {
+            if (fcRef.current) {
+                pageObjects.current[pageIdx] = fcRef.current
+                    .getObjects()
+                    .map(serializeFabricObject);
+            }
+            cleanup?.();
+            fcRef.current = null;
+        };
+    }, [layoutReady, canvasStackKey, renderPdfPage, initFabric, currentPage]);
 
     // ───────────────────────────────────────────────
     // History helpers
     // ───────────────────────────────────────────────
     function pushHistory(fc: Canvas) {
-        const snap = JSON.stringify(fc.toObject(["id", "annotationType"]));
+        const snap = JSON.stringify(fc.toObject([...FABRIC_SERIALIZE_FIELDS]));
         const pg = currentPage;
         if (!history.current[pg]) { history.current[pg] = []; historyIdx.current[pg] = -1; }
         const idx = historyIdx.current[pg];
@@ -243,7 +303,6 @@ export default function EditPage() {
     }
 
     async function restoreSnapshot(fc: Canvas, snap: string) {
-        const { util } = await import("fabric");
         const data = JSON.parse(snap);
         fc.clear();
         if (data.objects?.length) {
@@ -254,19 +313,11 @@ export default function EditPage() {
         syncState(fc);
     }
 
-    function syncState(fc: Canvas) {
-        const count = fc.getObjects().length;
-        console.log(`[EditPage] Syncing state: ${count} objects`);
-        setHasObjects(count > 0);
-        setResult(null);
-    }
-
     // ───────────────────────────────────────────────
     // Tool actions — add objects to Fabric canvas
     // ───────────────────────────────────────────────
     async function addRect() {
         if (!fcRef.current) return;
-        const { Rect } = await import("fabric");
         const obj = new Rect({ left: 80, top: 80, width: 200, height: 100, fill: color + "80", stroke: color, strokeWidth: 2, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "rect";
         fcRef.current.add(obj);
@@ -278,7 +329,6 @@ export default function EditPage() {
 
     async function addEllipse() {
         if (!fcRef.current) return;
-        const { Ellipse } = await import("fabric");
         const obj = new Ellipse({ left: 80, top: 80, rx: 100, ry: 60, fill: color + "80", stroke: color, strokeWidth: 2, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "ellipse";
         fcRef.current.add(obj);
@@ -290,7 +340,6 @@ export default function EditPage() {
 
     async function addLine() {
         if (!fcRef.current) return;
-        const { Line } = await import("fabric");
         const obj = new Line([50, 50, 300, 50], { stroke: color, strokeWidth: 3, cornerColor: "#4F46E5" });
         (obj as unknown as { annotationType: Tool }).annotationType = "line";
         fcRef.current.add(obj);
@@ -302,10 +351,9 @@ export default function EditPage() {
 
     async function addText() {
         if (!fcRef.current) return;
-        const { IText } = await import("fabric");
         const obj = new IText("Double-click to edit", {
             left: 80, top: 80,
-            fontSize: fontSize * DISPLAY_SCALE,
+            fontSize: fontSize * displayScale,
             fill: color,
             fontFamily: "Inter, system-ui, sans-serif",
             fontWeight: "bold",
@@ -326,9 +374,13 @@ export default function EditPage() {
     async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
         const img = e.target.files?.[0];
         if (!img || !fcRef.current) return;
-        const url = URL.createObjectURL(img);
-        const { FabricImage } = await import("fabric");
-        const fabricImg = await FabricImage.fromURL(url);
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result as string);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(img);
+        });
+        const fabricImg = await FabricImage.fromURL(dataUrl);
         fabricImg.set({ left: 80, top: 80, cornerColor: "#4F46E5" });
         fabricImg.scaleToWidth(200);
         (fabricImg as unknown as { annotationType: Tool }).annotationType = "image";
@@ -336,6 +388,7 @@ export default function EditPage() {
         fcRef.current.setActiveObject(fabricImg);
         fcRef.current.renderAll();
         pushHistory(fcRef.current);
+        syncState(fcRef.current);
         e.target.value = "";
     }
 
@@ -378,6 +431,7 @@ export default function EditPage() {
             fcRef.current.discardActiveObject();
             fcRef.current.renderAll();
             pushHistory(fcRef.current);
+            syncState(fcRef.current);
         }
     }
 
@@ -389,59 +443,18 @@ export default function EditPage() {
         setProcessing(true);
 
         try {
-            // Save current page
             const currentObjects = fcRef.current?.getObjects() ?? [];
-            pageObjects.current[currentPage] = currentObjects.map((o) => (o as unknown as { toObject: (fields: string[]) => SerializedFabricObject }).toObject(["annotationType"]));
+            pageObjects.current[currentPage] = currentObjects.map(serializeFabricObject);
 
-            const allAnnotations: Annotation[] = [];
-            const cw = pageInfo.width * DISPLAY_SCALE;
-            const ch = pageInfo.height * DISPLAY_SCALE;
-
-            // Convert all pages
-            for (const [pageIdxStr, objects] of Object.entries(pageObjects.current)) {
-                const pageIdx = Number(pageIdxStr);
-                const pi = pageInfos[pageIdx];
-                if (!pi) continue;
-
-                for (const raw of objects) {
-                    const o = raw;
-                    const type = (o.annotationType || o.type || "") as string;
-                    // Convert Fabric CSS coords → PDF points
-                    // Fabric: left = left edge, top = top edge (top-left origin)
-                    // PDF: x = left, y = bottom (bottom-left origin)
-                    const left = o.left ?? 0;
-                    const top = o.top ?? 0;
-                    const w = (o.width ?? 0) * (o.scaleX ?? 1);
-                    const h = (o.height ?? 0) * (o.scaleY ?? 1);
-                    const pdfX = (left / cw) * pi.width;
-                    const pdfY = pi.height - ((top + h) / ch) * pi.height;
-
-                    if (type === "rect") {
-                        allAnnotations.push({ id: uid(), type: "rect", pageIndex: pageIdx, x: pdfX, y: pdfY, width: (w / cw) * pi.width, height: (h / ch) * pi.height, color: (o.stroke ?? "#000000") });
-                    } else if (type === "ellipse") {
-                        const rx = (o.rx ?? 50) * (o.scaleX ?? 1);
-                        const ry = (o.ry ?? 30) * (o.scaleY ?? 1);
-                        allAnnotations.push({ id: uid(), type: "ellipse", pageIndex: pageIdx, x: pdfX, y: pdfY, width: (rx * 2 / cw) * pi.width, height: (ry * 2 / ch) * pi.height, color: (o.stroke ?? "#000000") });
-                    } else if (type === "line") {
-                        const x1 = (o.x1 ?? 0) + left;
-                        const y1 = (o.y1 ?? 0) + top;
-                        const x2 = (o.x2 ?? 0) + left;
-                        const y2 = (o.y2 ?? 0) + top;
-                        allAnnotations.push({ id: uid(), type: "line", pageIndex: pageIdx, x: (x1 / cw) * pi.width, y: pi.height - (y1 / ch) * pi.height, width: ((x2 - x1) / cw) * pi.width, height: -((y2 - y1) / ch) * pi.height, color: (o.stroke ?? "#000000"), strokeWidth: o.strokeWidth });
-                    } else if (type === "text" || type === "i-text") {
-                        const textPdfY = pi.height - (top / ch) * pi.height;
-                        const size = (o.fontSize ?? 16) / DISPLAY_SCALE;
-                        allAnnotations.push({ id: uid(), type: "text", pageIndex: pageIdx, x: pdfX, y: textPdfY, text: o.text ?? "", fontSize: size, color: o.fill ?? "#000000" });
-                    } else if (type === "image") {
-                        // images encoded as data URL in object serialization
-                        // skip for now — image support requires re-fetching source
-                    }
-                }
-            }
+            const allAnnotations = await fabricObjectsToAnnotations(
+                pageObjects.current,
+                pageInfos,
+                { displayScale, createId: uid },
+            );
 
             const bytes = await applyEdits(file, allAnnotations);
             setResult(bytes);
-            const { useHistoryStore } = await import("@/lib/store");
+            
             useHistoryStore.getState().addItem({ name: "edited.pdf", tool: shortTitle, size: bytes.byteLength });
         } finally {
             setProcessing(false);
@@ -468,7 +481,7 @@ export default function EditPage() {
             {!file ? (
                 <DropZone onFiles={([f]) => loadFile(f)} />
             ) : (
-                <div className="flex flex-col gap-4 h-full min-h-0">
+                <div ref={layoutRef} className="flex flex-col gap-4 w-full">
 
                     {/* ── Toolbar ── */}
                     <div className="flex flex-wrap items-center gap-2 bg-white border border-gray-100 rounded-2xl px-4 py-3 shadow-sm">
@@ -544,22 +557,25 @@ export default function EditPage() {
                             : `Click a tool to add it · then drag, resize & rotate freely`}
                     </p>
 
-                    {/* ── Canvas stage ── */}
-                    <div className="relative flex-1 min-h-0 overflow-auto border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center items-start">
-                        {/* Stacked canvases inside a single positioned wrapper */}
-                        <div
-                            className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white"
-                            style={{ width: pageInfo ? pageInfo.width * DISPLAY_SCALE : "auto" }}
-                        >
-                            {/* Layer 1 — PDF background (non-interactive) */}
-                            <canvas ref={pdfCanvasRef} className="block" style={{ pointerEvents: "none" }} />
-
-                            {/* Layer 2 — Fabric.js (interactive, stacked on top) */}
-                            <div className="absolute inset-0">
-                                <canvas ref={fabricCanvasRef} />
+                    {/* ── Canvas stage (sized by PDF page, not a fixed viewport) ── */}
+                    {pageSize && canvasStackKey && (
+                        <div className="w-full overflow-x-auto border-2 border-gray-100 rounded-3xl shadow-inner bg-[#f3f4f6] p-8 flex justify-center">
+                            <div
+                                key={canvasStackKey}
+                                className="relative shadow-2xl rounded-sm ring-1 ring-gray-200 bg-white shrink-0 overflow-hidden"
+                                style={{ width: pageSize.width, height: pageSize.height }}
+                            >
+                                <canvas
+                                    ref={pdfCanvasRef}
+                                    className="block"
+                                    style={{ pointerEvents: "none" }}
+                                />
+                                <div className="absolute inset-0">
+                                    <canvas ref={fabricCanvasRef} className="block" />
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* ── Actions ── */}
                     <div className="flex gap-4 pt-2">

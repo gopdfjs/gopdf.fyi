@@ -30,6 +30,21 @@ vi.mock("next/navigation", () => ({
   notFound: vi.fn(),
 }));
 
+// Mock @gopdf/i18n navigation (depends on next-intl)
+vi.mock("@gopdf/i18n", () => ({
+  Link: vi.fn(({ children }) => children),
+  redirect: vi.fn(),
+  usePathname: vi.fn(() => "/"),
+  useRouter: vi.fn(() => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    prefetch: vi.fn(),
+    back: vi.fn(),
+  })),
+  getPathname: vi.fn(() => "/"),
+  routing: { defaultLocale: "en-US", locales: ["en-US"] },
+}));
+
 // Mock next-intl/navigation
 vi.mock("next-intl/navigation", () => {
   const mockNav = {

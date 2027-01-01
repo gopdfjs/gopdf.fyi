@@ -43,7 +43,23 @@
     "crop": "Crop PDF",
     "headerFooter": "Header & Footer",
     "extractImages": "Extract Images",
-    "understandPdf": "Understand PDF"
+    "understandPdf": "Understand PDF",
+    "compare": "Compare PDF",
+    "htmlToPdf": "HTML to PDF",
+    "markdownToPdf": "Markdown to PDF",
+    "pdfToExcel": "PDF to Excel",
+    "pdfToPpt": "PDF to PPT",
+    "redact": "Redact PDF",
+    "repair": "Repair PDF",
+    "grayscale": "Grayscale PDF",
+    "halve": "Halve PDF",
+    "nUp": "N-up PDF",
+    "formFiller": "Fill PDF Form",
+    "nativeTextEdit": "Edit PDF Text",
+    "pdfToText": "PDF to Text",
+    "pdfToEpub": "PDF to EPUB",
+    "resize": "Resize PDF",
+    "reverse": "Reverse PDF"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -147,6 +163,86 @@
       "title": "Understand PDF",
       "homeDesc": "Analyze PDF structure",
       "pageDesc": "Deeply analyze the internal structure and hidden metadata of PDF"
+    },
+    "compare": {
+      "title": "Compare PDF",
+      "homeDesc": "Diff two PDF versions side-by-side",
+      "pageDesc": "Highlight visual and text differences between two PDF files entirely in your browser"
+    },
+    "htmlToPdf": {
+      "title": "HTML to PDF",
+      "homeDesc": "Convert HTML source to PDF",
+      "pageDesc": "Paste or upload HTML and convert to a PDF entirely in your browser"
+    },
+    "markdownToPdf": {
+      "title": "Markdown to PDF",
+      "homeDesc": "Write Markdown, export PDF",
+      "pageDesc": "Compose Markdown with live preview and download a PDF client-side"
+    },
+    "pdfToExcel": {
+      "title": "PDF to Excel",
+      "homeDesc": "Extract tables to .xlsx or CSV",
+      "pageDesc": "Detect tabular data in your PDF and export to Excel or CSV with preview and column refinement"
+    },
+    "pdfToPpt": {
+      "title": "PDF to PowerPoint",
+      "homeDesc": "Turn PDF pages into editable slides",
+      "pageDesc": "Convert PDF pages to an editable PowerPoint deck with background images and text boxes"
+    },
+    "redact": {
+      "title": "Redact PDF",
+      "homeDesc": "Permanently remove sensitive content",
+      "pageDesc": "Draw redaction boxes or find SSN, cards, and emails — client-side secure flatten"
+    },
+    "repair": {
+      "title": "Repair PDF",
+      "homeDesc": "Fix corrupted or broken PDF files",
+      "pageDesc": "Recover damaged xref tables and trailers — client-side rebuild"
+    },
+    "grayscale": {
+      "title": "Grayscale PDF",
+      "homeDesc": "Convert PDF to grayscale for printing",
+      "pageDesc": "Turn color pages into gray or high-contrast black & white — client-side"
+    },
+    "halve": {
+      "title": "Halve PDF",
+      "homeDesc": "Split spread pages in half",
+      "pageDesc": "Split each page down the middle — ideal for scanned book spreads"
+    },
+    "nUp": {
+      "title": "N-up PDF",
+      "homeDesc": "Multiple pages per sheet",
+      "pageDesc": "Tile PDF pages onto fewer sheets — 2-up, 4-up, and more for compact printing"
+    },
+    "formFiller": {
+      "title": "Fill PDF Form",
+      "homeDesc": "Complete interactive AcroForm fields",
+      "pageDesc": "Detect and fill PDF form fields in your browser — sidebar editor and on-page overlays"
+    },
+    "nativeTextEdit": {
+      "title": "Edit PDF Text",
+      "homeDesc": "Click existing text and replace it in-place",
+      "pageDesc": "Locate text runs with pdf.js, mask the original, and overlay your edits with pdf-lib"
+    },
+    "pdfToText": {
+      "title": "PDF to Text / RTF / HTML",
+      "homeDesc": "Export PDF text to TXT, RTF, or HTML",
+      "pageDesc": "Extract text with pdf.js and download plain text, RTF, or sanitized HTML"
+    },
+    "pdfToEpub": {
+      "title": "PDF to EPUB",
+      "homeDesc": "Convert PDF pages into a reflowable EPUB ebook",
+      "pageDesc": "Extract text into EPUB 3 chapters with metadata, TOC, and reader presets"
+    },
+    "resize": {
+      "title": "Resize PDF",
+      "homeDesc": "Change page size to A4, Letter, or custom",
+      "pageDesc": "Scale PDF pages to standard paper sizes — fit, fill, or stretch"
+    },
+    "reverse": {
+      "title": "Reverse PDF",
+      "homeDesc": "Flip page order instantly",
+      "pageDesc": "Reverse all pages in a PDF — first becomes last, client-side"
     }
   },
   "History": {
@@ -243,7 +339,11 @@
   },
   "NotFound": {
     "title": "Page not found",
-    "homeCta": "Go home"
+    "homeCta": "Go home",
+    "code": "404",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "browseToolsCta": "Browse PDF tools",
+    "suggestedTools": "Try these instead"
   },
   "ToolCommon": {
     "remove": "Remove",
@@ -324,7 +424,8 @@
       "endOfFile": "End of file",
       "applyingChanges": "Applying Changes…",
       "saveOrganized": "Save organised PDF",
-      "downloadFinal": "Download Final PDF"
+      "downloadFinal": "Download Final PDF",
+      "reverseAll": "Reverse all pages"
     },
     "pageNumbers": {
       "appearance": "Appearance",
@@ -492,6 +593,309 @@
         "fonts": "Fonts Inventory",
         "noFonts": "No embedded fonts found."
       }
+    },
+    "compare": {
+      "dropLabel": "Drop exactly 2 PDF files to compare",
+      "needTwoPdfs": "Please select exactly 2 PDF files.",
+      "loadFailed": "Could not load one or both PDFs.",
+      "modeVisual": "Visual Diff",
+      "modeText": "Text Diff",
+      "swap": "Swap A / B",
+      "discard": "Discard",
+      "noPage": "No page",
+      "noTextDiff": "No text differences found.",
+      "scannedPdfHint": "Scanned PDF — text diff unavailable. Use visual diff.",
+      "loading": "Rendering pages…"
+    },
+    "htmlToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Paste HTML here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
+    },
+    "markdownToPdf": {
+      "loadFile": "Load file",
+      "pageSize": "Page size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "marginNone": "None",
+      "marginNormal": "Normal",
+      "marginWide": "Wide",
+      "printHint": "Open print view for selectable text and links",
+      "print": "Print…",
+      "placeholder": "Write Markdown here…",
+      "emptyPreview": "Preview will appear here",
+      "truncated": "Document truncated to {max} pages",
+      "converting": "Converting… {percent}%",
+      "convert": "Convert to PDF",
+      "download": "Download PDF"
+    },
+    "pdfToExcel": {
+      "infoBody": "Tables are detected from text alignment — borders are not required. Adjust column boundaries with the +/- controls before export.",
+      "tablesDetected": "table(s) detected",
+      "scanning": "Scanning PDF…",
+      "scanningPage": "Scanning page {current} of {total}…",
+      "errorAnalyze": "Failed to read PDF. It may be encrypted or image-only.",
+      "errorExport": "Export failed. Try adjusting detection or include at least one table.",
+      "refineTitle": "Table refinement",
+      "columnTolerance": "Column snap tolerance",
+      "noTables": "No aligned tables found on this document.",
+      "tableLabel": "Page {page} — {rows}×{cols}",
+      "formatLabel": "Format",
+      "sheetModeLabel": "Sheets",
+      "sheetSingle": "Single sheet",
+      "sheetPerPage": "Sheet per page",
+      "exportAction": "Export",
+      "exporting": "Exporting…",
+      "completeTitle": "Export ready",
+      "downloadExport": "Download file"
+    },
+    "pdfToPpt": {
+      "infoBody": "Each selected page becomes one slide. Background-image mode keeps the page raster as a slide background with editable text boxes on top.",
+      "pagesSelected": "page(s) selected",
+      "layoutLabel": "Slide size",
+      "layout169": "16:9 widescreen",
+      "layout43": "4:3 standard",
+      "templateLabel": "Layout template",
+      "templateBackground": "Background image + text",
+      "templateEditable": "Editable text only",
+      "converting": "Building presentation…",
+      "convertingPage": "Processing slide {current} of {total}…",
+      "convertAction": "Convert to PowerPoint",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "completeTitle": "Presentation ready",
+      "downloadPpt": "Download PowerPoint file"
+    },
+    "redact": {
+      "infoBody": "Drag boxes over sensitive areas. Affected pages are rasterized so text cannot be recovered.",
+      "drawHint": "Click and drag on the page to add a redaction area",
+      "previewLabel": "Preview redaction (ghost overlay)",
+      "patternLabel": "Auto-detect patterns",
+      "pattern_ssn": "Social Security numbers",
+      "pattern_creditCard": "Credit card numbers",
+      "pattern_email": "Email addresses",
+      "findPatternsAction": "Find on all pages",
+      "pageLabel": "Page {current} of {total}",
+      "regionsCount": "{count} redaction area(s)",
+      "regionItem": "Page {page}",
+      "removeRegion": "Remove",
+      "removeFile": "Remove file",
+      "scrubMetadataLabel": "Clear document metadata",
+      "scrubMetadataHint": "Removes title, author, subject, and keywords from the output",
+      "applyAction": "Apply redaction",
+      "applying": "Applying redaction…",
+      "applyingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Redaction complete",
+      "downloadRedacted": "Download redacted PDF",
+      "errorApply": "Redaction failed. The PDF may be encrypted or unreadable.",
+      "errorScan": "Pattern scan failed."
+    },
+    "repair": {
+      "infoBody": "Upload one or more PDFs that fail to open or were corrupted during download. Optional password for encrypted files. We rebuild structure, validate, then offer download or ZIP.",
+      "repairAction": "Repair PDF",
+      "repairing": "Repairing…",
+      "repairingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Repair complete",
+      "downloadRepaired": "Download repaired PDF",
+      "errorRepair": "Repair failed. The file may not be a PDF or is too damaged to recover.",
+      "reportTitle": "Recovery report",
+      "strategyLabel": "Strategy",
+      "strategy_pdfLibRebuild": "Structure rebuild (vectors preserved)",
+      "strategy_pdfjsRasterRebuild": "Visual rebuild (pages rasterized)",
+      "objectsFound": "PDF objects found",
+      "objectsWithEndobj": "Objects with endobj",
+      "orphanObjects": "Orphan objects",
+      "inputPages": "Input pages",
+      "outputPages": "Output pages",
+      "validatedYes": "Output validated — safe to open",
+      "validatedNo": "Validation failed",
+      "warningsTitle": "Warnings",
+      "repairAllAction": "Repair all PDFs",
+      "repairingFile": "Repairing file {current} of {total}: {name}",
+      "passPlaceholder": "PDF password (if encrypted)",
+      "batchHint": "{count} files selected — results download individually or as ZIP",
+      "clearFiles": "Clear all files",
+      "batchCompleteTitle": "Batch repair complete — {success} of {total} succeeded",
+      "downloadZip": "Download all as ZIP",
+      "fileFailed": "Repair failed",
+      "strategy_xrefSurgeryRebuild": "Xref surgery + structure rebuild"
+    },
+    "grayscale": {
+      "infoBody": "Upload a PDF to convert every page to grayscale. Preview page 1, then download a print-friendly file.",
+      "modeLabel": "Conversion mode",
+      "modeGrayscale": "Grayscale (shades of gray)",
+      "modeBw": "Black & White (high contrast)",
+      "previewLabel": "Preview (page 1)",
+      "previewColor": "Original",
+      "previewGray": "Converted",
+      "convertAction": "Convert to grayscale",
+      "converting": "Converting…",
+      "convertingPage": "Processing page {current} of {total}…",
+      "completeTitle": "Conversion complete",
+      "downloadGrayscale": "Download grayscale PDF",
+      "errorConvert": "Conversion failed. The PDF may be encrypted or unreadable.",
+      "savingsLabel": "Size: {before} KB → {after} KB ({percent}% change)"
+    },
+    "halve": {
+      "orientationLabel": "Split direction",
+      "vertical": "Vertical (side-by-side)",
+      "horizontal": "Horizontal (top & bottom)",
+      "cutLineLabel": "Cut line position",
+      "cutLineHint": "Adjust for off-center scans. Each page becomes two pages.",
+      "halving": "Halving pages…",
+      "halveAction": "Halve PDF",
+      "downloadHalved": "Download halved PDF"
+    },
+    "nUp": {
+      "layoutLabel": "Pages per sheet",
+      "layout": {
+        "1x2": "1×2",
+        "2x1": "2×1",
+        "2x2": "2×2",
+        "2x3": "2×3",
+        "4x4": "4×4"
+      },
+      "sortLabel": "Page order",
+      "sortZ": "Z-order (left→right)",
+      "sortN": "N-order (top→bottom)",
+      "marginLabel": "Gap between pages",
+      "marginHint": "Spacing in PDF points between tiled pages.",
+      "processing": "Building N-up layout…",
+      "action": "Create N-up PDF",
+      "download": "Download N-up PDF"
+    },
+    "formFiller": {
+      "scanning": "Scanning form fields…",
+      "noFields": "No interactive form fields were found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "fieldsTitle": "Form fields ({count})",
+      "readOnly": "read-only",
+      "selectOption": "Select…",
+      "pageIndicator": "Page {current} of {total}",
+      "flattenLabel": "Flatten form (non-editable output)",
+      "requiredError": "Please fill required fields: {fields}",
+      "applyError": "Could not apply form values. Try again.",
+      "filling": "Applying form data…",
+      "fillAction": "Apply & download",
+      "downloadFilled": "Download filled PDF"
+    },
+    "nativeTextEdit": {
+      "scanning": "Scanning text layers…",
+      "noText": "No selectable text was found in this PDF.",
+      "loadError": "Could not read this PDF. Try another file.",
+      "pageIndicator": "Page {current} of {total}",
+      "editorTitle": "Edit selected text",
+      "colorLabel": "Color",
+      "saveEdit": "Save change",
+      "cancelEdit": "Cancel",
+      "sidebarTitle": "Text edits",
+      "sidebarHint": "Click highlighted text on the page. Saved edits appear in green until you download.",
+      "editedCount": "{count} edit(s) ready",
+      "downloadAction": "Apply edits & download",
+      "downloadEdited": "Download edited PDF",
+      "applying": "Applying edits…",
+      "applyError": "Could not apply text edits. Try again.",
+      "reset": "Choose another PDF"
+    },
+    "pdfToText": {
+      "infoTitle": "Text extraction",
+      "infoBody": "Best for text-based PDFs. Scanned pages may need OCR first.",
+      "formatLabel": "Output format",
+      "format": {
+        "txt": "Plain text (.txt)",
+        "rtf": "Rich text (.rtf)",
+        "html": "HTML (.html)"
+      },
+      "includeImages": "Include page images in HTML",
+      "converting": "Extracting text…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Extract & download",
+      "errorConvert": "Could not extract text from this PDF.",
+      "success": "Text exported successfully",
+      "downloadAction": "Download file",
+      "previewLabel": "Extracted text preview",
+      "previewEmpty": "No text was found in this PDF."
+    },
+    "pdfToEpub": {
+      "titleLabel": "Book title",
+      "authorLabel": "Author",
+      "presetLabel": "Reader preset",
+      "preset": {
+        "generic": "Generic",
+        "kindle": "Kindle",
+        "kobo": "Kobo",
+        "ipad": "iPad / Apple Books"
+      },
+      "coverLabel": "Cover image (optional)",
+      "converting": "Building EPUB…",
+      "convertingPage": "Page {current} of {total}",
+      "convertAction": "Convert to EPUB",
+      "errorConvert": "Could not build EPUB from this PDF.",
+      "success": "EPUB created successfully",
+      "downloadAction": "Download EPUB"
+    },
+    "resize": {
+      "presetLabel": "Target paper size",
+      "preset": {
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "US Letter",
+        "legal": "US Legal",
+        "tabloid": "US Tabloid",
+        "custom": "Custom size"
+      },
+      "customWidthLabel": "Width (mm)",
+      "customHeightLabel": "Height (mm)",
+      "scopeLabel": "Page scope",
+      "scope": {
+        "uniform": "Same size for all pages",
+        "uniformHint": "Every page uses the target paper size you pick",
+        "perPage": "Per page (mixed sizes)",
+        "perPageHint": "Each page gets the target size in its own orientation — for mixed Letter/Legal scans"
+      },
+      "modeLabel": "Scaling mode",
+      "mode": {
+        "fit": "Fit (letterbox)",
+        "fitHint": "Whole page visible; empty margins if aspect differs",
+        "fill": "Fill (crop center)",
+        "fillHint": "Page fills target; edges may be cropped",
+        "stretch": "Stretch",
+        "stretchHint": "Fills target exactly; may distort aspect ratio"
+      },
+      "limitationsNote": "Links and form fields may not work correctly after resize.",
+      "previewLabel": "Preview (page 1)",
+      "previewBefore": "Original",
+      "previewAfter": "Resized",
+      "previewLoading": "Updating preview…",
+      "processing": "Resizing pages…",
+      "action": "Resize PDF",
+      "download": "Download resized PDF",
+      "errorInvalidSize": "Enter valid width and height (10–1000 mm).",
+      "errorApply": "Resize failed. The PDF may be encrypted or unreadable."
+    },
+    "reverse": {
+      "previewFirst": "First page",
+      "previewLast": "Last page",
+      "previewCaption": "Preview before reversing",
+      "action": "Reverse pages",
+      "processing": "Reversing pages…",
+      "download": "Download reversed PDF",
+      "singlePageNote": "Single-page PDFs stay unchanged.",
+      "errorApply": "Reverse failed. The PDF may be encrypted or unreadable."
     }
   },
   "PrivacyPage": {
@@ -533,5 +937,29 @@
     "disputeDesc": "Any dispute arising from your use of GoPDF.fyi shall first be attempted to be resolved through good-faith negotiation. If unresolved, disputes shall be submitted to binding arbitration under applicable rules, unless prohibited by your local law. Class action waiver: you agree to resolve disputes individually, not as part of a class action.",
     "governingLawTitle": "Governing Law",
     "governingLawDesc": "These Terms are governed by and construed in accordance with applicable law. Any legal action not subject to arbitration shall be brought in the courts of competent jurisdiction."
+  },
+  "ReportIssue": {
+    "trigger": "Report a problem",
+    "title": "Report a problem",
+    "hint": "No login required. Your description and page context are sent to GitHub to open a public issue.",
+    "descriptionLabel": "What went wrong?",
+    "descriptionPlaceholder": "Describe what you expected and what happened instead…",
+    "stepsLabel": "Steps to reproduce (optional)",
+    "stepsPlaceholder": "1. Open tool\n2. Upload file\n3. Click convert",
+    "contextLabel": "Auto-included context",
+    "openGitHub": "Open on GitHub (manual)",
+    "copyReport": "Copy report",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "privacyNote": "PDFs stay in your browser. Only the text you write here is sent to GitHub — never your file.",
+    "submitReport": "Submit report",
+    "submitting": "Submitting…",
+    "submitSuccess": "Issue #{number} created",
+    "submitError": "Could not submit the report. Try Open on GitHub or copy the report.",
+    "submitNotConfigured": "Direct submit is not configured on this server. Use Open on GitHub or copy the report.",
+    "viewIssue": "View on GitHub",
+    "close": "Close",
+    "bannerTitle": "Something not working?",
+    "bannerBody": "Send feedback — no login required."
   }
 }

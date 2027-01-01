@@ -44,6 +44,7 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
+**/next-env.d.ts
 
 # eslint
 .eslintcache
@@ -67,10 +68,12 @@ test-results/
 playwright-report/
 blob-report/
 **/playwright/.cache/
-e2e/fixtures/sample.pdf
 # Playwright logs
 *.log
 test-results/
 playwright-report/
 blob-report/
-
+.codegraph/
+.nuwa/
+!.nuwa/persona/
+FEEDBACK.md

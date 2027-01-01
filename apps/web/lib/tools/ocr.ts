@@ -1,55 +1,13 @@
-import { PDFDocument } from "pdf-lib";
+import { fileToBytes } from "@/lib/fileBytes";
+import { getPdfEngine } from "@/lib/pdfEngine";
 
-/**
- * Runs OCR in the browser only; pdfjs/tesseract are lazy-loaded so SSR/prerender does not touch DOM APIs.
- */
+/** OCR every page via engine (browser adapter provides tesseract.js port). */
 export async function ocrPdf(
   file: File,
-  lang: string = "eng",
-  onProgress: (p: number) => void
+  lang = "eng",
+  onProgress?: (fraction: number) => void,
 ): Promise<string> {
-  const tesseractP = import("tesseract.js");
-  const pdfWorkerP = import("../pdfWorker");
-
-  const { createWorker } = await tesseractP;
-  const { pdfjs } = await pdfWorkerP;
-
-  const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-  const numPages = pdf.numPages;
-  let fullText = "";
-
-  const worker = await createWorker(lang, 1, {
-    logger: (m) => {
-      if (m.status === "recognizing text") onProgress(m.progress);
-    },
-  });
-
-  for (let i = 1; i <= numPages; i++) {
-    const page = await pdf.getPage(i);
-    const viewport = page.getViewport({ scale: 2.0 });
-    const canvas = document.createElement("canvas");
-    const context = canvas.getContext("2d")!;
-    canvas.height = viewport.height;
-    canvas.width = viewport.width;
-
-    await page.render({ canvas, canvasContext: context, viewport }).promise;
-    const {
-      data: { text },
-    } = await worker.recognize(canvas);
-    fullText += `--- Page ${i} ---\n${text}\n\n`;
-  }
-
-  await worker.terminate();
-  return fullText;
-}
-
-export async function createSearchablePdf(file: File, text: string): Promise<Uint8Array> {
-  const doc = await PDFDocument.create();
-  const pages = text.split("--- Page");
-  for (const pageText of pages) {
-    if (!pageText.trim()) continue;
-    const page = doc.addPage();
-    page.drawText(pageText.trim(), { x: 50, y: page.getHeight() - 50, size: 10 });
-  }
-  return doc.save();
+  const engine = await getPdfEngine();
+  const bytes = await fileToBytes(file);
+  return engine.ocr(bytes, lang, onProgress);
 }
