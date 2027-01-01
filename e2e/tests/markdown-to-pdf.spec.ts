@@ -16,7 +16,7 @@ test.describe("Markdown to PDF (RFC 0038)", () => {
   });
 
   test("loads workbench with GFM preview from sample", async ({ page }) => {
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     const preview = previewPane(page);
     await expect(preview.getByRole("heading", { name: "Hello, PDF" })).toBeVisible({ timeout: 5_000 });
     await expect(preview.getByRole("table")).toBeVisible();
