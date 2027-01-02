@@ -1,0 +1,69 @@
+{
+  "*": {
+    "Tools.metadata": "Edit PDF metadata",
+    "ToolsCatalog.metadata.title": "Edit PDF metadata",
+    "ToolsCatalog.metadata.homeDesc": "Change the title, author, subject, and keywords in a PDF",
+    "ToolsCatalog.metadata.pageDesc": "Update document properties in a PDF locally in your browser",
+    "ToolPages.metadata.title": "Edit PDF metadata",
+    "ToolPages.metadata.description": "Update document properties in a PDF locally in your browser",
+    "ToolPages.metadata.selectFile": "Select a PDF to edit",
+    "ToolPages.metadata.titleLabel": "Title",
+    "ToolPages.metadata.authorLabel": "Author",
+    "ToolPages.metadata.subjectLabel": "Subject",
+    "ToolPages.metadata.keywordsLabel": "Keywords",
+    "ToolPages.metadata.keywordsPlaceholder": "Separate keywords with commas",
+    "ToolPages.metadata.save": "Save metadata",
+    "ToolPages.metadata.processing": "Saving…",
+    "ToolPages.metadata.invalidPdf": "This file could not be read as a PDF.",
+    "ToolPages.metadata.processError": "Could not save the PDF metadata.",
+    "ToolPages.metadata.download": "Download updated PDF"
+    ,"ToolPages.metadata.success": "Metadata saved. Your updated PDF is ready to download."
+    ,"ToolPages.metadata.rewriteNotice": "Saving creates a rewritten PDF copy. Digital signatures may no longer be valid."
+  },
+  "zh-CN": {
+    "Tools.metadata": "编辑 PDF 元数据",
+    "ToolsCatalog.metadata.title": "编辑 PDF 元数据",
+    "ToolsCatalog.metadata.homeDesc": "修改 PDF 的标题、作者、主题和关键词",
+    "ToolsCatalog.metadata.pageDesc": "在浏览器本地更新 PDF 文档属性",
+    "ToolPages.metadata.titleLabel": "标题",
+    "ToolPages.metadata.authorLabel": "作者",
+    "ToolPages.metadata.subjectLabel": "主题",
+    "ToolPages.metadata.keywordsLabel": "关键词",
+    "ToolPages.metadata.keywordsPlaceholder": "用逗号分隔关键词",
+    "ToolPages.metadata.save": "保存元数据",
+    "ToolPages.metadata.processing": "正在保存…",
+    "ToolPages.metadata.invalidPdf": "无法将此文件读取为 PDF。",
+    "ToolPages.metadata.processError": "无法保存 PDF 元数据。",
+    "ToolPages.metadata.download": "下载更新后的 PDF"
+    ,"ToolPages.metadata.title": "编辑 PDF 元数据"
+    ,"ToolPages.metadata.description": "在浏览器本地更新 PDF 文档属性"
+    ,"ToolPages.metadata.selectFile": "选择要编辑的 PDF"
+    ,"ToolPages.metadata.success": "元数据已保存，可以下载更新后的 PDF。"
+    ,"ToolPages.metadata.rewriteNotice": "保存会创建重写后的 PDF 副本。数字签名可能不再有效。"
+  },
+  "de": {
+    "Tools.metadata": "PDF-Metadaten bearbeiten",
+    "ToolsCatalog.metadata.title": "PDF-Metadaten bearbeiten",
+    "ToolsCatalog.metadata.homeDesc": "Titel, Autor, Betreff und Stichwörter einer PDF ändern",
+    "ToolsCatalog.metadata.pageDesc": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren",
+    "ToolPages.metadata.titleLabel": "Titel", "ToolPages.metadata.authorLabel": "Autor", "ToolPages.metadata.subjectLabel": "Betreff", "ToolPages.metadata.keywordsLabel": "Stichwörter", "ToolPages.metadata.keywordsPlaceholder": "Stichwörter durch Kommas trennen", "ToolPages.metadata.save": "Metadaten speichern", "ToolPages.metadata.processing": "Wird gespeichert…", "ToolPages.metadata.invalidPdf": "Diese Datei konnte nicht als PDF gelesen werden.", "ToolPages.metadata.processError": "PDF-Metadaten konnten nicht gespeichert werden.", "ToolPages.metadata.download": "Aktualisierte PDF herunterladen", "ToolPages.metadata.title": "PDF-Metadaten bearbeiten", "ToolPages.metadata.description": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren", "ToolPages.metadata.selectFile": "PDF zum Bearbeiten auswählen", "ToolPages.metadata.success": "Metadaten gespeichert. Die aktualisierte PDF kann heruntergeladen werden.", "ToolPages.metadata.rewriteNotice": "Beim Speichern wird eine neu geschriebene PDF-Kopie erstellt. Digitale Signaturen sind möglicherweise nicht mehr gültig."
+  },
+  "es": {
+    "Tools.metadata": "Editar metadatos del PDF", "ToolsCatalog.metadata.title": "Editar metadatos del PDF", "ToolsCatalog.metadata.homeDesc": "Cambia el título, autor, asunto y palabras clave de un PDF", "ToolsCatalog.metadata.pageDesc": "Actualiza las propiedades del PDF localmente en tu navegador", "ToolPages.metadata.titleLabel": "Título", "ToolPages.metadata.authorLabel": "Autor", "ToolPages.metadata.subjectLabel": "Asunto", "ToolPages.metadata.keywordsLabel": "Palabras clave", "ToolPages.metadata.keywordsPlaceholder": "Separa las palabras clave con comas", "ToolPages.metadata.save": "Guardar metadatos", "ToolPages.metadata.processing": "Guardando…", "ToolPages.metadata.invalidPdf": "No se pudo leer este archivo como PDF.", "ToolPages.metadata.processError": "No se pudieron guardar los metadatos del PDF.", "ToolPages.metadata.download": "Descargar PDF actualizado", "ToolPages.metadata.title": "Editar metadatos del PDF", "ToolPages.metadata.description": "Actualiza las propiedades del PDF localmente en tu navegador", "ToolPages.metadata.selectFile": "Selecciona un PDF para editar", "ToolPages.metadata.success": "Metadatos guardados. Ya puedes descargar el PDF actualizado.", "ToolPages.metadata.rewriteNotice": "Al guardar se crea una copia reescrita del PDF. Las firmas digitales podrían dejar de ser válidas."
+  },
+  "fr": {
+    "Tools.metadata": "Modifier les métadonnées PDF", "ToolsCatalog.metadata.title": "Modifier les métadonnées PDF", "ToolsCatalog.metadata.homeDesc": "Modifier le titre, l’auteur, le sujet et les mots-clés d’un PDF", "ToolsCatalog.metadata.pageDesc": "Mettre à jour localement les propriétés du PDF dans votre navigateur", "ToolPages.metadata.titleLabel": "Titre", "ToolPages.metadata.authorLabel": "Auteur", "ToolPages.metadata.subjectLabel": "Sujet", "ToolPages.metadata.keywordsLabel": "Mots-clés", "ToolPages.metadata.keywordsPlaceholder": "Séparez les mots-clés par des virgules", "ToolPages.metadata.save": "Enregistrer les métadonnées", "ToolPages.metadata.processing": "Enregistrement…", "ToolPages.metadata.invalidPdf": "Impossible de lire ce fichier comme un PDF.", "ToolPages.metadata.processError": "Impossible d’enregistrer les métadonnées du PDF.", "ToolPages.metadata.download": "Télécharger le PDF modifié", "ToolPages.metadata.title": "Modifier les métadonnées PDF", "ToolPages.metadata.description": "Mettre à jour localement les propriétés du PDF dans votre navigateur", "ToolPages.metadata.selectFile": "Sélectionner un PDF à modifier", "ToolPages.metadata.success": "Métadonnées enregistrées. Votre PDF modifié est prêt à télécharger.", "ToolPages.metadata.rewriteNotice": "L’enregistrement crée une nouvelle copie du PDF. Les signatures numériques peuvent ne plus être valides."
+  },
+  "ja": {
+    "Tools.metadata": "PDFメタデータを編集", "ToolsCatalog.metadata.title": "PDFメタデータを編集", "ToolsCatalog.metadata.homeDesc": "PDFのタイトル、作成者、件名、キーワードを変更", "ToolsCatalog.metadata.pageDesc": "ブラウザー内でPDFの文書プロパティを更新", "ToolPages.metadata.titleLabel": "タイトル", "ToolPages.metadata.authorLabel": "作成者", "ToolPages.metadata.subjectLabel": "件名", "ToolPages.metadata.keywordsLabel": "キーワード", "ToolPages.metadata.keywordsPlaceholder": "キーワードはカンマで区切ります", "ToolPages.metadata.save": "メタデータを保存", "ToolPages.metadata.processing": "保存中…", "ToolPages.metadata.invalidPdf": "このファイルをPDFとして読み込めませんでした。", "ToolPages.metadata.processError": "PDFメタデータを保存できませんでした。", "ToolPages.metadata.download": "更新したPDFをダウンロード", "ToolPages.metadata.title": "PDFメタデータを編集", "ToolPages.metadata.description": "ブラウザー内でPDFの文書プロパティを更新", "ToolPages.metadata.selectFile": "編集するPDFを選択", "ToolPages.metadata.success": "メタデータを保存しました。更新したPDFをダウンロードできます。", "ToolPages.metadata.rewriteNotice": "保存するとPDFの書き換えコピーが作成されます。電子署名が無効になる場合があります。"
+  },
+  "ko": {
+    "Tools.metadata": "PDF 메타데이터 편집", "ToolsCatalog.metadata.title": "PDF 메타데이터 편집", "ToolsCatalog.metadata.homeDesc": "PDF의 제목, 작성자, 주제, 키워드 변경", "ToolsCatalog.metadata.pageDesc": "브라우저에서 PDF 문서 속성을 로컬로 업데이트", "ToolPages.metadata.titleLabel": "제목", "ToolPages.metadata.authorLabel": "작성자", "ToolPages.metadata.subjectLabel": "주제", "ToolPages.metadata.keywordsLabel": "키워드", "ToolPages.metadata.keywordsPlaceholder": "키워드를 쉼표로 구분하세요", "ToolPages.metadata.save": "메타데이터 저장", "ToolPages.metadata.processing": "저장 중…", "ToolPages.metadata.invalidPdf": "이 파일을 PDF로 읽을 수 없습니다.", "ToolPages.metadata.processError": "PDF 메타데이터를 저장할 수 없습니다.", "ToolPages.metadata.download": "업데이트된 PDF 다운로드", "ToolPages.metadata.title": "PDF 메타데이터 편집", "ToolPages.metadata.description": "브라우저에서 PDF 문서 속성을 로컬로 업데이트", "ToolPages.metadata.selectFile": "편집할 PDF 선택", "ToolPages.metadata.success": "메타데이터가 저장되었습니다. 업데이트된 PDF를 다운로드할 수 있습니다.", "ToolPages.metadata.rewriteNotice": "저장하면 다시 작성된 PDF 사본이 생성됩니다. 디지털 서명이 무효화될 수 있습니다."
+  },
+  "ru": {
+    "Tools.metadata": "Изменить метаданные PDF", "ToolsCatalog.metadata.title": "Изменить метаданные PDF", "ToolsCatalog.metadata.homeDesc": "Изменить название, автора, тему и ключевые слова PDF", "ToolsCatalog.metadata.pageDesc": "Обновить свойства PDF локально в браузере", "ToolPages.metadata.titleLabel": "Название", "ToolPages.metadata.authorLabel": "Автор", "ToolPages.metadata.subjectLabel": "Тема", "ToolPages.metadata.keywordsLabel": "Ключевые слова", "ToolPages.metadata.keywordsPlaceholder": "Разделяйте ключевые слова запятыми", "ToolPages.metadata.save": "Сохранить метаданные", "ToolPages.metadata.processing": "Сохранение…", "ToolPages.metadata.invalidPdf": "Не удалось прочитать файл как PDF.", "ToolPages.metadata.processError": "Не удалось сохранить метаданные PDF.", "ToolPages.metadata.download": "Скачать обновлённый PDF", "ToolPages.metadata.title": "Изменить метаданные PDF", "ToolPages.metadata.description": "Обновить свойства PDF локально в браузере", "ToolPages.metadata.selectFile": "Выберите PDF для редактирования", "ToolPages.metadata.success": "Метаданные сохранены. Обновлённый PDF готов к скачиванию.", "ToolPages.metadata.rewriteNotice": "При сохранении создаётся переписанная копия PDF. Цифровые подписи могут стать недействительными."
+  },
+  "zh-TW": {
+    "Tools.metadata": "編輯 PDF 中繼資料", "ToolsCatalog.metadata.title": "編輯 PDF 中繼資料", "ToolsCatalog.metadata.homeDesc": "修改 PDF 的標題、作者、主旨和關鍵字", "ToolsCatalog.metadata.pageDesc": "在瀏覽器本機更新 PDF 文件屬性", "ToolPages.metadata.titleLabel": "標題", "ToolPages.metadata.authorLabel": "作者", "ToolPages.metadata.subjectLabel": "主旨", "ToolPages.metadata.keywordsLabel": "關鍵字", "ToolPages.metadata.keywordsPlaceholder": "以逗號分隔關鍵字", "ToolPages.metadata.save": "儲存中繼資料", "ToolPages.metadata.processing": "儲存中…", "ToolPages.metadata.invalidPdf": "無法將此檔案讀取為 PDF。", "ToolPages.metadata.processError": "無法儲存 PDF 中繼資料。", "ToolPages.metadata.download": "下載已更新的 PDF", "ToolPages.metadata.title": "編輯 PDF 中繼資料", "ToolPages.metadata.description": "在瀏覽器本機更新 PDF 文件屬性", "ToolPages.metadata.selectFile": "選擇要編輯的 PDF", "ToolPages.metadata.success": "中繼資料已儲存，可以下載更新後的 PDF。", "ToolPages.metadata.rewriteNotice": "儲存會建立重新寫入的 PDF 副本。數位簽章可能不再有效。"
+  }
+}

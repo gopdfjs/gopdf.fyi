@@ -59,7 +59,8 @@
     "pdfToText": "PDF를 텍스트로",
     "pdfToEpub": "PDF를 EPUB으로",
     "resize": "PDF 크기 조정",
-    "reverse": "PDF 페이지 순서 뒤집기"
+    "reverse": "PDF 페이지 순서 뒤집기",
+    "metadata": "PDF 메타데이터 편집"
   },
   "NavGroups": {
     "convert": "변환",
@@ -243,6 +244,11 @@
       "title": "PDF 페이지 순서 뒤집기",
       "homeDesc": "페이지 순서를 즉시 뒤집기",
       "pageDesc": "PDF의 모든 페이지 순서 뒤집기 — 첫 페이지가 마지막이 됨, 클라이언트 측"
+    },
+    "metadata": {
+      "title": "PDF 메타데이터 편집",
+      "homeDesc": "PDF의 제목, 작성자, 주제, 키워드 변경",
+      "pageDesc": "브라우저에서 PDF 문서 속성을 로컬로 업데이트"
     }
   },
   "History": {
@@ -896,6 +902,23 @@
       "download": "뒤집은 PDF 다운로드",
       "singlePageNote": "한 페이지 PDF는 변경되지 않습니다.",
       "errorApply": "뒤집기에 실패했습니다. PDF가 암호화되었거나 읽을 수 없을 수 있습니다."
+    },
+    "metadata": {
+      "titleLabel": "제목",
+      "authorLabel": "작성자",
+      "subjectLabel": "주제",
+      "keywordsLabel": "키워드",
+      "keywordsPlaceholder": "키워드를 쉼표로 구분하세요",
+      "save": "메타데이터 저장",
+      "processing": "저장 중…",
+      "invalidPdf": "이 파일을 PDF로 읽을 수 없습니다.",
+      "processError": "PDF 메타데이터를 저장할 수 없습니다.",
+      "download": "업데이트된 PDF 다운로드",
+      "title": "PDF 메타데이터 편집",
+      "description": "브라우저에서 PDF 문서 속성을 로컬로 업데이트",
+      "selectFile": "편집할 PDF 선택",
+      "success": "메타데이터가 저장되었습니다. 업데이트된 PDF를 다운로드할 수 있습니다.",
+      "rewriteNotice": "저장하면 다시 작성된 PDF 사본이 생성됩니다. 디지털 서명이 무효화될 수 있습니다."
     }
   },
   "PrivacyPage": {

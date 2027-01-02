@@ -59,7 +59,8 @@
     "pdfToText": "PDF zu Text",
     "pdfToEpub": "PDF zu EPUB",
     "resize": "PDF-Größe ändern",
-    "reverse": "PDF-Seiten umkehren"
+    "reverse": "PDF-Seiten umkehren",
+    "metadata": "PDF-Metadaten bearbeiten"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -243,6 +244,11 @@
       "title": "PDF-Seiten umkehren",
       "homeDesc": "Seitenreihenfolge sofort umkehren",
       "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
+    },
+    "metadata": {
+      "title": "PDF-Metadaten bearbeiten",
+      "homeDesc": "Titel, Autor, Betreff und Stichwörter einer PDF ändern",
+      "pageDesc": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren"
     }
   },
   "History": {
@@ -896,6 +902,23 @@
       "download": "Umgekehrtes PDF herunterladen",
       "singlePageNote": "Einseitige PDFs bleiben unverändert.",
       "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "metadata": {
+      "titleLabel": "Titel",
+      "authorLabel": "Autor",
+      "subjectLabel": "Betreff",
+      "keywordsLabel": "Stichwörter",
+      "keywordsPlaceholder": "Stichwörter durch Kommas trennen",
+      "save": "Metadaten speichern",
+      "processing": "Wird gespeichert…",
+      "invalidPdf": "Diese Datei konnte nicht als PDF gelesen werden.",
+      "processError": "PDF-Metadaten konnten nicht gespeichert werden.",
+      "download": "Aktualisierte PDF herunterladen",
+      "title": "PDF-Metadaten bearbeiten",
+      "description": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren",
+      "selectFile": "PDF zum Bearbeiten auswählen",
+      "success": "Metadaten gespeichert. Die aktualisierte PDF kann heruntergeladen werden.",
+      "rewriteNotice": "Beim Speichern wird eine neu geschriebene PDF-Kopie erstellt. Digitale Signaturen sind möglicherweise nicht mehr gültig."
     }
   },
   "PrivacyPage": {

@@ -59,7 +59,8 @@
     "pdfToText": "PDF a texto",
     "pdfToEpub": "PDF a EPUB",
     "resize": "Redimensionar PDF",
-    "reverse": "Invertir PDF"
+    "reverse": "Invertir PDF",
+    "metadata": "Editar metadatos del PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Invertir PDF",
       "homeDesc": "Invertir el orden de páginas al instante",
       "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
+    },
+    "metadata": {
+      "title": "Editar metadatos del PDF",
+      "homeDesc": "Cambia el título, autor, asunto y palabras clave de un PDF",
+      "pageDesc": "Actualiza las propiedades del PDF localmente en tu navegador"
     }
   },
   "History": {
@@ -896,6 +902,23 @@
       "download": "Descargar PDF invertido",
       "singlePageNote": "Los PDF de una sola página no cambian.",
       "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
+    },
+    "metadata": {
+      "titleLabel": "Título",
+      "authorLabel": "Autor",
+      "subjectLabel": "Asunto",
+      "keywordsLabel": "Palabras clave",
+      "keywordsPlaceholder": "Separa las palabras clave con comas",
+      "save": "Guardar metadatos",
+      "processing": "Guardando…",
+      "invalidPdf": "No se pudo leer este archivo como PDF.",
+      "processError": "No se pudieron guardar los metadatos del PDF.",
+      "download": "Descargar PDF actualizado",
+      "title": "Editar metadatos del PDF",
+      "description": "Actualiza las propiedades del PDF localmente en tu navegador",
+      "selectFile": "Selecciona un PDF para editar",
+      "success": "Metadatos guardados. Ya puedes descargar el PDF actualizado.",
+      "rewriteNotice": "Al guardar se crea una copia reescrita del PDF. Las firmas digitales podrían dejar de ser válidas."
     }
   },
   "PrivacyPage": {
