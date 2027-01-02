@@ -60,7 +60,7 @@
     "pdfToEpub": "PDF в EPUB",
     "resize": "Изменить размер PDF",
     "reverse": "Обратить порядок PDF",
-    "metadata": "Edit PDF metadata"
+    "metadata": "Изменить метаданные PDF"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -246,9 +246,9 @@
       "pageDesc": "Обратить порядок всех страниц PDF — первая становится последней, на клиенте"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "Изменить метаданные PDF",
+      "homeDesc": "Изменить название, автора, тему и ключевые слова PDF",
+      "pageDesc": "Обновить свойства PDF локально в браузере"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "Не удалось обратить порядок. PDF может быть зашифрован или нечитаем."
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "Название",
+      "authorLabel": "Автор",
+      "subjectLabel": "Тема",
+      "keywordsLabel": "Ключевые слова",
+      "keywordsPlaceholder": "Разделяйте ключевые слова запятыми",
+      "save": "Сохранить метаданные",
+      "processing": "Сохранение…",
+      "invalidPdf": "Не удалось прочитать файл как PDF.",
+      "processError": "Не удалось сохранить метаданные PDF.",
+      "download": "Скачать обновлённый PDF",
+      "title": "Изменить метаданные PDF",
+      "description": "Обновить свойства PDF локально в браузере",
+      "selectFile": "Выберите PDF для редактирования",
+      "success": "Метаданные сохранены. Обновлённый PDF готов к скачиванию.",
+      "rewriteNotice": "При сохранении создаётся переписанная копия PDF. Цифровые подписи могут стать недействительными."
     }
   },
   "PrivacyPage": {

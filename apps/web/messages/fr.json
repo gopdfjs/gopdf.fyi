@@ -60,7 +60,7 @@
     "pdfToEpub": "PDF en EPUB",
     "resize": "Redimensionner le PDF",
     "reverse": "Inverser le PDF",
-    "metadata": "Edit PDF metadata"
+    "metadata": "Modifier les métadonnées PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -246,9 +246,9 @@
       "pageDesc": "Inverser toutes les pages d'un PDF — la première devient la dernière, côté client"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "Modifier les métadonnées PDF",
+      "homeDesc": "Modifier le titre, l’auteur, le sujet et les mots-clés d’un PDF",
+      "pageDesc": "Mettre à jour localement les propriétés du PDF dans votre navigateur"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "Échec de l'inversion. Le PDF est peut-être chiffré ou illisible."
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "Titre",
+      "authorLabel": "Auteur",
+      "subjectLabel": "Sujet",
+      "keywordsLabel": "Mots-clés",
+      "keywordsPlaceholder": "Séparez les mots-clés par des virgules",
+      "save": "Enregistrer les métadonnées",
+      "processing": "Enregistrement…",
+      "invalidPdf": "Impossible de lire ce fichier comme un PDF.",
+      "processError": "Impossible d’enregistrer les métadonnées du PDF.",
+      "download": "Télécharger le PDF modifié",
+      "title": "Modifier les métadonnées PDF",
+      "description": "Mettre à jour localement les propriétés du PDF dans votre navigateur",
+      "selectFile": "Sélectionner un PDF à modifier",
+      "success": "Métadonnées enregistrées. Votre PDF modifié est prêt à télécharger.",
+      "rewriteNotice": "L’enregistrement crée une nouvelle copie du PDF. Les signatures numériques peuvent ne plus être valides."
     }
   },
   "PrivacyPage": {

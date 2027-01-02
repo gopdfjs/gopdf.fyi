@@ -68,29 +68,30 @@ All processing stays in the browser. Do not upload document bytes or metadata.
 
 ## 6. Internationalization
 
-Add a `metadata` section under `ToolPages` in all 11 supported locale files: `en-US`, `en-GB`, `en-CA`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, and `ru`. Keys: `title`, `description`, `selectFile`, `titleLabel`, `authorLabel`, `subjectLabel`, `keywordsLabel`, `keywordsPlaceholder`, `save`, `processing`, `success`, `invalidPdf`, `processError`, `download`.
+Add translated `Tools`, `ToolsCatalog`, and `ToolPages.metadata` entries in all 11 supported locale files: `en-US`, `en-GB`, `en-CA`, `zh-CN`, `zh-TW`, `ja`, `ko`, `fr`, `de`, `es`, and `ru`. Tool page keys: `title`, `description`, `selectFile`, `titleLabel`, `authorLabel`, `subjectLabel`, `keywordsLabel`, `keywordsPlaceholder`, `save`, `processing`, `success`, `invalidPdf`, `processError`, `download`, and `rewriteNotice`.
 
 Register the slug-to-message mapping in `toolSlugRegistry.json` and use the repository translation workflow so locale parity and translations stay in sync.
 
 ## 7. Accessibility and privacy
 
 - Associate each visible label with its input and keep controls keyboard-operable.
-- Announce processing and completion through the existing status pattern.
+- Announce processing through the button label and completion through a `role=status` live region.
 - Keep file bytes in browser memory only; do not send files or metadata to a server.
 
 ## 8. Failure behavior
 
-If loading, metadata access, or serialization fails, keep the form available, show a localized error, and do not offer a partial output. Do not mutate the source `File`.
+If loading, metadata access, or serialization fails, keep the form available, show a localized error even when loading fails before the form can be rendered, and do not offer a partial output. Do not mutate the source `File`.
 
 ## 9. Compatibility
 
-The tool rewrites the PDF through pdf-lib. It preserves page content for supported documents but does not guarantee preservation of unsupported document features such as signatures, advanced forms, or vendor-specific metadata. The UI should state that saving creates a rewritten copy.
+The tool rewrites the PDF through pdf-lib. It preserves page content for supported documents but does not guarantee preservation of unsupported document features such as signatures, advanced forms, or vendor-specific metadata. The UI states that saving creates a rewritten copy and that digital signatures may no longer be valid.
 
 ## 10. Verification plan
 
 - Unit test metadata extraction and writing for all four fields, including empty values, multiple keywords, and Unicode.
 - Verify the resulting bytes can be reopened and metadata getters return the saved values.
 - Verify the UI pre-populates fields, edits values, downloads output, and displays malformed-PDF errors.
+- Include the tool route in the all-tool smoke e2e suite.
 - Run the app's relevant unit tests, `pnpm check:i18n`, `pnpm --filter @gopdf/i18n test`, and `pnpm --filter @gopdf/web build`.
 
 ## 11. Success criteria

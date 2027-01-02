@@ -16,6 +16,7 @@ export default function MetadataPage() {
   const { title, pageDesc } = useToolCatalog("metadata");
   const [file, setFile] = useState<File | null>(null);
   const [metadata, setMetadata] = useState<PdfMetadata>(emptyMetadata);
+  const [keywordsText, setKeywordsText] = useState("");
   const [result, setResult] = useState<Uint8Array | null>(null);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
@@ -25,9 +26,10 @@ export default function MetadataPage() {
     setResult(null);
     setError("");
     try {
-      setMetadata(await readPdfMetadata(new Uint8Array(await picked.arrayBuffer())));
+      const loaded = await readPdfMetadata(new Uint8Array(await picked.arrayBuffer()));
+      setMetadata(loaded);
+      setKeywordsText(loaded.keywords.join(", "));
     } catch {
-      setFile(null);
       setError(t("invalidPdf"));
     }
   };
@@ -42,7 +44,8 @@ export default function MetadataPage() {
     setResult(null);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      setResult(await writePdfMetadata(bytes, metadata));
+      const output = await writePdfMetadata(bytes, { ...metadata, keywords: keywordsText.split(",").map((word) => word.trim()).filter(Boolean) });
+      setResult(output);
     } catch {
       setError(t("processError"));
     } finally {
@@ -58,14 +61,16 @@ export default function MetadataPage() {
 
   return (
     <ToolShell title={title} description={pageDesc}>
+      {error && <p role="alert" className="mb-4 text-red-500 text-sm">{error}</p>}
       {!file ? (
         <DropZone onFiles={([picked]) => void loadFile(picked)} />
       ) : (
         <div className="space-y-4">
           <div className="bg-white border rounded-xl p-4 flex items-center justify-between">
             <span className="text-gray-700 text-sm truncate">{file.name}</span>
-            <button type="button" onClick={() => { setFile(null); setResult(null); setError(""); }} className="text-red-500 text-sm ml-4">{tc("remove")}</button>
+            <button type="button" onClick={() => { setFile(null); setResult(null); setError(""); setMetadata(emptyMetadata); setKeywordsText(""); }} className="text-red-500 text-sm ml-4">{tc("remove")}</button>
           </div>
+          <p className="text-sm text-gray-500">{t("rewriteNotice")}</p>
           {fields.map(([key, label]) => (
             <label key={key} className="block text-sm font-medium text-gray-700">
               {label}
@@ -74,12 +79,12 @@ export default function MetadataPage() {
           ))}
           <label className="block text-sm font-medium text-gray-700">
             {t("keywordsLabel")}
-            <input value={metadata.keywords.join(", ")} onChange={(event) => setMetadata((current) => ({ ...current, keywords: event.target.value.split(",").map((word) => word.trim()).filter(Boolean) }))} placeholder={t("keywordsPlaceholder")} className="mt-1 w-full border rounded-lg px-3 py-2 font-normal" />
+            <input value={keywordsText} onChange={(event) => { const value = event.target.value; setKeywordsText(value); setMetadata((current) => ({ ...current, keywords: value.split(",").map((word) => word.trim()).filter(Boolean) })); }} placeholder={t("keywordsPlaceholder")} className="mt-1 w-full border rounded-lg px-3 py-2 font-normal" />
           </label>
-          {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
           <button type="button" onClick={run} disabled={processing} className="w-full bg-[#f97316] hover:bg-[#ea580c] disabled:bg-gray-300 text-white font-semibold py-3 rounded-xl">
             {processing ? t("processing") : t("save")}
           </button>
+          {result && <p role="status" aria-live="polite" className="text-green-700">{t("success")}</p>}
           {result && <DownloadButton data={result} filename={file.name.replace(/\.pdf$/i, "") + "-metadata.pdf"} label={t("download")} />}
         </div>
       )}

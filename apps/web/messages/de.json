@@ -60,7 +60,7 @@
     "pdfToEpub": "PDF zu EPUB",
     "resize": "PDF-Größe ändern",
     "reverse": "PDF-Seiten umkehren",
-    "metadata": "Edit PDF metadata"
+    "metadata": "PDF-Metadaten bearbeiten"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -246,9 +246,9 @@
       "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "PDF-Metadaten bearbeiten",
+      "homeDesc": "Titel, Autor, Betreff und Stichwörter einer PDF ändern",
+      "pageDesc": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "Titel",
+      "authorLabel": "Autor",
+      "subjectLabel": "Betreff",
+      "keywordsLabel": "Stichwörter",
+      "keywordsPlaceholder": "Stichwörter durch Kommas trennen",
+      "save": "Metadaten speichern",
+      "processing": "Wird gespeichert…",
+      "invalidPdf": "Diese Datei konnte nicht als PDF gelesen werden.",
+      "processError": "PDF-Metadaten konnten nicht gespeichert werden.",
+      "download": "Aktualisierte PDF herunterladen",
+      "title": "PDF-Metadaten bearbeiten",
+      "description": "Dokumenteigenschaften einer PDF lokal im Browser aktualisieren",
+      "selectFile": "PDF zum Bearbeiten auswählen",
+      "success": "Metadaten gespeichert. Die aktualisierte PDF kann heruntergeladen werden.",
+      "rewriteNotice": "Beim Speichern wird eine neu geschriebene PDF-Kopie erstellt. Digitale Signaturen sind möglicherweise nicht mehr gültig."
     }
   },
   "PrivacyPage": {

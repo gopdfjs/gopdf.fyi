@@ -60,7 +60,7 @@
     "pdfToEpub": "PDFをEPUBへ",
     "resize": "PDFのサイズ変更",
     "reverse": "PDFのページ順を反転",
-    "metadata": "Edit PDF metadata"
+    "metadata": "PDFメタデータを編集"
   },
   "NavGroups": {
     "convert": "変換",
@@ -246,9 +246,9 @@
       "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "PDFメタデータを編集",
+      "homeDesc": "PDFのタイトル、作成者、件名、キーワードを変更",
+      "pageDesc": "ブラウザー内でPDFの文書プロパティを更新"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "タイトル",
+      "authorLabel": "作成者",
+      "subjectLabel": "件名",
+      "keywordsLabel": "キーワード",
+      "keywordsPlaceholder": "キーワードはカンマで区切ります",
+      "save": "メタデータを保存",
+      "processing": "保存中…",
+      "invalidPdf": "このファイルをPDFとして読み込めませんでした。",
+      "processError": "PDFメタデータを保存できませんでした。",
+      "download": "更新したPDFをダウンロード",
+      "title": "PDFメタデータを編集",
+      "description": "ブラウザー内でPDFの文書プロパティを更新",
+      "selectFile": "編集するPDFを選択",
+      "success": "メタデータを保存しました。更新したPDFをダウンロードできます。",
+      "rewriteNotice": "保存するとPDFの書き換えコピーが作成されます。電子署名が無効になる場合があります。"
     }
   },
   "PrivacyPage": {

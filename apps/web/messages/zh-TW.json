@@ -60,7 +60,7 @@
     "pdfToEpub": "PDF 轉 EPUB",
     "resize": "調整 PDF 頁面大小",
     "reverse": "反轉 PDF 頁面",
-    "metadata": "Edit PDF metadata"
+    "metadata": "編輯 PDF 中繼資料"
   },
   "NavGroups": {
     "convert": "轉換",
@@ -246,9 +246,9 @@
       "pageDesc": "反轉 PDF 中所有頁面 — 第一頁變最後一頁，純用戶端處理"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "編輯 PDF 中繼資料",
+      "homeDesc": "修改 PDF 的標題、作者、主旨和關鍵字",
+      "pageDesc": "在瀏覽器本機更新 PDF 文件屬性"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "反轉失敗。PDF 可能已加密或無法讀取。"
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "標題",
+      "authorLabel": "作者",
+      "subjectLabel": "主旨",
+      "keywordsLabel": "關鍵字",
+      "keywordsPlaceholder": "以逗號分隔關鍵字",
+      "save": "儲存中繼資料",
+      "processing": "儲存中…",
+      "invalidPdf": "無法將此檔案讀取為 PDF。",
+      "processError": "無法儲存 PDF 中繼資料。",
+      "download": "下載已更新的 PDF",
+      "title": "編輯 PDF 中繼資料",
+      "description": "在瀏覽器本機更新 PDF 文件屬性",
+      "selectFile": "選擇要編輯的 PDF",
+      "success": "中繼資料已儲存，可以下載更新後的 PDF。",
+      "rewriteNotice": "儲存會建立重新寫入的 PDF 副本。數位簽章可能不再有效。"
     }
   },
   "PrivacyPage": {

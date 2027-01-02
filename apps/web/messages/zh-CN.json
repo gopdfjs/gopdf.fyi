@@ -913,7 +913,12 @@
       "processing": "正在保存…",
       "invalidPdf": "无法将此文件读取为 PDF。",
       "processError": "无法保存 PDF 元数据。",
-      "download": "下载更新后的 PDF"
+      "download": "下载更新后的 PDF",
+      "title": "编辑 PDF 元数据",
+      "description": "在浏览器本地更新 PDF 文档属性",
+      "selectFile": "选择要编辑的 PDF",
+      "success": "元数据已保存，可以下载更新后的 PDF。",
+      "rewriteNotice": "保存会创建重写后的 PDF 副本。数字签名可能不再有效。"
     }
   },
   "PrivacyPage": {

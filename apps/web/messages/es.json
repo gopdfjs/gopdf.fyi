@@ -60,7 +60,7 @@
     "pdfToEpub": "PDF a EPUB",
     "resize": "Redimensionar PDF",
     "reverse": "Invertir PDF",
-    "metadata": "Edit PDF metadata"
+    "metadata": "Editar metadatos del PDF"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -246,9 +246,9 @@
       "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
     },
     "metadata": {
-      "title": "Edit PDF metadata",
-      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
-      "pageDesc": "Update document properties in a PDF locally in your browser"
+      "title": "Editar metadatos del PDF",
+      "homeDesc": "Cambia el título, autor, asunto y palabras clave de un PDF",
+      "pageDesc": "Actualiza las propiedades del PDF localmente en tu navegador"
     }
   },
   "History": {
@@ -904,16 +904,21 @@
       "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
     },
     "metadata": {
-      "titleLabel": "Title",
-      "authorLabel": "Author",
-      "subjectLabel": "Subject",
-      "keywordsLabel": "Keywords",
-      "keywordsPlaceholder": "Separate keywords with commas",
-      "save": "Save metadata",
-      "processing": "Saving…",
-      "invalidPdf": "This file could not be read as a PDF.",
-      "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "titleLabel": "Título",
+      "authorLabel": "Autor",
+      "subjectLabel": "Asunto",
+      "keywordsLabel": "Palabras clave",
+      "keywordsPlaceholder": "Separa las palabras clave con comas",
+      "save": "Guardar metadatos",
+      "processing": "Guardando…",
+      "invalidPdf": "No se pudo leer este archivo como PDF.",
+      "processError": "No se pudieron guardar los metadatos del PDF.",
+      "download": "Descargar PDF actualizado",
+      "title": "Editar metadatos del PDF",
+      "description": "Actualiza las propiedades del PDF localmente en tu navegador",
+      "selectFile": "Selecciona un PDF para editar",
+      "success": "Metadatos guardados. Ya puedes descargar el PDF actualizado.",
+      "rewriteNotice": "Al guardar se crea una copia reescrita del PDF. Las firmas digitales podrían dejar de ser válidas."
     }
   },
   "PrivacyPage": {

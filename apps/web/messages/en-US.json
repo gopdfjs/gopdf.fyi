@@ -937,7 +937,12 @@
       "processing": "Saving…",
       "invalidPdf": "This file could not be read as a PDF.",
       "processError": "Could not save the PDF metadata.",
-      "download": "Download updated PDF"
+      "download": "Download updated PDF",
+      "title": "Edit PDF metadata",
+      "description": "Update document properties in a PDF locally in your browser",
+      "selectFile": "Select a PDF to edit",
+      "success": "Metadata saved. Your updated PDF is ready to download.",
+      "rewriteNotice": "Saving creates a rewritten PDF copy. Digital signatures may no longer be valid."
     }
   },
   "PrivacyPage": {

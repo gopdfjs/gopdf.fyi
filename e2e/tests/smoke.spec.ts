@@ -6,7 +6,7 @@ const toolSlugs = [
     // Optimize
     "compress", "grayscale", "repair", "understand-pdf", "merge", "split", "organize", "reverse",
     // Edit
-    "edit", "native-text-edit", "rotate", "crop", "resize", "halve", "n-up", "form-filler", "watermark", "header-footer", "page-numbers",
+    "edit", "native-text-edit", "metadata", "rotate", "crop", "resize", "halve", "n-up", "form-filler", "watermark", "header-footer", "page-numbers",
     // Security
     "protect", "unlock", "redact",
     // Sign
