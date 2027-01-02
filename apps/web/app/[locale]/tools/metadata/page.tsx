@@ -30,6 +30,10 @@ export default function MetadataPage() {
       setMetadata(loaded);
       setKeywordsText(loaded.keywords.join(", "));
     } catch {
+      setFile(null);
+      setMetadata(emptyMetadata);
+      setKeywordsText("");
+      setResult(null);
       setError(t("invalidPdf"));
     }
   };
