@@ -37,7 +37,7 @@ Candidate browser renderers researched on 2027-01-01:
 | --- | --- | --- | --- | --- |
 | DOCX | `docx-preview` | 0.4.1 | Apache-2.0 | Converts DOCX to semantic HTML with page-like layout; bounded by HTML/CSS and cannot promise Word pagination or complete fidelity. |
 | DOCX | `mammoth` | 1.13.1 | BSD-2-Clause | Converts semantic headings, lists, tables, notes, images, and inline formatting to HTML. Explicitly ignores much styling and is unsuitable for close visual fidelity. |
-| XLSX | `exceljs` (already installed) | 4.4.0 | MIT | Parses cells, styles, tables, and charts; no print-layout renderer. An HTML table export would not reproduce spreadsheet pagination or charts. |
+| XLSX | `exceljs` (already installed) | 4.4.0 | MIT | Parses cells, styles, and tables, but does not support reading or writing charts and has no print-layout renderer. An HTML table export would not reproduce spreadsheet pagination or charts. |
 | PPTX | `@meshesha/pptxjs` | 2.0.0 | MIT | Browser HTML/SVG renderer for slides, shapes, text, tables, charts, and media. Browser rendering is not equivalent to Office output for every feature or font. |
 | DOCX, XLSX, PPTX | Libre Convert + ZetaOffice | Libre Convert repository; `zetajs` 1.2.0 | Libre Convert MIT; zetajs MIT; runtime license not established | Existing browser app advertises fully local conversion through a LibreOffice WASM runtime and searchable/selectable text. Its own documentation says the ZetaOffice runtime is separately licensed. Runtime redistribution terms and the exact pinned artifact license must be verified before bundling. |
 
