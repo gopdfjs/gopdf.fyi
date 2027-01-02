@@ -13,7 +13,7 @@ export async function readPdfMetadata(bytes: Uint8Array): Promise<PdfMetadata> {
     title: pdf.getTitle() ?? "",
     author: pdf.getAuthor() ?? "",
     subject: pdf.getSubject() ?? "",
-    keywords: (pdf.getKeywords() ?? "").split(/\s+/).filter(Boolean),
+    keywords: (pdf.getKeywords() ?? "").split(",").map((keyword) => keyword.trim()).filter(Boolean),
   };
 }
 
@@ -25,6 +25,6 @@ export async function writePdfMetadata(
   pdf.setTitle(metadata.title);
   pdf.setAuthor(metadata.author);
   pdf.setSubject(metadata.subject);
-  pdf.setKeywords(metadata.keywords);
+  pdf.setKeywords(metadata.keywords.length ? [metadata.keywords.join(", ")] : []);
   return pdf.save();
 }

@@ -40,4 +40,21 @@ describe("PDF metadata", () => {
       keywords: [],
     });
   });
+
+  it("preserves spaces inside comma-delimited keyword entries", async () => {
+    const source = await PDFDocument.create();
+    source.addPage();
+    const original = {
+      title: "Annual",
+      author: "",
+      subject: "",
+      keywords: ["annual report", "budget"],
+    };
+    const firstSave = await writePdfMetadata(await source.save(), original);
+    const loaded = await readPdfMetadata(firstSave);
+    expect(loaded.keywords).toEqual(["annual report", "budget"]);
+
+    const secondSave = await writePdfMetadata(firstSave, loaded);
+    expect((await readPdfMetadata(secondSave)).keywords).toEqual(["annual report", "budget"]);
+  });
 });
