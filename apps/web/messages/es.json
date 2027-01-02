@@ -59,7 +59,8 @@
     "pdfToText": "PDF a texto",
     "pdfToEpub": "PDF a EPUB",
     "resize": "Redimensionar PDF",
-    "reverse": "Invertir PDF"
+    "reverse": "Invertir PDF",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "Convertir",
@@ -243,6 +244,11 @@
       "title": "Invertir PDF",
       "homeDesc": "Invertir el orden de páginas al instante",
       "pageDesc": "Invertir todas las páginas de un PDF — la primera pasa a ser la última, en el cliente"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "Descargar PDF invertido",
       "singlePageNote": "Los PDF de una sola página no cambian.",
       "errorApply": "Error al invertir. El PDF puede estar cifrado o no ser legible."
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

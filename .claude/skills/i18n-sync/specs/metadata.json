@@ -1,0 +1,34 @@
+{
+  "*": {
+    "Tools.metadata": "Edit PDF metadata",
+    "ToolsCatalog.metadata.title": "Edit PDF metadata",
+    "ToolsCatalog.metadata.homeDesc": "Change the title, author, subject, and keywords in a PDF",
+    "ToolsCatalog.metadata.pageDesc": "Update document properties in a PDF locally in your browser",
+    "ToolPages.metadata.titleLabel": "Title",
+    "ToolPages.metadata.authorLabel": "Author",
+    "ToolPages.metadata.subjectLabel": "Subject",
+    "ToolPages.metadata.keywordsLabel": "Keywords",
+    "ToolPages.metadata.keywordsPlaceholder": "Separate keywords with commas",
+    "ToolPages.metadata.save": "Save metadata",
+    "ToolPages.metadata.processing": "Saving…",
+    "ToolPages.metadata.invalidPdf": "This file could not be read as a PDF.",
+    "ToolPages.metadata.processError": "Could not save the PDF metadata.",
+    "ToolPages.metadata.download": "Download updated PDF"
+  },
+  "zh-CN": {
+    "Tools.metadata": "编辑 PDF 元数据",
+    "ToolsCatalog.metadata.title": "编辑 PDF 元数据",
+    "ToolsCatalog.metadata.homeDesc": "修改 PDF 的标题、作者、主题和关键词",
+    "ToolsCatalog.metadata.pageDesc": "在浏览器本地更新 PDF 文档属性",
+    "ToolPages.metadata.titleLabel": "标题",
+    "ToolPages.metadata.authorLabel": "作者",
+    "ToolPages.metadata.subjectLabel": "主题",
+    "ToolPages.metadata.keywordsLabel": "关键词",
+    "ToolPages.metadata.keywordsPlaceholder": "用逗号分隔关键词",
+    "ToolPages.metadata.save": "保存元数据",
+    "ToolPages.metadata.processing": "正在保存…",
+    "ToolPages.metadata.invalidPdf": "无法将此文件读取为 PDF。",
+    "ToolPages.metadata.processError": "无法保存 PDF 元数据。",
+    "ToolPages.metadata.download": "下载更新后的 PDF"
+  }
+}

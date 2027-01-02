@@ -59,7 +59,8 @@
     "pdfToText": "PDF в текст",
     "pdfToEpub": "PDF в EPUB",
     "resize": "Изменить размер PDF",
-    "reverse": "Обратить порядок PDF"
+    "reverse": "Обратить порядок PDF",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "Конвертация",
@@ -243,6 +244,11 @@
       "title": "Обратить порядок PDF",
       "homeDesc": "Мгновенно изменить порядок страниц",
       "pageDesc": "Обратить порядок всех страниц PDF — первая становится последней, на клиенте"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "Скачать обращённый PDF",
       "singlePageNote": "Одностраничные PDF остаются без изменений.",
       "errorApply": "Не удалось обратить порядок. PDF может быть зашифрован или нечитаем."
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

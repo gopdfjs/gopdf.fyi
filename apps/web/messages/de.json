@@ -59,7 +59,8 @@
     "pdfToText": "PDF zu Text",
     "pdfToEpub": "PDF zu EPUB",
     "resize": "PDF-Größe ändern",
-    "reverse": "PDF-Seiten umkehren"
+    "reverse": "PDF-Seiten umkehren",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "Konvertieren",
@@ -243,6 +244,11 @@
       "title": "PDF-Seiten umkehren",
       "homeDesc": "Seitenreihenfolge sofort umkehren",
       "pageDesc": "Alle Seiten in einem PDF umkehren — erste wird letzte, clientseitig"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "Umgekehrtes PDF herunterladen",
       "singlePageNote": "Einseitige PDFs bleiben unverändert.",
       "errorApply": "Umkehren fehlgeschlagen. Das PDF ist möglicherweise verschlüsselt oder nicht lesbar."
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

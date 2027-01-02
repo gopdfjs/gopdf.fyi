@@ -59,7 +59,8 @@
     "pdfToText": "PDF 转文本",
     "pdfToEpub": "PDF 转 EPUB",
     "resize": "调整 PDF 页面大小",
-    "reverse": "反转 PDF 页面"
+    "reverse": "反转 PDF 页面",
+    "metadata": "编辑 PDF 元数据"
   },
   "NavGroups": {
     "convert": "转换",
@@ -243,6 +244,11 @@
       "title": "反转 PDF 页面",
       "homeDesc": "即时翻转页面顺序",
       "pageDesc": "反转 PDF 中所有页面 — 第一页变最后一页，纯客户端处理"
+    },
+    "metadata": {
+      "title": "编辑 PDF 元数据",
+      "homeDesc": "修改 PDF 的标题、作者、主题和关键词",
+      "pageDesc": "在浏览器本地更新 PDF 文档属性"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "下载反转后的 PDF",
       "singlePageNote": "单页 PDF 保持不变。",
       "errorApply": "反转失败。PDF 可能已加密或无法读取。"
+    },
+    "metadata": {
+      "titleLabel": "标题",
+      "authorLabel": "作者",
+      "subjectLabel": "主题",
+      "keywordsLabel": "关键词",
+      "keywordsPlaceholder": "用逗号分隔关键词",
+      "save": "保存元数据",
+      "processing": "正在保存…",
+      "invalidPdf": "无法将此文件读取为 PDF。",
+      "processError": "无法保存 PDF 元数据。",
+      "download": "下载更新后的 PDF"
     }
   },
   "PrivacyPage": {

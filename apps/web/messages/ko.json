@@ -59,7 +59,8 @@
     "pdfToText": "PDF를 텍스트로",
     "pdfToEpub": "PDF를 EPUB으로",
     "resize": "PDF 크기 조정",
-    "reverse": "PDF 페이지 순서 뒤집기"
+    "reverse": "PDF 페이지 순서 뒤집기",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "변환",
@@ -243,6 +244,11 @@
       "title": "PDF 페이지 순서 뒤집기",
       "homeDesc": "페이지 순서를 즉시 뒤집기",
       "pageDesc": "PDF의 모든 페이지 순서 뒤집기 — 첫 페이지가 마지막이 됨, 클라이언트 측"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "뒤집은 PDF 다운로드",
       "singlePageNote": "한 페이지 PDF는 변경되지 않습니다.",
       "errorApply": "뒤집기에 실패했습니다. PDF가 암호화되었거나 읽을 수 없을 수 있습니다."
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

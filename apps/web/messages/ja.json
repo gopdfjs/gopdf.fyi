@@ -59,7 +59,8 @@
     "pdfToText": "PDFをテキストへ",
     "pdfToEpub": "PDFをEPUBへ",
     "resize": "PDFのサイズ変更",
-    "reverse": "PDFのページ順を反転"
+    "reverse": "PDFのページ順を反転",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "変換",
@@ -243,6 +244,11 @@
       "title": "PDFのページ順を反転",
       "homeDesc": "ページ順をすぐに反転",
       "pageDesc": "PDFの全ページを反転 — 最初が最後に、クライアント側で処理"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -896,6 +902,18 @@
       "download": "反転したPDFをダウンロード",
       "singlePageNote": "1ページのPDFは変更されません。",
       "errorApply": "反転に失敗しました。PDFが暗号化されているか読み取れない可能性があります。"
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

@@ -59,7 +59,8 @@
     "pdfToText": "PDF to Text",
     "pdfToEpub": "PDF to EPUB",
     "resize": "Resize PDF",
-    "reverse": "Reverse PDF"
+    "reverse": "Reverse PDF",
+    "metadata": "Edit PDF metadata"
   },
   "NavGroups": {
     "convert": "Convert",
@@ -243,6 +244,11 @@
       "title": "Reverse PDF",
       "homeDesc": "Flip page order instantly",
       "pageDesc": "Reverse all pages in a PDF — first becomes last, client-side"
+    },
+    "metadata": {
+      "title": "Edit PDF metadata",
+      "homeDesc": "Change the title, author, subject, and keywords in a PDF",
+      "pageDesc": "Update document properties in a PDF locally in your browser"
     }
   },
   "History": {
@@ -920,6 +926,18 @@
       "download": "Download reversed PDF",
       "singlePageNote": "Single-page PDFs stay unchanged.",
       "errorApply": "Reverse failed. The PDF may be encrypted or unreadable."
+    },
+    "metadata": {
+      "titleLabel": "Title",
+      "authorLabel": "Author",
+      "subjectLabel": "Subject",
+      "keywordsLabel": "Keywords",
+      "keywordsPlaceholder": "Separate keywords with commas",
+      "save": "Save metadata",
+      "processing": "Saving…",
+      "invalidPdf": "This file could not be read as a PDF.",
+      "processError": "Could not save the PDF metadata.",
+      "download": "Download updated PDF"
     }
   },
   "PrivacyPage": {

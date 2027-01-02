@@ -62,6 +62,7 @@ const HOME_TOOL_SLUGS: { slug: string; icon: ReactNode }[] = [
   { slug: "unlock", icon: <Unlock className="w-6 h-6" /> },
   { slug: "organize", icon: <FileCheck className="w-6 h-6" /> },
   { slug: "reverse", icon: <ArrowDownUp className="w-6 h-6" /> },
+  { slug: "metadata", icon: <FileEdit className="w-6 h-6" /> },
   { slug: "sign", icon: <PenTool className="w-6 h-6" /> },
   { slug: "page-numbers", icon: <Hash className="w-6 h-6" /> },
   { slug: "pdf-to-word", icon: <FileText className="w-6 h-6" /> },
